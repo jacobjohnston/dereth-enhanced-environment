@@ -1,0 +1,176 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "jellies.py"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "part_00"
+  },
+  {
+   "name": "gel",
+   "mesh": 0,
+   "skin": 0
+  }
+ ],
+ "skins": [
+  {
+   "joints": [
+    0
+   ],
+   "inverseBindMatrices": 6
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "JOINTS_0": 3,
+      "WEIGHTS_0": 4
+     },
+     "indices": 5,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "gel",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.2
+   },
+   "extras": {
+    "retail_surface": 0,
+    "clear": 0.45,
+    "refraction": 1.4,
+    "gloss": 0.8,
+    "glow": 0.15,
+    "sugar": 0.8
+   }
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 962,
+   "type": "VEC3",
+   "min": [
+    -0.54,
+    0.0,
+    -0.54
+   ],
+   "max": [
+    0.54,
+    1.11,
+    0.54
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 962,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 962,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 962,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 962,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5125,
+   "count": 5760,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 1,
+   "type": "MAT4"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 11544,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11544,
+   "byteLength": 11544,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 23088,
+   "byteLength": 7696,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 30784,
+   "byteLength": 7696,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 38480,
+   "byteLength": 15392,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 53872,
+   "byteLength": 23040,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 76912,
+   "byteLength": 64
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "gumdrop.bin",
+   "byteLength": 76976
+  }
+ ]
+}

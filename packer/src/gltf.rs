@@ -416,6 +416,42 @@ fn tangents(positions: &[Vec3], normals: &[Vec3], uvs: &[Vec2], indices: &[u32])
         .collect()
 }
 
+/// Reads a body's glTF buffers through `read`, in order, as the client's body reader does; a body
+/// whose materials name pictures is refused (the client makes those as models' pictures).
+///
+/// # Errors
+/// A glTF that will not parse, a buffer that will not read, or a picture.
+pub fn skin_files(
+    json: &[u8],
+    at: &str,
+    read: &mut dyn FnMut(&str) -> Result<Vec<u8>, Refusal>,
+) -> Result<(), Refusal> {
+    let doc: Value = serde_json::from_slice(json).map_err(|e| format!("{at}: {e}"))?;
+    if doc
+        .get("images")
+        .and_then(Value::as_array)
+        .is_some_and(|i| !i.is_empty())
+    {
+        return Err(format!(
+            "{at}: a body with pictures, which this packer does not pack"
+        ));
+    }
+    for (i, b) in doc
+        .get("buffers")
+        .and_then(Value::as_array)
+        .map_or(&[][..], Vec::as_slice)
+        .iter()
+        .enumerate()
+    {
+        let uri = b
+            .get("uri")
+            .and_then(Value::as_str)
+            .ok_or_else(|| format!("{at}: buffer {i} is not a file beside the model"))?;
+        read(&beside(at, uri)?)?;
+    }
+    Ok(())
+}
+
 /// The primitives of the model whose glTF text is `json`, at `at` in the pack, its buffers read
 /// through `read` by path relative to the pack.
 ///

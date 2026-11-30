@@ -1,0 +1,175 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "jellies.py"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0,
+    1
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "part_00"
+  },
+  {
+   "name": "gel",
+   "mesh": 0,
+   "skin": 0
+  }
+ ],
+ "skins": [
+  {
+   "joints": [
+    0
+   ],
+   "inverseBindMatrices": 6
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "JOINTS_0": 3,
+      "WEIGHTS_0": 4
+     },
+     "indices": 5,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "gel",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.15
+   },
+   "extras": {
+    "retail_surface": 0,
+    "clear": 0.5,
+    "refraction": 1.34,
+    "gloss": 0.85,
+    "glow": 0.15
+   }
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 922,
+   "type": "VEC3",
+   "min": [
+    -0.438218,
+    -0.225,
+    -0.438218
+   ],
+   "max": [
+    0.438218,
+    0.225,
+    0.438218
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 922,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 922,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 922,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 922,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5125,
+   "count": 5520,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 1,
+   "type": "MAT4"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 11064,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11064,
+   "byteLength": 11064,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 22128,
+   "byteLength": 7376,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 29504,
+   "byteLength": 7376,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 36880,
+   "byteLength": 14752,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 51632,
+   "byteLength": 22080,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 73712,
+   "byteLength": 64
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "gelatin.bin",
+   "byteLength": 73776
+  }
+ ]
+}
