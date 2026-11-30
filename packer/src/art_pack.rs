@@ -442,6 +442,16 @@ pub fn open(
             lods: built,
         });
     }
+    // The bodies' glTF files and buffers, read as the client reads them; a body with pictures of
+    // its own is not packed here.
+    for entry in &manifest.skins {
+        let read = reader
+            .file(&entry.file)
+            .and_then(|json| gltf::skin_files(&json, &entry.file, &mut |p| reader.file(p)));
+        if let Err(e) = read {
+            problems.push(format!("body {:#010X}: {e}", entry.setup.0));
+        }
+    }
     // The pictures made (decoded, given their levels and compressed) on every thread at once; a
     // model whose picture will not make is left out.
     let keys: Vec<String> = pending.iter().map(PendingPicture::key).collect();
@@ -483,8 +493,8 @@ pub fn open(
         .collect();
     // Cards for the models with none of their own.
     let skip: HashSet<DataId> = manifest.ground_cover.iter().map(|c| c.id).collect();
-    for (id, made) in cards::add_cards(&models, &images, &skip) {
-        recorded.insert(packed::card_key(id), made.to_vec());
+    for (of, made) in cards::add_cards(&models, &images, &skip) {
+        recorded.insert(packed::card_key(of), made.to_vec());
     }
     if models.is_empty() && !manifest.models.is_empty() {
         return Err(format!(

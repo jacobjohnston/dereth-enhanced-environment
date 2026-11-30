@@ -564,13 +564,13 @@ function grainOf(seed) {
 }
 export const GRAIN = grainOf(211);
 
-export function png(pixel, grit = 0.62) {
-  const raw = Buffer.alloc((SIZE * 4 + 1) * SIZE);
-  for (let y = 0; y < SIZE; y++) {
-    const row = y * (SIZE * 4 + 1);
-    for (let x = 0; x < SIZE; x++) {
-      const u = (x + 0.5) / SIZE;
-      const v = (y + 0.5) / SIZE;
+export function png(pixel, grit = 0.62, wide = SIZE, high = SIZE) {
+  const raw = Buffer.alloc((wide * 4 + 1) * high);
+  for (let y = 0; y < high; y++) {
+    const row = y * (wide * 4 + 1);
+    for (let x = 0; x < wide; x++) {
+      const u = (x + 0.5) / wide;
+      const v = (y + 0.5) / high;
       const p = pixel(u, v);
       // Every picture takes the grain, so nothing comes out looking like clean plastic.
       const speck = 1 + grit * (GRAIN(u, v) - 0.5) * 2;
@@ -589,8 +589,8 @@ export function png(pixel, grit = 0.62) {
     return out;
   };
   const head = Buffer.alloc(13);
-  head.writeUInt32BE(SIZE, 0);
-  head.writeUInt32BE(SIZE, 4);
+  head.writeUInt32BE(wide, 0);
+  head.writeUInt32BE(high, 4);
   head[8] = 8;
   head[9] = 6;
   return Buffer.concat([
@@ -1575,9 +1575,9 @@ export function anemone({ across, tall, tint }, lod, random) {
 // A tangle of thin crooked twigs, in `clumps` clumps, each forking on its way up.
 export function tuft({ across, tall, tint, clumps = 1, blades = 70, splay = 0.08 }, lod, random) {
   const twigs = newMesh();
-  const each = Math.max(5, Math.round(blades * 2.4 * lod.seg ** 1.4));
+  const each = Math.max(5, Math.round(blades * 1.8 * lod.seg ** 1.4));
   const girth = lod.grow ** 0.8 * Math.max(0.009, tall * 0.0074);
-  const rows = lod.seg > 0.6 ? 6 : 3;
+  const rows = lod.seg > 0.6 ? 4 : 3;
   for (let c = 0; c < clumps; c++) {
     const a1 = random() * TAU;
     const off = clumps > 1 ? (across / 2) * 0.68 : 0;
@@ -1785,25 +1785,27 @@ export function emberBed({ across, rise, tall = 0.12 }, lod, random) {
   const sides = Math.max(8, Math.round(22 * lod.seg));
   const uvOf = (r, a) => [0.5 + (0.48 * r * Math.cos(a)) / R, 0.5 + (0.48 * r * Math.sin(a)) / R];
   lathe(bed, [[R, rise - 0.02], [R * 0.75, rise + tall * 0.55], [R * 0.4, rise + tall * 0.9], [0.01, rise + tall]], sides, () => 1, uvOf);
-  const lumps = Math.max(8, Math.round(70 * lod.seg ** 1.5));
+  const lumps = Math.max(8, Math.round(50 * lod.seg ** 1.5));
   for (let i = 0; i < lumps; i++) {
     const a = random() * TAU;
     const r = R * 0.92 * Math.sqrt(random());
     const y = rise + tall * (1 - (r / R) ** 2) * 0.8;
     const size = R * (0.07 + random() * 0.09);
     const c = [Math.cos(a) * r, y, Math.sin(a) * r];
-    nodule(bed, c, size, random);
+    nodule(bed, c, size, random, 5);
   }
   return [{ name: 'Embers', look: generated('Gen_Ember.png', [1, 1, 1, 0.25]), opaque: true, mesh: bed }];
 }
 
-// A heap of straw: a broad, lumpy mound sloping to the floor, its top a little off its middle
-// and its edge uneven, with strands lying every which way over it and loose straw round its foot.
-// Its tint is linear, as glTF's colour factor is: retail's golden straw over the grey straw picture.
+// A heap of straw: a broad, lumpy mound sloping to the floor, its top a little off its middle and its
+// edge uneven. The straw is in its picture, with a few strands sticking out of its wall and shoulders and
+// lying round its foot. Its tint is linear, as glTF's colour factor is: retail's golden straw over the
+// picture's pale straw. The mound glows a little gold of its own, so its picture's gaps do not turn black.
+// `foot`, when given, is the radius its mound stops at, with a steep wall under it, as retail's barrel does.
 // `slope` and `round` shape its profile (higher `slope` keeps it full further out, `round` under 1
 // softens its shoulders), `lumpy` scales its lumps, `ragged` how uneven its edge is, `aside` how far
-// its top sits off its middle and `straws` how thick its strands lie.
-export function haystack({ across, tall, slope = 2.2, round = 0.8, lumpy = 1, ragged = 1, aside = 0.12, straws = 1, tint = [0.87, 0.7, 0.23, 1] }, lod, random) {
+// its top sits off its middle and `straws` how many strands stick out.
+export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy = 1, ragged = 1, aside = 0.12, straws = 1, tint = [0.87, 0.7, 0.23, 1], heapTint = [1, 1, 1, 1] }, lod, random) {
   const mound = newMesh();
   const straw = newMesh();
   const R = across / 2;
@@ -1812,78 +1814,127 @@ export function haystack({ across, tall, slope = 2.2, round = 0.8, lumpy = 1, ra
   const edge = (a) => 0.86 + ragged * (0.08 * Math.sin(a * 2 + a0) + 0.05 * Math.sin(a * 5 + a0 * 3));
   // The top sits off the middle, toward angle a0.
   const top = [Math.cos(a0) * R * aside, Math.sin(a0) * R * aside];
-  const height = (x, z) => {
+  const footAt = (a) => foot * (edge(a) / 0.86);
+  const height = (x, z, whole = false) => {
     const a = Math.atan2(z, x);
+    if (foot && !whole && Math.hypot(x, z) > footAt(a) * 1.005) return 0;
     const r = Math.hypot(x - top[0], z - top[1]) / (R * edge(a));
     const dome = Math.max(0, 1 - r ** slope) ** round;
     const lump = 1 + lumpy * (0.22 * (lumps(x * 0.9 + 3.1, z * 0.9 + 1.7) - 0.5) + 0.1 * (lumps(x * 2.3, z * 2.3) - 0.5));
     return tall * dome * lump;
   };
-  const rings = Math.max(6, Math.round(22 * lod.seg));
-  const sides = Math.max(10, Math.round(40 * lod.seg));
+  const surface = (x, z) => {
+    const e = 0.02;
+    return unit([-(height(x + e, z, true) - height(x - e, z, true)) / (2 * e), 1, -(height(x, z + e, true) - height(x, z - e, true)) / (2 * e)]);
+  };
+  const rings = Math.max(6, Math.round(14 * lod.seg));
+  const sides = Math.max(10, Math.round(30 * lod.seg));
+  const wall = foot ? 2 : 0;
   const base = mound.position.length / 3;
-  const e = 0.02;
-  for (let k = 0; k <= rings; k++) {
+  // The dome's rings, then (with a `foot`) the lip again and rows down its wall, and last a skirt tucked under the floor.
+  const rows = rings + (foot ? wall + 2 : 1);
+  for (let k = 0; k < rows; k++) {
     for (let j = 0; j <= sides; j++) {
       const a = (j / sides) * TAU;
-      // Out to the edge, then a skirt tucked under the floor.
-      const reach = k < rings ? (k / (rings - 1)) ** 0.8 : 1.04;
-      const r = R * edge(a) * reach;
-      const x = Math.cos(a) * r + top[0] * (1 - reach);
-      const z = Math.sin(a) * r + top[1] * (1 - reach);
-      const y = k < rings ? height(x, z) : -0.04;
-      const gx = (height(x + e, z) - height(x - e, z)) / (2 * e);
-      const gz = (height(x, z + e) - height(x, z - e)) / (2 * e);
-      const l = Math.hypot(gx, 1, gz);
+      let x, y, z, n, u, v;
+      if (k < rings) {
+        const reach = (k / (rings - 1)) ** 0.8;
+        const r = (foot ? footAt(a) : R * edge(a)) * reach;
+        x = Math.cos(a) * r + top[0] * (1 - reach);
+        z = Math.sin(a) * r + top[1] * (1 - reach);
+        y = height(x, z);
+        n = surface(x, z);
+        [u, v] = [x / 1.1, z / 1.1];
+      } else if (foot) {
+        // Down the wall, tucking in a little; the picture is unrolled outward from the lip.
+        const rim = footAt(a);
+        const w = k - rings;
+        const lip = height(Math.cos(a) * rim, Math.sin(a) * rim);
+        const t = w / (wall + 1);
+        const r = rim * (1 - 0.08 * t);
+        x = Math.cos(a) * r;
+        z = Math.sin(a) * r;
+        y = lip * (1 - t) - 0.04 * t;
+        n = unit([Math.cos(a), -0.1, Math.sin(a)]);
+        [u, v] = [(Math.cos(a) * (rim + lip - y)) / 1.1, (Math.sin(a) * (rim + lip - y)) / 1.1];
+      } else {
+        const r = R * edge(a) * 1.04;
+        x = Math.cos(a) * r;
+        z = Math.sin(a) * r;
+        y = -0.04;
+        n = surface(x, z);
+        [u, v] = [x / 1.1, z / 1.1];
+      }
       mound.position.push(x, y, z);
-      mound.normal.push(-gx / l, 1 / l, -gz / l);
-      mound.uv.push(x / 1.1, z / 1.1);
+      mound.normal.push(...n);
+      mound.uv.push(u, v);
     }
   }
   const row = sides + 1;
-  for (let k = 0; k < rings; k++) {
+  for (let k = 0; k < rows - 1; k++) {
     for (let j = 0; j < sides; j++) {
       const p = base + k * row + j;
       mound.index.push(p, p + row, p + 1, p + 1, p + row, p + row + 1);
     }
   }
-  // A point on the heap's face, `lift` above it.
-  const on = (x, z, lift) => [x, Math.max(0.006, height(x, z)) + lift, z];
-  // As many strands to a square metre at any size: 5,500 on a heap 3.3 m across.
-  const strands = Math.max(40, Math.round(5500 * straws * (across / 3.3) ** 2 * lod.seg ** 1.5));
-  const girth = Math.max(0.006, 0.0075 * lod.grow);
+  // Strands sticking out of the heap where they show against the sky and the floor: its wall and shoulders, and loose straw round its foot.
+  const span = foot ? (foot * 2) / 0.89 : across;
+  const strands = Math.max(30, Math.round(260 * straws * (span / 3.3) ** 2 * lod.seg ** 1.5));
+  const girth = Math.max(0.009, 0.014 * lod.grow);
+  const stick = (from, out, long, lift, hang) => {
+    const turn = random() * TAU;
+    const d0 = unit(add(add([Math.cos(turn), 0, Math.sin(turn)], out, 0.25), [0, -hang, 0]));
+    const p1 = add(add(from, d0, long * 0.5), out, lift * 0.6);
+    const d1 = unit(add(add(d0, [0, -0.4, 0]), [(random() - 0.5) * 0.6, 0, (random() - 0.5) * 0.6]));
+    const p2 = add(add(p1, d1, long * 0.5), out, lift * 0.4);
+    sweep(straw, [from, [p1[0], Math.max(0.01, p1[1]), p1[2]], [p2[0], Math.max(0.01, p2[1]), p2[2]]], (t) => girth * (1 - t * 0.6), 3, { wraps: 1, perMeter: 2 });
+  };
   for (let i = 0; i < strands; i++) {
     const a = random() * TAU;
-    const spill = random() < 0.14;
-    const r = spill ? R * edge(a) * (0.95 + random() * 0.3) : R * edge(a) * Math.sqrt(random()) * 0.95;
-    const x = Math.cos(a) * r + (spill ? 0 : top[0]);
-    const z = Math.sin(a) * r + (spill ? 0 : top[1]);
-    const turn = random() * TAU;
-    const long = 0.15 + random() * 0.4;
-    const mx = x + Math.cos(turn) * long * 0.5;
-    const mz = z + Math.sin(turn) * long * 0.5;
-    const bend = turn + (random() - 0.5) * 0.8;
-    const tx = mx + Math.cos(bend) * long * 0.5;
-    const tz = mz + Math.sin(bend) * long * 0.5;
-    const lift = spill ? 0.008 : 0.012 + random() * 0.02;
-    sweep(straw, [on(x, z, lift), on(mx, mz, lift + random() * 0.03), on(tx, tz, lift)], (t) => girth * (1 - t * 0.6), 3, { wraps: 1, perMeter: 2 });
+    const kind = random();
+    const rim = foot ? footAt(a) : R * edge(a) * 0.95;
+    const long = 0.2 + random() * 0.35;
+    if (kind < 0.25) {
+      // Loose straw lying round the foot.
+      const r = rim * (0.98 + random() * 0.3);
+      const turn = random() * TAU;
+      const x = Math.cos(a) * r;
+      const z = Math.sin(a) * r;
+      const mid = [x + Math.cos(turn) * long * 0.5, 0.012, z + Math.sin(turn) * long * 0.5];
+      sweep(straw, [[x, 0.01, z], mid, [mid[0] + Math.cos(turn + 0.3) * long * 0.5, 0.01, mid[2] + Math.sin(turn + 0.3) * long * 0.5]], (t) => girth * (1 - t * 0.6), 3, { wraps: 1, perMeter: 2 });
+    } else if (foot && kind < 0.65) {
+      // Sticking out of the wall.
+      const lip = height(Math.cos(a) * rim * 0.995, Math.sin(a) * rim * 0.995);
+      const y = 0.05 + (lip - 0.05) * random() ** 0.8;
+      const r = rim * (0.92 + 0.08 * (y / lip));
+      stick([Math.cos(a) * r, y, Math.sin(a) * r], [Math.cos(a), 0.1, Math.sin(a)], long, 0.03 + random() * 0.05, 0.6);
+    } else {
+      // Poking up out of the shoulders (or, with no `foot`, the heap's face).
+      const f = Math.sqrt(random() * 0.6 + 0.4);
+      const x = Math.cos(a) * rim * f + top[0] * (1 - f);
+      const z = Math.sin(a) * rim * f + top[1] * (1 - f);
+      const n = surface(x, z);
+      stick([x, Math.max(0.006, height(x, z)), z], n, long * 0.8, 0.03 + random() * 0.05, 0.2);
+    }
   }
   const tone = noiseOf(213);
   shade(straw, (up, y, x, z) => {
-    const g = 0.6 + 0.8 * tone(x * 1.3 + 0.5, z * 1.3 + y * 0.7);
-    return [g, g * (0.96 + 0.1 * tone(z * 3, x * 3)), g * 0.86];
+    const g = 0.82 + 0.3 * tone(x * 1.3 + 0.5, z * 1.3 + y * 0.7);
+    return [g, g * (0.98 + 0.04 * tone(z * 3, x * 3)), g * 0.96];
   });
+  const heap = heapTint;
+  const glow = [0.65, 0.65, 0.65];
   return [
-    { name: 'Heap', look: generated('Gen_Straw.png', [tint[0] * 0.88, tint[1] * 0.88, tint[2] * 0.88, 1]), opaque: true, mesh: mound },
-    { name: 'Straw', look: generated('Gen_Straw.png', tint), opaque: true, mesh: straw },
+    { name: 'Heap', look: { color: 'Gen_Hay.png', tint: heap, normal: 'Gen_Hay_Normal.png', emissive: glow }, opaque: true, mesh: mound },
+    { name: 'Straw', look: generated('Gen_Strand.png', [tint[0] * 0.78, tint[1] * 0.76, tint[2] * 0.7, 1], { emissive: glow }), opaque: true, mesh: straw },
   ];
 }
 
 // A small warty lump added to `mesh` at `at`.
-function nodule(mesh, at, r, random = () => 0.5) {
+function nodule(mesh, at, r, random = () => 0.5, sides = 7) {
   const from = mesh.position.length;
   const w = random() * TAU;
-  lathe(mesh, [[0.01, -r], [r * 0.9, -r * 0.5], [r, r * 0.1], [r * 0.72, r * 0.72], [0.01, r * 0.92]], 7, (a) => 0.84 + 0.2 * Math.sin(a * 3 + w), (x, a, y) => [(a / TAU) * 2, 0.5 + (0.5 * y) / r]);
+  lathe(mesh, [[0.01, -r], [r * 0.9, -r * 0.5], [r, r * 0.1], [r * 0.72, r * 0.72], [0.01, r * 0.92]], sides, (a) => 0.84 + 0.2 * Math.sin(a * 3 + w), (x, a, y) => [(a / TAU) * 2, 0.5 + (0.5 * y) / r]);
   moved(mesh, from, at);
 }
 
@@ -2046,7 +2097,7 @@ PICTURES['Gen_Ember.png'] = () => {
     return [heat, heat * 0.2, heat * 0.05, 1];
   }, 0.75);
 };
-PICTURES['Gen_Straw.png'] = () => {
+PICTURES['Gen_Strand.png'] = () => {
   const noise = noiseOf(223);
   return png((u, v) => {
     const a = noise(u * 2, v * 2) * 9;
@@ -2055,6 +2106,71 @@ PICTURES['Gen_Straw.png'] = () => {
     const g = 0.42 + 0.72 * fibre ** 1.6 + 0.22 * noise(u * 16, v * 16);
     return [g, g * 0.97, g * 0.84, 1];
   }, 0.75);
+};
+// A pile of straw seen from above: thousands of strands lying every which way, the later ones on top, over dark gaps.
+const STRAW = 512;
+let strawField;
+function strawed() {
+  if (strawField) return strawField;
+  const random = seeded(4417);
+  const colour = new Float32Array(STRAW * STRAW * 3);
+  const rise = new Float32Array(STRAW * STRAW);
+  for (let i = 0; i < STRAW * STRAW; i++) colour.set([0.14, 0.11, 0.06], i * 3);
+  const count = 800;
+  for (let i = 0; i < count; i++) {
+    let x = random() * STRAW;
+    let y = random() * STRAW;
+    const angle = random() * Math.PI;
+    const long = STRAW * (0.18 + 0.32 * random());
+    const wide = STRAW * (0.009 + 0.008 * random());
+    const bend = (random() - 0.5) * 0.6;
+    const layer = i / count;
+    const tone = 0.95 + 0.1 * random();
+    const warm = 1 + 0.22 * random();
+    for (let s = 0; s < long; s++) {
+      const t = s / long;
+      const a = angle + bend * (t - 0.5);
+      x += Math.cos(a);
+      y += Math.sin(a);
+      const half = wide * (0.3 + 0.7 * Math.min(1, 5 * t, 5 * (1 - t))) * 0.5;
+      const band = 1 + 0.1 * Math.sin(s * 0.3 + i);
+      const reach = Math.ceil(half) + 1;
+      for (let dy = -reach; dy <= reach; dy++) {
+        for (let dx = -reach; dx <= reach; dx++) {
+          const d = Math.hypot(dx + (x % 1) * 0, dy) / Math.max(half, 0.5);
+          if (d >= 1) continue;
+          const cx = (((Math.floor(x) + dx) % STRAW) + STRAW) % STRAW;
+          const cy = (((Math.floor(y) + dy) % STRAW) + STRAW) % STRAW;
+          const k = cy * STRAW + cx;
+          const round = Math.sqrt(1 - d * d);
+          const h = layer * 0.5 + round * 0.5;
+          if (h <= rise[k]) continue;
+          rise[k] = h;
+          const g = tone * band * (0.55 + 0.45 * layer ** 0.7) * (0.85 + 0.15 * round);
+          colour.set([g * 0.95, g * (0.8 + 0.3 * (warm - 1)), g * (0.45 + 0.3 * (warm - 1))], k * 3);
+        }
+      }
+    }
+  }
+  strawField = { colour, rise };
+  return strawField;
+}
+PICTURES['Gen_Hay.png'] = () => {
+  const { colour } = strawed();
+  return png((u, v) => {
+    const k = (Math.floor(v * STRAW) * STRAW + Math.floor(u * STRAW)) * 3;
+    return [colour[k], colour[k + 1], colour[k + 2], 1];
+  }, 0.12, STRAW, STRAW);
+};
+PICTURES['Gen_Hay_Normal.png'] = () => {
+  const { rise } = strawed();
+  const at = (x, y) => rise[(((y % STRAW) + STRAW) % STRAW) * STRAW + (((x % STRAW) + STRAW) % STRAW)];
+  return png((u, v) => {
+    const x = Math.floor(u * STRAW);
+    const y = Math.floor(v * STRAW);
+    const n = unit([-(at(x + 1, y) - at(x - 1, y)) * 3, (at(x, y + 1) - at(x, y - 1)) * 3, 1]);
+    return [n[0] * 0.5 + 0.5, n[1] * 0.5 + 0.5, n[2] * 0.5 + 0.5, 1];
+  }, 0, STRAW, STRAW);
 };
 PICTURES['Gen_Bud.png'] = () => {
   const noise = noiseOf(173);
@@ -2636,3 +2752,1266 @@ PICTURES['Gen_PalmPruned.png'] = () => {
     return [g * 0.86, g * 0.8, g * 0.68, 1];
   });
 };
+
+// A treasure heap: a mound of coins on retail's footprint (setup 0x02000EC4, metres before the
+// object's own scale; glTF's z is south), loose coins and cut gems over it, and by `style` a crown
+// and sceptre ('crown'), a tipped goblet, coin stacks and rings ('spill') or an open casket and a
+// string of pearls ('casket'). `top` is the mound's height, retail's 0.54.
+export function hoard({ style = 'crown', top: tall = 0.52, coins = 380, gems = 10 }, lod, random) {
+  let top = tall;
+  const C = [-0.285, 0];
+  const A = [0.655, 0.8];
+  // Each take's heap: where its peak stands, how far it spreads and how tall it rises.
+  const HEAPS = { crown: [[-0.08, 0.02], 1, top], spill: [[-0.12, 0.05], 0.78, 0.4], casket: [[-0.4, 0], 1, 0.3],
+    purse: [[-0.4, 0], 0.82, 0.2], sack: [[-0.42, 0.02], 0.82, 0.24], pack: [[-0.45, 0], 0.82, 0.22] };
+  const [peak, spread, rise] = HEAPS[style];
+  top = rise;
+  const lumps = noiseOf(311);
+  // How far from the peak to the footprint's edge along direction (ux, uz), the edge a little ragged.
+  const reach = (ux, uz) => {
+    const dx = peak[0] - C[0];
+    const dz = peak[1] - C[1];
+    const a = (ux / A[0]) ** 2 + (uz / A[1]) ** 2;
+    const b = 2 * ((dx * ux) / A[0] ** 2 + (dz * uz) / A[1] ** 2);
+    const c = (dx / A[0]) ** 2 + (dz / A[1]) ** 2 - 1;
+    const t = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+    const w = Math.atan2(uz, ux);
+    return spread * t * (0.96 + 0.04 * Math.sin(w * 3 + 1.3) + 0.02 * Math.sin(w * 7 + 0.4));
+  };
+  const height = (x, z) => {
+    const dx = x - peak[0];
+    const dz = z - peak[1];
+    const d = Math.hypot(dx, dz);
+    if (d < 1e-6) return top;
+    const r = d / reach(dx / d, dz / d);
+    if (r >= 1) return 0;
+    const dome = (1 - r ** 1.9) ** 0.75;
+    const lump = 1 + 0.12 * (lumps(x * 1.7 + 3.1, z * 1.7 + 1.7) - 0.5) + 0.06 * (lumps(x * 4.1, z * 4.1) - 0.5);
+    return top * dome * lump;
+  };
+  const surfaceNormal = (x, z) => {
+    const e = 0.01;
+    const gx = (height(x + e, z) - height(x - e, z)) / (2 * e);
+    const gz = (height(x, z + e) - height(x, z - e)) / (2 * e);
+    return unit([-gx, 1, -gz]);
+  };
+  const inside = (spill = 1) => {
+    for (;;) {
+      const x = (random() * 2 - 1) * A[0] * spill;
+      const z = (random() * 2 - 1) * A[1] * spill;
+      if ((x / A[0]) ** 2 + (z / A[1]) ** 2 <= spill * spill) return [C[0] + x, C[1] + z];
+    }
+  };
+
+  // The mound, rings round its peak out to the edge and a skirt under the floor.
+  const heap = newMesh();
+  const rings = Math.max(5, Math.round(18 * lod.seg));
+  const sides = Math.max(8, Math.round(36 * lod.seg));
+  for (let k = 0; k <= rings; k++) {
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * TAU;
+      const u = [Math.cos(a), Math.sin(a)];
+      const f = k < rings ? (k / (rings - 1)) ** 0.85 : 1.03;
+      const d = reach(u[0], u[1]) * f;
+      const x = peak[0] + u[0] * d;
+      const z = peak[1] + u[1] * d;
+      const y = k < rings ? Math.max(0.004, height(x, z)) : -0.03;
+      heap.position.push(x, y, z);
+      heap.normal.push(...surfaceNormal(x, z));
+      heap.uv.push(x / 0.6, z / 0.6);
+    }
+  }
+  for (let k = 0; k < rings; k++) {
+    for (let j = 0; j < sides; j++) {
+      const p = k * (sides + 1) + j;
+      heap.index.push(p, p + 1, p + sides + 1, p + 1, p + sides + 2, p + sides + 1);
+    }
+  }
+
+  // Loose coins lying over it, some tipped on their neighbours, a few slid onto the floor; far
+  // levels keep few, where the heap's picture of coins carries it.
+  const coin = newMesh();
+  const R = 0.028;
+  const T = 0.006;
+  const kept = Math.round(coins * 0.8 * lod.keep ** 2);
+  const cs = Math.max(5, Math.round(6 * lod.seg));
+  for (let i = 0; i < kept; i++) {
+    const out = random() < (style === 'spill' ? 0.22 : 0.08);
+    const [x, z] = out ? inside(1.08) : inside(0.97 * spread);
+    const y = out ? 0 : height(x, z);
+    const n = out ? [0, 1, 0] : tilt(surfaceNormal(x, z), 0.5 * random() ** 2, random() * TAU);
+    disc(coin, [x + n[0] * (T / 2 + 0.002), y + n[1] * (T / 2 + 0.002), z + n[2] * (T / 2 + 0.002)], n, R * (0.85 + random() * 0.3), T, cs, random() * TAU);
+  }
+
+  // Cut gems, each drawn from its own colour's band of the gem picture (GEMS).
+  const gem = newMesh();
+  const COLOURS = [0, 1, 2, 3, 4, 5, 6];
+  const placeGem = (x, z, r, colour, lie = 0.6) => {
+    const n = tilt(surfaceNormal(x, z), lie * random(), random() * TAU);
+    const y = height(x, z);
+    cutGem(gem, [x + n[0] * r * 0.3, y + n[1] * r * 0.3, z + n[2] * r * 0.3], n, r, colour, random() * TAU);
+  };
+  for (let i = 0; i < gems; i++) {
+    const [x, z] = inside(0.9);
+    placeGem(x, z, 0.022 + random() * 0.018, COLOURS[i % COLOURS.length]);
+  }
+  const silver = newMesh();
+  const gold = newMesh();
+  const parts = [];
+  const NAVY = 7;
+
+  if (style === 'crown') {
+    // A silver circlet tipped on the slope where retail's crown sits, five points each set with a
+    // dark blue stone; a gold sceptre with a teal grip and a dark blue crystal head; two large stones.
+    const at = [-0.56, 0, 0.3];
+    at[1] = height(at[0], at[2]) - 0.02;
+    const up = unit(add(surfaceNormal(at[0], at[2]), [0, 1, 0], 1.2));
+    const from = silver.position.length;
+    const band = Math.max(10, Math.round(28 * lod.seg));
+    lathe(silver, [[0.125, 0], [0.13, 0.012], [0.13, 0.075], [0.125, 0.09], [0.112, 0.09], [0.108, 0.075], [0.108, 0.012], [0.112, 0]], band, () => 1, (r, a, y) => [(a / TAU) * 4, y * 6]);
+    for (let p = 0; p < 5; p++) {
+      const a = (p / 5) * TAU;
+      const base = [Math.cos(a) * 0.12, 0.085, Math.sin(a) * 0.12];
+      crownPoint(silver, base, 0.034, 0.12, a);
+      cutGem(gem, [base[0], base[1] + 0.125, base[2]], [0, 1, 0], 0.017, NAVY, a);
+    }
+    placed(silver, from, at, up, 0.7);
+    // The stones on the points went in with the gems: move them with the circlet.
+    placedGems(gem, 5, at, up, 0.7);
+    // The sceptre.
+    const foot = [-0.43, height(-0.43, -0.28) - 0.06, -0.28];
+    const head = [-0.6, 0.5, -0.38];
+    const axis = unit([head[0] - foot[0], head[1] - foot[1], head[2] - foot[2]]);
+    const len = Math.hypot(head[0] - foot[0], head[1] - foot[1], head[2] - foot[2]);
+    const g = gold.position.length;
+    const rs = Math.max(6, Math.round(12 * lod.seg));
+    lathe(gold, [[0.012, 0], [0.012, len * 0.35], [0.02, len * 0.37], [0.012, len * 0.39], [0.012, len * 0.86], [0.03, len * 0.92], [0.034, len * 0.97], [0.02, len]], rs, () => 1, (r, a, y) => [a / TAU, y * 4]);
+    placed(gold, g, foot, axis, 0);
+    const grip = newMesh();
+    lathe(grip, [[0.0135, len * 0.42], [0.0145, len * 0.6], [0.0135, len * 0.8]], rs, () => 1, (r, a, y) => [a / TAU, y * 4]);
+    placed(grip, 0, foot, axis, 0);
+    cutGem(gem, add(foot, axis, len + 0.03), axis, 0.03, NAVY, 0.3, 1.8);
+    cutGem(gem, add(foot, axis, len * 0.37), axis, 0.012, COLOURS[0], 0);
+    parts.push({ name: 'Grip', look: { color: 'Gen_Gem.png', tint: [0.04, 0.42, 0.45, 1], rough: 0.12 }, opaque: true, mesh: grip });
+    placeGem(-0.14, 0.52, 0.05, COLOURS[1], 0.4);
+    placeGem(0.14, 0.58, 0.04, COLOURS[6], 0.4);
+  } else if (style === 'spill') {
+    // A gold goblet tipped on its side at the heap's front, coins run out of its mouth, stacks of
+    // coins standing about the heap's foot, and two gold rings each set with a stone.
+    const g = gold.position.length;
+    const ls = Math.max(8, Math.round(20 * lod.seg));
+    lathe(gold, [[0.07, 0], [0.07, 0.008], [0.016, 0.02], [0.013, 0.08], [0.03, 0.1], [0.075, 0.15], [0.085, 0.21], [0.08, 0.215], [0.07, 0.15], [0.03, 0.108]], ls, () => 1, (r, a, y) => [(a / TAU) * 2, y * 4]);
+    const cupAt = [-0.86, 0.08, -0.36];
+    const mouth = unit([0.75, 0.1, 0.65]);
+    placed(gold, g, cupAt, mouth, 0);
+    for (let i = 0; i < Math.round(30 * lod.keep); i++) {
+      const t = random() ** 0.7;
+      const x = cupAt[0] + mouth[0] * (0.22 + t * 0.3) + (random() - 0.5) * (0.06 + t * 0.12);
+      const z = cupAt[2] + mouth[2] * (0.22 + t * 0.3) + (random() - 0.5) * (0.06 + t * 0.12);
+      const y = Math.max(height(x, z), 0);
+      disc(coin, [x, y + T, z], tilt(y > 0 ? surfaceNormal(x, z) : [0, 1, 0], 0.5 * random(), random() * TAU), R, T, cs, random() * TAU);
+    }
+    const stacks = [[-0.8, 0.42, 7], [-0.62, 0.62, 4], [-0.18, 0.7, 5], [0.24, -0.55, 6]];
+    for (const [x, z, n] of stacks) {
+      const y0 = Math.max(0, height(x, z) - 0.01);
+      const lean = tilt([0, 1, 0], 0.06, random() * TAU);
+      for (let k = 0; k < n; k++) {
+        const c = add([x + (random() - 0.5) * 0.006, y0 + T / 2, z + (random() - 0.5) * 0.006], lean, k * T * 1.05);
+        disc(coin, c, lean, R * 0.97, T, cs, random() * TAU);
+      }
+    }
+    for (const [x, z, colour] of [[-0.78, 0.1, COLOURS[2]], [-0.35, -0.48, COLOURS[0]]]) {
+      const y = Math.max(0, height(x, z));
+      const n = tilt(y > 0 ? surfaceNormal(x, z) : [0, 1, 0], 0.25, random() * TAU);
+      const r0 = gold.position.length;
+      const rs = Math.max(8, Math.round(16 * lod.seg));
+      lathe(gold, [[0.03, 0], [0.034, 0.006], [0.034, 0.014], [0.03, 0.02], [0.026, 0.014], [0.026, 0.006]], rs, () => 1, (r, a, yy) => [a / TAU, yy * 20]);
+      placed(gold, r0, [x, y + 0.004, z], n, 0);
+      cutGem(gem, add([x, y + 0.004, z], n, 0.03), n, 0.014, colour, 0);
+    }
+  } else if (style === 'casket') {
+    // An iron-bound casket tipped onto its front at the back of the heap, its lid knocked off,
+    // the coins run out of its mouth into a lower heap before it; a string of pearls over its rim.
+    // Built along z with its front toward -x, then tipped and set in place.
+    const wood = newMesh();
+    const iron = newMesh();
+    const lid = newMesh();
+    const L = 0.54;
+    const D = 0.34;
+    const H = 0.28;
+    const th = 0.022;
+    box(wood, [0, th / 2, 0], [D, th, L]);
+    box(wood, [-D / 2 + th / 2, H / 2, 0], [th, H, L]);
+    box(wood, [D / 2 - th / 2, H / 2, 0], [th, H, L]);
+    box(wood, [0, H / 2, -L / 2 + th / 2], [D, H, th]);
+    box(wood, [0, H / 2, L / 2 - th / 2], [D, H, th]);
+    for (const z of [-L * 0.3, L * 0.3]) {
+      box(iron, [-D / 2 - 0.003, H / 2, z], [0.006, H + 0.004, 0.03]);
+      box(iron, [D / 2 + 0.003, H / 2, z], [0.006, H + 0.004, 0.03]);
+    }
+    box(iron, [-D / 2 - 0.006, H * 0.7, 0], [0.008, 0.07, 0.06]);
+    // The lid, knocked off its hinges, leant against the heap's side; its straps outward.
+    const lidIron = newMesh();
+    box(lid, [0, th / 2, 0], [D, th, L]);
+    for (const z of [-L * 0.3, L * 0.3]) box(lidIron, [0, th + 0.003, z], [D + 0.004, 0.006, 0.03]);
+    for (const m of [lid, lidIron]) {
+      turn(m, 0, [0, 1, 0], 0.4, [0, 0, 0]);
+      turn(m, 0, [1, 0, 0], -0.5, [0, 0, 0]);
+      moved(m, 0, [-0.22, 0.1, 0.46]);
+    }
+    // Coins heaped in its mouth and pearls over its front rim, in the casket's own frame.
+    const fromCoin = coin.position.length;
+    for (let i = 0; i < Math.round(80 * lod.keep); i++) {
+      const x = (random() - 0.5) * (D - 0.05);
+      const z = (random() - 0.5) * (L - 0.05);
+      const y = H * 0.9 + 0.06 * (1 - (2 * x / D) ** 2) * (1 - (2 * z / L) ** 2) + random() * 0.015;
+      disc(coin, [x, y, z], tilt([0, 1, 0], 0.45 * random(), random() * TAU), R, T, cs, random() * TAU);
+    }
+    const pearl = newMesh();
+    const n = Math.round(24 * Math.max(0.5, lod.keep));
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1);
+      const z = -0.16 + t * 0.26;
+      const sag = Math.sin(t * Math.PI);
+      ball(pearl, [-D / 2 - 0.012 - 0.03 * sag, H + 0.01 - 0.13 * sag, z], 0.011, Math.max(4, Math.round(8 * lod.seg)));
+    }
+    // Tipped onto its front, its mouth toward the heap, its front edge 0.12 m in front of the middle.
+    const at = [-0.12 + D / 2, 0, -0.08];
+    for (const [m, from] of [[wood, 0], [iron, 0], [lid, 0], [coin, fromCoin], [pearl, 0]]) {
+      turn(m, from, [0, 0, 1], 1.2, [-D / 2, 0, 0]);
+      turn(m, from, [0, 1, 0], 0.25, [-D / 2, 0, 0]);
+      moved(m, from, at);
+    }
+    parts.push(
+      { name: 'Wood', look: generated('Gen_CasketWood.png', [0.34, 0.19, 0.09, 1], { rough: 0.7 }), opaque: true, mesh: wood },
+      { name: 'Lid', look: generated('Gen_CasketWood.png', [0.34, 0.19, 0.09, 1], { rough: 0.7 }), opaque: true, mesh: lid },
+      { name: 'Iron', look: { color: 'Gen_Coin.png', tint: [0.16, 0.15, 0.14, 1], rough: 0.45, metal: 0.8 }, opaque: true, mesh: iron },
+      { name: 'LidIron', look: { color: 'Gen_Coin.png', tint: [0.16, 0.15, 0.14, 1], rough: 0.45, metal: 0.8 }, opaque: true, mesh: lidIron },
+      { name: 'Pearls', look: { color: 'Gen_Gem.png', tint: [0.85, 0.82, 0.76, 1], rough: 0.22 }, opaque: true, mesh: pearl },
+    );
+    placeGem(-0.5, 0.4, 0.045, COLOURS[1], 0.4);
+    placeGem(-0.6, -0.36, 0.04, COLOURS[0], 0.4);
+  } else if (style === 'purse') {
+    // Two leather purses: one fallen on its side, its drawstring loose and coins run out of its
+    // mouth into the heap; the other still tied, sitting up against the heap's back.
+    const leather = newMesh();
+    const cord = newMesh();
+    const open = bag(leather, { long: 0.4, girth: 0.155, neck: 0.72, gather: 0.55, flare: 0.95, crease: 0.08, seed: 3 }, lod);
+    drawstring(cord, open, 0.006, lod);
+    const fromCoin = coin.position.length;
+    mouthCoins(coin, open, Math.round(14 * lod.keep), R, T, cs, random);
+    for (const [m, from] of [[leather, 0], [cord, 0], [coin, fromCoin]]) {
+      squash(m, from, 0.8, 1, 1);
+      turn(m, from, [0, 0, 1], 1.4, [0, 0, 0]);
+      turn(m, from, [0, 1, 0], -0.35, [0, 0, 0]);
+      moved(m, from, [0.12, height(0.02, -0.05) + 0.1, -0.05]);
+    }
+    const tied = newMesh();
+    const shut = bag(tied, { long: 0.28, girth: 0.11, neck: 0.7, gather: 0.25, flare: 0.5, crease: 0.1, seed: 5 }, lod);
+    const tie = newMesh();
+    drawstring(tie, shut, 0.005, lod);
+    for (const m of [tied, tie]) {
+      turn(m, 0, [1, 0, 0], 0.3, [0, 0, 0]);
+      moved(m, 0, [-0.2, Math.max(0, height(-0.2, 0.5)) - 0.04, 0.5]);
+    }
+    merge(leather, tied, [0, 0, 0]);
+    merge(cord, tie, [0, 0, 0]);
+    parts.push(
+      { name: 'Leather', look: generated('Gen_Leather.png', [0.2, 0.09, 0.035, 1], { rough: 0.62 }), opaque: true, mesh: leather },
+      { name: 'Cord', look: generated('Gen_Leather.png', [0.12, 0.07, 0.035, 1], { rough: 0.8 }), opaque: true, mesh: cord },
+    );
+    placeGem(-0.6, 0.25, 0.04, COLOURS[4], 0.4);
+    placeGem(-0.55, -0.05, 0.035, COLOURS[2], 0.4);
+  } else if (style === 'sack') {
+    // A burlap sack slumped on its side at the heap's back, its neck untied and the coins run out
+    // of it; the rope that tied it lies loose beside.
+    const cloth = newMesh();
+    const rope = newMesh();
+    const sack = bag(cloth, { long: 0.78, girth: 0.25, neck: 0.8, gather: 0.5, flare: 0.78, crease: 0.07, seed: 7 }, lod);
+    const fromCoin = coin.position.length;
+    mouthCoins(coin, sack, Math.round(22 * lod.keep), R, T, cs, random);
+    for (const [m, from] of [[cloth, 0], [coin, fromCoin]]) {
+      squash(m, from, 0.72, 1, 1);
+      turn(m, from, [0, 0, 1], 1.42, [0, 0, 0]);
+      turn(m, from, [0, 1, 0], 0.35, [0, 0, 0]);
+      moved(m, from, [0.3, 0.17, 0.12]);
+    }
+    const loose = [];
+    for (let k = 0; k <= 12; k++) {
+      const t = k / 12;
+      loose.push([-0.55 + t * 0.5, 0.012, 0.42 + 0.12 * Math.sin(t * 7) + 0.1 * t]);
+    }
+    loose.forEach((p) => (p[1] = Math.max(0.012, height(p[0], p[2]) + 0.01)));
+    sweep(rope, loose, () => 0.011, Math.max(4, Math.round(7 * lod.seg)), { wraps: 1, perMeter: 3 });
+    parts.push(
+      { name: 'Burlap', look: generated('Gen_Burlap.png', [0.42, 0.3, 0.16, 1], { rough: 0.95 }), opaque: true, mesh: cloth },
+      { name: 'Rope', look: generated('Gen_Burlap.png', [0.36, 0.28, 0.17, 1], { rough: 0.9 }), opaque: true, mesh: rope },
+    );
+    placeGem(-0.62, 0.3, 0.045, COLOURS[0], 0.4);
+    placeGem(-0.45, -0.32, 0.04, COLOURS[5], 0.4);
+  } else {
+    // An adventurer's rucksack dropped on its back at the heap's back, its flap thrown open and
+    // the coins run out of it, its straps under it and a bedroll still buckled across its foot.
+    const canvas = newMesh();
+    const strap = newMesh();
+    const iron = newMesh();
+    const roll = newMesh();
+    const body = bag(canvas, { long: 0.5, girth: 0.21, neck: 0.92, gather: 0.86, flare: 0.92, square: 0.75, crease: 0.04, seed: 11 }, lod);
+    // The flap, sewn along the back of the mouth, thrown open and lying before it in the back's plane.
+    const flap = newMesh();
+    box(flap, [0, body.long + 0.15, -body.girth * 0.93], [0.3, 0.3, 0.008]);
+    merge(strap, flap, [0, 0, 0]);
+    // Two shoulder straps down the back, and the bedroll across the foot.
+    for (const x of [-0.08, 0.08]) {
+      const pts = [];
+      for (let k = 0; k <= 8; k++) {
+        const t = k / 8;
+        pts.push([x, 0.06 + t * 0.36, -body.girth * 0.95 - 0.03 * Math.sin(t * Math.PI)]);
+      }
+      sweep(strap, pts, () => 0.012, 4, { wraps: 1, perMeter: 3 });
+      box(iron, [x, 0.08, -body.girth * 0.95], [0.04, 0.008, 0.012]);
+    }
+    const r0 = roll.position.length;
+    lathe(roll, [[0.001, -0.22], [0.075, -0.215], [0.08, -0.2], [0.08, 0.2], [0.075, 0.215], [0.001, 0.22]], Math.max(8, Math.round(16 * lod.seg)), () => 1, (r, a, y) => [(a / TAU) * 2, y * 2]);
+    turn(roll, r0, [0, 0, 1], Math.PI / 2, [0, 0, 0]);
+    moved(roll, r0, [0, -0.07, -0.02]);
+    const fromCoin = coin.position.length;
+    mouthCoins(coin, body, Math.round(18 * lod.keep), R, T, cs, random);
+    for (const [m, from] of [[canvas, 0], [strap, 0], [iron, 0], [roll, 0], [coin, fromCoin]]) {
+      squash(m, from, 1, 1, 0.8);
+      turn(m, from, [1, 0, 0], -1.3, [0, 0, 0]);
+      turn(m, from, [0, 1, 0], Math.PI / 2 + 0.3, [0, 0, 0]);
+      moved(m, from, [0.15, 0.17, 0.02]);
+    }
+    parts.push(
+      { name: 'Canvas', look: generated('Gen_Burlap.png', [0.3, 0.27, 0.17, 1], { rough: 0.9 }), opaque: true, mesh: canvas },
+      { name: 'Straps', look: generated('Gen_Leather.png', [0.16, 0.08, 0.035, 1], { rough: 0.6 }), opaque: true, mesh: strap },
+      { name: 'Bedroll', look: generated('Gen_Burlap.png', [0.22, 0.08, 0.05, 1], { rough: 0.95 }), opaque: true, mesh: roll },
+      { name: 'Buckles', look: { color: 'Gen_Coin.png', tint: [0.16, 0.15, 0.14, 1], rough: 0.45, metal: 0.8 }, opaque: true, mesh: iron },
+    );
+    placeGem(-0.6, 0.3, 0.045, COLOURS[3], 0.4);
+    placeGem(-0.5, -0.35, 0.04, COLOURS[1], 0.4);
+  }
+  const made = [
+    { name: 'Heap', look: { color: 'Gen_CoinBed.png', tint: GOLD_BED, rough: 0.45 }, opaque: true, mesh: heap },
+    { name: 'Coins', look: { color: 'Gen_Coin.png', tint: GOLD, rough: 0.3, metal: 0.6 }, opaque: true, mesh: coin },
+    { name: 'Gold', look: { color: 'Gen_Coin.png', tint: GOLD, rough: 0.25, metal: 0.7 }, opaque: true, mesh: gold },
+    { name: 'Silver', look: { color: 'Gen_Coin.png', tint: [0.9, 0.9, 0.88, 1], rough: 0.25, metal: 0.8 }, opaque: true, mesh: silver },
+    { name: 'Gems', look: { color: 'Gen_Gems.png', tint: [1, 1, 1, 1], rough: 0.05 }, opaque: true, mesh: gem },
+    ...parts,
+  ];
+  // Retail's part lies a quarter turn about its setup: its mesh's east is the setup's north.
+  for (const p of made) turn(p.mesh, 0, [0, 1, 0], Math.PI / 2, [0, 0, 0]);
+  return made;
+}
+
+// The heap's gold, linear: over the coin bed picture, about retail's yellow; the coins' a little paler.
+const GOLD_BED = [1, 0.68, 0.1, 1];
+const GOLD = [1, 0.72, 0.22, 1];
+
+// `n` tipped by `by` radians toward the heading `w`.
+function tilt(n, by, w) {
+  const a = unit(Math.abs(n[1]) < 0.9 ? cross(n, [0, 1, 0]) : cross(n, [1, 0, 0]));
+  const b = cross(n, a);
+  const d = add(a.map((v) => v * Math.cos(w)), b, Math.sin(w));
+  return unit(add(n.map((v) => v * Math.cos(by)), d, Math.sin(by)));
+}
+
+// Two axes square to `n`, turned `spin` about it.
+function across(n, spin) {
+  const a0 = unit(Math.abs(n[1]) < 0.9 ? cross(n, [0, 1, 0]) : cross(n, [1, 0, 0]));
+  const b0 = cross(n, a0);
+  const a = add(a0.map((v) => v * Math.cos(spin)), b0, Math.sin(spin));
+  return [a, cross(n, a)];
+}
+
+// A coin at `c` facing `n`, `r` round and `t` thick: its face drawn with the coin picture, its edge
+// with the picture's rim.
+function disc(mesh, c, n, r, t, sides, spin) {
+  const [a, b] = across(n, spin);
+  const top = add(c, n, t / 2);
+  const low = add(c, n, -t / 2);
+  const base = mesh.position.length / 3;
+  mesh.position.push(...top);
+  mesh.normal.push(...n);
+  mesh.uv.push(0.5, 0.5);
+  for (let j = 0; j <= sides; j++) {
+    const w = (j / sides) * TAU;
+    const d = add(a.map((v) => v * Math.cos(w)), b, Math.sin(w));
+    mesh.position.push(...add(top, d, r));
+    mesh.normal.push(...n);
+    mesh.uv.push(0.5 + 0.48 * Math.cos(w), 0.5 + 0.48 * Math.sin(w));
+  }
+  for (let j = 0; j < sides; j++) mesh.index.push(base, base + 1 + j, base + 2 + j);
+  const edge = mesh.position.length / 3;
+  for (let j = 0; j <= sides; j++) {
+    const w = (j / sides) * TAU;
+    const d = add(a.map((v) => v * Math.cos(w)), b, Math.sin(w));
+    mesh.position.push(...add(top, d, r), ...add(low, d, r));
+    mesh.normal.push(...d, ...d);
+    mesh.uv.push(0.02, j / sides, 0.04, j / sides);
+  }
+  for (let j = 0; j < sides; j++) {
+    const p = edge + j * 2;
+    mesh.index.push(p, p + 1, p + 2, p + 2, p + 1, p + 3);
+  }
+}
+
+// A cut stone at `c`, its table facing `n`, `r` across its girdle and `long` times as deep below
+// it, every facet flat; `colour` is laid on its vertices.
+function cutGem(mesh, c, n, r, band, spin, long = 1) {
+  const [a, b] = across(n, spin);
+  const k = 8;
+  const ring = (rr, h, off) => Array.from({ length: k }, (_, j) => {
+    const w = ((j + off) / k) * TAU;
+    return add(add(c, n, h * r), add(a.map((v) => v * Math.cos(w)), b, Math.sin(w)), rr * r);
+  });
+  const table = ring(0.55, 0.42, 0.5);
+  const girdle = ring(1, 0, 0);
+  const culet = add(c, n, -0.95 * r * long);
+  const tableTop = add(c, n, 0.42 * r);
+  // Each facet takes its own spot along the band, so neighbouring facets differ in shade.
+  let facet = 0;
+  const tri = (p, q0, s0) => {
+    // Every facet wound to face away from the stone's middle.
+    let [q, s] = [q0, s0];
+    let f = unit(cross([q[0] - p[0], q[1] - p[1], q[2] - p[2]], [s[0] - p[0], s[1] - p[1], s[2] - p[2]]));
+    const mid = [(p[0] + q[0] + s[0]) / 3 - c[0], (p[1] + q[1] + s[1]) / 3 - c[1], (p[2] + q[2] + s[2]) / 3 - c[2]];
+    if (dot(f, mid) < 0) {
+      [q, s] = [s, q];
+      f = f.map((x) => -x);
+    }
+    const base = mesh.position.length / 3;
+    const v = ((facet++ * 0.37) % 1) * 0.9 + 0.05;
+    for (const p0 of [p, q, s]) {
+      mesh.position.push(...p0);
+      mesh.normal.push(...f);
+      mesh.uv.push((band + 0.5) / GEMS.length, v);
+    }
+    mesh.index.push(base, base + 1, base + 2);
+  };
+  for (let j = 0; j < k; j++) {
+    const j1 = (j + 1) % k;
+    tri(tableTop, table[j1], table[j]);
+    tri(table[j], table[j1], girdle[j1]);
+    tri(table[j], girdle[j1], girdle[j]);
+    tri(girdle[j], girdle[j1], culet);
+  }
+}
+
+// The stones' colours, each a band of Gen_Gems.png: ruby, emerald, sapphire, amethyst, topaz,
+// teal, pink and a dark blue.
+const GEMS = [[0.75, 0.06, 0.12], [0.08, 0.6, 0.24], [0.1, 0.24, 0.78], [0.5, 0.2, 0.72], [0.92, 0.6, 0.12], [0.12, 0.64, 0.68], [0.92, 0.32, 0.68], [0.1, 0.14, 0.45]];
+
+// A pointed spike on a crown's rim: a four-sided pyramid from `base`, `w` wide and `h` tall.
+function crownPoint(mesh, base, w, h, a) {
+  const out = [Math.cos(a), 0, Math.sin(a)];
+  const side = [-Math.sin(a), 0, Math.cos(a)];
+  const tip = add(base, [0, 1, 0], h);
+  const q = [add(base, side, w / 2), add(base, out, w / 4), add(base, side, -w / 2), add(base, out, -w / 4)];
+  for (let j = 0; j < 4; j++) {
+    let p = q[j];
+    let s = q[(j + 1) % 4];
+    let f = unit(cross([s[0] - p[0], s[1] - p[1], s[2] - p[2]], [tip[0] - p[0], tip[1] - p[1], tip[2] - p[2]]));
+    if (dot(f, [p[0] + s[0] - 2 * base[0], 0, p[2] + s[2] - 2 * base[2]]) < 0) {
+      [p, s] = [s, p];
+      f = f.map((x) => -x);
+    }
+    const i = mesh.position.length / 3;
+    mesh.position.push(...p, ...s, ...tip);
+    mesh.normal.push(...f, ...f, ...f);
+    mesh.uv.push(0, 0, 1, 0, 0.5, 1);
+    mesh.index.push(i, i + 1, i + 2);
+  }
+}
+
+// An axis-aligned box centred on `c`, `s` its sides, each face its own normal.
+function box(mesh, c, s) {
+  const h = s.map((v) => v / 2);
+  const faces = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [0, 0, -1], [1, 0, 0]], [[0, 0, 1], [0, 1, 0], [-1, 0, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]];
+  for (const [n, u, v] of faces) {
+    const centre = c.map((x, i) => x + n[i] * h[i]);
+    const du = u.map((x, i) => x * h[i]);
+    const dv = v.map((x, i) => x * h[i]);
+    const i0 = mesh.position.length / 3;
+    for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      const p = centre.map((x, i) => x + du[i] * su + dv[i] * sv);
+      mesh.position.push(...p);
+      mesh.normal.push(...n);
+      mesh.uv.push((p[0] + p[2]) * 3 * Math.abs(u[0] + u[2]) + p[1] * 3 * Math.abs(u[1]), (p[0] + p[2]) * 3 * Math.abs(v[0] + v[2]) + p[1] * 3 * Math.abs(v[1]));
+    }
+    const fn = cross(du, dv);
+    if (dot(fn, n) > 0) mesh.index.push(i0, i0 + 1, i0 + 2, i0, i0 + 2, i0 + 3);
+    else mesh.index.push(i0, i0 + 2, i0 + 1, i0, i0 + 3, i0 + 2);
+  }
+}
+
+// A small round bead at `c`.
+function ball(mesh, c, r, sides) {
+  const from = mesh.position.length;
+  const rows = Math.max(3, Math.round(sides / 2));
+  const profile = Array.from({ length: rows + 1 }, (_, k) => {
+    const t = (k / rows) * Math.PI;
+    return [Math.max(0.0005, Math.sin(t) * r), -Math.cos(t) * r];
+  });
+  lathe(mesh, profile, sides, () => 1, (rr, a, y) => [a / TAU, 0.5 + y / (2 * r)]);
+  moved(mesh, from, c);
+}
+
+// Turns `mesh` from position index `from` by `angle` about `axis` through `pivot`.
+function turn(mesh, from, axis, angle, pivot) {
+  const k = unit(axis);
+  const rot = (v) => {
+    const c = Math.cos(angle);
+    const s = Math.sin(angle);
+    const kv = cross(k, v);
+    const d = dot(k, v) * (1 - c);
+    return [v[0] * c + kv[0] * s + k[0] * d, v[1] * c + kv[1] * s + k[1] * d, v[2] * c + kv[2] * s + k[2] * d];
+  };
+  for (let i = from; i < mesh.position.length; i += 3) {
+    const p = rot([mesh.position[i] - pivot[0], mesh.position[i + 1] - pivot[1], mesh.position[i + 2] - pivot[2]]);
+    mesh.position[i] = p[0] + pivot[0];
+    mesh.position[i + 1] = p[1] + pivot[1];
+    mesh.position[i + 2] = p[2] + pivot[2];
+    const n = rot([mesh.normal[i], mesh.normal[i + 1], mesh.normal[i + 2]]);
+    mesh.normal[i] = n[0];
+    mesh.normal[i + 1] = n[1];
+    mesh.normal[i + 2] = n[2];
+  }
+}
+
+// Stands what `mesh` holds from position index `from` (made upright about the origin) at `at`, its
+// up along `up`, turned `spin` about it.
+function placed(mesh, from, at, up, spin) {
+  const u = unit(up);
+  const axis = cross([0, 1, 0], u);
+  const s = Math.hypot(...axis);
+  if (spin) turn(mesh, from, [0, 1, 0], spin, [0, 0, 0]);
+  if (s > 1e-6) turn(mesh, from, axis, Math.atan2(s, u[1]), [0, 0, 0]);
+  moved(mesh, from, at);
+}
+
+// The last `count` stones cut into `mesh` (laid about the origin), stood with the crown that holds them.
+function placedGems(mesh, count, at, up, spin) {
+  const from = mesh.position.length - count * 8 * 4 * 3 * 3;
+  placed(mesh, from, at, up, spin);
+}
+
+// A coin's face: a raised rim, a groove inside it and a sun of eight rays stamped in its field.
+PICTURES['Gen_Coin.png'] = () => {
+  const noise = noiseOf(331);
+  return png((u, v) => {
+    const dx = u - 0.5;
+    const dy = v - 0.5;
+    const r = Math.hypot(dx, dy) * 2;
+    const a = Math.atan2(dy, dx);
+    let g = 0.8 + 0.12 * noise(u * 3, v * 3);
+    if (r > 0.86) g = 0.95;
+    else if (r > 0.8) g = 0.6;
+    else if (r < 0.2) g = 0.95 - r;
+    else if (r < 0.62 && Math.abs(Math.sin(a * 4)) < 0.22 * (1 - r)) g = 0.98;
+    else if (Math.abs(r - 0.68) < 0.02) g = 0.7;
+    return [g, g, g, 1];
+  }, 0.12);
+};
+
+// Coins heaped edge over edge: each lit by its own tilt, its rim bright, dark between them.
+PICTURES['Gen_CoinBed.png'] = () => {
+  const random = seeded(377);
+  const discs = Array.from({ length: 900 }, () => ({ u: random(), v: random(), r: 0.035 + random() * 0.02, lit: 0.55 + random() * 0.45, tu: random() - 0.5, tv: random() - 0.5 }));
+  return png((u, v) => {
+    let best = null;
+    for (let i = discs.length - 1; i >= 0; i--) {
+      const d = discs[i];
+      let du = u - d.u;
+      let dv = v - d.v;
+      du -= Math.round(du);
+      dv -= Math.round(dv);
+      const r = Math.hypot(du, dv) / d.r;
+      if (r < 1) {
+        best = [d, r, du / d.r, dv / d.r];
+        break;
+      }
+    }
+    if (!best) return [0.25, 0.22, 0.18, 1];
+    const [d, r, du, dv] = best;
+    const slope = 0.85 + 0.3 * (du * d.tu + dv * d.tv);
+    const rim = r > 0.86 ? 1.12 : r > 0.8 ? 0.7 : 1;
+    const g = d.lit * slope * rim * (r > 0.96 ? 0.55 : 1);
+    return [g, g, g, 1];
+  }, 0.25);
+};
+
+// A pearl's or an enamel's body: pale, a little clouded, its colour from the material's tint.
+PICTURES['Gen_Gem.png'] = () => {
+  const noise = noiseOf(341);
+  return png((u, v) => {
+    const g = 0.86 + 0.14 * noise(u * 2, v * 2);
+    return [g, g, g, 1];
+  }, 0.1);
+};
+
+// Oak boards for a casket: grain along their length, dark seams between them.
+PICTURES['Gen_CasketWood.png'] = () => {
+  const noise = noiseOf(353);
+  return png((u, v) => {
+    const board = Math.floor(v * 4);
+    const seam = Math.abs(v * 4 - Math.round(v * 4)) < 0.03 ? 0.4 : 1;
+    const grain = 0.86 + 0.14 * Math.sin(v * 160 + noise(u * 2 + board, v) * 8 + board * 3);
+    const g = (0.7 + 0.3 * noise(u * 3, v * 3 + board)) * grain * seam;
+    return [g, g * 0.9, g * 0.8, 1];
+  }, 0.4);
+};
+
+// The stones' colours side by side, each band clouded from dark at its foot to bright at its head.
+PICTURES['Gen_Gems.png'] = () => {
+  const noise = noiseOf(359);
+  return png((u, v) => {
+    const c = GEMS[Math.min(GEMS.length - 1, Math.floor(u * GEMS.length))];
+    const g = 0.55 + 0.65 * v + 0.2 * (noise(u * 4, v * 4) - 0.5);
+    return [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.05);
+};
+
+// A soft bag along +y from its foot at the origin to its open mouth at `long`: `girth` round at
+// its widest, gathered at `neck` of its length to `gather` of that and flared to `flare` at the
+// mouth, its cloth creased most about the neck; `square` from 0 to 1 squares its sides (a
+// rucksack). Wound outward. Gives back its shape for drawstring() and mouthCoins().
+function bag(mesh, { long, girth, neck = 0.78, gather = 0.45, flare = 0.8, square = 0, crease = 0.06, seed = 1 }, lod) {
+  const noise = noiseOf(seed);
+  const rings = Math.max(6, Math.round(24 * lod.seg));
+  const sides = Math.max(8, Math.round(28 * lod.seg));
+  const shape = [[0, 0.05], [0.05, 0.62], [0.16, 0.9], [0.42, 1], [neck - 0.12, 0.9], [neck, gather], [1, flare]];
+  const at = (t) => {
+    let k = 0;
+    while (k < shape.length - 2 && t > shape[k + 1][0]) k++;
+    const [t0, r0] = shape[k];
+    const [t1, r1] = shape[k + 1];
+    const u = Math.min(1, Math.max(0, (t - t0) / (t1 - t0)));
+    return r0 + (r1 - r0) * u * u * (3 - 2 * u);
+  };
+  const e = 1 - 0.75 * square;
+  const base = mesh.position.length / 3;
+  const grid = [];
+  for (let k = 0; k <= rings; k++) {
+    const t = k / rings;
+    const near = Math.exp(-(((t - neck) / 0.12) ** 2));
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * TAU;
+      const c = Math.cos(a);
+      const sn = Math.sin(a);
+      const fold = crease * (0.4 + 1.6 * near) * (2 * (noise((j % sides) / sides * 3 + seed * 0.1, t * 1.5) - 0.5) + 0.6 * Math.sin(a * 9 + seed));
+      const r = girth * at(t) * (1 + fold);
+      grid.push([Math.sign(c) * Math.abs(c) ** e * r, t * long, Math.sign(sn) * Math.abs(sn) ** e * r]);
+      mesh.uv.push((a / TAU) * 3, t * long * 3);
+    }
+  }
+  const row = sides + 1;
+  for (let k = 0; k <= rings; k++) {
+    for (let j = 0; j <= sides; j++) {
+      const p = grid[k * row + j];
+      const up = grid[Math.min(rings, k + 1) * row + j];
+      const down = grid[Math.max(0, k - 1) * row + j];
+      const next = grid[k * row + ((j + 1) % sides)];
+      const prev = grid[k * row + ((j + sides - 1) % sides)];
+      let n = unit(cross([up[0] - down[0], up[1] - down[1], up[2] - down[2]], [next[0] - prev[0], next[1] - prev[1], next[2] - prev[2]]));
+      if (dot(n, [p[0], 0, p[2]]) < 0) n = n.map((v) => -v);
+      if (k === 0) n = [0, -1, 0];
+      mesh.position.push(...p);
+      mesh.normal.push(...n);
+    }
+  }
+  for (let k = 0; k < rings; k++) {
+    for (let j = 0; j < sides; j++) {
+      const p = base + k * row + j;
+      mesh.index.push(p, p + row, p + 1, p + 1, p + row, p + row + 1);
+    }
+  }
+  return { long, girth, neck, gather, flare };
+}
+
+// A cord drawn round a bag's neck (bag()), `thick` through, its two ends hung down its side.
+function drawstring(mesh, b, thick, lod) {
+  const r = b.girth * b.gather * 1.04;
+  const y = b.neck * b.long;
+  const loop = [];
+  for (let k = 0; k <= 16; k++) {
+    const a = (k / 16) * TAU;
+    loop.push([Math.cos(a) * r, y + 0.004 * Math.sin(a * 3), Math.sin(a) * r]);
+  }
+  const sides = Math.max(4, Math.round(6 * lod.seg));
+  sweep(mesh, loop, () => thick, sides, { wraps: 1, perMeter: 4 });
+  for (const off of [-0.25, 0.25]) {
+    const end = [];
+    for (let k = 0; k <= 6; k++) {
+      const t = k / 6;
+      const a = off + t * 0.1;
+      end.push([Math.cos(a) * (r + t * 0.02), y - t * b.long * 0.35, Math.sin(a) * (r + t * 0.02)]);
+    }
+    sweep(mesh, end, () => thick, sides, { wraps: 1, perMeter: 4 });
+  }
+}
+
+// `count` coins heaped in a bag's open mouth (bag()), in the bag's own frame.
+function mouthCoins(coin, b, count, R, T, sides, random) {
+  for (let i = 0; i < count; i++) {
+    const a = random() * TAU;
+    const r = Math.sqrt(random()) * b.girth * b.flare * 0.8;
+    const y = b.long * (0.86 + random() * 0.14);
+    disc(coin, [Math.cos(a) * r, y, Math.sin(a) * r], tilt([0, -1, 0], 0.4 + random(), random() * TAU), R, T, sides, random() * TAU);
+  }
+}
+
+// Scales what `mesh` holds from position index `from` by sx, sy and sz, its normals with it.
+function squash(mesh, from, sx, sy, sz) {
+  for (let i = from; i < mesh.position.length; i += 3) {
+    mesh.position[i] *= sx;
+    mesh.position[i + 1] *= sy;
+    mesh.position[i + 2] *= sz;
+    const n = unit([mesh.normal[i] / sx, mesh.normal[i + 1] / sy, mesh.normal[i + 2] / sz]);
+    mesh.normal[i] = n[0];
+    mesh.normal[i + 1] = n[1];
+    mesh.normal[i + 2] = n[2];
+  }
+}
+
+// Leather: a fine pebbled grain, darker creases running across it and worn, paler patches.
+PICTURES['Gen_Leather.png'] = () => {
+  const noise = noiseOf(367);
+  const wear = noiseOf(373);
+  return png((u, v) => {
+    const pebble = 0.88 + 0.12 * noise(u * 16, v * 16);
+    // Creases wander: where the coarse noise crosses its middle, in every direction.
+    const crease = Math.abs(wear(u * 4 + 0.3, v * 4) - 0.5) < 0.012 ? 0.72 : 1;
+    const g = pebble * crease * (0.85 + 0.35 * wear(u * 1.5, v * 1.5));
+    return [g, g * 0.97, g * 0.94, 1];
+  }, 0.3);
+};
+
+// Burlap: a coarse open weave of uneven threads, slubs in them and dark gaps between.
+PICTURES['Gen_Burlap.png'] = () => {
+  const noise = noiseOf(379);
+  return png((u, v) => {
+    const n = 40;
+    const wu = Math.abs(Math.sin(u * Math.PI * n + noise(u, v * 3) * 2));
+    const wv = Math.abs(Math.sin(v * Math.PI * n + noise(u * 3, v) * 2));
+    const over = Math.floor(u * n) % 2 === Math.floor(v * n) % 2 ? wu : wv;
+    const gap = wu < 0.18 && wv < 0.18 ? 0.35 : 1;
+    const g = (0.62 + 0.38 * over) * gap * (0.82 + 0.3 * noise(u * 6, v * 6));
+    return [g, g * 0.95, g * 0.86, 1];
+  }, 0.25);
+};
+
+// Bedding: the sleeping mat and the bedroll. Their cloth, fur and leather are worked out here,
+// each as a picture, a normal map and a map of occlusion (red) and roughness (green).
+const smooth01 = (t) => {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * (3 - 2 * x);
+};
+const fract = (x) => x - Math.floor(x);
+
+// One material's fields, worked out once: `field(u, v)` gives { c, h, rough, ao } at a texel.
+function fields(field, wide = SIZE, high = SIZE) {
+  let made = null;
+  return () => {
+    if (made) return made;
+    const n = wide * high;
+    made = { c: new Float32Array(n * 3), h: new Float32Array(n), rough: new Float32Array(n), ao: new Float32Array(n) };
+    for (let y = 0; y < high; y++) {
+      for (let x = 0; x < wide; x++) {
+        const k = y * wide + x;
+        const f = field((x + 0.5) / wide, (y + 0.5) / high);
+        made.c.set(f.c, k * 3);
+        made.h[k] = f.h;
+        made.rough[k] = f.rough;
+        made.ao[k] = f.ao;
+      }
+    }
+    return made;
+  };
+}
+
+// Writes `name`.png, `name`_Normal.png and `name`_ORM.png from a material's fields; `depth` sets
+// how steep its height reads and `grit` how much of the common grain its colour takes.
+function cloth(name, field, depth, grit = 0.25, wide = SIZE, high = SIZE) {
+  const f = fields(field, wide, high);
+  const at = (u, v) => {
+    const x = ((Math.floor(u * wide) % wide) + wide) % wide;
+    const y = ((Math.floor(v * high) % high) + high) % high;
+    return y * wide + x;
+  };
+  const [eu, ev] = [1 / wide, 1 / high];
+  PICTURES[`${name}.png`] = () => png((u, v) => {
+    const k = at(u, v);
+    return [f().c[k * 3], f().c[k * 3 + 1], f().c[k * 3 + 2], 1];
+  }, grit, wide, high);
+  PICTURES[`${name}_Normal.png`] = () => png((u, v) => {
+    const h = f().h;
+    const dx = h[at(u + eu, v)] - h[at(u - eu, v)];
+    const dy = h[at(u, v + ev)] - h[at(u, v - ev)];
+    const n = unit([-dx * depth, dy * depth, 1]);
+    return [n[0] * 0.5 + 0.5, n[1] * 0.5 + 0.5, n[2] * 0.5 + 0.5, 1];
+  }, 0, wide, high);
+  PICTURES[`${name}_ORM.png`] = () => png((u, v) => {
+    const k = at(u, v);
+    return [f().ao[k], f().rough[k], 0, 1];
+  }, 0, wide, high);
+  return (tint = [1, 1, 1, 1]) => ({ color: `${name}.png`, normal: `${name}_Normal.png`, orm: `${name}_ORM.png`, tint });
+}
+
+// Hair lying in locks that follow a slow flow round the picture: each lock a long teardrop, its
+// root end fuller; the lock lying uppermost at a texel is the one seen. Returns the lock and where
+// in it the texel lies (t along it from root to tip, b across it).
+function lockField(seed, { cells = 22, per = 4, long = 0.12, wide = 0.02, swirl = 0.9 }) {
+  const random = seeded(seed);
+  const flow = noiseOf(seed + 7);
+  const locks = [];
+  for (let j = 0; j < cells; j++) {
+    for (let i = 0; i < cells; i++) {
+      for (let k = 0; k < per; k++) {
+        const x = (i + random()) / cells;
+        const y = (j + random()) / cells;
+        const a = Math.PI / 2 + swirl * (flow(x, y) - 0.5) * 2 + (random() - 0.5) * 0.25;
+        locks.push({ i, j, x, y, ca: Math.cos(a), sa: Math.sin(a), long: long * (0.7 + 0.6 * random()), wide: wide * (0.75 + 0.5 * random()), z: random(), tone: random() });
+      }
+    }
+  }
+  const grid = [];
+  for (const l of locks) (grid[l.j * cells + l.i] ??= []).push(l);
+  const reach = Math.ceil(long * 0.8 * cells);
+  return (u, v) => {
+    const ci = Math.floor(u * cells);
+    const cj = Math.floor(v * cells);
+    let best = null;
+    let top = -1;
+    for (let dj = -reach; dj <= reach; dj++) {
+      for (let di = -reach; di <= reach; di++) {
+        const list = grid[(((cj + dj) % cells) + cells) % cells * cells + (((ci + di) % cells) + cells) % cells];
+        for (const l of list ?? []) {
+          let dx = u - l.x;
+          let dy = v - l.y;
+          dx -= Math.round(dx);
+          dy -= Math.round(dy);
+          const along = dx * l.ca + dy * l.sa;
+          const across = -dx * l.sa + dy * l.ca;
+          const t = along / l.long + 0.5;
+          if (t <= 0 || t >= 1) continue;
+          const w = l.wide * Math.sin(Math.PI * t) ** 0.5 * (1.2 - 0.5 * t);
+          const b = across / w;
+          if (Math.abs(b) >= 1) continue;
+          const lift = (1 - b * b) * (0.5 + 0.5 * t);
+          if (l.z + lift * 0.5 > top) {
+            top = l.z + lift * 0.5;
+            best = { t, b, lift, l, along, across };
+          }
+        }
+      }
+    }
+    return best;
+  };
+}
+
+// The end of the bedroll: its fur, wool and linen rolled together in a spiral, seen end on. The
+// rim (radius 1 in the picture's disc) rises one layer each turn from angle 0, as the roll's skin does.
+export const ROLL_PITCH = 0.28;
+const ROLL_END = cloth('Gen_RollEnd', (() => {
+  const ends = noiseOf(467);
+  const wool = noiseOf(471);
+  const soil = noiseOf(473);
+  return (u, v) => {
+    const x = (u - 0.5) / 0.48;
+    const y = (v - 0.5) / 0.48;
+    // The layers wander: rolled by hand, not on a lathe.
+    const r = Math.hypot(x, y) + 0.035 * (ends(u * 2 + 0.4, v * 2) - 0.5);
+    const phi = fract(Math.atan2(y, x) / TAU);
+    const rim = 1 - ROLL_PITCH + ROLL_PITCH * phi;
+    if (r < 0.13) return { c: [0.08, 0.07, 0.06], h: 0, rough: 1, ao: 0.3 };
+    // How far into its turn, from the rim inward: fur, then linen, then wool, then the gap.
+    const fray = 0.06 * (GRAIN(u * 3, v * 3) - 0.5);
+    const s = fract((rim - Math.min(r, rim)) / ROLL_PITCH + fray);
+    const hair = 0.75 + 0.5 * ends(u * 24, v * 24) * GRAIN(u, v);
+    // Grime, heaviest round the outside where hands and floors reach it.
+    const dirt = smooth01((soil(u * 3, v * 3) - 0.4) * 2.5) * 0.7 + 0.35 * smooth01((r - 0.55) * 2.5);
+    const k = 1 - 0.4 * Math.min(1, dirt);
+    const worn = (f) => ({ ...f, c: [f.c[0] * k * 1.02, f.c[1] * k, f.c[2] * k * 0.9], rough: Math.min(1, f.rough + 0.08 * dirt) });
+    if (s < 0.2) {
+      const b = s / 0.2;
+      const g = (0.24 + 0.2 * hair) * (0.8 + 0.2 * Math.sin(Math.PI * b));
+      return worn({ c: [g * 1.06, g * 0.98, g * 0.88], h: 0.6 + 0.4 * Math.sin(Math.PI * b) * hair, rough: 0.9, ao: 0.6 + 0.4 * Math.sin(Math.PI * b) });
+    }
+    if (s < 0.66) {
+      const b = (s - 0.2) / 0.46;
+      const fold = 0.88 + 0.12 * Math.sin(Math.PI * b) + 0.05 * Math.sin(b * 19);
+      const g = 1.04 * fold * (0.94 + 0.12 * wool(u * 20 + 3, v * 20));
+      return worn({ c: [0.66 * g, 0.6 * g, 0.47 * g], h: 0.4 + 0.4 * Math.sin(Math.PI * b), rough: 0.85, ao: 0.75 + 0.25 * Math.sin(Math.PI * b) });
+    }
+    if (s < 0.94) {
+      const b = (s - 0.66) / 0.28;
+      const g = (0.92 + 0.2 * wool(u * 12, v * 12)) * (0.85 + 0.15 * Math.sin(Math.PI * b));
+      return worn({ c: [0.52 * g, 0.455 * g, 0.42 * g], h: 0.45 + 0.35 * Math.sin(Math.PI * b), rough: 0.95, ao: 0.7 + 0.3 * Math.sin(Math.PI * b) });
+    }
+    return { c: [0.1, 0.09, 0.08], h: 0, rough: 1, ao: 0.35 };
+  };
+})(), 6, 0.2);
+
+// A sheet over a grid: `at(i / nu, j / nv)` gives a point and its picture's [u, v]; normals come
+// from the grid, turned toward `up(p)`.
+function sheet(mesh, nu, nv, at, up) {
+  const base = mesh.position.length / 3;
+  const P = [];
+  const T = [];
+  for (let j = 0; j <= nv; j++) {
+    for (let i = 0; i <= nu; i++) {
+      const [p, t] = at(i / nu, j / nv);
+      P.push(p);
+      T.push(t);
+    }
+  }
+  const row = nu + 1;
+  const g = (i, j) => P[Math.min(nv, Math.max(0, j)) * row + Math.min(nu, Math.max(0, i))];
+  for (let j = 0; j <= nv; j++) {
+    for (let i = 0; i <= nu; i++) {
+      const p = P[j * row + i];
+      let n = unit(cross(add(g(i, j + 1), g(i, j - 1), -1), add(g(i + 1, j), g(i - 1, j), -1)));
+      if (dot(n, up(p)) < 0) n = n.map((c) => -c);
+      mesh.position.push(...p);
+      mesh.normal.push(...n);
+      mesh.uv.push(...T[j * row + i]);
+    }
+  }
+  for (let j = 0; j < nv; j++) {
+    for (let i = 0; i < nu; i++) {
+      const p = base + j * row + i;
+      mesh.index.push(p, p + row, p + 1, p + 1, p + row, p + row + 1);
+    }
+  }
+}
+
+// Winds every triangle counter-clockwise seen from the side its normals face, as pack models must be.
+function windOut(mesh) {
+  const P = mesh.position;
+  const N = mesh.normal;
+  const I = mesh.index;
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t], I[t + 1], I[t + 2]];
+    const pa = [P[a * 3], P[a * 3 + 1], P[a * 3 + 2]];
+    const face = cross(add([P[b * 3], P[b * 3 + 1], P[b * 3 + 2]], pa, -1), add([P[c * 3], P[c * 3 + 1], P[c * 3 + 2]], pa, -1));
+    const n = [0, 1, 2].map((k) => N[a * 3 + k] + N[b * 3 + k] + N[c * 3 + k]);
+    if (dot(face, n) < 0) {
+      I[t + 1] = c;
+      I[t + 2] = b;
+    }
+  }
+  return mesh;
+}
+
+// Spacing denser toward both ends of -1..1, where cloth turns down over an edge.
+const edgeward = (t) => Math.sin((t * 2 - 1) * Math.PI / 2);
+
+// The sleeping mat, laid out as the original game's is: very dirty quilted padding at the head, the
+// pelt over the rest fur up, its top end folded back so its skin side shows as a creased band whose
+// ragged edge hangs over the fur. `u` runs across the mat and `v` from its head to its foot.
+const MAT_LONG = 2.22;
+const MAT_WIDE = 1.14;
+const MAT_SEAM = 0.445;
+// A ragged skin edge's shreds: strung unevenly along it, in clumps and with gaps, each its own
+// width and length, slanting, some split at the tip; between them notches where the fur pushes up.
+// Returns how far the edge hangs past its line at `u` (0..1 along it), in metres, `scale` times the
+// mat's own.
+function shredsOf(seed, notchSeed, rag, scale = 1) {
+  const random = seeded(seed);
+  const drips = [];
+  let u = 0.02;
+  while (u < 0.98) {
+    const long = random() < 0.25 ? 0.05 + 0.06 * random() : 0.008 + 0.035 * random() ** 1.4;
+    drips.push({ u, w: 0.007 + 0.03 * random() ** 1.3, d: long, lean: (random() - 0.5) * 0.9, split: random() < 0.3 ? 0.3 + 0.4 * random() : 0, round: 0.4 + 0.9 * random() });
+    u += random() < 0.3 ? 0.012 + 0.02 * random() : 0.035 + 0.07 * random();
+  }
+  const notched = seeded(notchSeed);
+  const notches = Array.from({ length: 9 }, () => ({ u: 0.06 + 0.88 * notched(), w: 0.006 + 0.012 * notched(), d: 0.015 + 0.03 * notched() }));
+  return (u) => {
+    let e = 0.01 * Math.sin(u * TAU * 2.3 + 1) + 0.016 * (rag(u * 3, 0.3) - 0.5) + 0.006 * (rag(u * 17, 0.8) - 0.5);
+    for (const d of drips) {
+      // A shred leans, so its tip sits off its root; a split one parts into two tips.
+      const t0 = (u - d.u) / d.w;
+      if (Math.abs(t0) > 1 + Math.abs(d.lean)) continue;
+      let best = 0;
+      for (let k = 0; k <= 12; k++) {
+        const down = k / 12;
+        const t = (t0 - d.lean * down) / (1 - 0.75 * down);
+        if (Math.abs(t) >= 1) continue;
+        const cleft = d.split && down > 1 - d.split && Math.abs(t) < 0.22 * (down - 1 + d.split) / d.split;
+        if (!cleft) best = down;
+      }
+      if (best > 0) e = Math.max(e, d.d * best ** d.round);
+    }
+    for (const n of notches) {
+      const t = (u - n.u) / n.w;
+      if (Math.abs(t) < 1) e -= n.d * (1 - t * t);
+    }
+    return e * MAT_LONG * scale;
+  };
+}
+const matRag = noiseOf(617);
+const matShreds = shredsOf(613, 619, matRag);
+// Where the skin's ragged edge lies down the mat at `u`, its corners curled up off the fur.
+function matEdge(u) {
+  return 0.668 + matShreds(u) / MAT_LONG - 0.13 * smooth01((Math.abs(u - 0.5) - 0.39) / 0.09);
+}
+// How far in from the pelt's own ragged sides, in parts of the mat's width.
+const matSide = (u, v) => Math.min(u, 1 - u) - (0.03 + 0.012 * (matRag(0.7, v * 4) - 0.5) + 0.008 * (matRag(u < 0.5 ? 0.2 : 0.9, v * 15) - 0.5));
+// Which part a point of the mat is: 0 padding, 1 the skin band, 2 the fur.
+function matPart(u, v) {
+  if (v < MAT_SEAM || matSide(u, v) < 0) return 0;
+  return v < matEdge(u) ? 1 : 2;
+}
+
+// The pelt bedding's three parts, painted from where a texel lies in metres: `X` across the pelt,
+// `Y` along it, `vig` how much its handled edges darken it.
+const PELT = (() => {
+  const felt = noiseOf(619);
+  const grime = noiseOf(631);
+  const stain = noiseOf(641);
+  const skin = noiseOf(643);
+  const tone = noiseOf(647);
+  const lock = lockField(653, { cells: 16, per: 5, long: 0.1, wide: 0.03, swirl: 1.2 });
+  const hair = noiseOf(659);
+  return {
+    // Felted padding quilted in diamonds, filthy: grime worked into broad patches, darker stains.
+    // `gap`: metres past the seam where the skin begins.
+    padding(X, Y, vig, gap) {
+      const q = Math.min(Math.abs(fract((X + Y) / 0.16) - 0.5), Math.abs(fract((X - Y) / 0.16) - 0.5));
+      const stitch = smooth01((0.035 - q) / 0.02);
+      const f = felt(X * 3, Y * 3);
+      // Scales chosen so no patch or stain repeats across the mat.
+      const dirt = smooth01((grime(X * 0.85 + 0.3, Y * 0.85) - 0.3) * 1.5);
+      const blot = smooth01((stain(X * 0.88 + 0.13, Y * 0.88) - 0.6) * 5) * (0.6 + 0.4 * stain(X * 3.1, Y * 3.1));
+      const seam = Math.exp(-(((gap + 0.01332) / 0.01332) ** 2));
+      const g = (0.8 + 0.22 * f) * (1 - 0.04 * stitch) * (1 - 0.25 * dirt) * (1 - 0.3 * blot) * vig * (1 - 0.6 * seam);
+      return {
+        c: [0.57 * g, 0.49 * g * (1 - 0.03 * dirt), 0.46 * g * (1 - 0.08 * dirt - 0.08 * blot)],
+        h: 0.35 + 0.25 * f - 0.05 * stitch - 0.3 * seam,
+        rough: 0.93 + 0.05 * dirt,
+        ao: (0.8 + 0.2 * f) * (1 - 0.1 * stitch) * (1 - 0.6 * seam),
+      };
+    },
+    // The pelt's skin side: rawhide, creased down from the fold, stained and greyed, its edge darker.
+    // `down`: 0 at the fold to 1 at the ragged edge; `gap` metres past the fold's seam; `pore` grain.
+    hide(X, Y, vig, down, gap, pore) {
+      const crease = Math.sin(X * TAU / 0.07 + 3 * skin(X * 2, 0.4)) * (1 - 0.6 * down) + 0.5 * Math.sin(X * TAU / 0.031 + 5 * skin(X * 4, 0.7));
+      const fold = Math.exp(-(((gap - 0.02664) / 0.02664) ** 2));
+      const edge = smooth01((down - 0.82) / 0.18);
+      const st = smooth01((skin(X * 0.9 + 1, Y * 0.9) - 0.55) * 4) * (0.5 + 0.5 * skin(X * 3.3, Y * 3.3));
+      const g = (0.92 + 0.06 * crease + 0.1 * fold) * (1 - 0.1 * st) * (1 - 0.3 * edge) * vig;
+      return {
+        c: [0.69 * g, 0.63 * g, 0.5 * g * (1 - 0.06 * st)],
+        h: 0.7 + 0.08 * crease + 0.25 * fold + 0.05 * pore - 0.2 * edge,
+        rough: 0.62 + 0.15 * st + 0.1 * edge,
+        ao: (0.85 + 0.1 * crease) * (1 - 0.25 * edge),
+      };
+    },
+    // Fur: grizzled grey-brown, lighter tips speckling it, matted and dusty. `gap`: metres past the
+    // skin's ragged edge, which shades the fur just under it.
+    fur(X, Y, vig, gap) {
+      const m = lock(X / 0.5, Y / 0.5);
+      const under = Math.exp(-((gap / 0.02664) ** 2));
+      const dirt = smooth01((grime(X * 1.3, Y * 1.3 + 0.5) - 0.35) * 1.5);
+      let g = 0.15;
+      let h = 0.35;
+      let rough = 0.95;
+      let ao = 0.55;
+      if (m) {
+        const streak = hair(m.along * 5 + m.l.x, m.across * 55 + m.l.y);
+        g = (0.25 + 0.19 * m.t ** 1.5 + 0.09 * m.l.tone) * (0.72 + 0.5 * streak) * (0.9 + 0.2 * tone(X, Y));
+        if (m.t > 0.75 && m.l.tone > 0.6) g *= 1.3;
+        h = 0.45 + 0.35 * m.lift + 0.1 * streak;
+        rough = 0.85 - 0.18 * m.t * m.lift;
+        ao = 0.6 + 0.4 * Math.min(1, m.lift * (0.7 + 0.5 * m.t));
+      }
+      g *= (1 - 0.25 * dirt) * (1 - 0.45 * under) * vig;
+      return { c: [g * 1.04, g * 0.97, g * 0.88], h: h - 0.25 * under, rough: Math.min(1, rough + 0.05 * dirt), ao: ao * (1 - 0.4 * under) };
+    },
+  };
+})();
+
+const MAT = cloth('Gen_MatPelt', (u, v) => {
+  const X = u * MAT_WIDE;
+  const Y = v * MAT_LONG;
+  // The whole mat darkens toward its edges, as a worn thing does where it is handled and trodden.
+  const rim = Math.min(X, MAT_WIDE - X, Y, MAT_LONG - Y);
+  const vig = 0.55 + 0.45 * smooth01(rim / 0.07);
+  const part = matPart(u, v);
+  const seam = MAT_SEAM * MAT_LONG;
+  if (part === 0) return PELT.padding(X, Y, vig, Y - seam);
+  const edge = matEdge(u);
+  if (part === 1) return PELT.hide(X, Y, vig, (v - MAT_SEAM) / Math.max(0.05, edge - MAT_SEAM), Y - seam, GRAIN(u * 3, v * 6));
+  return PELT.fur(X, Y, vig, Y - edge * MAT_LONG);
+}, 5, 0.2, 512, 1024);
+
+// The mat itself: retail's slab, its sides rounded down to the floor, the fur standing proud of the
+// padding and the skin band lying on the fur, its ragged edge a step down onto it. The picture lies
+// over the top as the original's does. The world's head end (+y) is glTF's -z.
+export function bedMat({ long = MAT_LONG - 0.02, wide = MAT_WIDE - 0.002, top = 0.028 }, lod, random) {
+  const A = wide / 2;
+  const B = long / 2;
+  const G = (x, s, h) => [x, h, -s];
+  const lumps = noiseOf(661);
+  const clumps = noiseOf(673);
+  const uvOf = (x, s) => [(x + MAT_WIDE / 2) / MAT_WIDE, (MAT_LONG / 2 - s) / MAT_LONG];
+  // How much of the part `k` lies round a point, softened over a few centimetres so the geometry
+  // follows the picture's shapes without their finest jags.
+  const share = (u, v, k) => {
+    let n = 0;
+    for (const [du, dv] of [[0, 0], [0.012, 0], [-0.012, 0], [0, 0.006], [0, -0.006]]) n += matPart(u + du, v + dv) === k ? 1 : 0;
+    return n / 5;
+  };
+  const height = (x, s) => {
+    const rc = 0.07;
+    const qx = Math.abs(x) - A + rc;
+    const qs = Math.abs(s) - B + rc;
+    const dist = Math.hypot(Math.max(qx, 0), Math.max(qs, 0)) + Math.min(Math.max(qx, qs), 0) - rc;
+    if (dist >= 0) return -0.004;
+    // A rounded edge: a quarter round about 2.5 cm across, the slab lumpy as old stuffing is.
+    const round = Math.sqrt(Math.max(0, 1 - (1 - smooth01(-dist / 0.03)) ** 2));
+    const [u, v] = uvOf(x, s);
+    const fur = share(u, v, 2);
+    const band = share(u, v, 1);
+    const fold = band * Math.exp(-(((v - MAT_SEAM - 0.012) / 0.014) ** 2));
+    const body = top * (1 + 0.15 * (lumps(x * 0.8 + 0.2, s * 0.8) - 0.5));
+    const pelt = fur * (0.011 + 0.006 * (clumps(x * 2, s * 2) - 0.5)) + band * 0.017 + fold * 0.007;
+    return (body + pelt) * round - 0.004 * (1 - round);
+  };
+  const mesh = newMesh();
+  // As few rows as keep its rounded edge and the band's step: the picture's maps carry the rest.
+  const nu = Math.max(4, Math.round(12 * lod.seg));
+  // Rows closer together where the band and its ragged edge lie.
+  const vs = [];
+  const nv = Math.max(6, Math.round(16 * lod.seg));
+  for (let j = 0; j <= nv; j++) vs.push(edgeward(j / nv));
+  const extra = Math.round(6 * lod.seg);
+  for (let j = 0; j < extra; j++) vs.push(1 - 2 * (MAT_SEAM - 0.01 + (0.33 * (j + 0.5)) / extra));
+  vs.sort((a, b) => a - b);
+  sheet(mesh, nu, vs.length - 1, (fu, fv) => {
+    const u = edgeward(fu);
+    const v = vs[Math.round(fv * (vs.length - 1))];
+    const m = Math.max(Math.abs(u), Math.abs(v));
+    const pn = (Math.abs(u) ** 10 + Math.abs(v) ** 10) ** 0.1 || 1;
+    const x = A * u * m / pn;
+    const s = B * v * m / pn;
+    return [G(x, s, m >= 0.999 ? -0.004 : height(x, s)), uvOf(x, s)];
+  }, () => [0, 1, 0]);
+  return [{ name: 'Mat', look: MAT(), opaque: true, mesh: windOut(mesh) }];
+}
+
+// The bedroll: the same bedding rolled up, laid as the original game's is. Round it from the
+// outer turn's lip: the dirty padding at the mat's head end, the skin band folded over with its
+// shreds hanging onto the fur, then fur the rest of the way. `u` runs along the roll and `v` round it.
+const ROLL_LONG = 1.18;
+const ROLL_ROUND = 0.8;
+const ROLL_SEAM = 0.11;
+const rollShreds = shredsOf(709, 711, noiseOf(713), 0.3);
+const rollEdge = (u) => 0.175 + rollShreds(u) / ROLL_ROUND;
+// Which part a point of the roll is: 0 padding, 1 the skin band, 2 the fur.
+function rollPart(u, v) {
+  if (v < ROLL_SEAM) return 0;
+  return v < rollEdge(u) ? 1 : 2;
+}
+const ROLL = cloth('Gen_RollPelt', (u, v) => {
+  const X = u * ROLL_LONG;
+  const Y = v * ROLL_ROUND;
+  // Darker toward its ends and along the lip's cut edge.
+  const rim = Math.min(X, ROLL_LONG - X, 0.02 + Y * 1.5);
+  const vig = 0.55 + 0.45 * smooth01(rim / 0.07);
+  const part = rollPart(u, v);
+  const seam = ROLL_SEAM * ROLL_ROUND;
+  if (part === 0) return PELT.padding(X, Y, vig, Y - seam);
+  const edge = rollEdge(u);
+  if (part === 1) return PELT.hide(X, Y, vig, (v - ROLL_SEAM) / Math.max(0.05, edge - ROLL_SEAM), Y - seam, GRAIN(u * 3, v * 2));
+  return PELT.fur(X, Y, vig, Y - edge * ROLL_ROUND);
+}, 5, 0.2, 512, 512);
+
+// The roll itself: retail's, rounder than its flat six sides, its ends rounded and showing the
+// spiral, the outer turn ending in a low lip. The skin band stands a little proud of the fur, as on
+// the mat. Collision stays the original's.
+export function bedRoll({ x0 = -0.6, x1 = 0.58, ry = 0.135, rz = 0.12, edge = 1.25, lip = 0.06 }, lod, random) {
+  const seg = lod.seg;
+  const G = (x, y, z) => [x, z, -y];
+  const L = (x1 - x0) / 2;
+  const xc = (x0 + x1) / 2;
+  const zc = rz + 0.004;
+  const share = (u, v, k) => {
+    let n = 0;
+    for (const [du, dv] of [[0, 0], [0.012, 0], [-0.012, 0], [0, 0.01], [0, -0.01]]) n += rollPart(u + du, v + dv) === k ? 1 : 0;
+    return n / 5;
+  };
+  // The roll's radius at `phi` round from the lip (0..1) and at x: a layer lower at the lip's foot,
+  // rounded at the ends, the skin band and its fold a little proud.
+  const scale = (phi, x) => {
+    let k = 1 - lip * (1 - phi);
+    const over = Math.max(0, Math.abs(x - xc) - (L - 0.035)) / 0.035;
+    k *= Math.sqrt(1 - 0.35 * over * over);
+    const u = (x - x0) / (x1 - x0);
+    const band = share(u, phi, 1);
+    const fold = band * Math.exp(-(((phi - ROLL_SEAM - 0.03) / 0.03) ** 2));
+    return k + (0.004 * share(u, phi, 0) + 0.007 * band + 0.004 * fold) / rz;
+  };
+  const point = (phi, x, k = scale(phi, x)) => {
+    const a = edge + phi * TAU;
+    const y = ry * k * Math.cos(a);
+    let z = rz * k * Math.sin(a);
+    if (z < 0) z = Math.max(-zc + 0.004, z * 0.95);
+    return [x, y, zc + z];
+  };
+  const body = newMesh();
+  // As few sides and rings as keep it round, with a ring near each end for its rounded edge.
+  const na = Math.max(8, Math.round(14 * seg));
+  const xs = [];
+  const along = Math.max(2, Math.round(4 * seg));
+  for (let i = 0; i <= along; i++) xs.push(x0 + (x1 - x0) * i / along);
+  if (seg > 0.3) xs.push(x0 + 0.03, x1 - 0.03);
+  xs.sort((a, b) => a - b);
+  const nx = xs.length - 1;
+  sheet(body, na, nx, (phi, f) => {
+    const x = xs[Math.round(f * nx)];
+    return [G(...point(phi, x)), [(x - x0) / (x1 - x0), phi]];
+  }, (p) => G(0, -p[2], p[1] - zc));
+  // The lip where the outer turn ends: the padding's cut edge.
+  sheet(body, 1, nx, (w, f) => {
+    const x = xs[Math.round(f * nx)];
+    const p = add(point(0, x), add(point(1, x), point(0, x), -1), w);
+    return [G(...p), [(x - x0) / (x1 - x0), 0.002]];
+  }, () => G(0, -Math.sin(edge), Math.cos(edge)));
+  // The two ends, the spiral picture laid so its rim follows the roll's skin.
+  const ends = newMesh();
+  const rings = Math.max(1, Math.round(2 * seg));
+  for (const side of [-1, 1]) {
+    const x = side < 0 ? x0 : x1;
+    const base = ends.position.length / 3;
+    for (let i = 0; i <= rings; i++) {
+      const rr = i / rings;
+      for (let j = 0; j <= na; j++) {
+        const phi = j / na;
+        const rim = point(phi, x);
+        const pr = rr * (1 - ROLL_PITCH + ROLL_PITCH * phi);
+        const bulge = 0.01 * (1 - rr * rr) + 0.003 * Math.sin(rr * 19 + phi * 6);
+        ends.position.push(...G(x + side * bulge, rim[1] * rr, zc + (rim[2] - zc) * rr));
+        ends.normal.push(...unit(G(side, 0, 0)));
+        ends.uv.push(0.5 + 0.48 * pr * Math.cos(phi * TAU), 0.5 + 0.48 * pr * Math.sin(phi * TAU));
+      }
+    }
+    const row = na + 1;
+    for (let i = 0; i < rings; i++) {
+      for (let j = 0; j < na; j++) {
+        const p = base + i * row + j;
+        ends.index.push(p, p + row, p + 1, p + 1, p + row, p + row + 1);
+      }
+    }
+  }
+  return [
+    { name: 'Roll', look: ROLL(), opaque: true, mesh: windOut(body) },
+    { name: 'Ends', look: ROLL_END(), opaque: true, mesh: windOut(ends) },
+  ];
+}
+
+// The mesh makers holiday.mjs builds its decorations with.
+export { newMesh, sweep, lathe, ribbon, ball, box, turn, moved, merge, squash, petal, TAU, add, cross, dot, unit };

@@ -729,7 +729,7 @@
 0x05002949	mixed	mixed	0	repeat=12.000	repeatv=18.660	0,0,1,1,carved
 0x0500294A	mixed	mixed	0	repeat=14.404	repeatv=13.086	0,0,1,1,plaster:at=0.2	0,0.065,1,0.105,design:d=1.2	0,0.17,0.105,0.83,design:d=1.2
 0x0500294B	design	design	0	repeat=15.196	repeatv=5.499
-0x0500294C	mixed	mixed	0	repeat=12.000	repeatv=18.660	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.125,design	0.000,0.234,1.000,0.125,design	0.000,0.359,1.000,0.133,design	0.000,0.492,1.000,0.172,wood	0.000,0.664,0.562,0.227,wood	0.562,0.664,0.438,0.227,wood	0.000,0.891,1.000,0.109,design
+0x0500294C	mixed	mixed	0	repeat=12.000	repeatv=18.660	0,0,1,1,carved
 0x05002951	mixed	mixed	0	repeat=3.000	repeatv=3.000	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.203,wood	0.000,0.312,1.000,0.117,design	0.000,0.430,1.000,0.109,design	0.000,0.539,1.000,0.141,design	0.000,0.680,1.000,0.320,rock
 0x05002952	mixed	mixed	0	repeat=4.620	repeatv=6.505	0.000,0.000,0.219,0.367,wood	0.219,0.000,0.391,0.367,rock	0.609,0.000,0.391,0.367,rock	0.000,0.367,1.000,0.125,design	0.000,0.492,1.000,0.156,design	0.000,0.648,0.227,0.352,rock	0.227,0.648,0.141,0.352,design	0.367,0.648,0.250,0.352,rock	0.617,0.648,0.180,0.352,wood	0.797,0.648,0.203,0.352,rock
 0x05002953	mixed	mixed	0	repeat=1.204	repeatv=1.364	0.000,0.000,1.000,0.148,design	0.000,0.148,0.141,0.711,design	0.141,0.148,0.711,0.711,plaster	0.852,0.148,0.148,0.711,design	0.000,0.859,1.000,0.141,design
@@ -852,7 +852,7 @@
 0x05002A49	wood	wood	0	repeat=1.000	repeatv=1.000
 0x05002A4A	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,1,1,rock:smooth=1:d=0.4
 0x05002A4B	flagstone	flagstone	0	repeat=2.000	repeatv=2.000
-0x05002A4C	wood	wood	0	repeat=5.303	repeatv=2.500
+0x05002A4C	mixed	mixed	0	repeat=5.303	repeatv=2.500	0.000,0.000,1.000,1.000,masonry
 0x05002A4D	roof	roof	0	repeat=2.000	repeatv=3.401
 0x05002A4E	design	design	0	repeat=5.000	repeatv=5.000
 0x05002A4F	wood	wood	0	repeat=2.000	repeatv=2.000
@@ -913,6 +913,7 @@
 0x05002E12	masonry	masonry	0.85	repeat=5.000	repeatv=6.000
 0x05002E13	rock	rock	0.85	repeat=5.000	repeatv=6.000
 0x05002E14	masonry	masonry	0.85	repeat=2.000	repeatv=3.000
+0x05002E15	flat	none	0	glaze=0.04	clear=0.5	refraction=1.6
 0x05002E16	flat	none	0	repeat=13.351	repeatv=17.324
 0x05002E36	rock	rock	0	repeat=2.322	repeatv=1.500
 0x05002E37	rock	rock	0.85	repeat=2.357	repeatv=1.500
@@ -1383,3 +1384,30 @@
 0x05001F36	surface	surface	0	mm=3.5	repeat=0.200	repeatv=0.200
 0x050017A8	surface	surface	0	mm=6	repeat=0.716	repeatv=0.438
 0x05001824	surface	surface	0	grit=lava	repeat=5.000	repeatv=5.000
+0x05002A45	surface	surface	0	grit=lava	repeat=6.368	repeatv=3.076
+0x05000C96	surface	surface	0	mm=3.5	glaze=0.35	repeat=0.180	repeatv=0.340
+0x05002FE2	surface	surface	0	glaze=0.06	repeat=52.419	repeatv=67.932
+0x05002833	surface	surface	0	mm=9	glaze=0.3	repeat=0.842	repeatv=0.750
+0x05002A73	surface	surface	0	mm=6	repeat=0.675	repeatv=0.455
+0x05002A74	wood	wood	0	mm=2.5	repeat=0.106	repeatv=0.279
+0x05002A75	wood	wood	0	mm=3	repeat=0.149	repeatv=0.183
+0x050017B6	surface	surface	0	mm=5	glaze=0.15	repeat=0.658	repeatv=0.348
+0x05002536	cloth	cloth	0	repeat=5.000	repeatv=2.000
+0x05001E10	surface	surface	0	mm=2	repeat=0.641	repeatv=1.189
+0x05001DFC	surface	surface	0	glaze=0.25	repeat=2.005	repeatv=2.973
+0x050012F6	surface	surface	0	mm=4	glaze=0.4	repeat=0.233	repeatv=0.511
+0x050012F8	surface	surface	0	mm=4	glaze=0.4	repeat=0.233	repeatv=0.511
+0x05001D76	surface	surface	0	glaze=0.2	repeat=1.933	repeatv=3.301
+0x05002787	surface	surface	0	glaze=0.2	repeat=1.933	repeatv=3.301
+0x050028A0	surface	surface	0	glaze=0.2	repeat=1.914	repeatv=3.300
+0x050028A1	surface	surface	0	glaze=0.3	repeat=6.040	repeatv=6.040
+0x0500217B	surface	surface	0	mm=3	repeat=0.149	repeatv=0.934
+0x050017B4	surface	surface	0	mm=6	repeat=0.455	repeatv=0.506
+0x050027F3	surface	surface	0	mm=6.5	repeat=0.511	repeatv=0.679
+0x050030BA	surface	surface	0	mm=4.5	repeat=0.300	repeatv=0.354
+0x0500293A	surface	surface	0	mm=6	repeat=0.855	repeatv=0.471
+0x05002ECA	surface	surface	0	mm=2.5	repeat=0.100	repeatv=4.000
+0x0500215B	surface	surface	0	mm=4	repeat=0.268	repeatv=0.376
+0x0500215D	wood	wood	0	mm=2.5	repeat=0.376	repeatv=0.082
+0x05002D3F	surface	surface	0	mm=6	repeat=0.897	repeatv=0.451
+0x05002508	surface	surface	0	mm=5	glaze=0.3	repeat=0.336	repeatv=0.336

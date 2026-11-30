@@ -108,13 +108,36 @@ pub struct Part<'a> {
     pub double_sided: bool,
 }
 
+/// Which model a card is drawn for: its id, and where the id has several models (era variants,
+/// looks, a dated stand-in, a bare-land look), its place among them in the pack's order.
+pub type CardOf = (DataId, Option<usize>);
+
+/// Each of `models`' [`CardOf`].
+#[must_use]
+pub fn cards_of(models: &[PackModel]) -> Vec<CardOf> {
+    let mut count: HashMap<DataId, usize> = HashMap::new();
+    for m in models {
+        *count.entry(m.id).or_default() += 1;
+    }
+    let mut seen: HashMap<DataId, usize> = HashMap::new();
+    models
+        .iter()
+        .map(|m| {
+            let n = seen.entry(m.id).or_default();
+            let place = (count[&m.id] > 1).then_some(*n);
+            *n += 1;
+            (m.id, place)
+        })
+        .collect()
+}
+
 /// A card for each of `models` with no pictures of its own, but those `skip` names, drawn from
 /// their pictures in `images`: each card's pictures by its model, colour first.
 pub fn add_cards(
     models: &[PackModel],
     images: &[Image],
     skip: &HashSet<DataId>,
-) -> Vec<(DataId, [Image; 2])> {
+) -> Vec<(CardOf, [Image; 2])> {
     let wanted: Vec<usize> = (0..models.len())
         .filter(|k| !skip.contains(&models[*k].id) && source(&models[*k]).is_some())
         .collect();
@@ -135,10 +158,11 @@ pub fn add_cards(
         .filter_map(|(i, t)| t.map(|t| (i, t)))
         .collect();
     let cards = images::par_map(wanted.clone(), &|k| bake(&models[k], &pictures));
+    let of = cards_of(models);
     wanted
         .into_iter()
         .zip(cards)
-        .filter_map(|(k, card)| card.map(|c| (models[k].id, [c.colour, c.normal])))
+        .filter_map(|(k, card)| card.map(|c| (of[k], [c.colour, c.normal])))
         .collect()
 }
 

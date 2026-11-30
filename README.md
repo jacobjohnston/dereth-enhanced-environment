@@ -16,6 +16,8 @@ Graphics is on.
 | Shaped models: plants, mushrooms, palms, dead trees, embers and hay | `shapes.mjs`, `gen_pack.mjs`, `reshape.mjs`, `fit_trunks.py`, `foliage.py` | `pack/trees/` |
 | Trees and bushes | `gen_pack.mjs`, `fit_trunks.py`, `taper_trunks.py`, `foliage.py`, `grey_needles.py` (the conifers' needle picture), then `scale_models.py` once on the trees it lists, then `slim_trees.py`, which draws the grown trees with fewer triangles, then `twins.py`, which draws End of Retail's setups that build a pack tree or plant again under another id as that model | `pack/trees/` |
 | Boulders and rocks | `boulders.py` | `pack/trees/` |
+| The holiday decorations: the Little Pine Tree, the Pile of Presents, the wreaths, the Holiday Lights and their strand, and the giant tree that stands in for one spruce from the day after Thanksgiving to December 30 (`[[variant.dated]]`) | `holiday.mjs`, through `gen_pack.mjs` | `pack/trees/` |
+| The house and town pines (the Woodsman's stall by Holtburg): the pack's own small forest pine, snowy or green, copied at retail's size, the snowy ones green away from the snow (`[[variant.bare]]`) | `gen_pack.mjs` (`RESIZED`) | `pack/trees/` |
 | Cactuses | `cactus.py` | `pack/trees/` |
 | The sea anemones' pictures, drawn on the game's own anemones | `anemone.py`, after `gen_pack.mjs` | `pack/materials/` |
 | Ground cover | `gen_pack.mjs`, then `clump_cover.py`, then `foliage.py` | `pack/trees/` |
@@ -28,13 +30,18 @@ Graphics is on.
 | The Cove Apple Wine bottle painted anew in place of End of Retail's dark brown pictures: apple-cider glass with soft highlights and a crinkled silver foil over the neck, with relief and a clear map (the foil metal) from the same shapes | `cider.py`, after `relief.py` | `pack/materials/` |
 | The painted cabinet's front and side and the game's two bookshelf pictures (the wooden bookcase and the stone-framed bookshelf, which paint the same books) shaped by hand over the player's own pictures: shelves set back behind the frame, every book rounded and placed where the picture paints it, standing, leaning or lying, and the wooden frame's grain, bolts and iron corner plates | `shelves.py`, after `relief.py` | `pack/materials/` |
 | The iron chest painted anew in each era: its sides, lid and lock plate at four times retail's texels, laid out as retail's so its picture coordinates fit, with bands, rivets, hinge scrolls, lid rings and rust, and relief in millimetres from the same shapes | `chest.py` | `pack/materials/` |
+| The five crafting forges (Lockpick, Fletching, Salvaging, Cooking and Alchemy) built anew as dwarven forges in retail's outline and size: granite blocks, fired brick, hammered iron and bronze, grey-green stone brick, oak, glowing coals, a green brew, an oven door and two bronze plaques, their shapes from measurements and their pictures from code | `forges.py`, then `quantise.py` | `pack/forges/` |
+| The cave reed clump painted anew in every era: dry reed blades in olive, ochre and rust at four times retail's texels, drawn from curves with smooth edges, its cut-away ground in its blades' colours so no dark rim shows | `reeds.py` | `pack/materials/` |
 | Arms and armour that shine: blades, mace heads, gilt guards, grips, the heater shield and the Training Academy's two suits of plate, each with a metal map where steel or gold share a picture with leather | `arms.py`, with `relief.py` | `pack/materials/` |
+| The K'naths as cut gems: a faceted crystal slab of the retail slab's size for each K'nath, drawn with the K'nath's own colour or picture as clear, sparkling gem, the dark ones smoky, the glowing light some K'naths and the K'nath Mother carry inside shining through (see Bodies drawn with the retail surface) | `knath_crystals.py` | `pack/knath/` |
+| Gelatin and the Gumdrops as soft jelly: Gelatin a rounded jelly mould of the K'nath slab's size, drawn for its weenie alone, and the Gumdrops sugar-coated gumdrops of the retail gumdrop's size, both in the creature's own colour, wobbling as they move; L'il Pat of Butter a soft, satin pat of butter in butter's own yellow, wobbling the same way; and the Gummy Ursuin its own parts made of red gummy gel | `jellies.py` | `pack/jelly/` |
 | Stone for surfaces with no picture: the Bael'Zharon statues' dark red, chiselled, laid along the world's axes over the surface's own colour | `solids.py` | `pack/materials/solid/` |
 | Fine-detail grit tiles | `grit.py` | `pack/grit/` |
 | Obsidian ground | `obsidian.py` | `pack/ground/` |
 | Moons | `moons.py` | `pack/sky/` |
 | Waterfalls modelled ahead of time: where the water of each fall goes, worked out on the land in the player's own copy of the game | The client's `engine-view --bake-falls` | `pack/falls/` |
 | Lights | By hand | `pack/manifest.toml` |
+| Ambiences: the Graveyard's purple-black sky and purple candles round its gravestones, in place of the original's spinning domes (see Ambiences) | By hand | `pack/manifest.toml` |
 
 Every model then goes through `quantise.py`, last of all, after the scripts above. It stores
 positions, normals, picture coordinates, colours and indices as smaller integers, and moves no
@@ -69,6 +76,23 @@ through its `flat()` and write it through its `settle()`, which moves each repea
 `python3 generators/variants.py pack/manifest.toml` settles the manifest after any other edit.
 `build.py` refuses a manifest that lists an id twice in `[[model]]` or `[[material]]`, which
 Dereth would refuse whole.
+
+### Looks
+
+An object may have several looks. A `[[variant.look]]`, with its `[[variant.look.lod]]` tables and
+written as a `[[model]]` is, is another look for the objects an entry of its id and fingerprint
+draws. Pyreal draws each object as one of the looks, the same one every time: a server's object by
+its id, a static by where it stands. Dereth, and Pyreal before 0.4.1, read no looks and draw the
+entry. `variants.py` keeps every look under `[variant]`.
+
+The treasure pile some creatures leave instead of a corpse (0x02000EC4) has six looks: a crown
+hoard, coins run out of a tipped goblet, a casket tipped onto its front, two leather purses, a
+burlap sack and a dropped rucksack.
+
+A `[[model]]` or look may name `least_scale`, the least scale a server's object is drawn at in it.
+The treasure pile's looks name 0.8: the server sets a creature's pile at 0.4, so Pyreal draws it at
+twice that, while the "Treasure" housing item (1.0) and Doriathazaar's Horde (1.2) keep their size.
+Dereth and older Pyreal draw it at the server's scale.
 
 The materials for the 1999 and 2005 files are in `materials/1999/` and `materials/2005/`. They are
 made from those files' own pictures where no material made from end of retail's pictures matches
@@ -109,6 +133,68 @@ The waterfall models are made by Pyreal's `engine-view --bake-falls <file>`, run
 End of Retail's files.
 
 Every script is in `generators/`. Each one describes its own use at the top of the file.
+
+### Dated stand-ins
+
+A `[[variant.dated]]`, with its `[[variant.dated.lod]]` tables and written as a `[[model]]` is,
+stands in for the one object of its id placed in landblock `block` within `within` metres (2 unless
+named) of `at` (block metres east and north), on the days from `from` to `until` by the computer's
+own clock. A day is `"MM-DD"`, or a month's nth weekday and days after it: `"11-thu-4+1"` is the
+day after the fourth Thursday of November, the day after Thanksgiving. Its own
+`[[variant.dated.light]]` tables, written as `[[light]]` is without `object`, light that object
+alone. Pyreal 0.4.1 reads them; Dereth, and Pyreal before it, draw the object as usual all year.
+
+An object has one `[[light]]` in each place. Several lights for one object, each written as
+`[[light]]` is, go under `[variant]` as `[[variant.light]]`; a light may name its own `colour`
+(linear red, green and blue) beside its `kelvin`. Pyreal 0.4.1 draws an object's several lights in
+place of its one, in their colours; readers before it draw the `[[light]]` alone, by its kelvin. A
+model's material may glow with glTF's `emissiveFactor`, which readers before 0.4.1 leave dark: the
+Little Pine Tree's and the giant tree's bulbs glow in five colours and light round them in theirs.
+
+From the day after Thanksgiving to December 30, the great snowy spruce by the Giant Snowman
+(0x020012FB at 0x72D2) is drawn dressed for the holiday, the pack's own spruce with balls, bulbs
+and tinsel beside it in the same files, its crown carried down its trunk and filled where it grew
+thin, with thirty-five coloured lamps of its own spread evenly over its crown and a yellow one in its star.
+
+### Bare-land looks
+
+A `[[variant.bare]]`, with its `[[variant.bare.lod]]` tables and written as a `[[model]]` is, is drawn
+in place of its id's entry for a static or scenery object standing on land that is neither snow nor
+ice. Pyreal 0.4.1 reads it; Dereth, and Pyreal before it, draw the entry everywhere. The Small and
+Large Pine Trees keep their snow at Frost Haven and are drawn green at the Woodsman's stall by
+Holtburg and in Glenden Wood.
+
+### Bodies drawn with the retail surface
+
+A `[[variant.skin]]` is a body drawn in place of a setup's parts whose glTF materials name the setup's own
+surface (`extras.retail_surface`, `extras.retail_part`) and say what it is made of (`clear`, `refraction`,
+`gloss`, `glow`, `solid`, and `sparkle` for a cut gem's flashing facets), so the body keeps each creature's
+colour or picture. A row may name the weenies it is drawn for alone (`weenies`) and make the body soft (`jiggle`:
+`stiffness`, `damping`, `lean`, `twist`); a material may coat it in sugar (`sugar`). Dereth and Pyreal before 0.4.1 don't read `[[variant.skin]]` and draw the setup's own parts.
+`generators/variants.py` keeps it under `[variant]`, and `quantise.py` leaves a body with a skeleton as it is.
+
+A `[[variant.matter]]` keeps a creature's own parts and animation and draws its surfaces made of something else,
+in the same words (`clear`, `refraction`, `gloss`, `glow`, `sparkle`, `sugar`), and a `colour` (`"#RRGGBB"`)
+it is drawn in instead of its pictures, for a setup and, where it names
+them, some weenies alone (`weenies`). The creature's own translucency is what the matter stands for, so it is
+drawn whole. Dereth and Pyreal before 0.4.1 don't read `[[variant.matter]]` and draw the creature as it is;
+`generators/variants.py` keeps it under `[variant]`.
+
+### Ambiences
+
+A stretch of land with a look of its own is an ambience: a `[[variant.ambience]]` naming its
+landblocks (`blocks`) and, optionally, setups (`around`) it holds within `reach` metres of wherever
+those landblocks place them, or of the one polygon through the outermost of them (`outline`, the
+longest side it keeps, metres); it fades in over the `edge` metres past that. It names the original
+emitters it stands in for (`replaces`), and any of its sky (`zenith`, `horizon`, `swirl`), `clouds`
+(`cover`, `colour`), `fog` (`colour`, `reach`), `light` (`dim`, `colour`), ground `mist` (`density`,
+`height`, `colour`), `grade` (`saturation`, `colour`, `stops`), and the `glow` its lamps, candles
+and their flames take (`colour`, `strength`). Colours are `"#RRGGBB"`, and mid grey keeps the
+brightness of what it tints. The Graveyard's fills the outline round its gravestones and the Blight
+Rat pit's stones and crystals, and 30 metres past it, in place of the turning domes the original
+draws there, and burns its candles purple. Dereth and Pyreal before 0.4.1 don't read
+`[[variant.ambience]]` and draw the land as the region does. `generators/variants.py` keeps it under
+`[variant]`.
 
 ## Copyright
 

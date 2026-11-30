@@ -79,6 +79,17 @@ pub struct ArtPackManifest {
     pub moons: Vec<ManifestMoon>,
     /// The waterfalls it carries modelled ahead of time, in the order the manifest lists them.
     pub falls: Vec<ManifestFall>,
+    /// The bodies it draws in place of setups' parts (`[[skin]]`, then `[[variant.skin]]`).
+    pub skins: Vec<ManifestSkin>,
+}
+
+/// A body a pack draws in place of a setup's parts: what packing needs of it, its glTF file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ManifestSkin {
+    /// The setup (`0x02...`) whose objects it is drawn for.
+    pub setup: DataId,
+    /// The glTF 2.0 file, relative to the pack's folder.
+    pub file: String,
 }
 
 /// A place's waterfalls a pack carries modelled ahead of time.
@@ -349,6 +360,11 @@ pub struct ManifestModel {
     pub fingerprint: Option<Fingerprint>,
     /// Which records it is drawn on.
     pub draws_on: DrawsOn,
+    /// Another look for the objects an earlier entry of its id draws (`[[variant.look]]`): each
+    /// object is drawn as one of the looks.
+    pub alike: bool,
+    /// The least scale a server's object is drawn at in this model (`least_scale`); 0 for none.
+    pub least_scale: f32,
     /// Who made it, with what, and under which license.
     pub credit: Credit,
 }
@@ -451,6 +467,63 @@ impl ArtPackManifest {
             }
             same.push(models.len());
             models.push(model);
+        }
+        // Other looks for the objects an entry draws, each after an entry of its id and record.
+        let looks = match table.get("variant").and_then(|v| v.get("look")) {
+            None => &empty,
+            Some(toml::Value::Array(a)) => a,
+            Some(_) => return fail("`variant.look` is not a list of [[variant.look]] tables"),
+        };
+        for (i, t) in looks.iter().enumerate() {
+            let Some(t) = t.as_table() else {
+                return fail(format!("variant look {} is not a table", i + 1));
+            };
+            let mut look =
+                model(t).map_err(|e| ManifestError(format!("variant look {}: {}", i + 1, e.0)))?;
+            let same = model_at.entry(look.id).or_default();
+            if !same
+                .iter()
+                .any(|&k| !models[k].alike && models[k].fingerprint == look.fingerprint)
+            {
+                return fail(format!(
+                    "variant look {}: {:#010X} has no entry for its record to be a look of",
+                    i + 1,
+                    look.id.0
+                ));
+            }
+            look.alike = true;
+            same.push(models.len());
+            models.push(look);
+        }
+        // Dated stand-ins (`[[variant.dated]]`), each for one placed object on some days; packed
+        // as models are, after the looks, as Pyreal reads them. Their place and days are Pyreal's.
+        let dates = match table.get("variant").and_then(|v| v.get("dated")) {
+            None => &empty,
+            Some(toml::Value::Array(a)) => a,
+            Some(_) => return fail("`variant.dated` is not a list of [[variant.dated]] tables"),
+        };
+        for (i, t) in dates.iter().enumerate() {
+            let Some(t) = t.as_table() else {
+                return fail(format!("variant dated {} is not a table", i + 1));
+            };
+            models.push(
+                model(t).map_err(|e| ManifestError(format!("variant dated {}: {}", i + 1, e.0)))?,
+            );
+        }
+        // Bare-land looks (`[[variant.bare]]`), each drawn for its id's placed objects away from
+        // the snow; packed as models are, after the dated stand-ins, as Pyreal reads them.
+        let bares = match table.get("variant").and_then(|v| v.get("bare")) {
+            None => &empty,
+            Some(toml::Value::Array(a)) => a,
+            Some(_) => return fail("`variant.bare` is not a list of [[variant.bare]] tables"),
+        };
+        for (i, t) in bares.iter().enumerate() {
+            let Some(t) = t.as_table() else {
+                return fail(format!("variant bare {} is not a table", i + 1));
+            };
+            models.push(
+                model(t).map_err(|e| ManifestError(format!("variant bare {}: {}", i + 1, e.0)))?,
+            );
         }
         let mut ground_at: HashMap<(bool, Ground), Vec<usize>> = HashMap::new();
         let mut grounds: Vec<ManifestGround> = Vec::new();
@@ -617,6 +690,11 @@ impl ArtPackManifest {
             }
             falls.push(one);
         }
+        let mut skins: Vec<ManifestSkin> = Vec::new();
+        for (called, k) in with_variants(&table, "skin")? {
+            let one = skin(k).map_err(|e| ManifestError(format!("{called}: {}", e.0)))?;
+            skins.push(one);
+        }
         Ok(Self {
             name,
             models,
@@ -626,6 +704,7 @@ impl ArtPackManifest {
             lights,
             moons,
             falls,
+            skins,
         })
     }
 }
@@ -1238,6 +1317,25 @@ fn flag(t: &toml::Table, key: &str, otherwise: bool) -> Result<bool, ManifestErr
     }
 }
 
+/// A `[[skin]]` table: its setup and file, and a credit as every entry has.
+fn skin(t: &toml::Table) -> Result<ManifestSkin, ManifestError> {
+    let setup = object_id(t.get("setup").and_then(toml::Value::as_str).unwrap_or(""))?;
+    if setup.0 >> 24 != 0x02 {
+        return fail(format!("{:#010X} is not a setup (0x02...)", setup.0));
+    }
+    let file = text(t, "file")?;
+    if !inside_the_pack(file) {
+        return fail(format!("file {file:?} is not a path inside the pack"));
+    }
+    for key in ["author", "tool", "license"] {
+        text(t, key)?;
+    }
+    Ok(ManifestSkin {
+        setup,
+        file: file.to_owned(),
+    })
+}
+
 fn model(t: &toml::Table) -> Result<ManifestModel, ManifestError> {
     let id = object_id(t.get("id").and_then(toml::Value::as_str).unwrap_or(""))?;
     let foliage = flag(t, "foliage", false)?;
@@ -1356,6 +1454,10 @@ fn model_known_as(
     if !(0.0..=2.0).contains(&wind) {
         return fail(format!("wind {wind} is not from 0 to 2"));
     }
+    let least_scale = number(t, "least_scale")?.unwrap_or(0.0);
+    if !(0.0..=10.0).contains(&least_scale) {
+        return fail(format!("least_scale {least_scale} is not from 0 to 10"));
+    }
     Ok(ManifestModel {
         id,
         lods,
@@ -1363,6 +1465,8 @@ fn model_known_as(
         wind,
         fingerprint: fingerprints_of(t.get("fingerprint"), 1)?.remove(0),
         draws_on: draws_on(t)?,
+        alike: false,
+        least_scale,
         credit,
     })
 }

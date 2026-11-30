@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Tree } from 'eztree/index.js';
 import * as shapes from './shapes.mjs';
+import * as holiday from './holiday.mjs';
 import pine from 'eztree/presets/pine_large.json';
 import oak from 'eztree/presets/oak_medium.json';
 import ashLarge from 'eztree/presets/ash_large.json';
@@ -161,10 +162,51 @@ const OLDER = { older: true };
 // End of Retail's own record of an id that has an OLDER row: drawn on that record alone, from files of its own.
 const EOR = { eor: true };
 
+// The giant tree's crown, dressed: metres up and how far its outside stands from the trunk there.
+const GIANT_CROWN = [[2.5, 9.2], [5, 9.0], [7, 8.8], [9, 8.6], [11, 7.9], [13, 7.3], [15, 6.8], [17, 6.0], [19, 5.4], [21, 4.9], [23, 4.3], [25, 3.6], [27, 3.2], [29, 2.7], [31, 2.1], [32.5, 1.0]];
+const crownAt = (up) => {
+  const i = Math.max(1, GIANT_CROWN.findIndex(([h]) => h >= up));
+  const [[h0, r0], [h1, r1]] = [GIANT_CROWN[i - 1], GIANT_CROWN[i]];
+  return r0 + ((r1 - r0) * (up - h0)) / (h1 - h0);
+};
+
+// Where and when the giant holiday tree stands in for its spruce, and its own lamps (east, north, up).
+const GIANT_TREE = {
+  block: '0x72D2', at: [76.32, 188.14], from: '11-thu-4+1', until: '12-30',
+  // Coloured lamps in rings every 4 m up to 20 m, about 5 m apart round each ring and each ring turned
+  // half a step from the last, 3 m inside the crown's outside; then three at 23 m, three at 26.5 m and
+  // one in the trunk at 29.5 m. Pyreal lights every outdoor lamp alike whatever its lumens, so this
+  // spacing keeps the crown evenly lit (the developer's review). Red, green, blue and gold in turn.
+  // Up, way round (degrees), lumens, colour, metres from the trunk.
+  lights: [4, 8, 12, 16, 20].flatMap((up, ring) => {
+    const out = Math.max(crownAt(up) - 3, 0.4 * crownAt(up));
+    const n = Math.max(2, Math.round((2 * Math.PI * out) / 5));
+    return Array.from({ length: n }, (_, i) => [up, (360 / n) * (i + (ring % 2) / 2), out]);
+  }).concat([30, 150, 270].map((round) => [23, round, 2.6]), [90, 210, 330].map((round) => [26.5, round, 1.6]), [[29.5, 0, 0]])
+    .map(([up, round, out], k) => [up, round, 120, [[1, 0.06, 0.04], [0.08, 0.85, 0.12], [0.12, 0.28, 1], [1, 0.66, 0.1]][k % 4], out])
+    .concat([[33, 0, 45, [1, 0.82, 0.2], 0]]),
+};
+
+// Pack models dressed for a season: the pack's own model of the id, its levels as they are, with
+// holiday.mjs's decorations beside them, written under <id>_<look>. The holiday season's giant tree
+// is the one great spruce by the Giant Snowman, from the day after Thanksgiving (the fourth Thursday
+// of November) to December 30, its crown carried down its trunk to 2.5 m (the developer's review).
+const DRESSED = [['0x020012FB', 'giant', 'dressSpruce', { style: 'crisp' }, GIANT_TREE, 2.5]];
+
+// The house and town pines (the Woodsman's stall by Holtburg): the pack's own small forest pine, snowy
+// or green, drawn at retail's size. Id, the pine it copies, across, tall, and the pine a snowy one is
+// drawn as away from the snow (a [[variant.bare]]; the developer's review, 2026-11-28).
+const RESIZED = [
+  ['0x02000BC9', '0x020003A2', 2.4, 2.8, '0x02000257'],
+  ['0x02000BD1', '0x020003A2', 2.4, 4.32, '0x02000257'],
+  ['0x02000C65', '0x02000257', 2.4, 2.8],
+  ['0x02000C67', '0x02000257', 2.4, 4.32],
+];
+
 const SHAPED = [
   ['0x0100069A', 'haystack', { across: 1.7, tall: 0.4 }],
-  // As tall as retail's mound, whose shape the game walks on; wider at its foot so it stays a heap.
-  ['0x0200040F', 'haystack', { across: 4.8, tall: 2.5, slope: 2.6, round: 1, lumpy: 0.35, ragged: 0.35, aside: 0.03, straws: 0.6 }],
+  // As tall as retail's mound, whose shape the game walks on, and no wider than its barrel.
+  ['0x0200040F', 'haystack', { across: 4.8, tall: 2.5, foot: 1.58, slope: 2.6, round: 1, lumpy: 0.35, ragged: 0.35, aside: 0.03, straws: 0.6 }],
   ['0x02000285', 'emberBed', { across: 1.25, rise: 2.04, tall: 0.26 }],
   ['0x02000354', 'emberBed', { across: 0.86, rise: 0.17, tall: 0.1 }],
   ['0x020007D4', 'tiers', { across: 41.8, tall: 28.69, trunk: 0.85, bark: CREAM, leaves: toned(BROAD, [0.962, 1, 0.747]) }],
@@ -283,6 +325,27 @@ const SHAPED = [
   // The clump tree's red-trunked kin.
   ['0x02000A67', 'clumpTree', { across: 15.1, tall: 20, trunk: 2.2, leaf: [0.035, 0.083, 0.026, 1], bark: [0.36, 0.11, 0.06, 1] }],
   ['0x02000F8E', 'clumpTree', { across: 17.3, tall: 39.5, trunk: 2.0, leaf: [0.035, 0.083, 0.026, 1], bark: [0.36, 0.11, 0.06, 1] }],
+  // The treasure some creatures leave instead of a corpse, on retail's footprint and as tall: six
+  // looks, each object drawn as one of them (a `look` row is a [[variant.look]] of the first).
+  ['0x02000EC4', 'hoard', { style: 'crown' }],
+  ['0x02000EC4', 'hoard', { style: 'spill' }, { look: 'spill' }],
+  ['0x02000EC4', 'hoard', { style: 'casket' }, { look: 'casket' }],
+  ['0x02000EC4', 'hoard', { style: 'purse' }, { look: 'purse' }],
+  ['0x02000EC4', 'hoard', { style: 'sack' }, { look: 'sack' }],
+  ['0x02000EC4', 'hoard', { style: 'pack' }, { look: 'pack' }],
+  // The holiday decorations (holiday.mjs), in the crisp look the developer chose (2026-11-28).
+  ['0x0200176A', 'xmasTree', { style: 'crisp' }],
+  ['0x02001769', 'presents', { style: 'crisp' }],
+  ['0x02000E8D', 'orb', { style: 'crisp' }],
+  ['0x0200165F', 'strand', { style: 'crisp' }],
+  ['0x02000BCA', 'wreath', { style: 'crisp' }],
+  ['0x01003F5A', 'wreath', { style: 'crisp' }],
+  // The sleeping mat and the bedroll, each under its setup and under the graphics object placed alone;
+  // a floor prop seen by the dozen, so its levels step down within a room's length.
+  ['0x02000270', 'bedMat', {}, { seed: 7741, distances: [8, 20, 45] }],
+  ['0x01000C00', 'bedMat', {}, { seed: 7741, distances: [8, 20, 45] }],
+  ['0x02000277', 'bedRoll', {}, { seed: 7753, distances: [6, 15, 35] }],
+  ['0x01000C02', 'bedRoll', {}, { seed: 7753, distances: [6, 15, 35] }],
 ];
 // Each level: the share of its sides and rows kept, of its leaves kept, and how much those grow.
 const SHAPE_LEVELS = [
@@ -321,6 +384,12 @@ const COVER_LEVELS = [
 
 const CREDITS = {
   shape: 'author = "Generated by shapes.mjs; leaves by Quaternius; bark by ambientCG"\ntool = "shapes.mjs"\nlicense = "MIT; leaves and bark CC0-1.0"\n',
+  // A shape drawn only with pictures made in shapes.mjs.
+  made: 'author = "Generated by shapes.mjs"\ntool = "shapes.mjs"\nlicense = "CC0-1.0"\n',
+  // A pack tree dressed by holiday.mjs.
+  dressed: 'author = "EZ-Tree by Daniel Greenheck; bark by ambientCG; decorations generated by holiday.mjs"\ntool = "EZ-Tree, fitted to the retail sizes by gen_pack.mjs; holiday.mjs"\nlicense = "MIT; bark CC0-1.0"\n',
+  // The holiday decorations, drawn only with pictures made in holiday.mjs.
+  holiday: 'author = "Generated by holiday.mjs"\ntool = "holiday.mjs"\nlicense = "CC0-1.0"\n',
   tree: 'author = "EZ-Tree by Daniel Greenheck; bark by ambientCG"\ntool = "EZ-Tree, fitted to the retail sizes by gen_pack.mjs"\nlicense = "MIT; bark CC0-1.0"\n',
   cover: 'author = "Quaternius"\ntool = "Stylized Nature MegaKit, reduced by gen_pack.mjs"\nlicense = "CC0-1.0"\n',
 };
@@ -330,6 +399,7 @@ const used = new Set();
 function material(name, m, opaque) {
   used.add(m.color);
   if (m.normal) used.add(m.normal);
+  if (m.orm) used.add(m.orm);
   return {
     name,
     m,
@@ -337,10 +407,12 @@ function material(name, m, opaque) {
       name,
       doubleSided: true,
       ...(opaque ? {} : { alphaMode: 'MASK', alphaCutoff: m.cutoff ?? 0.2 }),
+      // A bulb glows in its own colour: Pyreal 0.4.1 draws it self-lit, older readers plain.
+      ...(m.emissive ? { emissiveFactor: m.emissive } : m.glow ? { emissiveFactor: [m.glow, m.glow, m.glow] } : {}),
       pbrMetallicRoughness: {
         baseColorTexture: { index: 0 },
         baseColorFactor: m.tint,
-        metallicFactor: 0.0,
+        metallicFactor: m.metal ?? 0.0,
         roughnessFactor: m.rough ?? 1.0,
       },
     },
@@ -381,6 +453,11 @@ function write(name, parts) {
     const json = structuredClone(p.material.json);
     json.pbrMetallicRoughness.baseColorTexture = picture(p.material.m.color);
     if (p.material.m.normal) json.normalTexture = { ...picture(p.material.m.normal), scale: 1.3 };
+    // Occlusion in red and roughness in green, one picture for both as glTF allows.
+    if (p.material.m.orm) {
+      json.pbrMetallicRoughness.metallicRoughnessTexture = picture(p.material.m.orm);
+      json.occlusionTexture = picture(p.material.m.orm);
+    }
     materials.push(json);
     const attributes = {
       POSITION: add(p.position, 34962, 'VEC3', 5126, { min, max }),
@@ -819,7 +896,7 @@ function buildShaped(id, maker, size, seed) {
   const counts = SHAPE_LEVELS.map((level, i) => {
     const name = `${id}_lod${i}`;
     files.push(name);
-    const made = shapes[maker](size, level, shapes.seeded(seed));
+    const made = (shapes[maker] ?? holiday[maker])(size, level, shapes.seeded(seed));
     const parts = made
       .filter((p) => p.mesh.index.length > 0)
       .map((p) => ({
@@ -837,6 +914,300 @@ function buildShaped(id, maker, size, seed) {
 }
 
 const COMPONENTS = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array, 5121: Uint8Array };
+
+// An accessor's values as floats: normalised integers as glTF reads them, in their view's stride.
+function floatsOf(doc, bin, i) {
+  const a = doc.accessors[i];
+  const v = doc.bufferViews[a.bufferView];
+  const w = WIDTHS[a.type];
+  const size = { 5126: 4, 5125: 4, 5122: 2, 5123: 2, 5120: 1, 5121: 1 }[a.componentType];
+  const stride = v.byteStride ?? size * w;
+  const at = (v.byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const one = {
+    5126: (o) => bin.readFloatLE(o),
+    5125: (o) => bin.readUInt32LE(o),
+    5122: (o) => (a.normalized ? Math.max(bin.readInt16LE(o) / 32767, -1) : bin.readInt16LE(o)),
+    5123: (o) => (a.normalized ? bin.readUInt16LE(o) / 65535 : bin.readUInt16LE(o)),
+    5120: (o) => (a.normalized ? Math.max(bin.readInt8(o) / 127, -1) : bin.readInt8(o)),
+    5121: (o) => (a.normalized ? bin.readUInt8(o) / 255 : bin.readUInt8(o)),
+  }[a.componentType];
+  const out = new Float32Array(a.count * w);
+  for (let k = 0; k < a.count; k++) for (let c = 0; c < w; c++) out[k * w + c] = one(at + k * stride + c * size);
+  return out;
+}
+
+// A level's primitives in metres, the scene's first node's scale and move applied: each with its
+// material's index and name.
+function levelParts(doc, bin) {
+  const node = doc.nodes[doc.scenes[0].nodes[0]];
+  const [s, t] = [node.scale ?? [1, 1, 1], node.translation ?? [0, 0, 0]];
+  return doc.meshes[node.mesh].primitives.map((p) => {
+    const position = floatsOf(doc, bin, p.attributes.POSITION);
+    for (let k = 0; k < position.length; k++) position[k] = position[k] * s[k % 3] + t[k % 3];
+    return {
+      material: p.material,
+      name: doc.materials[p.material].name,
+      position,
+      normal: floatsOf(doc, bin, p.attributes.NORMAL),
+      uv: floatsOf(doc, bin, p.attributes.TEXCOORD_0),
+      index: Uint32Array.from(floatsOf(doc, bin, p.indices)),
+    };
+  });
+}
+
+// A tree's crown filled where it grows thin: in each `band` metres of its height, a way round
+// (an eighth of a turn) holding under `thin` of the band's mean of needles takes the needles and
+// branches (not the trunk) of the band's fullest way round, turned to it. The fill, as parts of the
+// model's own materials named as theirs, so the crown carried down copies it too.
+function fillCrown(parts, band = 3, ways = 8, thin = 0.45) {
+  const leaves = parts.filter((p) => p.name === 'Leaves');
+  let [cx, cz, n, y0, r0] = [0, 0, 0, Infinity, 0];
+  for (const p of leaves) {
+    for (let k = 0; k < p.position.length; k += 3) {
+      cx += p.position[k];
+      cz += p.position[k + 2];
+      n += 1;
+      y0 = Math.min(y0, p.position[k + 1]);
+    }
+  }
+  [cx, cz] = [cx / n, cz / n];
+  for (const p of leaves) for (let k = 0; k < p.position.length; k += 3) r0 = Math.max(r0, Math.hypot(p.position[k] - cx, p.position[k + 2] - cz));
+  const trunk = 0.12 * r0;
+  const cell = (p, v) => {
+    const c = [0, 1, 2].map((i) => (p.position[3 * v[0] + i] + p.position[3 * v[1] + i] + p.position[3 * v[2] + i]) / 3);
+    const a = Math.atan2(c[2] - cz, c[0] - cx) + Math.PI;
+    return [Math.floor((c[1] - y0) / band), Math.floor((a / (2 * Math.PI)) * ways) % ways];
+  };
+  // Every needle and branch triangle by its cell; how many needles each cell holds.
+  const cells = new Map();
+  const count = new Map();
+  for (const p of parts) {
+    const leaf = p.name === 'Leaves';
+    if (!leaf && !p.name.startsWith('Bark')) continue;
+    for (let t = 0; t < p.index.length; t += 3) {
+      const v = [p.index[t], p.index[t + 1], p.index[t + 2]];
+      if (!leaf && v.some((q) => Math.hypot(p.position[3 * q] - cx, p.position[3 * q + 2] - cz) < trunk)) continue;
+      const [b, w] = cell(p, v);
+      const key = `${b}:${w}`;
+      if (!cells.has(key)) cells.set(key, []);
+      cells.get(key).push([p, v]);
+      if (leaf) count.set(key, (count.get(key) ?? 0) + 1);
+    }
+  }
+  const bands = Math.max(...[...cells.keys()].map((k) => Number(k.split(':')[0]))) + 1;
+  const made = new Map();
+  for (let b = 0; b < bands; b++) {
+    const row = Array.from({ length: ways }, (_, w) => count.get(`${b}:${w}`) ?? 0);
+    const mean = row.reduce((x, y) => x + y, 0) / ways;
+    if (mean < 20) continue;
+    const full = row.indexOf(Math.max(...row));
+    row.forEach((c, w) => {
+      if (c >= thin * mean) return;
+      const turn = ((w - full) * 2 * Math.PI) / ways;
+      const [co, sn] = [Math.cos(turn), Math.sin(turn)];
+      for (const [p, v] of cells.get(`${b}:${full}`) ?? []) {
+        if (!made.has(p)) made.set(p, { material: p.material, name: p.name, position: [], normal: [], uv: [], index: [] });
+        const m = made.get(p);
+        for (const q of v) {
+          const [x, y, z] = [p.position[3 * q] - cx, p.position[3 * q + 1], p.position[3 * q + 2] - cz];
+          const [nx, ny, nz] = [p.normal[3 * q], p.normal[3 * q + 1], p.normal[3 * q + 2]];
+          // Turned the other way from atan2's sense, glTF's y being up and its z south.
+          m.position.push(x * co - z * sn + cx, y, x * sn + z * co + cz);
+          m.normal.push(nx * co - nz * sn, ny, nx * sn + nz * co);
+          m.uv.push(p.uv[2 * q], p.uv[2 * q + 1]);
+          m.index.push(m.index.length);
+        }
+      }
+    });
+  }
+  return [...made.values()].map((m) => ({ ...m, position: Float32Array.from(m.position), normal: Float32Array.from(m.normal), uv: Float32Array.from(m.uv), index: Uint32Array.from(m.index) }));
+}
+
+// A tree's crown carried down its trunk to `down` metres above its foot: its lowest `band` metres
+// of needles and branches (not the trunk) copied lower in overlapping steps, each step widened as
+// the crown's outline widens going down and turned about the trunk, so the copies don't repeat.
+// The copies, as parts of their own material, and every needle point after.
+function lowerCrown(parts, down, band = 6) {
+  const leaves = parts.filter((p) => p.name === 'Leaves');
+  let [cx, cz, n] = [0, 0, 0];
+  for (const p of leaves) {
+    for (let k = 0; k < p.position.length; k += 3) {
+      cx += p.position[k];
+      cz += p.position[k + 2];
+      n += 1;
+    }
+  }
+  [cx, cz] = [cx / n, cz / n];
+  const rOf = (x, z) => Math.hypot(x - cx, z - cz);
+  // The crown's foot (the lowest metre a twentieth of the needles' metres hold) and its outline.
+  const counts = new Map();
+  const reach = new Map();
+  for (const p of leaves) {
+    for (let k = 0; k < p.position.length; k += 3) {
+      const m = Math.floor(p.position[k + 1]);
+      counts.set(m, (counts.get(m) ?? 0) + 1);
+      reach.set(m, Math.max(reach.get(m) ?? 0, rOf(p.position[k], p.position[k + 2])));
+    }
+  }
+  const metres = [...counts.keys()].sort((a, b) => a - b);
+  const most = Math.max(...counts.values());
+  const foot = metres.find((m) => counts.get(m) >= most / 20);
+  // The outline's slope over the band, metres out per metre down, and the outline below it.
+  const r0 = reach.get(foot + 1) ?? reach.get(foot);
+  const r1 = reach.get(foot + band) ?? r0;
+  const slope = Math.max(0, (r0 - r1) / (band - 1));
+  const R = (y) => (y >= foot + 1 ? Math.max(0.5, r0 - slope * (y - foot - 1)) : r0 + slope * (foot + 1 - y));
+  const steps = Math.max(1, Math.ceil((foot - down) / (band * 0.6)));
+  const trunk = 0.12 * r0;
+  const out = [];
+  for (const p of parts) {
+    const leaf = p.name === 'Leaves';
+    if (!leaf && !p.name.startsWith('Bark')) continue;
+    // The band's triangles: needles, and branches clear of the trunk.
+    const tris = [];
+    for (let t = 0; t < p.index.length; t += 3) {
+      const v = [p.index[t], p.index[t + 1], p.index[t + 2]];
+      const ys = v.map((q) => p.position[3 * q + 1]);
+      if (Math.min(...ys) < foot || Math.max(...ys) > foot + band) continue;
+      if (!leaf && v.some((q) => rOf(p.position[3 * q], p.position[3 * q + 2]) < trunk)) continue;
+      tris.push(v);
+    }
+    if (tris.length === 0) continue;
+    for (let s = 1; s <= steps; s++) {
+      const drop = ((foot - down) * s) / steps;
+      const turn = s * 2.4;
+      const [c, sn] = [Math.cos(turn), Math.sin(turn)];
+      const made = { material: p.material, position: [], normal: [], uv: [], index: [] };
+      const seen = new Map();
+      for (const v of tris) {
+        for (const q of v) {
+          if (!seen.has(q)) {
+            const [x, y, z] = [p.position[3 * q] - cx, p.position[3 * q + 1], p.position[3 * q + 2] - cz];
+            const wide = R(y - drop) / R(y);
+            const [rx, rz] = [(x * c - z * sn) * wide, (x * sn + z * c) * wide];
+            const [nx, ny, nz] = [p.normal[3 * q], p.normal[3 * q + 1], p.normal[3 * q + 2]];
+            made.position.push(rx + cx, y - drop, rz + cz);
+            made.normal.push(nx * c - nz * sn, ny, nx * sn + nz * c);
+            made.uv.push(p.uv[2 * q], p.uv[2 * q + 1]);
+            seen.set(q, seen.size);
+          }
+          made.index.push(seen.get(q));
+        }
+      }
+      out.push(made);
+    }
+  }
+  const points = [...leaves.flatMap((p) => [...p.position]), ...out.filter((m) => parts.find((p) => p.material === m.material)?.name === 'Leaves').flatMap((m) => m.position)];
+  return { added: out, leaves: Float32Array.from(points) };
+}
+
+// The pack's own model `id` as written in the pack's trees (each level, quantised or not) with
+// holiday.mjs's `maker` laid over it as a second node: the maker is handed the near level's needle
+// points in metres. `down`, where named, carries its crown down its trunk to that height first
+// (lowerCrown). Written as <id>_<look>_lodN, beside the model's own files.
+// `from`'s levels written again as `name`'s, their nodes stretched to `across` by `tall` (its near level's size).
+function resizedKept(name, from, across, tall) {
+  const read = (i) => JSON.parse(fs.readFileSync(path.join(out, `${from}_lod${i}.gltf`), 'utf8'));
+  const near = read(0);
+  const [lo, hi] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
+  for (const node of near.nodes.filter((n) => n.mesh !== undefined)) {
+    const [t, k] = [node.translation ?? [0, 0, 0], node.scale ?? [1, 1, 1]];
+    for (const prim of near.meshes[node.mesh].primitives) {
+      const a = near.accessors[prim.attributes.POSITION];
+      const q = a.normalized ? [5120, 5122].includes(a.componentType) ? (a.componentType === 5120 ? 127 : 32767) : 1 : 1;
+      for (let c = 0; c < 3; c++) {
+        lo[c] = Math.min(lo[c], t[c] + (k[c] * a.min[c]) / q);
+        hi[c] = Math.max(hi[c], t[c] + (k[c] * a.max[c]) / q);
+      }
+    }
+  }
+  const wide = Math.max(hi[0] - lo[0], hi[2] - lo[2]);
+  const by = [across / wide, tall / hi[1], across / wide];
+  return TREE_LEVELS.map((_, i) => {
+    const doc = read(i);
+    const level = `${name}_lod${i}`;
+    fs.copyFileSync(path.join(out, doc.buffers[0].uri), path.join(out, `${level}.bin`));
+    doc.buffers[0].uri = `${level}.bin`;
+    for (const node of doc.nodes) {
+      if (node.translation) node.translation = node.translation.map((v, c) => v * by[c]);
+      node.scale = (node.scale ?? [1, 1, 1]).map((v, c) => v * by[c]);
+    }
+    fs.writeFileSync(path.join(out, `${level}.gltf`), JSON.stringify(doc));
+    return level;
+  });
+}
+
+function dressKept(id, look, maker, size, down) {
+  const levels = TREE_LEVELS.map((_, i) => {
+    const doc = JSON.parse(fs.readFileSync(path.join(out, `${id}_lod${i}.gltf`), 'utf8'));
+    const bin = fs.readFileSync(path.join(out, doc.buffers[0].uri));
+    const own = levelParts(doc, bin);
+    // Its thin patches filled first, so the crown carried down is full too.
+    const fill = down === undefined ? [] : fillCrown(own);
+    const parts = [...own, ...fill];
+    const crown = down === undefined ? null : lowerCrown(parts, down);
+    const leaves = crown?.leaves ?? Float32Array.from(parts.filter((p) => p.name === 'Leaves').flatMap((p) => [...p.position]));
+    return { doc, bin, added: [...fill, ...(crown?.added ?? [])], leaves };
+  });
+  // Every level is dressed alike, from the near level's needles.
+  const { leaves } = levels[0];
+  return levels.map(({ doc: d, bin: b, added }, i) => {
+    const name = `${id}_${look}_lod${i}`;
+    const made = holiday[maker](leaves, size, SHAPE_LEVELS[i], shapes.seeded(9001))
+      .filter((p) => p.mesh.index.length > 0);
+    const docOut = structuredClone(d);
+    const chunks = [b, Buffer.alloc((4 - (b.length % 4)) % 4)];
+    let bytes = b.length + chunks[1].length;
+    const add = (array, target, type, componentType, extra = {}) => {
+      const buf = Buffer.from(array.buffer, array.byteOffset, array.byteLength);
+      const pad = (4 - (buf.length % 4)) % 4;
+      docOut.bufferViews.push({ buffer: 0, byteOffset: bytes, byteLength: buf.length, target });
+      chunks.push(buf, Buffer.alloc(pad));
+      bytes += buf.length + pad;
+      docOut.accessors.push({ bufferView: docOut.bufferViews.length - 1, componentType, count: array.length / WIDTHS[type], type, ...extra });
+      return docOut.accessors.length - 1;
+    };
+    const image = (file) => {
+      used.add(file);
+      let k = docOut.images.findIndex((im) => im.uri === file);
+      if (k < 0) {
+        docOut.images.push({ uri: file });
+        docOut.textures.push({ source: docOut.images.length - 1 });
+        k = docOut.images.length - 1;
+      }
+      return docOut.textures.findIndex((tx) => tx.source === k);
+    };
+    const primitive = (material, mesh) => {
+      const position = Float32Array.from(mesh.position);
+      const min = [0, 1, 2].map((c) => Math.min(...position.filter((_, q) => q % 3 === c)));
+      const max = [0, 1, 2].map((c) => Math.max(...position.filter((_, q) => q % 3 === c)));
+      return {
+        material,
+        attributes: {
+          POSITION: add(position, 34962, 'VEC3', 5126, { min, max }),
+          NORMAL: add(Float32Array.from(mesh.normal), 34962, 'VEC3', 5126),
+          TEXCOORD_0: add(Float32Array.from(mesh.uv), 34962, 'VEC2', 5126),
+        },
+        indices: add(Uint32Array.from(mesh.index), 34963, 'SCALAR', 5125),
+      };
+    };
+    // The crown carried down, in the model's own bark and needles.
+    const primitives = added.map((m) => primitive(m.material, m));
+    for (const p of made) {
+      const json = material(p.name, p.look, p.opaque).json;
+      json.pbrMetallicRoughness.baseColorTexture = { index: image(p.look.color) };
+      docOut.materials.push(json);
+      primitives.push(primitive(docOut.materials.length - 1, p.mesh));
+    }
+    docOut.meshes.push({ primitives });
+    docOut.nodes.push({ mesh: docOut.meshes.length - 1 });
+    docOut.scenes[0].nodes.push(docOut.nodes.length - 1);
+    docOut.buffers = [{ uri: `${name}.bin`, byteLength: bytes }];
+    fs.writeFileSync(path.join(out, `${name}.bin`), Buffer.concat(chunks));
+    fs.writeFileSync(path.join(out, `${name}.gltf`), JSON.stringify(docOut, null, 1));
+    return name;
+  });
+}
 const WIDTHS = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 
 // A kit model's primitives as arrays, its height at `tall` and its foot just under the ground.
@@ -969,7 +1340,9 @@ if (!only) fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 let manifest = '[pack]\nname = "Enhanced Environment Models"\nformat = 2\n';
 // How much the wind moves each maker's shapes; rigid things stand still.
-const WIND = { haystack: 0, emberBed: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2 };
+// The least scale a maker's shapes are drawn at: a treasure pile the server sets at 0.4 is drawn at 0.8.
+const LEAST = { hoard: 0.8 };
+const WIND = { giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2 };
 // Models kept as 0.4.4's gen_pack.mjs (141f440b) grew them, with today's foot (the developer's reviews, 2026-11-21);
 // their rows here would grow them differently, so they are grown only when named in `--only`.
 const KEPT = ['0x02000240', '0x02000246', '0x02000251', '0x020002D7', '0x020002DC', '0x020007D4', '0x020002F3', '0x02001C36',
@@ -977,16 +1350,27 @@ const KEPT = ['0x02000240', '0x02000246', '0x02000251', '0x020002D7', '0x020002D
 const wanted = (id) => (only ? only.includes(id) : !KEPT.includes(id));
 // The ids written so far: a later row for one is written under [variant], as variants.py settles it.
 const written = new Set();
-const treeEntry = (id, files, credit = CREDITS.tree, foliage = true, wind = 1, older = false) => {
+const treeEntry = (id, files, credit = CREDITS.tree, foliage = true, wind = 1, older = false, alike = false, least = 0, dated = null, bare = false, distances = null) => {
   // Every era draws the plants, whatever shape its own files give them, but those made for an
   // older record or End of Retail's alone; `pyreal-art fingerprint` names that record from its era's files.
-  const table = written.has(id) ? 'variant.model' : 'model';
-  written.add(id);
-  manifest += `\n[[${table}]]\nid = "${id}"\ndraws_on = "${older ? 'matching' : 'any'}"\nfoliage = ${foliage}\nwind = ${wind}\n${credit}`;
+  // An `alike` entry is another look for the objects the id's first entry draws: a [[variant.look]].
+  // A `dated` entry stands in for one placed object on some days: a [[variant.dated]]. A `bare`
+  // entry is drawn for the id's placed objects away from the snow: a [[variant.bare]].
+  const table = dated ? 'variant.dated' : bare ? 'variant.bare' : alike ? 'variant.look' : written.has(id) ? 'variant.model' : 'model';
+  if (!dated && !bare) written.add(id);
+  // `least`: the least scale a server's object is drawn at (least_scale), where it names one.
+  manifest += `\n[[${table}]]\nid = "${id}"\ndraws_on = "${older ? 'matching' : 'any'}"\nfoliage = ${foliage}\nwind = ${wind}\n${least ? `least_scale = ${least}\n` : ''}${credit}`;
+  if (dated) manifest += `block = "${dated.block}"\nat = [${dated.at.join(', ')}]\nfrom = "${dated.from}"\nuntil = "${dated.until}"\n`;
   files.forEach((file, i) => {
     manifest += `\n[[${table}.lod]]\nfile = "trees/${file}.gltf"\n`;
-    if (TREE_LEVELS[i].distance) manifest += `distance = ${TREE_LEVELS[i].distance}.0\n`;
+    const far = distances ? distances[i] : TREE_LEVELS[i].distance;
+    if (far) manifest += `distance = ${far.toFixed(1)}\n`;
   });
+  // Each lamp reaches 8 m, so neighbouring pools meet rather than leaving dark needles between.
+  for (const [up, round, lumens, colour, out] of dated?.lights ?? []) {
+    const [x, y] = [out * Math.cos((round * Math.PI) / 180), out * Math.sin((round * Math.PI) / 180)];
+    manifest += `\n[[${table}.light]]\noffset = [${x.toFixed(2)}, ${y.toFixed(2)}, ${up.toFixed(1)}]\nkelvin = 3000\ncolour = [${colour.join(', ')}]\nbrightness = ${lumens}\nsize = 0.6\nreach = 8.0\nhaze = 0.2\nauthor = "Dereth"\ntool = "By hand"\nlicense = "CC0-1.0"\n`;
+  }
 };
 CONIFERS.forEach(([id, across, tall, trunk, needles, bark = BROWN, how = {}], i) => {
   if (!wanted(id)) return;
@@ -1009,12 +1393,22 @@ BANYANS.forEach(([id, across, tall, trunk], i) => {
   treeEntry(id, buildBanyan(id, across, tall, trunk, 7013 + 443 * i));
 });
 SHAPED.forEach(([id, maker, size, how = {}], i) => {
-  // An EOR row is grown under `<id>_eor`, so `--only` names it apart from the id's OLDER row.
-  const name = how.eor ? `${id}_eor` : id;
+  // An EOR row is grown under `<id>_eor`, so `--only` names it apart from the id's OLDER row; a
+  // `look` row under `<id>_<look>`.
+  const name = how.look ? `${id}_${how.look}` : how.eor ? `${id}_eor` : id;
   if (maker === 'retail' || !wanted(name)) return;
   // Plants small enough to skip the sun lit through them and the distant trees' farther blocks.
-  const small = ['blossom', 'bladed', 'star', 'anemone', 'budStalk', 'webbed', 'tuft', 'frond', 'fern', 'ferns', 'lilies', 'spike', 'haystack', 'emberBed'].includes(maker) || size.tall < 3;
-  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor);
+  const small = ['blossom', 'bladed', 'star', 'anemone', 'budStalk', 'webbed', 'tuft', 'frond', 'fern', 'ferns', 'lilies', 'spike', 'haystack', 'emberBed', 'hoard', 'presents', 'orb', 'strand', 'wreath', 'bedMat', 'bedRoll'].includes(maker) || size.tall < 3;
+  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : ['hoard', 'bedMat', 'bedRoll'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances);
+});
+RESIZED.forEach(([id, from, across, tall, bare]) => {
+  if (!wanted(id)) return;
+  treeEntry(id, resizedKept(id, from, across, tall), CREDITS.tree, true, 1);
+  if (bare) treeEntry(id, resizedKept(`${id}_bare`, bare, across, tall), CREDITS.tree, true, 1, false, false, 0, null, true);
+});
+DRESSED.forEach(([id, look, maker, size, dated, down]) => {
+  if (!wanted(`${id}_${look}`)) return;
+  treeEntry(id, dressKept(id, look, maker, size, down), CREDITS.dressed, true, 1, false, false, 0, dated);
 });
 COVER.forEach((c, k) => {
   if (only) return;
@@ -1026,8 +1420,9 @@ COVER.forEach((c, k) => {
 });
 fs.writeFileSync(path.join(pack, only ? 'regrown.toml' : 'manifest.toml'), manifest);
 for (const picture of used) {
-  if (shapes.PICTURES[picture]) {
-    fs.writeFileSync(path.join(out, picture), shapes.PICTURES[picture]());
+  const make = shapes.PICTURES[picture] ?? holiday.PICTURES[picture];
+  if (make) {
+    fs.writeFileSync(path.join(out, picture), make());
   } else if (!only || !fs.existsSync(path.join(out, picture))) {
     fs.copyFileSync(path.join(pictures, picture), path.join(out, picture));
   }

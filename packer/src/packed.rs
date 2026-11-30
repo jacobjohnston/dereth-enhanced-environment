@@ -315,10 +315,14 @@ pub fn moon_key(path: &str) -> String {
     format!("moon:{path}")
 }
 
-/// What a packed pack keeps a model's card under: the cards' make and the model's id.
+/// What a packed pack keeps a model's card under: the cards' make, the model's id and its place
+/// among the id's models where it has several.
 #[must_use]
-pub fn card_key(id: DataId) -> String {
-    format!("card:{}:{:#010X}", cards::MAKE, id.raw())
+pub fn card_key((id, place): cards::CardOf) -> String {
+    match place {
+        None => format!("card:{}:{:#010X}", cards::MAKE, id.raw()),
+        Some(n) => format!("card:{}:{:#010X}:{n}", cards::MAKE, id.raw()),
+    }
 }
 
 /// The number a pictures record gives a picture's blocks.

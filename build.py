@@ -24,17 +24,19 @@ KEPT = ('grit/',)
 
 
 def entries(path):
-    """The manifest's tables, each with its [[model.lod]] tables under `lod` and a variant's kind
+    """The manifest's tables, each with its sub-tables ([[model.lod]] under `lod`) and a variant's kind
     without `variant.` (marked `variant`): its plain layout only."""
     out, cur, target = [], None, None
     for line in open(path):
         line = line.split(' #')[0].rstrip()
         if not line.strip():
             continue
-        m = re.match(r'^\[\[((?:variant\.)?\w+)\.lod\]\]$', line) or re.match(r'^\[\[?((?:variant\.)?\w+)\]\]?$', line)
-        if m and line.endswith('.lod]]'):
+        sub = re.match(r'^\[\[(?:variant\.\w+|(?!variant\.)\w+)\.(\w+)\]\]$', line)
+        m = sub or re.match(r'^\[\[?((?:variant\.)?\w+)\]\]?$', line)
+        if sub:
+            # A table's own sub-tables: its [[model.lod]] levels, a dated stand-in's lights.
             target = {}
-            cur.setdefault('lod', []).append(target)
+            cur.setdefault(sub.group(1), []).append(target)
         elif m:
             kind = m.group(1)
             cur = target = {'kind': kind.removeprefix('variant.'), 'variant': kind.startswith('variant.')}
@@ -113,13 +115,15 @@ def provenance():
         for k, v in e.items():
             if isinstance(v, str) and re.match(r'^[\w./-]+\.(png|gltf|bin|fall)$', v):
                 named.add(v)
-        for lod in e.get('lod', []):
-            named.add(lod['file'])
-            doc = json.load(open(os.path.join(PACK, lod['file'])))
-            d = os.path.dirname(lod['file'])
+        # A model's levels and a body (a [[skin]]) are glTF files whose buffers and pictures lie beside them.
+        gltfs = [lod['file'] for lod in e.get('lod', [])] + ([e['file']] if e['kind'] == 'skin' and 'file' in e else [])
+        for file in gltfs:
+            named.add(file)
+            doc = json.load(open(os.path.join(PACK, file)))
+            d = os.path.dirname(file)
             for ref in [b['uri'] for b in doc.get('buffers', [])] + [i.get('uri', '') for i in doc.get('images', [])]:
                 if not ref or ref.startswith('data:'):
-                    why.append(f'{label}: {lod["file"]} carries data inside it, not in a file of the pack')
+                    why.append(f'{label}: {file} carries data inside it, not in a file of the pack')
                     continue
                 named.add(os.path.normpath(os.path.join(d, ref)))
     for f in sorted(named):

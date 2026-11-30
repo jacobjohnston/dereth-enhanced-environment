@@ -6,10 +6,16 @@
 # The entry left in the main table is the first listed: the one Pyreal draws on a record whose fingerprint
 # it can't tell (a record an era's files don't hold), and for every material End of Retail's.
 #   python3 variants.py <manifest.toml>   settles the manifest in place; a second run changes nothing.
-# A generator reads the manifest with flat() and writes it with settle().
+# A generator reads the manifest with flat() and writes it with settle(). Another look of an entry
+# ([[variant.look]], README "Looks") and a kind in ALWAYS (a soft body, [[variant.skin]], README "Soft
+# bodies"; an ambience, [[variant.ambience]], README "Ambiences"; a dated stand-in, [[variant.dated]]; an
+# object's several lights, [[variant.light]], README "Dated stand-ins"; a bare-land look, [[variant.bare]],
+# README "Bare-land looks"; a matter, [[variant.matter]], README "Bodies drawn with the retail surface") stay
+# under [variant]: Dereth must not read them, and Pyreal 0.4.0 refuses a second [[light]] for an object.
 import json, re, sys
 
 KINDS = ('model', 'material')
+ALWAYS = ('skin', 'ambience', 'dated', 'light', 'bare', 'matter')
 
 
 def blocks(text):
@@ -37,7 +43,7 @@ def flat(text):
     head, listed = blocks(text)
     main, variants = [], {}
     for h, b in listed:
-        if h.startswith('[[variant.'):
+        if h.startswith('[[variant.') and h[len('[[variant.'):].split('.')[0].strip('[]') not in ALWAYS:
             plain = '[[' + h[len('[[variant.'):]
             variants.setdefault(plain.strip('[]').split('.')[0], []).append((plain, plain + b[len(h):]))
         else:
@@ -52,10 +58,10 @@ def flat(text):
 
 
 def units(listed):
-    """The tables as entries: a [[model]] with its [[model.lod]] tables, or one table."""
+    """The tables as entries: a [[model]] (or [[look]]) with its [[model.lod]] tables, or one table."""
     out = []
     for h, b in listed:
-        if h == '[[model.lod]]' and out and out[-1][0] == '[[model]]':
+        if h.endswith('.lod]]') and out and out[-1][0] == h[:-len('.lod]]')] + ']]':
             out[-1] = (out[-1][0], out[-1][1] + [(h, b)])
         else:
             out.append((h, [(h, b)]))
@@ -85,6 +91,10 @@ def settle(text):
     variant = set()
     for k, (h, entry) in enumerate(entries):
         kind = h.strip('[]')
+        # Another look of an entry ([[variant.look]]) is always a variant.
+        if kind == 'look':
+            variant.add(k)
+            continue
         if kind not in KINDS:
             continue
         kept = [keeper[(kind, i)] == k for i in ids(kind, entry[0][1])]

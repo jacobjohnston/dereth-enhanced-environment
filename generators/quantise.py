@@ -3,9 +3,9 @@
 # integers; picture coordinates as 16-bit integers where they lie within -1..1; colours as 16-bit
 # integers where they lie within 0..1, and none where they are all white; indices as 16-bit numbers.
 # What would not fit, or would move a point more than POSITION_ERROR, stays as it was. Run it last,
-# after gen_pack.mjs, clump_cover.py, foliage.py, boulders.py, cactus.py and reshape.mjs, since they
+# after gen_pack.mjs, clump_cover.py, foliage.py, boulders.py, cactus.py, forges.py and reshape.mjs, since they
 # read and write the models as floats; a second run changes nothing.
-# Needs only Python.
+# A body with a skeleton (a [[skin]]) is left as it is. Needs only Python.
 # quantise.py <pack folder>
 import array, json, math, os, struct, sys
 
@@ -70,6 +70,9 @@ def quantise(path):
     folder = os.path.dirname(path)
     if len(doc.get('buffers', [])) != 1 or any('bufferView' in i for i in doc.get('images', [])):
         print(f'{path}: not one buffer of vertices alone; left as it is')
+        return None
+    if doc.get('skins') or doc.get('animations'):
+        print(f'{path}: a body with a skeleton; left as it is')
         return None
     raw = open(os.path.join(folder, doc['buffers'][0]['uri']), 'rb').read()
     acc = doc['accessors']
