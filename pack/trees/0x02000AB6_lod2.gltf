@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -17,7 +17,7 @@
    "translation": [
     -0.3154642581939697,
     8.950387716293335,
-    1.2662694454193115
+    1.266269326210022
    ],
    "scale": [
     11.857387781143188,
@@ -34,10 +34,9 @@
      "attributes": {
       "POSITION": 0,
       "NORMAL": 1,
-      "TEXCOORD_0": 2,
-      "COLOR_0": 3
+      "TEXCOORD_0": 2
      },
-     "indices": 4
+     "indices": 3
     }
    ]
   }
@@ -74,40 +73,34 @@
  "buffers": [
   {
    "uri": "0x02000AB6_lod2.bin",
-   "byteLength": 5128
+   "byteLength": 3284
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 1136,
+   "byteLength": 944,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 1136,
-   "byteLength": 568,
+   "byteOffset": 944,
+   "byteLength": 472,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 1704,
-   "byteLength": 1136,
+   "byteOffset": 1416,
+   "byteLength": 944,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 2840,
-   "byteLength": 1136,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteOffset": 3976,
-   "byteLength": 1152,
+   "byteOffset": 2360,
+   "byteLength": 924,
    "target": 34963
   }
  ],
@@ -115,7 +108,7 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 142,
+   "count": 118,
    "type": "VEC3",
    "min": [
     -8059,
@@ -132,27 +125,20 @@
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 142,
+   "count": 118,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 142,
+   "count": 118,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 142,
-   "type": "VEC4",
-   "normalized": true
-  },
-  {
-   "bufferView": 4,
-   "componentType": 5123,
-   "count": 576,
+   "count": 462,
    "type": "SCALAR"
   }
  ],

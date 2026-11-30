@@ -15,14 +15,14 @@
   {
    "mesh": 0,
    "translation": [
-    0.013493269681930542,
-    0.07866599690169096,
-    -0.00019647181034088135
+    0.01912412792444229,
+    0.09716887376271188,
+    0.007840566337108612
    ],
    "scale": [
-    0.1497311294078827,
-    0.1497311294078827,
-    0.1497311294078827
+    0.21381378918886185,
+    0.21381378918886185,
+    0.21381378918886185
    ]
   }
  ],
@@ -75,33 +75,33 @@
  "buffers": [
   {
    "uri": "0x020003E3_lod2.bin",
-   "byteLength": 3840
+   "byteLength": 4944
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 1104,
+   "byteLength": 1656,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 1104,
-   "byteLength": 552,
+   "byteOffset": 1656,
+   "byteLength": 828,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 1656,
-   "byteLength": 552,
+   "byteOffset": 2484,
+   "byteLength": 828,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 2208,
+   "byteOffset": 3312,
    "byteLength": 1632,
    "target": 34963
   }
@@ -110,31 +110,31 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 138,
+   "count": 207,
    "type": "VEC3",
    "min": [
     -32767,
-    -19054,
-    -32349
+    -15710,
+    -32483
    ],
    "max": [
     32767,
-    19054,
-    32349
+    15710,
+    32483
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 138,
+   "count": 207,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5122,
-   "count": 138,
+   "count": 207,
    "type": "VEC2",
    "normalized": true
   },

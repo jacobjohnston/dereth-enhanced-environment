@@ -33,7 +33,7 @@ TAPER = 0.3
 STOUT = 7
 # The levels of detail: points round a stem, metres between rings, the share of spines kept, and
 # how far each is drawn.
-LEVELS = ((3 * RIBS, 0.15, 1.0), (2 * RIBS, 0.3, 0.45), (RIBS, 0.7, 0.0))
+LEVELS = ((2 * RIBS, 0.2, 0.6), (2 * RIBS, 0.4, 0.3), (RIBS, 0.8, 0.0))
 SKIN = ({'name': 'Skin', 'pbrMetallicRoughness': {'metallicFactor': 0.0, 'roughnessFactor': 0.75}},
         'Gen_Cactus.png', None)
 SPINE = ({'name': 'Spines', 'doubleSided': True,

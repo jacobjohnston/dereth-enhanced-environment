@@ -75,34 +75,34 @@
  "buffers": [
   {
    "uri": "0x02001A9A_lod0.bin",
-   "byteLength": 134320
+   "byteLength": 34760
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 38384,
+   "byteLength": 10552,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 38384,
-   "byteLength": 19192,
+   "byteOffset": 10552,
+   "byteLength": 5276,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 57576,
-   "byteLength": 19192,
+   "byteOffset": 15828,
+   "byteLength": 5276,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 76768,
-   "byteLength": 57552,
+   "byteOffset": 21104,
+   "byteLength": 13656,
    "target": 34963
   }
  ],
@@ -110,7 +110,7 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 4798,
+   "count": 1319,
    "type": "VEC3",
    "min": [
     -32767,
@@ -127,21 +127,21 @@
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 4798,
+   "count": 1319,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5122,
-   "count": 4798,
+   "count": 1319,
    "type": "VEC2",
    "normalized": true
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 28776,
+   "count": 6828,
    "type": "SCALAR"
   }
  ],

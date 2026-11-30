@@ -33,13 +33,20 @@ ROUND_LEVELS = [
     {'step': 2, 'thin': 0.0, 'pair': 0},
     {'step': 2, 'thin': 0.15, 'pair': 1.0},
 ]
+# The bare trees' levels: nothing hides a branch, so every one stays, each from half its rings.
+BARE_LEVELS = [
+    {'step': 2, 'thin': 0.0, 'pair': 0},
+    {'step': 2, 'thin': 0.0, 'pair': 0},
+    {'step': 2, 'thin': 0.0, 'pair': 0},
+]
 # How near two cards' middles lie in a crossed pair, metres.
 PAIRED = 0.01
 # The grown trees slimmed: EZ-Tree's conifers, and its round trees.
 CONIFERS = ['0x02000258', '0x02000257', '0x02000256', '0x020002D3', '0x020002D9', '0x020002DA', '0x020002DB',
             '0x020002D8', '0x020003A2', '0x020003A3', '0x020003A4', '0x020003A7', '0x020012FB', '0x0200129A',
             '0x0200129B', '0x020012FE', '0x02001C39', '0x020003A1', '0x02000F06']
-ROUND = ['0x02000246', '0x02000240', '0x0200062B']
+BARE = ['0x020004C7', '0x02000847', '0x02000BAC', '0x0200071F', '0x02000AB6', '0x02000BAD_eor', '0x02000BAE_eor']
+ROUND = ['0x02000246', '0x02000240', '0x0200062B', '0x020003ED', '0x020003EE', '0x020003EF', '0x020004BE']
 
 
 def read(path):
@@ -249,9 +256,9 @@ def slim(path, level):
 
 def main():
     pack = sys.argv[1]
-    for id_ in sys.argv[2:] or CONIFERS + ROUND:
+    for id_ in sys.argv[2:] or CONIFERS + ROUND + BARE:
         counts = []
-        for lod, level in enumerate(ROUND_LEVELS if id_ in ROUND else LEVELS):
+        for lod, level in enumerate(ROUND_LEVELS if id_ in ROUND else BARE_LEVELS if id_ in BARE else LEVELS):
             path = os.path.join(pack, 'trees', f'{id_}_lod{lod}.gltf')
             if os.path.exists(path):
                 counts.append(slim(path, level))

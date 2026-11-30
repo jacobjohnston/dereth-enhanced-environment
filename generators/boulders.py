@@ -21,7 +21,7 @@ REPEAT = 4.0
 # Pictures laid out by height, top to foot, instead of on the box's faces.
 BY_HEIGHT = {'0x05002613': 6.2}
 # The levels of detail: a share of the finest grid's cells, and how far each is drawn.
-LEVELS = ((1.0, 60.0), (0.5, 200.0), (0.25, None))
+LEVELS = ((0.5, 60.0), (0.3, 200.0), (0.2, None))
 ISO = 0.0
 
 
@@ -151,6 +151,32 @@ def picture_uv(v, n, picture, lo, hi):
     return np.stack([u, w], 1) / REPEAT
 
 
+def charted(v, n, f, picture, lo, hi):
+    """The rock's vertices copied wherever a triangle's picture projection differs from its neighbour's,
+    each triangle taking the one projection of its face (the picture's axis, or its way round the rock)
+    so none stretches the picture across two; the copies share their places, so no crack opens."""
+    if picture in BY_HEIGHT:
+        mid = (lo + hi) / 2
+        around = np.arctan2(v[:, 1] - mid[1], v[:, 0] - mid[0]) / (2 * np.pi) + 0.5
+        shift = np.zeros(f.shape, int)
+        spread = around[f].max(1) - around[f].min(1) > 0.5
+        shift[spread] = (around[f][spread] < 0.5).astype(int)
+        key = f * 2 + shift
+        uniq, inv = np.unique(key.ravel(), return_inverse=True)
+        vi, sh = uniq // 2, uniq % 2
+        reach = np.hypot(*(hi - lo)[:2]) * np.pi / 2
+        u = (around[vi] + sh) * max(round(reach / BY_HEIGHT[picture]), 1)
+        uv = np.stack([u, (hi[2] - v[vi, 2]) / (hi[2] - lo[2])], 1)
+    else:
+        axis = np.abs(n[f].mean(1)).argmax(1)
+        key = f * 3 + axis[:, None]
+        uniq, inv = np.unique(key.ravel(), return_inverse=True)
+        vi, ax = uniq // 3, uniq % 3
+        p = v[vi]
+        uv = np.stack([np.where(ax == 0, p[:, 1], p[:, 0]), np.where(ax == 2, p[:, 1], p[:, 2])], 1) / REPEAT
+    return v[vi], n[vi], uv, inv.reshape(-1, 3)
+
+
 def rock(picture):
     """A rock's material and its pictures, as `write_gltf` takes them."""
     return ({'name': 'Rock', 'pbrMetallicRoughness': {'metallicFactor': 0.0, 'roughnessFactor': 0.9}},
@@ -228,9 +254,14 @@ def make(out, meshes, id, picture):
     lo, hi = tri.reshape(-1, 3).min(0), tri.reshape(-1, 3).max(0)
     os.makedirs(os.path.join(out, 'trees'), exist_ok=True)
     counts = []
+    # The coarser levels round more and shrink; each is stretched to the finest grid's extent.
+    ref = level(tri, lo, hi, 1.0, int(id, 16) & 0xFFFF)[0]
     for lod, (share, _) in enumerate(LEVELS):
         v, n, f = level(tri, lo, hi, share, int(id, 16) & 0xFFFF)
-        uv = picture_uv(v, n, picture, lo, hi)
+        a, b = v.min(0), v.max(0)
+        v = ref.min(0) + (v - a) * (ref.max(0) - ref.min(0)) / np.maximum(b - a, 1e-6)
+        n = normals(v, f)
+        v, n, uv, f = charted(v, n, f, picture, lo, hi)
         write_gltf(os.path.join(out, 'trees', f'{id}_lod{lod}.gltf'), [(*rock(picture), v, n, uv, f)])
         counts.append(len(f))
     return counts
