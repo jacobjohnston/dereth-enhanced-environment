@@ -124,6 +124,10 @@ ARMS = {
     '0x05001A3D': 'gilt',
     '0x05001A3F': 'gilt',
     '0x05000AF9': 'gold',
+    # Round 13: a spear blade, a grey door frame and the Empyrean Notebook's brass fittings.
+    '0x0500217B': 'steel',
+    '0x05002ECA': 'steel',
+    '0x0500215B': 'gilt',
 }
 WHOLE = ('steel', 'gold')
 # Steel's and gold's roughness where the picture is plain, how much smoother where painted worn
