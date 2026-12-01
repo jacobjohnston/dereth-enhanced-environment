@@ -4,7 +4,7 @@
 #   python3 build.py [--check] [--provenance-only] [--layout N]
 # --check: say whether dist/enhanced-environment.dat is what pack/ packs into, and write nothing.
 # --layout: 1, each record stored as it is (the default), or 2, each compressed with zstd.
-import json, os, re, subprocess, sys
+import json, os, posixpath, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = os.path.join(HERE, 'pack')
@@ -120,18 +120,19 @@ def provenance():
         for file in gltfs:
             named.add(file)
             doc = json.load(open(os.path.join(PACK, file)))
-            d = os.path.dirname(file)
+            # Pack paths are spelled with '/', as the manifest spells them, on every system.
+            d = posixpath.dirname(file)
             for ref in [b['uri'] for b in doc.get('buffers', [])] + [i.get('uri', '') for i in doc.get('images', [])]:
                 if not ref or ref.startswith('data:'):
                     why.append(f'{label}: {file} carries data inside it, not in a file of the pack')
                     continue
-                named.add(os.path.normpath(os.path.join(d, ref)))
+                named.add(posixpath.normpath(posixpath.join(d, ref)))
     for f in sorted(named):
         if not os.path.isfile(os.path.join(PACK, f)):
             why.append(f'{f}: named, but not in pack/')
     for root, _, files in os.walk(PACK):
         for name in files:
-            f = os.path.relpath(os.path.join(root, name), PACK)
+            f = os.path.relpath(os.path.join(root, name), PACK).replace(os.sep, '/')
             if f not in named and not f.startswith(KEPT) and name != '.DS_Store':
                 why.append(f'{f}: in pack/ but nothing names it')
     return why
