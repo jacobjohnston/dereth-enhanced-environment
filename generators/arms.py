@@ -128,6 +128,9 @@ ARMS = {
     '0x0500217B': 'steel',
     '0x05002ECA': 'steel',
     '0x0500215B': 'gilt',
+    # Round 14: a ring of picks and a keg's hoop.
+    '0x05000B2E': 'strict steel',
+    '0x050029ED': 'strict steel',
 }
 WHOLE = ('steel', 'gold')
 # Steel's and gold's roughness where the picture is plain, how much smoother where painted worn
