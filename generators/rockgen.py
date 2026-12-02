@@ -1,7 +1,7 @@
 # New rock pictures: faceted, fractured stone made from noise, coloured to match the retail picture
 # by its histogram and a ramp of its colours by brightness, so no retail pixel is copied. Each comes
 # with its normal, height, occlusion and roughness, made from the same shape as its colour.
-# rockgen.py <pack folder> <retail pngs>
+# rockgen.py <pack folder> <retail pngs> [<id>,...]: only those, each with a `seed` of its own.
 import os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -9,6 +9,7 @@ sys.path.insert(0, HERE)
 import variants
 import grit as GRIT
 PACK, SRC = sys.argv[1:3]
+ONLY = sys.argv[3].split(',') if len(sys.argv) > 3 else None
 N = 512
 # picture: repeat in metres; grain angle and stretch; facets a side and how strong; how much of its
 # broken fractures, dark veins and strata; depth of its relief, metres
@@ -21,6 +22,8 @@ ROCKS = {
     # For the snow boulders' models: crags under snow, laid out by height as retail's coordinates expect.
     '0x05002613': dict(model_only=True, repeat=6.2, depth=0.1, grit='rock', snow=True, factor=(0.82, 0.82, 0.84)),
     '0x05000E80': dict(repeat=3.0, angle=35, stretch=1.8, plates=5, facet=0.5, crack=0.2, veins=0.2, strata=0.0, depth=0.11, grit='rock'),
+    # For the Halaetan Isles' boulder with two bushes (0x0200035F): grey granite for its model.
+    '0x050025F6_stone': dict(source='0x050025F6', model_only=True, seed=43, repeat=4.0, angle=15, stretch=1.3, plates=8, facet=0.9, crack=0.6, veins=0.4, strata=0.0, depth=0.1, grit='rock'),
 }
 def read(path):
     raw = subprocess.run(['magick', path, '-depth', '8', 'rgb:-'], capture_output=True, check=True).stdout
@@ -242,6 +245,9 @@ license = "CC0-1.0"
     open(path, 'w').write(variants.settle(t))
 rng = np.random.default_rng(31)
 for id, s in ROCKS.items():
-    make(id, s, rng)
+    if ONLY and id not in ONLY:
+        continue
+    make(id, s, np.random.default_rng(s['seed']) if 'seed' in s else rng)
     print(id)
-manifest()
+if not ONLY:
+    manifest()

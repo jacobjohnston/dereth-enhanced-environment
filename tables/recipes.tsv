@@ -20,7 +20,7 @@
 0x05001204	flat	none	0	repeat=4.000	repeatv=4.000
 0x05001205	mixed	mixed	0	repeat=6.000	repeatv=5.200	0.000,0.000,1.000,0.188,grass	0.000,0.188,1.000,0.422,rock	0.000,0.609,1.000,0.391,grass
 0x05001207	flagstone	flagstone	0	repeat=3.998	repeatv=4.000
-0x05001208	mixed	mixed	0	repeat=2.000	repeatv=1.042	0.000,0.000,1.000,1.000,rock
+0x05001208	mixed	mixed	0	repeat=2.000	repeatv=1.042	0,0,1,1,rock:flip:ivy=0.3:d=0.6
 0x05001209	rock	rock	0	repeat=4.000	repeatv=4.000	flip
 0x0500120D	rock	rock	0	repeat=4.000	repeatv=4.000	flip
 0x05001211	design	design	0	repeat=6.787	repeatv=9.137
@@ -40,7 +40,7 @@
 0x050019C1	design	design	0	repeat=2.275	repeatv=3.592
 0x05001A97	mixed	mixed	0	repeat=4.670	repeatv=12.095	0.000,0.000,1.000,0.125,design	0.000,0.125,1.000,0.109,design	0.000,0.234,0.133,0.648,design	0.133,0.234,0.359,0.648,rock	0.492,0.234,0.195,0.648,rock	0.688,0.234,0.312,0.648,rock	0.000,0.883,1.000,0.117,design
 0x05001A99	plaster	plaster	0	repeat=2.000	repeatv=2.003
-0x05001A9E	mixed	mixed	0	repeat=3.237	repeatv=11.021	0.000,0.000,1.000,0.188,masonry	0.000,0.188,0.148,0.812,design	0.148,0.188,0.719,0.812,rock	0.867,0.188,0.133,0.812,design
+0x05001A9E	mixed	mixed	0	repeat=3.237	repeatv=11.021	0,0,1,0.19,rock:shade	0,0.19,1,0.81,design:flip:d=0.8
 0x05001AAF	flat	none	0	repeat=6.000	repeatv=3.400
 0x05001B17	plaster	plaster	0	repeat=6.000	repeatv=5.200
 0x05001C20	flat	none	0	repeat=8.485	repeatv=6.076
@@ -51,7 +51,7 @@
 0x05001C53	flat	none	0	repeat=1.805	repeatv=1.497
 0x05001C97	flat	none	0	repeat=2.000	repeatv=2.000
 0x05001CB4	rock	rock	0	repeat=1.925	repeatv=1.700
-0x05001D00	wood	wood	0	repeat=2.333	repeatv=2.500
+0x05001D00	mixed	mixed	0	repeat=2.333	repeatv=2.500	0,0,1,1,cloth:at=0.2	0,0,1,0.05,design:d=0.6	0,0.95,1,0.05,design:d=0.6	0,0,0.05,1,design:d=0.6	0.95,0,0.05,1,design:d=0.6
 0x05001E71	design	design	0	repeat=2.008	repeatv=2.031
 0x05001E73	mixed	mixed	0	repeat=2.091	repeatv=1.037	0.000,0.000,1.000,1.000,rock
 0x05001E74	mixed	mixed	0	repeat=4.577	repeatv=3.187	0,0,1,1,plaster:flip
@@ -59,8 +59,8 @@
 0x05001E76	rock	rock	0	repeat=2.979	repeatv=0.535
 0x05001E7A	rock	rock	0	repeat=2.000	repeatv=2.047
 0x05001F6A	mixed	mixed	0	repeat=23.307	repeatv=23.535	depth=0.4	0,0,1,1,rock:smooth
-0x05001F6E	rock	rock	0	repeat=13.108	repeatv=26.312
-0x05001F70	rock	rock	0	repeat=24.207	repeatv=24.117
+0x05001F6E	mixed	mixed	0	repeat=13.108	repeatv=26.312	0,0,1,1,plaster:cracks=0.35
+0x05001F70	mixed	mixed	0	repeat=24.207	repeatv=24.117	depth=0.25	0,0,1,1,rock:smooth
 0x05001F94	flat	none	0	repeat=7.500	repeatv=3.856
 0x05001F97	flat	none	0	repeat=2.900	repeatv=2.571
 0x05001FB7	rock	rock	0	repeat=1.075	repeatv=0.810
@@ -480,8 +480,8 @@
 0x050027E6	masonry	masonry	0.85	repeat=3.000	repeatv=3.000
 0x050027E7	masonry	masonry	0.85	repeat=3.500	repeatv=3.000
 0x050027E8	rock	rock	0.85	repeat=3.000	repeatv=1.000
-0x050027E9	mixed	mixed	0.85	repeat=1.667	repeatv=1.500	0.000,0.000,1.000,0.164,design	0.000,0.164,1.000,0.703,masonry	0.000,0.867,1.000,0.133,design
-0x050027EA	mixed	mixed	0	repeat=3.333	repeatv=3.333	0.000,0.000,1.000,1.000,masonry
+0x050027E9	mixed	mixed	0.85	repeat=1.667	repeatv=1.500	0,0,1,0.17,wood:d=0.3	0,0.17,1,0.67,rock:d=0.6:at=0.25	0,0.84,1,0.16,design:shade:d=0.4:at=0.1
+0x050027EA	mixed	mixed	0	repeat=3.333	repeatv=3.333	0,0,1,1,rock:smooth:d=0.6:at=0.15	0,0,1,0.1,wood	0,0.9,1,0.1,wood	0,0,0.06,1,wood	0.47,0,0.06,1,wood	0.94,0,0.06,1,wood
 0x050027EB	mixed	mixed	0.85	repeat=1.667	repeatv=1.500	0.000,0.000,1.000,0.641,masonry	0.000,0.641,1.000,0.203,rock	0.000,0.844,1.000,0.156,design
 0x050027EC	mixed	mixed	0	repeat=5.000	repeatv=4.000	0,0,1,0.25,design	0,0.25,1,0.06,design	0,0.31,0.25,0.69,ashlar:flip:open	0.75,0.31,0.25,0.69,ashlar:flip:open	0.25,0.31,0.5,0.69,design:open
 0x050027EF	rock	rock	0.85	repeat=2.500	repeatv=3.366
@@ -495,7 +495,7 @@
 0x050027FB	rock	rock	0	repeat=6.000	repeatv=6.000
 0x050027FC	rock	rock	0	repeat=3.192	repeatv=3.062
 0x05002805	rock	rock	0.85	repeat=5.000	repeatv=3.000
-0x05002808	mixed	mixed	0	repeat=3.155	repeatv=3.933	0.000,0.000,1.000,0.156,design	0.000,0.156,0.258,0.305,rock	0.258,0.156,0.742,0.305,rock	0.000,0.461,1.000,0.312,rock	0.000,0.773,0.750,0.227,rock	0.750,0.773,0.250,0.227,rock
+0x05002808	mixed	mixed	0	repeat=3.155	repeatv=3.933	0,0,1,1,masonry:ivy=0.4
 0x0500280A	masonry	masonry	0.85	repeat=1.732	repeatv=1.184
 0x0500280B	flat	none	0	repeat=3.333	repeatv=2.132
 0x0500280C	flat	none	0	repeat=3.333	repeatv=2.074	glaze=0.3
@@ -506,7 +506,7 @@
 0x05002812	mixed	mixed	0.85	repeat=4.000	repeatv=3.500	0,0,1,0.12,wood:d=0.3	0,0,0.1,0.12,design:shade:d=0.3	0.9,0,0.1,0.12,design:shade:d=0.3	0,0.12,1,0.18,ashlar:course:rough=0.15:at=0.25	0,0.3,1,0.235,ashlar:course:rough=0.15:at=0.25	0,0.535,1,0.23,ashlar:course:rough=0.15:at=0.25	0,0.765,1,0.235,ashlar:course:rough=0.15:at=0.25
 0x05002813	mixed	mixed	0	repeat=2.362	repeatv=2.336	0.000,0.000,1.000,0.242,rock	0.000,0.242,1.000,0.758,rock
 0x0500281A	organic	organic	0.85	repeat=2.318	repeatv=1.500
-0x0500281B	rock	rock	0.85	repeat=2.000	repeatv=1.000
+0x0500281B	mixed	mixed	0.85	repeat=2.000	repeatv=1.000	0,0,1,1,rock:smooth:d=0.5
 0x0500281C	organic	organic	0.85	repeat=2.000	repeatv=3.000
 0x0500281D	masonry	masonry	0	repeat=0.969	repeatv=2.023
 0x0500281F	plaster	plaster	0	repeat=3.310	repeatv=2.871
@@ -533,7 +533,7 @@
 0x0500283F	rock	rock	0	repeat=2.362	repeatv=2.336
 0x05002840	rock	rock	0	repeat=2.333	repeatv=2.312
 0x05002841	mixed	mixed	0	repeat=10.000	repeatv=10.000	0,0,1,1,flagstone:grid:rough=0.3:moss:d=0.5
-0x05002842	rock	rock	0	repeat=2.362	repeatv=2.336
+0x05002842	mixed	mixed	0	repeat=2.362	repeatv=2.336	0,0,1,1,rock:smooth:d=0.5
 0x05002844	rock	rock	0.85	repeat=5.000	repeatv=6.000
 0x05002847	mixed	mixed	0.85	repeat=5.000	repeatv=6.000	0,0,1,0.175,rock:shade	0,0.175,1,0.655,rock	0,0.83,1,0.1,ashlar:course	0,0.93,1,0.07,rock:shade
 0x05002848	mixed	mixed	0	repeat=5.000	repeatv=5.000	0,0,0.5,0.5,ashlar:block:rough=0.3	0.5,0,0.5,0.5,ashlar:block:rough=0.3	0,0.5,0.5,0.5,ashlar:block:rough=0.3	0.5,0.5,0.5,0.5,ashlar:block:rough=0.3
@@ -555,7 +555,7 @@
 0x0500285D	mixed	mixed	0.85	repeat=2.750	repeatv=1.700	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.109,design	0.000,0.219,1.000,0.672,wood	0.000,0.891,1.000,0.109,design
 0x0500285E	wood	wood	0	repeat=3.000	repeatv=3.000
 0x0500285F	wood	wood	0	repeat=1.000	repeatv=1.000
-0x05002860	wood	wood	0	repeat=2.000	repeatv=2.000
+0x05002860	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,1,1,wood:d=0.45
 0x05002861	wood	wood	0	repeat=3.000	repeatv=3.000
 0x05002862	mixed	mixed	0.85	repeat=8.000	repeatv=5.500	0.000,0.000,1.000,0.195,wood	0.000,0.195,1.000,0.524,masonry	0.000,0.719,1.000,0.281,wood
 0x05002865	mixed	mixed	0	repeat=2.000	repeatv=2.468	0,0,1,0.42,plaster	0,0.42,1,0.58,plaster:rough=0.2:at=0.3
@@ -595,29 +595,29 @@
 0x05002894	thatch	thatch	0	repeat=3.000	repeatv=15.020
 0x05002896	wood	wood	0	repeat=2.000	repeatv=2.000
 0x05002897	mixed	mixed	0.85	repeat=1.500	repeatv=1.200	0,0,1,1,wood	0.1,0.086,0.79,0.814,rock:at=0.2
-0x05002898	wood	wood	0	repeat=2.000	repeatv=2.000
+0x05002898	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,1,0.07,wood:d=0.3	0,0.07,1,0.87,wood:d=0.6:at=0.2	0,0.94,1,0.06,wood:d=0.3
 0x05002899	wood	wood	0	repeat=6.692	repeatv=0.800
 0x0500289A	mixed	mixed	0.85	repeat=3.200	repeatv=4.000	0.000,0.000,1.000,0.180,wood	0.000,0.180,0.148,0.656,design	0.148,0.180,0.695,0.656,rock	0.844,0.180,0.156,0.656,design	0.000,0.836,1.000,0.164,design
 0x0500289F	wood	wood	0	mm=5.5	repeat=0.565	repeatv=0.394
 0x050028A3	design	design	0	repeat=1.250	repeatv=1.145
 0x050028A4	plaster	plaster	0	repeat=2.000	repeatv=2.000
-0x050028A5	flagstone	flagstone	0	repeat=2.000	repeatv=2.000
+0x050028A5	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,1,1,flagstone:d=0.5
 0x050028A6	flat	none	0	repeat=2.000	repeatv=3.856
-0x050028A7	flagstone	flagstone	0	repeat=1.986	repeatv=1.229
+0x050028A7	mixed	mixed	0	repeat=1.986	repeatv=1.229	0,0,1,1,flagstone:ivy=0.3:d=0.5
 0x050028A8	roof	roof	0	repeat=2.700	repeatv=1.500
 0x050028AA	mixed	mixed	0	repeat=2.000	repeatv=2.000	0.000,0.000,1.000,0.109,design	0.000,0.109,0.125,0.891,design	0.125,0.109,0.766,0.891,rock	0.891,0.109,0.109,0.891,design
-0x050028AB	rock	rock	0	repeat=4.750	repeatv=3.052
+0x050028AB	mixed	mixed	0	repeat=4.750	repeatv=3.052	0,0,1,1,plaster
 0x050028AC	mixed	mixed	0	repeat=2.200	repeatv=1.150	0.000,0.000,1.000,0.109,design	0.000,0.109,0.109,0.461,design	0.109,0.109,0.773,0.461,plaster	0.883,0.109,0.117,0.461,design	0.000,0.570,0.117,0.320,design	0.117,0.570,0.766,0.320,plaster	0.883,0.570,0.117,0.320,design	0.000,0.891,1.000,0.109,design
 0x050028AE	rock	rock	0	repeat=5.400	repeatv=4.062
 0x050028AF	rock	rock	0	repeat=7.421	repeatv=7.000
 0x050028B0	design	design	0	repeat=23.432	repeatv=21.757
 0x050028B1	mixed	mixed	0	repeat=4.000	repeatv=16.300	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.156,design	0.000,0.266,1.000,0.109,design	0.000,0.375,0.523,0.227,wood	0.523,0.375,0.477,0.227,wood	0.000,0.602,1.000,0.164,design	0.000,0.766,1.000,0.109,design	0.000,0.875,1.000,0.125,design
-0x050028B2	mixed	mixed	0	repeat=4.778	repeatv=4.964	0.000,0.000,1.000,0.188,masonry	0.000,0.188,1.000,0.133,design	0.000,0.320,0.391,0.406,rock	0.391,0.320,0.609,0.406,rock	0.000,0.727,1.000,0.109,design	0.000,0.836,1.000,0.164,design
+0x050028B2	mixed	mixed	0	repeat=4.778	repeatv=4.964	0,0,1,1,masonry:blue=0.35
 0x050028B9	metal	metal	0	repeat=6.088	repeatv=2.088
 0x050028BA	rock	rock	0	repeat=1.000	repeatv=1.000
 0x050028BB	mixed	mixed	0	repeat=16.000	repeatv=15.627	0.000,0.000,1.000,0.203,rock	0.000,0.203,1.000,0.117,design	0.000,0.320,1.000,0.680,rock
-0x050028BC	masonry	masonry	0	repeat=12.086	repeatv=13.596
-0x050028BD	rock	rock	0	repeat=12.000	repeatv=12.000
+0x050028BC	mixed	mixed	0	repeat=12.086	repeatv=13.596	0,0,1,1,rock
+0x050028BD	mixed	mixed	0	repeat=12.000	repeatv=12.000	0,0,1,1,masonry:blue=0.35
 0x050028BE	design	design	0	repeat=4.600	repeatv=3.000
 0x050028BF	rock	rock	0	repeat=7.600	repeatv=5.200
 0x050028C0	mixed	mixed	0	repeat=5.133	repeatv=3.042	0.000,0.000,1.000,0.141,design	0.000,0.141,0.109,0.336,design	0.109,0.141,0.766,0.336,plaster	0.875,0.141,0.125,0.336,design	0.000,0.477,1.000,0.109,design	0.000,0.586,1.000,0.195,wood	0.000,0.781,1.000,0.109,design	0.000,0.891,1.000,0.109,design
@@ -629,9 +629,9 @@
 0x050028C7	design	design	0	repeat=1.950	repeatv=14.000
 0x050028C8	design	design	0	repeat=6.965	repeatv=7.495
 0x050028C9	mixed	mixed	0	repeat=17.759	repeatv=19.849	0,0,1,1,plaster:green=0.3
-0x050028CA	rock	rock	0	repeat=4.415	repeatv=7.798
+0x050028CA	mixed	mixed	0	repeat=4.415	repeatv=7.798	0,0,1,1,design:d=0.4
 0x050028CB	flat	none	0	repeat=27.549	repeatv=26.297
-0x050028CC	rock	rock	0	repeat=4.000	repeatv=4.000
+0x050028CC	mixed	mixed	0	repeat=4.000	repeatv=4.000	0,0,1,1,design:d=0.4
 0x050028CD	mixed	mixed	0	repeat=10.000	repeatv=10.000	0,0,1,0.775,plaster:cracks=0.3	0,0.775,1,0.225,rock:d=0.6:at=0.1
 0x050028CE	design	design	0	repeat=5.000	repeatv=5.000
 0x050028CF	masonry	masonry	0	repeat=4.641	repeatv=4.000
@@ -656,7 +656,7 @@
 0x050028E4	roof	roof	0	repeat=8.659	repeatv=8.139
 0x050028E5	mixed	mixed	0	repeat=2.000	repeatv=3.275	0.000,0.000,1.000,0.516,rock	0.000,0.516,1.000,0.133,design	0.000,0.648,1.000,0.117,design	0.000,0.766,0.492,0.234,rock	0.492,0.766,0.508,0.234,rock
 0x050028E6	mixed	mixed	0	repeat=1.845	repeatv=9.637	0.000,0.000,1.000,0.656,wood	0.000,0.656,1.000,0.109,design	0.000,0.766,1.000,0.234,wood
-0x050028E7	wood	wood	0	repeat=1.280	repeatv=0.753
+0x050028E7	mixed	mixed	0	repeat=1.280	repeatv=0.753	0,0,1,1,design:d=0.5:at=0.3	0,0,1,0.08,wood:d=0.3	0.1,0.08,0.26,0.82,wood:at=0.05	0.58,0.08,0.25,0.82,wood:at=0.05
 0x050028E8	flagstone	flagstone	0	repeat=1.000	repeatv=1.000	grid
 0x050028E9	plaster	plaster	0	repeat=3.000	repeatv=3.000
 0x050028EA	mixed	mixed	0	repeat=9.960	repeatv=16.833	0,0,1,0.268,plaster:at=0.1	0,0.268,1,0.054,ledge	0,0.322,1,0.038,flat:open:at=0.22	0,0.36,1,0.117,design:open:even:d=2.5:at=0.15	0,0.477,1,0.171,design:d=2.5:at=0.15	0,0.648,1,0.352,plaster
@@ -671,15 +671,15 @@
 0x050028FB	mixed	mixed	0	repeat=1.388	repeatv=2.523	0.000,0.000,1.000,0.188,wood	0.000,0.188,0.328,0.359,rock	0.328,0.188,0.141,0.359,design	0.469,0.188,0.281,0.359,rock	0.750,0.188,0.250,0.359,rock	0.000,0.547,1.000,0.133,design	0.000,0.680,1.000,0.320,wood
 0x05002901	mixed	mixed	0	repeat=5.500	repeatv=5.700	0.000,0.000,1.000,0.625,rock	0.000,0.625,1.000,0.375,rock
 0x05002902	mixed	mixed	0	repeat=4.500	repeatv=4.500	0.000,0.000,1.000,0.883,wood	0.000,0.883,1.000,0.117,design
-0x05002903	wood	wood	0	repeat=2.013	repeatv=2.000
-0x05002904	masonry	masonry	0	repeat=2.000	repeatv=2.000
+0x05002903	mixed	mixed	0	repeat=2.013	repeatv=2.000	0,0,1,0.2,wood:d=0.3	0,0.2,1,0.8,wood:d=0.6:at=0.2
+0x05002904	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,1,1,rock
 0x05002905	masonry	none	0	repeat=2.500	repeatv=5.837
 0x05002906	rock	rock	0	repeat=2.227	repeatv=2.227
 0x05002907	design	design	0	repeat=1.500	repeatv=3.000
 0x05002908	flagstone	flagstone	0	repeat=4.000	repeatv=4.000
 0x05002909	design	design	0	repeat=1.775	repeatv=3.000
-0x0500290A	mixed	mixed	0	repeat=5.500	repeatv=5.420	0.000,0.000,1.000,0.891,rock	0.000,0.891,1.000,0.109,design
-0x0500290B	wood	wood	0	repeat=2.000	repeatv=1.000
+0x0500290A	mixed	mixed	0	repeat=5.500	repeatv=5.420	0,0,1,0.91,plaster:cracks=0.35:at=0.1	0,0.91,1,0.09,design:d=0.5
+0x0500290B	mixed	mixed	0	repeat=2.000	repeatv=1.000	0,0,0.26,0.24,wood:d=0.6	0.26,0,0.74,0.24,wood:d=0.6	0,0.24,0.79,0.25,wood:d=0.6	0.79,0.24,0.21,0.25,wood:d=0.6	0,0.49,0.265,0.26,wood:d=0.6	0.265,0.49,0.735,0.26,wood:d=0.6	0,0.75,0.79,0.25,wood:d=0.6	0.79,0.75,0.21,0.25,wood:d=0.6
 0x0500290C	design	design	0	repeat=6.322	repeatv=6.641
 0x0500290D	mixed	mixed	0	repeat=6.000	repeatv=6.000	0,0,1,0.449,wood:at=0.2	0,0.529,1,0.471,wood:at=0.2	0,0.449,1,0.08,wood:d=0.3	0,0.449,0.1,0.08,design:shade:d=0.3	0.9,0.449,0.1,0.08,design:shade:d=0.3
 0x0500290E	mixed	mixed	0.85	repeat=5.000	repeatv=5.000	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.109,design	0.000,0.219,1.000,0.781,plaster:d=0.6
@@ -687,11 +687,11 @@
 0x05002910	design	design	0	repeat=5.360	repeatv=2.960
 0x05002912	mixed	mixed	0.85	repeat=3.165	repeatv=4.317	0.000,0.000,1.000,0.367,wood	0.000,0.367,1.000,0.633,rock
 0x05002913	design	design	0	repeat=1.000	repeatv=1.000
-0x05002914	thatch	thatch	0	repeat=8.100	repeatv=5.470
+0x05002914	mixed	mixed	0	repeat=8.100	repeatv=5.470	0,0,1,1,thatch:d=0.4
 0x05002915	thatch	thatch	0	repeat=4.854	repeatv=1.645
-0x05002916	thatch	thatch	0	repeat=5.108	repeatv=2.678
-0x05002917	mixed	mixed	0	repeat=2.500	repeatv=4.155	0.000,0.000,1.000,0.234,wood	0.000,0.234,1.000,0.656,rock	0.000,0.891,1.000,0.109,design
-0x05002918	flagstone	flagstone	0	repeat=3.177	repeatv=3.043
+0x05002916	mixed	mixed	0	repeat=5.108	repeatv=2.678	0,0,1,0.04,wood	0,0.04,1,0.96,thatch:d=0.4:at=0.1
+0x05002917	mixed	mixed	0	repeat=2.500	repeatv=4.155	0,0,1,0.24,design:d=0.6	0,0.24,1,0.48,plaster:at=0.2	0,0.72,1,0.17,design:d=0.6:at=0.1	0,0.89,1,0.11,rock:smooth:d=0.5:at=0.15
+0x05002918	mixed	mixed	0	repeat=3.177	repeatv=3.043	0,0,1,1,flagstone:d=0.5
 0x05002919	mixed	mixed	0	repeat=1.909	repeatv=2.279	0,0,1,0.60,plaster	0,0.60,1,0.08,design:d=1.5	0,0.68,1,0.02,recess:d=1.5	0,0.70,1,0.30,wood
 0x0500291E	flagstone	flagstone	0	repeat=9.941	repeatv=1.916
 0x0500291F	mixed	mixed	0	repeat=15.900	repeatv=12.080	0,0,1,0.11,design	0,0.11,0.25,0.132,ashlar:block	0.25,0.11,0.25,0.132,ashlar:block	0.5,0.11,0.25,0.132,ashlar:block	0.75,0.11,0.25,0.132,ashlar:block	0,0.242,0.125,0.153,ashlar:block:open	0.125,0.242,0.25,0.153,ashlar:block	0.375,0.242,0.25,0.153,ashlar:block	0.625,0.242,0.25,0.153,ashlar:block	0.875,0.242,0.125,0.153,ashlar:block:open	0,0.395,0.25,0.14,ashlar:block	0.25,0.395,0.25,0.14,ashlar:block	0.5,0.395,0.25,0.14,ashlar:block	0.75,0.395,0.25,0.14,ashlar:block	0,0.535,1,0.465,design
@@ -724,13 +724,13 @@
 0x05002944	flat	none	0	repeat=12.856	repeatv=6.006
 0x05002945	mixed	mixed	0	repeat=8.000	repeatv=9.665	0.000,0.000,1.000,1.000,rock
 0x05002946	flat	none	0	repeat=6.000	repeatv=6.000
-0x05002947	flagstone	flagstone	0	repeat=4.000	repeatv=4.000
+0x05002947	mixed	mixed	0	repeat=4.000	repeatv=4.000	0,0,1,1,cloth
 0x05002948	design	design	0	repeat=6.000	repeatv=6.000
 0x05002949	mixed	mixed	0	repeat=12.000	repeatv=18.660	0,0,1,1,carved
 0x0500294A	mixed	mixed	0	repeat=14.404	repeatv=13.086	0,0,1,1,plaster:at=0.2	0,0.065,1,0.105,design:d=1.2	0,0.17,0.105,0.83,design:d=1.2
 0x0500294B	design	design	0	repeat=15.196	repeatv=5.499
 0x0500294C	mixed	mixed	0	repeat=12.000	repeatv=18.660	0,0,1,1,carved
-0x05002951	mixed	mixed	0	repeat=3.000	repeatv=3.000	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.203,wood	0.000,0.312,1.000,0.117,design	0.000,0.430,1.000,0.109,design	0.000,0.539,1.000,0.141,design	0.000,0.680,1.000,0.320,rock
+0x05002951	mixed	mixed	0	repeat=3.000	repeatv=3.000	0,0,1,0.06,wood:d=0.3	0,0.06,1,0.37,plaster:at=0.15	0,0.3,1,0.07,design:d=0.5:at=0.1	0,0.43,1,0.06,wood:d=0.3	0,0.49,1,0.51,rock:at=0.15
 0x05002952	mixed	mixed	0	repeat=4.620	repeatv=6.505	0.000,0.000,0.219,0.367,wood	0.219,0.000,0.391,0.367,rock	0.609,0.000,0.391,0.367,rock	0.000,0.367,1.000,0.125,design	0.000,0.492,1.000,0.156,design	0.000,0.648,0.227,0.352,rock	0.227,0.648,0.141,0.352,design	0.367,0.648,0.250,0.352,rock	0.617,0.648,0.180,0.352,wood	0.797,0.648,0.203,0.352,rock
 0x05002953	mixed	mixed	0	repeat=1.204	repeatv=1.364	0.000,0.000,1.000,0.148,design	0.000,0.148,0.141,0.711,design	0.141,0.148,0.711,0.711,plaster	0.852,0.148,0.148,0.711,design	0.000,0.859,1.000,0.141,design
 0x05002954	design	design	0	repeat=25.495	repeatv=16.759
@@ -748,16 +748,16 @@
 0x05002966	mixed	mixed	0	repeat=1.600	repeatv=1.466	0.000,0.000,1.000,0.117,design	0.000,0.117,0.133,0.773,design	0.133,0.117,0.867,0.773,rock	0.000,0.891,1.000,0.109,design
 0x05002967	rock	rock	0	repeat=1.800	repeatv=0.718
 0x05002968	mixed	mixed	0	repeat=2.335	repeatv=1.880	0,0,1,0.155,wood:d=0.3	0,0.83,1,0.17,wood:d=0.5	0,0.155,0.09,0.675,wood:d=0.5	0.914,0.155,0.086,0.675,wood:d=0.5	0.09,0.155,0.824,0.675,plaster:warm=0.4:at=0.1
-0x05002969	mixed	mixed	0	repeat=5.102	repeatv=7.058	0.000,0.000,1.000,0.156,design	0.000,0.156,0.117,0.727,design	0.117,0.156,0.773,0.727,masonry	0.891,0.156,0.109,0.727,design	0.000,0.883,1.000,0.117,design
+0x05002969	mixed	mixed	0	repeat=5.102	repeatv=7.058	0,0,1,0.08,wood	0,0.92,1,0.08,wood	0,0.08,0.085,0.84,wood	0.935,0.08,0.065,0.84,wood	0.085,0.08,0.85,0.84,design:flip:d=0.6:at=0.1
 0x0500296A	mixed	mixed	0	repeat=2.397	repeatv=3.544	0,0,1,0.09,wood	0,0.9,1,0.1,wood	0,0.09,0.105,0.81,wood	0.895,0.09,0.105,0.81,wood	0.105,0.09,0.79,0.81,plaster:at=0.25
 0x0500296B	plaster	plaster	0	repeat=3.000	repeatv=3.000
 0x0500296C	mixed	mixed	0	repeat=2.000	repeatv=1.400	0.000,0.000,1.000,0.250,rock	0.000,0.250,1.000,0.156,design	0.000,0.406,1.000,0.594,rock
 0x0500296D	masonry	masonry	0	repeat=3.000	repeatv=3.564
-0x0500296E	mixed	mixed	0	repeat=6.000	repeatv=9.000	0.000,0.000,1.000,0.172,rock	0.000,0.172,1.000,0.680,wood	0.000,0.852,1.000,0.148,design
-0x0500296F	flagstone	flagstone	0	repeat=3.533	repeatv=3.500
+0x0500296E	mixed	mixed	0	repeat=6.000	repeatv=9.000	0,0,1,0.155,design	0,0.155,1,0.685,rock:smooth=0.4	0,0.84,1,0.16,design
+0x0500296F	mixed	mixed	0	repeat=3.533	repeatv=3.500	0,0,1,1,flagstone:d=0.5
 0x05002970	roof	roof	0	repeat=3.000	repeatv=11.167
 0x05002971	mixed	mixed	0	repeat=4.400	repeatv=6.000	0.000,0.000,1.000,0.195,masonry	0.000,0.195,1.000,0.656,rock	0.000,0.852,1.000,0.148,design
-0x05002972	mixed	mixed	0	repeat=8.900	repeatv=3.400	0.000,0.000,1.000,0.195,rock	0.000,0.195,0.711,0.250,rock	0.711,0.195,0.180,0.250,rock	0.891,0.195,0.109,0.250,design	0.000,0.445,0.117,0.445,design	0.117,0.445,0.773,0.445,rock	0.891,0.445,0.109,0.445,design	0.000,0.891,1.000,0.109,design
+0x05002972	mixed	mixed	0	repeat=8.900	repeatv=3.400	0,0,1,1,plaster:dark=0.5	0,0,1,0.1,plaster:open	0,0,0.07,1,plaster:open	0.925,0,0.075,1,plaster:open	0,0.93,1,0.07,plaster:open
 0x05002975	masonry	masonry	0	repeat=1.421	repeatv=1.800
 0x05002976	mixed	mixed	0	repeat=3.197	repeatv=5.000	0,0,1,0.1,wood:d=0.3	0,0.1,0.155,0.385,wood:d=0.5	0.835,0.1,0.165,0.385,wood:d=0.5	0.155,0.1,0.68,0.385,plaster:at=0.3	0,0.485,1,0.115,wood:d=0.4:at=0.1	0,0.6,1,0.235,rock:d=0.6:at=0.15	0,0.835,1,0.165,ashlar:course:at=0.2
 0x05002979	mixed	mixed	0	repeat=2.900	repeatv=2.700	0.000,0.000,1.000,0.148,design	0.000,0.148,0.148,0.680,design	0.148,0.148,0.734,0.680,plaster	0.883,0.148,0.117,0.680,design	0.000,0.828,1.000,0.172,wood
@@ -780,7 +780,7 @@
 0x0500299F	rock	rock	0	repeat=2.440	repeatv=2.555
 0x050029A9	mixed	mixed	0	repeat=3.319	repeatv=2.441	0,0,1,1,design
 0x050029BB	wood	wood	0	repeat=3.000	repeatv=3.000
-0x050029BC	wood	wood	0	repeat=5.093	repeatv=6.375
+0x050029BC	mixed	mixed	0	repeat=5.093	repeatv=6.375	0,0,1,0.095,pole	0,0.845,1,0.11,pole	0,0.955,1,0.045,design:shade:at=0.3	0.000,0.095,0.070,0.75,pole:at=0.15	0.070,0.095,0.071,0.75,pole:at=0.15	0.141,0.095,0.070,0.75,pole:at=0.15	0.211,0.095,0.078,0.75,pole:at=0.15	0.289,0.095,0.070,0.75,pole:at=0.15	0.359,0.095,0.079,0.75,pole:at=0.15	0.438,0.095,0.070,0.75,pole:at=0.15	0.508,0.095,0.070,0.75,pole:at=0.15	0.578,0.095,0.063,0.75,pole:at=0.15	0.641,0.095,0.062,0.75,pole:at=0.15	0.703,0.095,0.070,0.75,pole:at=0.15	0.773,0.095,0.079,0.75,pole:at=0.15	0.852,0.095,0.070,0.75,pole:at=0.15	0.922,0.095,0.078,0.75,pole:at=0.15
 0x050029BE	mixed	mixed	0	repeat=1.486	repeatv=2.187	0,0,0.1,1,wood	0.1,0.92,0.9,0.08,wood	0.1,0,0.9,0.92,wood:at=0.2
 0x050029BF	mixed	mixed	0	repeat=4.012	repeatv=2.545	0,0,1,0.55,rock	0,0.55,1,0.06,rock:shade	0,0.61,1,0.39,design:shade:d=0.6
 0x050029C4	flagstone	flagstone	0	repeat=3.470	repeatv=3.988
@@ -789,11 +789,11 @@
 0x050029D5	mixed	mixed	0	repeat=3.500	repeatv=7.974	0,0,1,0.16,cutout	0,0.16,1,0.57,design:d=2	0,0.73,1,0.27,cutout
 0x050029D7	mixed	mixed	0	repeat=2.667	repeatv=2.500	0,0,1,1,design:shade	0.07,0.035,0.85,0.29,plaster:at=0.2	0.07,0.42,0.85,0.5,wood:at=0.2
 0x050029D8	mixed	mixed	0	repeat=2.828	repeatv=2.000	0.000,0.000,1.000,0.109,design	0.000,0.109,1.000,0.117,design	0.000,0.227,1.000,0.172,wood	0.000,0.398,1.000,0.156,design	0.000,0.555,1.000,0.141,design	0.000,0.695,1.000,0.172,wood	0.000,0.867,1.000,0.133,design
-0x050029D9	mixed	mixed	0	repeat=2.000	repeatv=2.000	0.000,0.000,1.000,0.117,design	0.000,0.117,1.000,0.109,design	0.000,0.227,1.000,0.320,wood	0.000,0.547,1.000,0.148,design	0.000,0.695,1.000,0.172,wood	0.000,0.867,1.000,0.133,design
+0x050029D9	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,0.27,0.15,ashlar:block:seam	0.27,0,0.475,0.15,ashlar:block	0.745,0,0.255,0.15,ashlar:block:seam	0,0.15,1,0.54,rock:smooth=0.4:d=0.4	0,0.69,1,0.055,design:d=0.5	0,0.745,0.38,0.125,ashlar:block:seam	0.38,0.745,0.48,0.125,ashlar:block	0.86,0.745,0.14,0.125,ashlar:block:seam	0,0.87,0.12,0.13,ashlar:block:seam	0.12,0.87,0.505,0.13,ashlar:block	0.625,0.87,0.375,0.13,ashlar:block:seam
 0x050029E6	flat	none	0	repeat=20.339	repeatv=19.781
 0x050029E7	design	design	0	repeat=11.271	repeatv=11.240
 0x050029E8	flat	none	0	repeat=18.725	repeatv=19.319
-0x050029F7	rock	rock	0.85	repeat=5.000	repeatv=6.000
+0x050029F7	mixed	mixed	0.85	repeat=5.000	repeatv=6.000	0,0,1,1,rock:smooth:d=0.5
 0x050029F9	wood	wood	0	repeat=2.400	repeatv=2.500
 0x050029FE	rock	rock	0	repeat=12.000	repeatv=12.526
 0x05002A01	design	design	0	repeat=1.667	repeatv=1.500
@@ -808,11 +808,11 @@
 0x05002A0F	flat	none	0	repeat=3.562	repeatv=5.457
 0x05002A10	design	design	0	repeat=4.141	repeatv=2.000
 0x05002A11	flagstone	flagstone	0	repeat=5.000	repeatv=5.000
-0x05002A14	mixed	mixed	0	repeat=3.300	repeatv=3.300	0.000,0.000,1.000,0.141,design	0.000,0.141,0.180,0.633,rock	0.180,0.141,0.820,0.633,rock	0.000,0.773,0.320,0.227,rock	0.320,0.773,0.469,0.227,rock	0.789,0.773,0.211,0.227,rock
+0x05002A14	mixed	mixed	0	repeat=3.300	repeatv=3.300	0,0,1,0.1,wood:d=0.3	0.2,0.1,0.8,0.62,wood:d=0.6:at=0.15	0,0.1,0.2,0.62,rock:smooth:d=0.5:at=0.1	0,0.72,1,0.08,design:d=0.5:at=0.1	0,0.8,1,0.2,rock:smooth:d=0.5:at=0.2
 0x05002A15	flat	none	0	repeat=1.532	repeatv=0.510
 0x05002A16	mixed	mixed	0	repeat=2.583	repeatv=1.750	0.000,0.000,1.000,0.141,design	0.000,0.141,0.180,0.578,rock	0.180,0.141,0.820,0.578,wood	0.000,0.719,1.000,0.156,design	0.000,0.875,1.000,0.125,design
 0x05002A17	mixed	mixed	0.85	repeat=2.828	repeatv=8.000	0,0,1,0.155,ashlar:course	0,0.155,1,0.355,rock:d=0.7:at=0.1	0,0.51,1,0.075,ashlar:course	0,0.585,1,0.255,rock:d=0.7:at=0.1	0,0.84,1,0.075,ashlar:course	0,0.915,1,0.085,rock:d=0.7:at=0.1
-0x05002A18	mixed	mixed	0	repeat=4.000	repeatv=5.000	0.000,0.000,1.000,0.688,masonry	0.000,0.688,1.000,0.141,design	0.000,0.828,1.000,0.172,rock
+0x05002A18	mixed	mixed	0	repeat=4.000	repeatv=5.000	0,0,1,0.69,rock	0,0.69,1,0.14,design:d=0.5:at=0.05	0,0.83,1,0.17,rock:smooth:d=0.5:at=0.1
 0x05002A19	masonry	masonry	0	repeat=5.000	repeatv=5.000
 0x05002A1A	mixed	mixed	0	repeat=0.500	repeatv=4.000	0.000,0.000,0.188,1.000,wood	0.188,0.000,0.664,1.000,wood	0.852,0.000,0.148,1.000,design
 0x05002A1B	mixed	mixed	0	repeat=6.400	repeatv=4.000	0.000,0.000,1.000,0.156,design	0.000,0.156,1.000,0.531,wood	0.000,0.688,1.000,0.141,design	0.000,0.828,1.000,0.172,rock
@@ -822,7 +822,7 @@
 0x05002A1F	flat	none	0	repeat=3.200	repeatv=1.060
 0x05002A20	rock	rock	0	repeat=5.000	repeatv=5.000
 0x05002A21	mixed	mixed	0	repeat=3.513	repeatv=3.554	0,0,1,1,flagstone:grid:rough=0.3:moss:d=0.5
-0x05002A22	mixed	mixed	0	repeat=6.200	repeatv=7.000	0.000,0.000,1.000,0.141,design	0.000,0.141,0.469,0.703,wood	0.469,0.141,0.531,0.703,wood	0.000,0.844,1.000,0.156,design
+0x05002A22	mixed	mixed	0	repeat=6.200	repeatv=7.000	0,0,1,0.095,wood	0,0.905,1,0.095,wood	0,0.095,0.07,0.81,wood	0.47,0.095,0.06,0.81,wood	0.93,0.095,0.07,0.81,wood	0.07,0.095,0.4,0.81,plaster:warm=0.4:at=0.1	0.53,0.095,0.4,0.81,plaster:warm=0.4:at=0.1
 0x05002A24	flat	none	0	repeat=3.700	repeatv=3.117
 0x05002A25	flat	none	0	repeat=2.500	repeatv=2.610
 0x05002A26	flat	none	0	repeat=4.750	repeatv=3.052
@@ -830,20 +830,20 @@
 0x05002A29	rock	rock	0.85	repeat=6.000	repeatv=6.133
 0x05002A2A	mixed	mixed	0	repeat=6.000	repeatv=5.289	0,0,1,1,rock:cracks=0.3
 0x05002A2B	plaster	plaster	0	repeat=6.000	repeatv=6.000
-0x05002A2C	rock	rock	0	repeat=4.000	repeatv=3.800
+0x05002A2C	mixed	mixed	0	repeat=4.000	repeatv=3.800	0,0,1,1,rock:cracks=0.3
 0x05002A2E	design	design	0	repeat=24.002	repeatv=8.698
 0x05002A2F	design	design	0	repeat=24.002	repeatv=8.694
 0x05002A30	mixed	mixed	0	repeat=24.000	repeatv=20.532	depth=0.25	0,0,1,1,rock:smooth
 0x05002A31	mixed	mixed	0	repeat=24.000	repeatv=22.178	depth=0.3	0,0,1,1,rock:smooth=1.5
 0x05002A32	mixed	mixed	0	repeat=6.000	repeatv=6.481	0,0,1,1,plaster:cracks=0.35
 0x05002A33	mixed	mixed	0	repeat=6.009	repeatv=6.000	0,0,1,1,plaster:cracks=0.35
-0x05002A34	flagstone	flagstone	0	repeat=29.538	repeatv=20.997
+0x05002A34	mixed	mixed	0	repeat=29.538	repeatv=20.997	depth=0.3	0,0,1,1,rock:smooth=1.5
 0x05002A35	design	design	0	repeat=8.829	repeatv=9.440
 0x05002A36	rock	rock	0	repeat=72.000	repeatv=22.000
-0x05002A37	rock	rock	0	repeat=13.249	repeatv=15.600
+0x05002A37	mixed	mixed	0	repeat=13.249	repeatv=15.600	0,0,1,1,plaster:cracks=0.35:d=0.5
 0x05002A39	wood	wood	0	repeat=2.000	repeatv=2.000
 0x05002A3A	mixed	mixed	0	repeat=3.600	repeatv=2.500	0,0,1,1,recess:open	0,0,1,0.03,pole	0,0.97,1,0.03,pole	0,0.155,1,0.08,pole	0,0.75,1,0.065,pole	0,0,0.045,1,pole	0.19,0,0.06,1,pole	0.72,0,0.065,1,pole	0.955,0,0.045,1,pole
-0x05002A3B	wood	wood	0	repeat=4.500	repeatv=4.500
+0x05002A3B	mixed	mixed	0	repeat=4.500	repeatv=4.500	0,0,0.06,1,design:shade:seam	0.955,0,0.045,1,design:shade:seam	0.06,0,0.895,0.18,wood:d=0.6:at=0.25	0.06,0.18,0.895,0.24,wood:d=0.6:at=0.25	0.06,0.42,0.895,0.22,wood:d=0.6:at=0.25	0.06,0.64,0.895,0.22,wood:d=0.6:at=0.25	0.06,0.86,0.895,0.14,wood:d=0.6:at=0.25
 0x05002A42	design	design	0	repeat=6.597	repeatv=8.200
 0x05002A43	mixed	mixed	0.85	repeat=3.000	repeatv=3.000	0.000,0.000,1.000,0.188,grass	0.000,0.188,1.000,0.422,rock	0.000,0.609,1.000,0.391,grass
 0x05002A46	flat	none	0	repeat=2.333	repeatv=1.630
@@ -852,7 +852,7 @@
 0x05002A49	wood	wood	0	repeat=1.000	repeatv=1.000
 0x05002A4A	mixed	mixed	0	repeat=2.000	repeatv=2.000	0,0,1,1,rock:smooth=1:d=0.4
 0x05002A4B	flagstone	flagstone	0	repeat=2.000	repeatv=2.000
-0x05002A4C	mixed	mixed	0	repeat=5.303	repeatv=2.500	0.000,0.000,1.000,1.000,masonry
+0x05002A4C	mixed	mixed	0	repeat=5.303	repeatv=2.500	0,0,1,0.07,design:shade	0,0.92,1,0.08,design:shade	0,0.07,0.075,0.85,design:shade	0.925,0.07,0.075,0.85,design:shade	0.075,0.07,0.85,0.85,weave:at=0.3
 0x05002A4D	roof	roof	0	repeat=2.000	repeatv=3.401
 0x05002A4E	design	design	0	repeat=5.000	repeatv=5.000
 0x05002A4F	wood	wood	0	repeat=2.000	repeatv=2.000
@@ -866,12 +866,12 @@
 0x05002A58	flat	none	0	repeat=1.179	repeatv=1.500
 0x05002A59	flat	none	0	repeat=5.936	repeatv=4.831
 0x05002A5D	mixed	mixed	0	repeat=12.278	repeatv=13.524	0,0,1,1,cloth
-0x05002A5F	flagstone	flagstone	0	repeat=7.500	repeatv=7.500
+0x05002A5F	mixed	mixed	0	repeat=7.500	repeatv=7.500	0,0,1,1,cloth
 0x05002A60	mixed	mixed	0	repeat=9.880	repeatv=23.071	depth=0.5	0,0,1,1,rock:smooth=2
 0x05002A61	mixed	mixed	0	repeat=12.068	repeatv=7.652	0.000,0.000,1.000,1.000,rock
 0x05002A62	plaster	plaster	0	repeat=9.577	repeatv=15.944
 0x05002A63	mixed	mixed	0	repeat=12.000	repeatv=9.440	depth=0.6	0,0,0.25,0.25,ashlar:block:rough=0.2	0.25,0,0.25,0.25,ashlar:block:rough=0.2	0.5,0,0.25,0.25,ashlar:block:rough=0.2	0.75,0,0.25,0.25,ashlar:block:rough=0.2	0,0.25,0.25,0.25,ashlar:block:rough=0.2	0.25,0.25,0.25,0.25,ashlar:block:rough=0.2	0.5,0.25,0.25,0.25,ashlar:block:rough=0.2	0.75,0.25,0.25,0.25,ashlar:block:rough=0.2	0,0.5,0.25,0.25,ashlar:block:rough=0.2	0.25,0.5,0.25,0.25,ashlar:block:rough=0.2	0.5,0.5,0.25,0.25,ashlar:block:rough=0.2	0.75,0.5,0.25,0.25,ashlar:block:rough=0.2	0,0.75,0.25,0.25,ashlar:block:rough=0.2	0.25,0.75,0.25,0.25,ashlar:block:rough=0.2	0.5,0.75,0.25,0.25,ashlar:block:rough=0.2	0.75,0.75,0.25,0.25,ashlar:block:rough=0.2
-0x05002A64	rock	rock	0	repeat=11.188	repeatv=12.811
+0x05002A64	mixed	mixed	0	repeat=11.188	repeatv=12.811	0,0,1,1,rock:cracks=0.3
 0x05002A65	design	design	0	repeat=20.990	repeatv=17.617
 0x05002A66	rock	rock	0	repeat=6.349	repeatv=3.774
 0x05002A67	rock	rock	0	repeat=9.366	repeatv=10.997
@@ -881,7 +881,7 @@
 0x05002A79	design	design	0	repeat=8.342	repeatv=8.197
 0x05002A7A	flat	none	0	repeat=7.654	repeatv=7.500
 0x05002A7B	mixed	mixed	0	repeat=7.654	repeatv=7.500	0.000,0.000,0.109,1.000,design	0.109,0.000,0.781,1.000,plaster	0.891,0.000,0.109,1.000,design
-0x05002A7C	mixed	mixed	0	repeat=7.654	repeatv=9.800	0.000,0.000,0.109,0.562,design	0.109,0.000,0.781,0.562,plaster	0.891,0.000,0.109,0.562,design	0.000,0.562,1.000,0.172,rock	0.000,0.734,0.109,0.266,design	0.109,0.734,0.320,0.266,rock	0.430,0.734,0.445,0.266,rock	0.875,0.734,0.125,0.266,design
+0x05002A7C	mixed	mixed	0	repeat=7.654	repeatv=9.800	0.09,0,0.82,1,plaster:ivy=0.4:at=0.1	0,0,0.09,1,design:d=0.6	0.91,0,0.09,1,design:d=0.6
 0x05002A7D	flat	none	0	repeat=7.654	repeatv=9.743
 0x05002A7E	mixed	mixed	0.85	repeat=6.000	repeatv=10.220	0.000,0.000,1.000,0.133,design	0.000,0.133,1.000,0.406,rock	0.000,0.539,1.000,0.125,design	0.000,0.664,1.000,0.336,rock
 0x05002A7F	mixed	mixed	0	repeat=4.686	repeatv=8.805	0.000,0.000,1.000,0.531,rock	0.000,0.531,0.461,0.469,rock	0.461,0.531,0.117,0.469,design	0.578,0.531,0.422,0.469,plaster
@@ -926,7 +926,7 @@
 0x05002EAA	mixed	mixed	0.85	repeat=1.667	repeatv=1.500	0.0,0,0.1,0.195,ashlar:block	0.1,0,0.1,0.195,ashlar:block	0.2,0,0.1,0.195,ashlar:block	0.3,0,0.1,0.195,ashlar:block	0.4,0,0.1,0.195,ashlar:block	0.5,0,0.1,0.195,ashlar:block	0.6,0,0.1,0.195,ashlar:block	0.7,0,0.1,0.195,ashlar:block	0.8,0,0.1,0.195,ashlar:block	0.9,0,0.1,0.195,ashlar:block	0.090,0.195,0.200,0.110,ashlar:block	0.290,0.195,0.200,0.110,ashlar:block	0.490,0.195,0.200,0.110,ashlar:block	0.690,0.195,0.200,0.110,ashlar:block	0.890,0.195,0.110,0.110,ashlar:block:seam	0,0.195,0.090,0.110,ashlar:block:seam	0.190,0.305,0.200,0.101,ashlar:block	0.390,0.305,0.200,0.101,ashlar:block	0.590,0.305,0.200,0.101,ashlar:block	0.790,0.305,0.200,0.101,ashlar:block	0.990,0.305,0.010,0.101,ashlar:block:seam	0,0.305,0.190,0.101,ashlar:block:seam	0.090,0.406,0.200,0.100,ashlar:block	0.290,0.406,0.200,0.100,ashlar:block	0.490,0.406,0.200,0.100,ashlar:block	0.690,0.406,0.200,0.100,ashlar:block	0.890,0.406,0.110,0.100,ashlar:block:seam	0,0.406,0.090,0.100,ashlar:block:seam	0.190,0.506,0.200,0.101,ashlar:block	0.390,0.506,0.200,0.101,ashlar:block	0.590,0.506,0.200,0.101,ashlar:block	0.790,0.506,0.200,0.101,ashlar:block	0.990,0.506,0.010,0.101,ashlar:block:seam	0,0.506,0.190,0.101,ashlar:block:seam	0.090,0.607,0.200,0.100,ashlar:block	0.290,0.607,0.200,0.100,ashlar:block	0.490,0.607,0.200,0.100,ashlar:block	0.690,0.607,0.200,0.100,ashlar:block	0.890,0.607,0.110,0.100,ashlar:block:seam	0,0.607,0.090,0.100,ashlar:block:seam	0.190,0.707,0.200,0.100,ashlar:block	0.390,0.707,0.200,0.100,ashlar:block	0.590,0.707,0.200,0.100,ashlar:block	0.790,0.707,0.200,0.100,ashlar:block	0.990,0.707,0.010,0.100,ashlar:block:seam	0,0.707,0.190,0.100,ashlar:block:seam	0.090,0.807,0.200,0.101,ashlar:block	0.290,0.807,0.200,0.101,ashlar:block	0.490,0.807,0.200,0.101,ashlar:block	0.690,0.807,0.200,0.101,ashlar:block	0.890,0.807,0.110,0.101,ashlar:block:seam	0,0.807,0.090,0.101,ashlar:block:seam	0.190,0.908,0.200,0.092,ashlar:block	0.390,0.908,0.200,0.092,ashlar:block	0.590,0.908,0.200,0.092,ashlar:block	0.790,0.908,0.200,0.092,ashlar:block	0.990,0.908,0.010,0.092,ashlar:block:seam	0,0.908,0.190,0.092,ashlar:block:seam
 0x05002EAB	mixed	mixed	0	mm=3	repeat=3.333	repeatv=3.333	0.000,0.000,1.000,1.000,rock
 0x05002EAC	plaster	plaster	0	repeat=3.333	repeatv=3.333
-0x05002EB9	masonry	masonry	0.85	repeat=2.000	repeatv=3.000
+0x05002EB9	mixed	mixed	0.85	repeat=2.000	repeatv=3.000	0.0,0,0.1,0.098,ashlar:block	0.1,0,0.1,0.098,ashlar:block	0.2,0,0.1,0.098,ashlar:block	0.3,0,0.1,0.098,ashlar:block	0.4,0,0.1,0.098,ashlar:block	0.5,0,0.1,0.098,ashlar:block	0.6,0,0.1,0.098,ashlar:block	0.7,0,0.1,0.098,ashlar:block	0.8,0,0.1,0.098,ashlar:block	0.9,0,0.1,0.098,ashlar:block	0,0.098,0.1,0.054,ashlar:block:seam	0.9,0.098,0.1,0.054,ashlar:block:seam	0.1,0.098,0.2,0.054,ashlar:block	0.3,0.098,0.2,0.054,ashlar:block	0.5,0.098,0.2,0.054,ashlar:block	0.7,0.098,0.2,0.054,ashlar:block	0.0,0.152,0.2,0.051,ashlar:block	0.2,0.152,0.2,0.051,ashlar:block	0.4,0.152,0.2,0.051,ashlar:block	0.6,0.152,0.2,0.051,ashlar:block	0.8,0.152,0.2,0.051,ashlar:block	0,0.203,0.1,0.051,ashlar:block:seam	0.9,0.203,0.1,0.051,ashlar:block:seam	0.1,0.203,0.2,0.051,ashlar:block	0.3,0.203,0.2,0.051,ashlar:block	0.5,0.203,0.2,0.051,ashlar:block	0.7,0.203,0.2,0.051,ashlar:block	0.0,0.254,0.2,0.049,ashlar:block	0.2,0.254,0.2,0.049,ashlar:block	0.4,0.254,0.2,0.049,ashlar:block	0.6,0.254,0.2,0.049,ashlar:block	0.8,0.254,0.2,0.049,ashlar:block	0,0.303,0.1,0.051,ashlar:block:seam	0.9,0.303,0.1,0.051,ashlar:block:seam	0.1,0.303,0.2,0.051,ashlar:block	0.3,0.303,0.2,0.051,ashlar:block	0.5,0.303,0.2,0.051,ashlar:block	0.7,0.303,0.2,0.051,ashlar:block	0.0,0.354,0.2,0.050,ashlar:block	0.2,0.354,0.2,0.050,ashlar:block	0.4,0.354,0.2,0.050,ashlar:block	0.6,0.354,0.2,0.050,ashlar:block	0.8,0.354,0.2,0.050,ashlar:block	0,0.404,0.1,0.049,ashlar:block:seam	0.9,0.404,0.1,0.049,ashlar:block:seam	0.1,0.404,0.2,0.049,ashlar:block	0.3,0.404,0.2,0.049,ashlar:block	0.5,0.404,0.2,0.049,ashlar:block	0.7,0.404,0.2,0.049,ashlar:block	0.0,0.453,0.2,0.053,ashlar:block	0.2,0.453,0.2,0.053,ashlar:block	0.4,0.453,0.2,0.053,ashlar:block	0.6,0.453,0.2,0.053,ashlar:block	0.8,0.453,0.2,0.053,ashlar:block	0,0.506,0.1,0.051,ashlar:block:seam	0.9,0.506,0.1,0.051,ashlar:block:seam	0.1,0.506,0.2,0.051,ashlar:block	0.3,0.506,0.2,0.051,ashlar:block	0.5,0.506,0.2,0.051,ashlar:block	0.7,0.506,0.2,0.051,ashlar:block	0.0,0.557,0.2,0.048,ashlar:block	0.2,0.557,0.2,0.048,ashlar:block	0.4,0.557,0.2,0.048,ashlar:block	0.6,0.557,0.2,0.048,ashlar:block	0.8,0.557,0.2,0.048,ashlar:block	0,0.605,0.1,0.051,ashlar:block:seam	0.9,0.605,0.1,0.051,ashlar:block:seam	0.1,0.605,0.2,0.051,ashlar:block	0.3,0.605,0.2,0.051,ashlar:block	0.5,0.605,0.2,0.051,ashlar:block	0.7,0.605,0.2,0.051,ashlar:block	0.0,0.656,0.2,0.051,ashlar:block	0.2,0.656,0.2,0.051,ashlar:block	0.4,0.656,0.2,0.051,ashlar:block	0.6,0.656,0.2,0.051,ashlar:block	0.8,0.656,0.2,0.051,ashlar:block	0,0.707,0.1,0.049,ashlar:block:seam	0.9,0.707,0.1,0.049,ashlar:block:seam	0.1,0.707,0.2,0.049,ashlar:block	0.3,0.707,0.2,0.049,ashlar:block	0.5,0.707,0.2,0.049,ashlar:block	0.7,0.707,0.2,0.049,ashlar:block	0.0,0.756,0.2,0.051,ashlar:block	0.2,0.756,0.2,0.051,ashlar:block	0.4,0.756,0.2,0.051,ashlar:block	0.6,0.756,0.2,0.051,ashlar:block	0.8,0.756,0.2,0.051,ashlar:block	0,0.807,0.1,0.050,ashlar:block:seam	0.9,0.807,0.1,0.050,ashlar:block:seam	0.1,0.807,0.2,0.050,ashlar:block	0.3,0.807,0.2,0.050,ashlar:block	0.5,0.807,0.2,0.050,ashlar:block	0.7,0.807,0.2,0.050,ashlar:block	0.0,0.857,0.2,0.049,ashlar:block	0.2,0.857,0.2,0.049,ashlar:block	0.4,0.857,0.2,0.049,ashlar:block	0.6,0.857,0.2,0.049,ashlar:block	0.8,0.857,0.2,0.049,ashlar:block	0,0.906,0.1,0.051,ashlar:block:seam	0.9,0.906,0.1,0.051,ashlar:block:seam	0.1,0.906,0.2,0.051,ashlar:block	0.3,0.906,0.2,0.051,ashlar:block	0.5,0.906,0.2,0.051,ashlar:block	0.7,0.906,0.2,0.051,ashlar:block	0.0,0.957,0.2,0.043,ashlar:block	0.2,0.957,0.2,0.043,ashlar:block	0.4,0.957,0.2,0.043,ashlar:block	0.6,0.957,0.2,0.043,ashlar:block	0.8,0.957,0.2,0.043,ashlar:block
 0x05002EC5	flagstone	flagstone	0	repeat=4.600	repeatv=4.602
 0x05002EC7	flat	none	0	repeat=3.620	repeatv=1.784
 0x05002EC8	flat	none	0	repeat=4.714	repeatv=2.131
@@ -1026,7 +1026,7 @@
 0x050032A4	rock	rock	0	repeat=2.000	repeatv=2.046
 0x050019D7	rock	rock	0	mm=12	repeat=1.150	repeatv=1.026
 0x05002866	masonry	masonry	0	repeat=5.000	repeatv=10.198
-0x05002873	rock	rock	0	repeat=6.223	repeatv=5.909
+0x05002873	surface	surface	0	mm=12	repeat=6.223	repeatv=5.909
 0x050018C4	wood	wood	0	mm=8.5	repeat=0.694	repeatv=0.702
 0x05002911	design	design	0	repeat=1.500	repeatv=4.440
 0x05002EB7	rock	rock	0	repeat=1.875	repeatv=2.500
@@ -1397,12 +1397,12 @@
 0x05001DFC	surface	surface	0	glaze=0.25	repeat=2.005	repeatv=2.973
 0x050012F6	surface	surface	0	mm=4	glaze=0.4	repeat=0.233	repeatv=0.511
 0x050012F8	surface	surface	0	mm=4	glaze=0.4	repeat=0.233	repeatv=0.511
-0x05001D76	surface	surface	0	glaze=0.2	repeat=1.933	repeatv=3.301
-0x05002787	surface	surface	0	glaze=0.2	repeat=1.933	repeatv=3.301
-0x050028A0	surface	surface	0	glaze=0.2	repeat=1.914	repeatv=3.300
-0x050028A1	surface	surface	0	glaze=0.3	repeat=6.040	repeatv=6.040
+0x05001D76	mixed	mixed	0	repeat=1.933	repeatv=3.301	0,0,1,0.227,carved:d=0.6	0,0.227,1,0.258,design	0,0.485,1,0.515,carved:d=0.6
+0x05002787	mixed	mixed	0	repeat=1.933	repeatv=3.301	0,0,1,0.805,carved:d=0.6	0,0.805,1,0.17,design	0,0.975,1,0.025,carved:d=0.6
+0x050028A0	mixed	mixed	0	repeat=1.914	repeatv=3.300	0,0,1,0.28,carved:d=0.6	0,0.28,1,0.05,design	0,0.33,1,0.39,carved:d=0.6	0,0.72,1,0.18,design	0,0.9,1,0.1,carved:d=0.6
+0x050028A1	mixed	mixed	0	repeat=6.040	repeatv=6.040	0,0,1,1,carved:d=0.6
 0x0500217B	surface	surface	0	mm=3	repeat=0.149	repeatv=0.934
-0x050017B4	surface	surface	0	mm=6	repeat=0.455	repeatv=0.506
+0x050017B4	surface	surface	0	mm=8	repeat=0.455	repeatv=0.506	slices=0.6	slice=0.553:0.690:0.07	slice=0.404:0.189:0.065	slice=0.625:0.247:0.06	slice=0.677:0.39:0.055	slice=0.70:0.545:0.055	slice=0.234:0.28:0.055	slice=0.143:0.56:0.055	slice=0.195:0.71:0.05	slice=0.495:0.846:0.05
 0x050027F3	surface	surface	0	mm=6.5	repeat=0.511	repeatv=0.679
 0x050030BA	surface	surface	0	mm=4.5	repeat=0.300	repeatv=0.354
 0x0500293A	surface	surface	0	mm=6	repeat=0.855	repeatv=0.471
@@ -1411,3 +1411,17 @@
 0x0500215D	wood	wood	0	mm=2.5	repeat=0.376	repeatv=0.082
 0x05002D3F	surface	surface	0	mm=6	repeat=0.897	repeatv=0.451
 0x05002508	surface	surface	0	mm=5	glaze=0.3	repeat=0.336	repeatv=0.336
+0x05000B2E	surface	surface	0	mm=3.5	repeat=0.346	repeatv=0.183
+0x05002B72	surface	surface	0	mm=7	repeat=1.515	repeatv=0.539
+0x05002BD0	surface	surface	0	mm=6	repeat=0.509	repeatv=0.468
+0x05000134	surface	surface	0	mm=5	glaze=0.35	repeat=0.422	repeatv=0.360
+0x050029EC	wood	wood	0	mm=8	repeat=0.700	repeatv=0.650
+0x050029ED	surface	surface	0	mm=2.5	repeat=0.100	repeatv=0.161
+0x050029EE	surface	surface	0	mm=5.5	repeat=0.420	repeatv=0.725
+0x05002AE2	surface	surface	0	mm=9	repeat=0.742	repeatv=0.756
+0x05002AE3	surface	surface	0	mm=6.5	repeat=0.500	repeatv=0.497
+0x05002E78	cloth	cloth	0	mm=3	repeat=0.870	repeatv=1.000
+0x05002E79	cloth	cloth	0	mm=3	repeat=0.930	repeatv=0.845
+0x050012EB	surface	surface	0	mm=6	repeat=0.477	repeatv=0.436
+0x05002A00	surface	surface	0	mm=8	repeat=1.050	repeatv=0.670
+0x05002EE7	surface	surface	0	mm=2	repeat=2.000	repeatv=2.000

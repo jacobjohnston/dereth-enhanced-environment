@@ -21,3 +21,7 @@
 0x05001004	flagstone	flagstone	0	repeat=2.000	repeatv=2.000	depth=0.6	like=0x05002877
 0x05000C4C	mixed	mixed	0	repeat=10.500	repeatv=3.000	0,0,1,1,plaster:warm=0.35	like=0x050028F4
 0x05000BFA	mixed	mixed	0	repeat=2.280	repeatv=2.500	0,0,1,0.075,wood	0,0.625,1,0.075,wood	0,0.075,0.1,0.55,wood	0.885,0.075,0.115,0.55,wood	0.1,0.075,0.785,0.55,plaster:rough=0.1:at=0.2	0,0.7,1,0.3,wood:at=0.12
+0x05000DBA	mixed	mixed	0	repeat=6.200	repeatv=7.000	0,0,1,0.095,wood	0,0.905,1,0.095,wood	0,0.095,0.07,0.81,wood	0.47,0.095,0.06,0.81,wood	0.93,0.095,0.07,0.81,wood	0.07,0.095,0.4,0.81,design:flip:d=0.6:at=0.1	0.53,0.095,0.4,0.81,design:flip:d=0.6:at=0.1
+0x050010D0	mixed	mixed	0	repeat=5.102	repeatv=7.058	0,0,1,0.08,wood	0,0.925,1,0.075,wood	0,0.08,0.085,0.845,wood	0.925,0.08,0.075,0.845,wood	0.085,0.08,0.84,0.845,design:flip:d=0.6:at=0.1
+0x050017C1	mixed	mixed	0	repeat=5.093	repeatv=6.375	0,0,1,0.08,pole	0,0.84,1,0.16,pole	0.000,0.08,0.078,0.76,pole:at=0.15	0.078,0.08,0.078,0.76,pole:at=0.15	0.156,0.08,0.086,0.76,pole:at=0.15	0.242,0.08,0.070,0.76,pole:at=0.15	0.312,0.08,0.088,0.76,pole:at=0.15	0.400,0.08,0.092,0.76,pole:at=0.15	0.492,0.08,0.078,0.76,pole:at=0.15	0.570,0.08,0.086,0.76,pole:at=0.15	0.656,0.08,0.064,0.76,pole:at=0.15	0.720,0.08,0.080,0.76,pole:at=0.15	0.800,0.08,0.067,0.76,pole:at=0.15	0.867,0.08,0.071,0.76,pole:at=0.15	0.938,0.08,0.062,0.76,pole:at=0.15
+0x050017B4	surface	surface	0	mm=6	repeat=0.455	repeatv=0.506

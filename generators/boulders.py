@@ -255,9 +255,9 @@ def make(out, meshes, id, picture):
     os.makedirs(os.path.join(out, 'trees'), exist_ok=True)
     counts = []
     # The coarser levels round more and shrink; each is stretched to the finest grid's extent.
-    ref = level(tri, lo, hi, 1.0, int(id, 16) & 0xFFFF)[0]
+    ref = level(tri, lo, hi, 1.0, int(id.split("_")[0], 16) & 0xFFFF)[0]
     for lod, (share, _) in enumerate(LEVELS):
-        v, n, f = level(tri, lo, hi, share, int(id, 16) & 0xFFFF)
+        v, n, f = level(tri, lo, hi, share, int(id.split("_")[0], 16) & 0xFFFF)
         a, b = v.min(0), v.max(0)
         v = ref.min(0) + (v - a) * (ref.max(0) - ref.min(0)) / np.maximum(b - a, 1e-6)
         n = normals(v, f)

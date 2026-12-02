@@ -158,9 +158,9 @@ export function cards(mesh, at, size, random) {
 
 // A crossed pair of leaf cards at `at`, each tilted between `lo` and `hi` radians from level: near 0
 // they lie flat, below 0 they hang from `at` toward the ground.
-function tilted(mesh, at, size, random, lo, hi) {
+function tilted(mesh, at, size, random, lo, hi, single = false) {
   const yaw = random() * Math.PI * 2;
-  for (const q of [0, Math.PI / 2]) {
+  for (const q of single ? [0] : [0, Math.PI / 2]) {
     const tilt = lo + random() * (hi - lo);
     const a = yaw + q;
     const w = [Math.cos(a), 0, Math.sin(a)];
@@ -902,7 +902,7 @@ export function elm({ across, tall, trunk, bark, leaves: look, low }, lod, rando
   shellCards(crown, { rim: across * 0.44, y, high, floor: tall * floor, size: across * 0.095, count: 900, lod, random });
   shellCards(crown, { rim: across * 0.32, y: low ? y : tall * 0.76, high: low ? high * 0.7 : tall * 0.15, floor: tall * (floor + 0.04), size: across * 0.08, count: 700, lod, random });
   // The drooping edge, thin enough to see the sky through.
-  const kept = Math.round(150 * lod.keep);
+  const kept = Math.round(130 * lod.keep);
   for (let c = 0; c < kept; c++) {
     const a = random() * TAU;
     const r = across * (0.36 + random() * 0.12);
@@ -4015,3 +4015,186 @@ export function bedRoll({ x0 = -0.6, x1 = 0.58, ry = 0.135, rz = 0.12, edge = 1.
 
 // The mesh makers holiday.mjs builds its decorations with.
 export { newMesh, sweep, lathe, ribbon, ball, box, turn, moved, merge, squash, petal, TAU, add, cross, dot, unit };
+
+// One card at `at` facing out along `out`, turned a random way about it.
+function facing(mesh, at, out, size, random) {
+  const n = unit(out);
+  const e = unit(cross(n, Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]));
+  const f = cross(n, e);
+  const a = random() * TAU;
+  const w = add(add([0, 0, 0], e, Math.cos(a)), f, Math.sin(a));
+  const h = add(add([0, 0, 0], e, -Math.sin(a)), f, Math.cos(a));
+  const base = mesh.position.length / 3;
+  for (const [u, v] of [[0, 1], [1, 1], [1, 0], [0, 0]]) {
+    mesh.position.push(...add(add(at, w, (u - 0.5) * size), h, (0.5 - v) * size));
+    mesh.normal.push(...n);
+    mesh.uv.push(u, v);
+  }
+  mesh.index.push(base, base + 1, base + 2, base, base + 2, base + 3);
+}
+
+// A low, round flowering bush hugging the ground: leafy twigs over a dark heart, dotted with
+// clusters of `bloom` flowers over its upper half.
+export function mound({ across, tall, sink = 0.2, leaves: look, heart, bloom, clusters = 26 }, lod, random) {
+  const core = newMesh();
+  const crown = newMesh();
+  const blooms = newMesh();
+  // The leaves reach past the dome by half a twig, so the whole bush keeps retail's spread.
+  const rx = across * 0.44;
+  const ry = tall * 0.8;
+  const lobe = [1 + (random() - 0.5) * 0.16, 1 + (random() - 0.5) * 0.16];
+  const shell = (a, up) => [Math.cos(a) * Math.sqrt(1 - up * up) * rx * lobe[0], up * ry, Math.sin(a) * Math.sqrt(1 - up * up) * rx * lobe[1]];
+  // The heart: a squat dome under the leaves, so no light shows through the bush.
+  const lat = Math.max(2, Math.round(3 * lod.seg));
+  const lon = Math.max(6, Math.round(10 * lod.seg));
+  const base = core.position.length / 3;
+  for (let i = 0; i <= lat; i++) {
+    const up = -sink / ry + (1 + sink / ry) * (i / lat);
+    for (let j = 0; j <= lon; j++) {
+      const a = (j / lon) * TAU;
+      const p = shell(a, Math.min(0.999, up));
+      core.position.push(p[0] * 0.84, p[1] * 0.86, p[2] * 0.84);
+      core.normal.push(...unit([p[0] / rx, p[1] / ry, p[2] / rx]));
+      core.uv.push(j / lon * 2, i / lat);
+    }
+  }
+  for (let i = 0; i < lat; i++) {
+    for (let j = 0; j < lon; j++) {
+      const p = base + i * (lon + 1) + j;
+      core.index.push(p, p + lon + 1, p + 1, p + 1, p + lon + 1, p + lon + 2);
+    }
+  }
+  // Leafy twigs over the dome, thicker toward its foot so its edge sits soft on the ground: crossed
+  // pairs near, one card grown 1.25 for each farther off, as the slimmed trees draw theirs.
+  const single = lod.seg < 1;
+  const kept = Math.round(100 * lod.keep);
+  for (let c = 0; c < kept; c++) {
+    const up = -0.12 + 1.1 * random() ** 0.8;
+    const a = random() * TAU;
+    const p = shell(a, Math.min(0.98, up));
+    const at = 0.94 + random() * 0.16;
+    tilted(crown, [p[0] * at, p[1] * at, p[2] * at], across * 0.25 * (single ? 1.25 : 1) * lod.grow ** 0.8 * (0.8 + random() * 0.4), random, 0.1, 0.7, single);
+  }
+  // Clusters of flowers on the upper half, each a few blooms facing out of the bush.
+  const groups = Math.max(4, Math.round(clusters * lod.keep));
+  for (let g = 0; g < groups; g++) {
+    const a = random() * TAU;
+    const up = 0.12 + 0.84 * random() ** 0.8;
+    const count = lod.seg > 0.5 ? 2 + Math.floor(random() * 3) : 2;
+    for (let k = 0; k < count; k++) {
+      const p = shell(a + (random() - 0.5) * 0.5, Math.min(0.97, up + (random() - 0.5) * 0.24));
+      const out = [p[0] / rx, p[1] / ry + 0.5, p[2] / rx];
+      facing(blooms, add(p, unit(out), across * (0.035 + random() * 0.025)), out, across * 0.056 * lod.grow ** 0.5 * (0.8 + random() * 0.4), random);
+    }
+  }
+  return [
+    { name: 'Heart', look: { color: 'Gen_LeafMass.png', tint: heart }, opaque: true, mesh: core },
+    { name: 'Leaves', look, mesh: crown },
+    { name: 'Blooms', look: { color: bloom, tint: [1, 1, 1, 1], cutoff: 0.45 }, mesh: blooms },
+  ];
+}
+
+// A clump of broad pointed blades rising from the ground and bending out at their tips.
+export function sprout({ across, tall, blades = 9, leaf }, lod, random) {
+  const crown = newMesh();
+  const count = Math.max(4, Math.round(blades * (0.5 + 0.5 * lod.keep)));
+  const rows = Math.max(2, Math.round(4 * lod.seg));
+  const a0 = random() * TAU;
+  for (let i = 0; i < count; i++) {
+    const a = a0 + ((i + random() * 0.6) / count) * TAU;
+    const high = tall * (0.62 + 0.38 * random()) * (i % 3 === 0 ? 1 : 0.82);
+    const lean = (across / 2) * (0.5 + 0.5 * random());
+    const from = [Math.cos(a) * across * 0.06, -0.08, Math.sin(a) * across * 0.06];
+    const spine = Array.from({ length: rows + 1 }, (_, k) => {
+      const t = k / rows;
+      return [from[0] + Math.cos(a) * lean * t ** 1.8, from[1] + (high + 0.08) * Math.sin(t * Math.PI * 0.46), from[2] + Math.sin(a) * lean * t ** 1.8];
+    });
+    const wide = across * (0.3 + 0.1 * random()) * lod.grow ** 0.3;
+    ribbon(crown, spine, (t) => wide * (t < 0.2 ? 0.55 + 0.45 * t / 0.2 : ((1 - t) / 0.8) ** 0.9), WHOLE, [Math.cos(a), 0.2, Math.sin(a)], 0.2);
+  }
+  return [{ name: 'Blades', look: { color: 'Gen_Blade.png', tint: leaf, cutoff: 0.4 }, mesh: crown }];
+}
+
+// A five-petalled flower seen face on, `deep` at its heart running to `pale` at the tips, round a
+// `eye` coloured centre.
+function bloom(deep, pale, eye, seed) {
+  const noise = noiseOf(seed);
+  return () => png((u, v) => {
+    const x = u - 0.5;
+    const y = v - 0.5;
+    const r = Math.hypot(x, y) * 2;
+    const a = Math.atan2(y, x) + noise(u, v) * 0.12;
+    const lobe = Math.abs(Math.cos(a * 2.5));
+    const edge = 0.5 + 0.46 * lobe ** 0.55;
+    if (r > edge) return [0, 0, 0, 0];
+    if (r < 0.2) {
+      const dot = Math.sin(u * 90 + noise(u * 3, v * 3) * 6) * Math.sin(v * 90) > 0.4 ? 0.75 : 1;
+      const g = (1 - r * 1.4) * dot;
+      return [eye[0] * g + 0.1, eye[1] * g + 0.08, eye[2] * g, 1];
+    }
+    const t = (r - 0.2) / (edge - 0.2);
+    const vein = 0.88 + 0.12 * Math.cos(a * 46 + noise(u, v) * 3);
+    const rim = t > 0.9 ? 0.86 : 1;
+    const crease = lobe < 0.12 ? 0.7 : 1;
+    const c = mixed(deep, pale, t ** 0.8 * (0.8 + noise(u * 2, v * 2) * 0.4));
+    const k = vein * rim * crease;
+    return [c[0] * k, c[1] * k, c[2] * k, 1];
+  });
+}
+PICTURES['Gen_Bloom_Violet.png'] = bloom([0.34, 0.04, 0.42], [0.74, 0.3, 0.86], [0.92, 0.8, 0.3], 251);
+PICTURES['Gen_Bloom_Gold.png'] = bloom([0.82, 0.38, 0.04], [1, 0.8, 0.22], [0.5, 0.22, 0.05], 257);
+// A smooth blade with a pale midrib and fine lengthwise veins, its whole width solid.
+PICTURES['Gen_Blade.png'] = () => {
+  const noise = noiseOf(263);
+  return png((u, v) => {
+    const off = Math.abs(u - 0.5);
+    const rib = off < 0.025 ? 1.22 : 1;
+    const vein = 0.9 + 0.1 * Math.cos(off * 120 + noise(u, v) * 1.5);
+    const g = (0.78 + noise(u * 2, v * 4) * 0.36) * vein * rib * (0.85 + 0.15 * (1 - v));
+    return [g, g, g * 0.86, off < 0.48 ? 1 : 0];
+  });
+};
+
+// An upright bush leafy to the ground, widest a third of the way up and drawn to a point, as a
+// flame: leafy twigs over a dark heart of its shape.
+export function upright({ across, tall, sink = 0.5, leaves: look, heart }, lod, random) {
+  const core = newMesh();
+  const crown = newMesh();
+  const R = across / 2;
+  const rows = Math.max(3, Math.round(6 * lod.seg));
+  const sides = Math.max(5, Math.round(8 * lod.seg));
+  const radius = (t) => R * Math.sin(Math.PI * (0.12 + 0.88 * t ** 0.75));
+  const lean = [(random() - 0.5) * across * 0.12, (random() - 0.5) * across * 0.12];
+  const at = (t, a, r) => [Math.cos(a) * r + lean[0] * t * t, -sink + (tall + sink) * t, Math.sin(a) * r + lean[1] * t * t];
+  const base = core.position.length / 3;
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * TAU;
+      core.position.push(...at(t, a, radius(t) * 0.7));
+      core.normal.push(Math.cos(a), 0.3, Math.sin(a));
+      core.uv.push((j / sides) * 2, t * 3);
+    }
+  }
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < sides; j++) {
+      const p = base + i * (sides + 1) + j;
+      core.index.push(p, p + sides + 1, p + 1, p + 1, p + sides + 1, p + sides + 2);
+    }
+  }
+  // Twigs spread by the area of the bush's side, so the wide middle is as full as the point: crossed
+  // pairs near, one card grown 1.25 for each farther off, as the slimmed trees draw theirs.
+  const single = lod.seg < 1;
+  const kept = Math.round(130 * across * Math.sqrt(tall) / 4 * lod.keep);
+  for (let c = 0; c < kept; c++) {
+    let t = random();
+    while (random() > radius(t) / R) t = random();
+    const a = random() * TAU;
+    const p = at(t, a, radius(t) * (0.9 + random() * 0.22));
+    tilted(crown, p, across * 0.3 * (single ? 1.25 : 1) * lod.grow ** 0.8 * (0.8 + random() * 0.4) * (1 - 0.4 * t), random, 0.2, 1.1, single);
+  }
+  return [
+    { name: 'Heart', look: { color: 'Gen_LeafMass.png', tint: heart }, opaque: true, mesh: core },
+    { name: 'Leaves', look, mesh: crown },
+  ];
+}

@@ -13,8 +13,8 @@ pictures, `0x01..`/`0x02..` models. A range such as `0x0500222A-223A` means ever
 |---|---|---|---|
 | Trees and plants | 102 plant cards (90 still pack models in 0.5, 12 back on retail's model) plus 13 older-era plant models, 4 sway entries, 43 boulder models | 102 of 102 over 10 rounds (all passed by 2026-11-21); older plants over 3 checks | Boulders, ground cover, hay and ember beds never reviewed; older plants' last fix (018f49fe) not re-shown |
 | Armour and clothing | 1,234 rows in `tables/armor.tsv` (1,233 armor.py materials) | Armour rounds 1-4 and clothing rounds 1-4 all good | Clothing round 5 (33 pictures) and the White Rabbit Mask rework: no verdict found |
-| Props and items | Prop texture rounds 1-12: about 400 cards; relief kept to size, glaze, glass, crystal, metal, clear maps, the champagne painted anew, the hay heaps; iron doors, books, arms, chest, stone head and boulder, statue, torch pillars | All twelve prop rounds and their reworks, the red crystal obelisk's core and the bookshelves | Round 13 not started (after rank 943 in props.tsv) |
-| Room and ground textures | 348 room materials in review set, ground round, dungeon rounds 27-30, sand, wall, floor and ceiling rounds 30-55 | Rounds 1-55 all good at the end: 449 of 667 prop-free End of Retail walls, floors and ceilings (98.5% of their drawn area) | Round 56 next; 106 automatic and 112 with no material; every other relief.py material is automatic and unreviewed |
+| Props and items | Prop texture rounds 1-14: about 450 cards; relief kept to size, glaze, glass, crystal, metal, clear maps, the champagne painted anew, the hay heaps; iron doors, books, arms, chest, stone head and boulder, statue, torch pillars | All fourteen prop rounds and their reworks, the red crystal obelisk's core and the bookshelves | Round 15 not started (after rank 1177 in props.tsv) |
+| Room and ground textures | 348 room materials in review set, ground round, dungeon rounds 27-30, sand, wall, floor and ceiling rounds 30-61 | Rounds 1-61 all good at the end: 529 of 667 prop-free End of Retail walls, floors and ceilings (98.6% of their drawn area) | 26 automatic and 112 with no material; every other relief.py material is automatic and unreviewed |
 
 Legend for verdict columns: `g` looks right, `r` needs work (note given), `u` shown and left unmarked,
 blank not in that round, `s` shown in round 5 (that round was dropped, see below), `back` or `keep` is the developer's
@@ -46,6 +46,8 @@ shapes.mjs and cactus.py. Review page "Pack Trees Review", with a separate keep 
 | Tree triangles | 11-22 | 22 | Same look with fewer triangles (`slim_trees.py`): every branch from half its rings; the conifers' middle level with one needle card for each crossed pair, grown 1.25; their far level without the branches the needles hide. Near levels and the round trees keep both cards of a pair, since one card alone showed thinner. About a third fewer triangles in view in a forest at Ultra. Not yet shown to the developer | ba69435d (review/tree-triangles) |
 | Banyan trunks | 11-23 | 3 | 3ED, 3EE, 3EF: each stem, limb and root is now one smooth tube, so the bends show no lines (they were short separate tubes with a crack at every joint). Inner trunk slimmed to 55%, the developer's pick from mockups at 100%, 75% and 55%, so the stems round it are near its size; then the whole trunk, stems and inner trunk together, sized to retail's (about 3 m across at its foot, 2.2 m above), and the tree moved so the trunk stands where retail's does (0.4 m east, 0.59 m north of the middle). Height, spread and triangles unchanged | 35e3985c, fef8400f, 491444ba, 7df4ebdd (banyan-trunks) |
 | Giant tree | 11-24 | 18 | End of Retail's trees and plants that reuse a pack model's parts under another id, found from a report of the giant tree at 0xBB80 (`twins.py`): 325 is the giant elm 251 at 1.5x; 3A1 the giant spruce 2DA in teal needles; F06, 2F1, 1C35, 1003, 1C3A, 7BE, 7DB, AC0, AC4, AC6, AC8 and AC9 as their twins. BAD and BAE are bare grey deadwood on End of Retail's record; A67 and F8E red-barked clump trees. Clump trees' trunk and first limb are one tube, with no crack at the fork (A35 too, on its first seed). The developer: keep. Braziers 104, 286, 287, 5B5, 625-62A wait on Pyreal's `lays_over` | d513391d, 54be21db, 25195ff4 (giant-tree) |
+| Halaetan Isles mounds | 11-30 | 3 | From a report on Corcosi Island above Sanamar (0x33DD): the flowering mounds 1293 (violet) and 1294 (gold) and the blade tuft 1292, retail's models until now, made anew in shapes.mjs (`mound`, `sprout`) with newly painted flower and blade pictures, at retail's spread and height. About 30,000 grow on the Isles, so their levels step down at 15, 35 and 80 m (tuft 12, 30, 60). Slimmed as the other plants: crossed twig pairs near, one card grown 1.25 for each farther off, fewer blade rows; mounds 616, 246, 132, 84 triangles, tuft 208, 120, 72, 64. End of Retail only: older files have no such ids. Not yet shown to the developer | (trees-33dd) |
+| Boulder with bushes | 11-30 | 1 | 35F, the bush beside the boulder at the centre of the same report: End of Retail's record (a 9.7 m rock and two bushes, 6.2 m and 2.9 m tall) drawn anew as one model, since a static's parts can't be swapped alone. The rock is boulders.py's from retail's rock part (`generators/rocks`) in rockgen.py's new granite 0x050025F6_stone; the bushes are `upright` flames of leafy twigs over a dark heart, leafy to the ground, where retail's stand, slimmed as the mounds (3200, 972, 402 triangles; the rock on boulders.py's slimmed levels). About 26,000 across the world. 1999 and 2005 keep their own 35F (another model). The rock's small loose stones are lost to boulders.py's grid. Not yet shown to the developer | (trees-33dd) |
 
 ### Per tree
 
@@ -268,6 +270,25 @@ The third check's fixes (018f49fe) were not shown again. Round 2 of era-props al
 ### Sway
 
 `[[sway]]` for 0x02000A37, 0x02000B2F, 0x02000B2D, 0x02000B2E, wind 1 (51d3065d, Pyreal feat/retail-sway). Trees barely moved in game since Pyreal 49801dd8; Pyreal feat/tree-swing restores the swing.
+
+#### Round 14 (12-01)
+Fixed:
+- Ring of picks 0x010007A3: 0x05000B2E (steel where the picture is grey)
+- Snowman 0x020006FD: 0x05002B72
+- Untranslated book 0x02001429: 0x05002BD0
+- Pair of shoes 0x02000289: 0x05000134 (satin gloss, as round 13's boots)
+- Keg with a tap 0x0200188D: 0x050029EC 0x050029ED 0x050029EE 0x05002AE2 0x05002AE3 (the grey hoop steel)
+- Red pennant with a gold cup 0x0200186F: 0x05002E78 0x05002E79 (cloth)
+- Stabilizing Machine 0x0200004D: 0x050012EB 0x05002A00, and the 2005 picture 0x0500040C
+- Spiked hide platform 0x02001076: 0x05002873 (stitched hide on the surface recipe in place of rock), and the 2005 picture 0x05001C99
+Sent back:
+- Flat stone slab 0x010043DE: 0x05002EE7. Note: "Too much relief, weirdly textured"
+- Kept: Tree stump with roots 0x02000852: 0x05002843; Wooden steps 0x02000278: 0x050028F0; Snow-capped rock table 0x02000841: 0x0500192C 0x05001950; Wooden beam with iron caps 0x010040C5: 0x05000D2A; Three hanging paintings 0x02001284 0x02001286 0x02001285: 0x050026D5 0x050026D4 0x050026DD; Two tied sacks 0x02000F81 0x02000F83: 0x0500216B 0x05002169; Winged totem post 0x02000A45: 0x0500282F; Pagoda tower 0x02001B75: 0x0500329A.
+- Left out: plants (a cluster of pines 0x02001C3A, a giant mushroom 0x020006C7, an ivy mound 0x01004DA5), a Wheel of Fortune 0x02000C43 that draws nothing, and a tunic on a peg 0x02000E6D whose pictures 0x05002082 0x05002083 are armor.py's.
+
+#### Round 14 Rework (12-01)
+Fixed:
+- Flat stone slab 0x010043DE: 0x05002EE7 (fine dressed stone on the surface recipe, held very shallow in place of the deep lumps relief.py chose)
 
 ### Looked at and left alone, or never reviewed
 
@@ -500,6 +521,8 @@ whatever the prop's size; fixes keep relief to millimetres (`mm=`) and raise iro
 | 12 | 11-25 | 28 (props.tsv ranks 828-943) | fix 14, keep 12, rework 2 (both fixed: the lava floor, and the cabinet shaped by hand) | 25607fa3 |
 | bookshelves | 11-25 | 4 | all four fixed on the third page | 4d8b8c00 |
 | forges | 11-29 | 5, then 5 | round 1: fix 2, rework 3; round 2: all five fixed | b0bdfe66, 50dd07f6 |
+| 13 | 11-26 | 31 (props.tsv ranks 945-1084), then 2 | fix 15, keep 12, rework 4 (the shard made reflective ice; the obelisks and the pizza fixed in the rework; the mannequin's tunic left as it is) | 7b583af6, bbfa15bf |
+| 14 | 12-01 | 17 (props.tsv ranks 1085-1177), then 1 | fix 8, keep 8, rework 1 (the flat stone slab fixed in the rework) | b9148fec, 94dea700 |
 
 Round 1, all fixed:
 - Wall torch 0x020001E5, 0x020001EB, 0x0200026D: 0x050010C4 plate, 0x05002A9F handle
@@ -924,13 +947,45 @@ Fixed:
 - Round 1 sent back the Fletching Forge (an oak worktop and greenish brick with white grout, as retail's), the Salvaging Forge (a glowing ember top to the crucible) and the Alchemy Forge (greenish brick, a crucible that glows green). Before round 2 the developer asked for a triangle pass: rivets became six-triangle cones and fewer, round parts 12 sides, hidden faces dropped, from 650 to 1,030 triangles each down to 250 to 545.
 - In game (11-29) the developer found all five "a little too new": `forges.py` now weathers its pictures with a seed of their own, so the painted pictures underneath are unchanged: grime in the joints and along block edges, broad soot and water stains, chipped arrises showing paler stone, a little sun fade on the brick and greyer oak, and tarnish in the low places of the iron, bronze and plaques. The coals and the brew are as they were. The Salvaging, Cooking and Alchemy Forges stood backwards in game because their motion table 0x090000CB turns their part half round; Pyreal's model now follows the part.
 
+#### Round 13 (11-26)
+Fixed:
+- Spear 0x01003474: 0x0500217B
+- Pair of black boots 0x02000288: 0x05000C96
+- Bamboo signpost 0x02000612: 0x05002A73 0x05002A74 0x05002A75
+- Pink jar with a lid 0x02000641: 0x050017B6
+- Candle stand 0x02000706: 0x050012F6 0x050012F8
+- Clay pot of fruit and water 0x02000ADE: 0x05002833
+- Dark mossy block 0x02000DE5: 0x0500293A
+- Pair of pillows 0x02000DE9: 0x050027F3
+- Veined egg 0x02000F43: 0x05001DFC
+- Unusable Scroll 0x02001074: 0x05001E10
+- Tree tapestry 0x020011FD: 0x05002536
+- Green stone shrine 0x020014C4: 0x05002508
+- Empyrean Notebook 0x02001517: 0x0500215B 0x0500215D
+- Small Skeletal Falatacot Reliquary 0x0200169B: 0x05002D3F
+- Steel bar door 0x02001940: 0x05002ECA
+Sent back:
+- Tall pale crystal shard 0x01004CFF: 0x05002FE2. Note: "These shouldn't be clear, but should be the reflective ice material (same as ground/walls)"
+- Three obelisks on a dais 0x02000B61: 0x05001D76 0x05002787 0x050028A0 0x050028A1. Note: "Not sure the material is correct - these should have a stone texture I think"
+- Pizza 0x0200060B: 0x050017B4. Note: "This is pizza. Make the pepporoni slices slightly higher than the rest"
+- Mannequin in a tunic 0x02001AAA: 0x05003068 0x050030B7 0x050030BA 0x050030BB. Note: "The texture of the clothing on the mannequin is bad - should be a textile"
+- Kept: Grey log post 0x0100432F: 0x05002ECB; Twisted wooden spire 0x010046ED: 0x05003046; Brick ramp 0x01004742: 0x050030A2; Curved bark strip 0x0200047A: 0x050027BE; Western Vault door 0x020011C5: 0x05001A9A; Framed portrait 0x0200127A: 0x050026D7; Gauntlet Vault door 0x020016A2: 0x05002D41; Carved stone slab 0x020016BA: 0x05002D46; Mossy block ruin 0x020016BC: 0x05002D47 0x05002D48; Tree stump table 0x020017A3: 0x05000DA9; Fortress wall tower 0x02001B76: 0x05002ED5 0x05003298 0x0500329B; Red stone basin 0x02001B7E: 0x050032A3 0x050032A4.
+- The shard went into 0.5.6 as reflective ice (glaze 0.06, which mirrors the sky as the ice ground does; an exact match needs Pyreal's terrain sheen).
+
+#### Round 13 Rework (11-30)
+Fixed:
+- Three obelisks on a dais 0x02000B61: 0x05001D76 0x05002787 0x050028A0 0x050028A1, and the 2005 pictures 0x05001D75 0x05001D77 0x05001E21 (carved stone with matte grain and design bands in place of the polish)
+- Pizza 0x0200060B: 0x050017B4 (nine pepperoni slices placed by hand with relief.py's `slice=x:y:r`, standing about 2 mm above the cheese; the 2005 cheese pizza keeps its own row in recipes-2005.tsv)
+Left as it is:
+- Mannequin in a tunic 0x02001AAA: its tunic picture 0x05003068 is also the sandstone on dungeon 5756's walls (0x010047C7, 0x010047C8) and an enclosure (0x02001AB0, 0x02001AB1), so a woven material would turn those to cloth. A mannequin model was offered and the developer chose to leave it.
+
 ### Looked at and left alone
 
 - Props with no depth-mapped picture: 895 of the 3,666 placed props (2,771 have one). Only depth-mapped props were put on cards. 516 of the 2,193 prop pictures have no height map.
 - Left out of the prop survey on purpose: plants, armour and clothing, buildings, walls and floors (room review), the Bael'Zharon statue, the iron chest, the stone head and boulder (own threads). Pictures shared with walls or floors were left to the room review; large pictures that already read as grain were kept.
 - Round 2: King's Crown water lily 0x020003D2 (plant). Ferns, flying birds and scenery rocks above round 1 stay with their own threads.
 - Round 4: 0x02000C39 draws nothing visible; eight plants left out (listed under trees).
-- Next in line: round 13 starts after rank 943 in props.tsv.
+- Next in line: round 15 starts after rank 1177 in props.tsv.
 - The scan of every picture for colours End of Retail cut (2026-11-24) found 17 candidates; only the champagne was changed.
 - 2005 pictures that borrow round 1's recipes keep their old materials; iron.py has no era support, so 2005's iron is not metal.
 
@@ -1014,7 +1069,7 @@ a height. Nothing was marked reviewed. Reviewed materials were kept exactly; 18 
 - R29: 0x0500277C 0x0500279B and 2005 0x05000FAE, all good.
 - R30 (40 pieces, in 3784f487 and v0.4.0, no verdict found): 0x05002617 0x0500261A 0x0500264B 0x05002674 0x05002697 0x050026AC 0x050026D8-26D9 0x050026EB 0x050026F6 0x050026FE 0x05002711 0x05002714 0x05002725 0x0500272E-272F 0x05002734 0x05002741 0x05002744 0x05002746-2747 0x0500276A 0x0500276E 0x0500277E-2780 0x05002796 0x050027AC 0x050027AE 0x050027B0 0x050027C5 0x050027D3 0x050027F9 0x0500280D 0x0500281A 0x05002825 0x05002E36-2E37 0x0500305F 0x05003061. Six were fixed before review from notes on similar pieces (00df0844): 0x05002E37, 0x05002E36, 0x050026F6, 0x050027F9 (made like 0x050027F7), 0x05002711, 0x05002725; 2005 0x050010F5. Also before review (5daf4c6a): 0x0500305E (R27, good), 0x05002729 (R27, good). Verdicts sent 11-22: see the next section.
 
-### Wall, floor and ceiling rounds 30-55 (2026-11-22 to 2026-11-25)
+### Wall, floor and ceiling rounds 30-61 (2026-11-22 to 2026-12-01)
 
 From round 33 the rounds cover dungeon cells, building interiors and building shells, biggest drawn area first, and
 only pictures drawn on no prop: a picture also drawn on a prop is decided with that prop (section 3). From round 38
@@ -1072,6 +1127,27 @@ fix/relief-43, fix/relief-46). Dates are the dates the verdicts were sent; the d
 - R53 (11-25, cards at 139f78ef): 0x05002943 alone: the columns' carving deepened and their flared bases added. Bad, reworked in e66ef1d4: "Look at the darkest/black edges near the column relief - those don't belong there" (the shadow painted beside each column read as a groove; that strip is now level, a small step below the column, all parts `:open`).
 - R54 (11-25, cards at e66ef1d4): 0x05002943 alone. Bad, remade in 03bba45e: "You're getting worse. Start over, pay actual attention to what is going on here. Stop trying to throw random algorithms at this". Remade from what the wall shows: flat `cloth` (the scale pattern is printed, the shadow beside the columns painted), the carved rail `design:shade` proud of it, the gold columns `design:shade` highest.
 - R55 (11-25, cards at 03bba45e): 0x05002943 alone, good.
+- R56 (11-30, cards at 47264308): 40 cards (40 EoR), new pictures. 19 good, 20 bad, reworked in 84c36a11.
+  - Fixed before review: 0x0500294C (like 0x05002949), 0x05002A4C (like 0x05002924).
+  - Bad: 0x05002947 "This is just a standard flat wood surface - ignore the colors, give it a light wood grain texture. It's like a cutting board with the illusion piece configuration"; 0x0500296E "Needs to follow brick path better"; 0x05002A2C "Too intense of a relief map"; 0x05002A22 "Not mapping to the plaster with the wooden frame on top"; 0x05002860 "Relief too heavy"; 0x05002898 "Wood planks with frame top and bottom"; 0x0500290A "Way too heavy a relief and pitting."; 0x050029F7 "Too heavy a relief"; 0x05001F6E "Way too heavy a relief"; 0x05001F70 "Way too heavy a relief and pitting"; 0x050028B2 "Black region on top should actually be sticking out/up"; 0x050029BC "Wooden logs with bottom and top logs over the center regions"; 0x0500296F "Too heavy a relief"; 0x05002A4C "Center wooden indent with outer frame higher"; 0x050028CC "Doesn't match at all, way too heavy pitting"; 0x05002914 "Too heavy of scratching / lighten"; 0x050028AB "Too heavy of a relief"; 0x05002A3B "Wooden frame with upper/outer frame on left/right"; 0x05002969 "Frame does not match actual frame in photo"; 0x050028A5 "Too heavy of a relief".
+  - Not marked: 0x05002772, shown again in round 57.
+  - The reworks: flat wood with a light grain (`cloth`) for the parquet, framed panels with their frames highest and
+    the X-braces raised by `design:flip` over the plaster, poles one rect each, milder rock and plaster (`cracks`, `smooth`,
+    `d=`), and the new `blue=K` turn raising black growth over brick. 2005's 0x05000DBA, 0x050010D0 and 0x050017C1 got rows
+    of their own in `recipes-2005.tsv`; seven more 2005 pictures follow their End of Retail rows. Round 57 shows them.
+- R57 (11-30, cards at 84c36a11): 31 cards (21 EoR, 10 2005), the last round's bad ones reworked. 29 good, 2 bad, reworked in 06906779.
+  - Bad: 0x050028AB "Relief still too heavy"; 2005 0x05001CFA "Still too heavy a relief".
+  - 0x050028AB came back twice, so it was started over: a smooth sandy wall whose mottle and flecks are paint, now `plaster`
+    (`rock:cracks` had sunk every fleck). Round 58 shows it with its 2005 picture.
+- R58 (12-01, cards at 06906779): 2 cards (1 EoR, 1 2005), 0x050028AB and its 2005 picture 0x05001CFA as plaster. 2 good, 0 bad.
+- R59 (12-01, cards at 835f4c6c): 47 cards (40 EoR, 7 2005), new pictures. 35 good, 12 bad, reworked in 99b747f6 and 573b7952.
+  - Fixed before review (835f4c6c): 0x05002A14, 0x05002A7C, 0x05002904 (like 0x050026FA), 0x05002917, 0x0500290B, 0x050028E7, 0x05001A9E (like 0x050027D3), 0x05002A64, 0x05002A37, 0x0500281B, 0x05001208 (like 0x05002693), 0x050028CA, 0x05002903, 0x05002A5F, 0x050028A7, 0x050028BD, 0x05002916 (like 0x05002914), 0x05002842, 0x05001D00, 0x05002972, 0x050027EA, 0x050027E9, with seven 2005 borrowers.
+  - Bad: 0x05002EB9 "Relief doesn't match bricks - we had another very similar texture before"; 0x05002A37 "Too much pitting / relief"; 0x05001208 "Harsh relief line in the middle - this should be moss growing on top of brick pattern"; 0x05002A18 "Relief lines don't match natural stone outlines"; 0x050028BC "This has a large crack/hole in center - relief lines should match bricks better"; 0x05002951 "Relief lines don't match brick pattern at all."; 0x05002972 "Wooden frame and relief don't match"; 0x05002918 "Relief a little too harsh/deep"; 0x05002A34 "Too much relief"; 0x05002808 "This should be moss over stone - the top relief doesn't match at all"; 2005 0x05001016 "Relief doesn't match framing at all"; 0x050029D9 "Relief doesn't match brick" (marked just after the submit).
+  - The reworks: 0x05002EB9 laid out brick by brick like its twin 0x05002EAA at half the course height; 0x05002A37 as plaster; 0x05001208 one shape with the mortar sunk and the grass raised (`rock:flip:ivy`); 0x05002A18, 0x050028BC and 0x05002951's stones traced as `rock`; 0x05002972 and its 2005 picture shaped from their own light and dark (`design:flip`), which follows the diagonal braces; 0x05002918 at half depth; 0x05002A34 like the passed 0x05002932; 0x05002808 as `masonry:ivy`; 0x050029D9's block courses one block per stone with its middle traced. Round 60 shows them.
+- R60 (12-01, cards at 573b7952): 16 cards (11 EoR, 5 2005), the last round's bad ones reworked. 13 good, 3 bad, reworked in 9b8b240a.
+  - Bad: 0x05002972 "Wood sections/frames should be above the plaster"; 0x050029D9 "Need to match the natural curves of stone about 2/3rds down"; 2005 0x05001016 "Wood sections/frames should be above the plaster - Match 0x05002972".
+  - The reworks: a new `dark=K` turn raises what is darker than a part's middle (the timber frame and its diagonal braces) K proud of the pale plaster, with the straight frame as `:open` rects so they leave no crease; 0x050029D9's curved stone course two thirds down is traced with the stones above it. Round 61 shows them.
+- R61 (12-01, cards at 9b8b240a): 3 cards (2 EoR, 1 2005), the last round's bad ones reworked. 3 good, 0 bad.
 
 Outside the rounds: the large square dungeon floor paver 0x05002629 (cell 0x019E010A) passed review traced as rock
 but looked too heavy in play, so it became a flat paver with a fine grain and narrow joints (11-22, f6b0baa6, in 0.5.3).
@@ -1091,8 +1167,8 @@ developer as renders, not yet as a review round.
 
 ### Not reviewed
 
-- After round 55 (11-25), 667 End of Retail pictures are walls, floors and ceilings drawn on no prop: 449 passed
-  (98.5% of their drawn area), 106 automatic relief.py materials (0.1%) and 112 with no material (1.4%). The order:
+- After round 61 (12-01), 667 End of Retail pictures are walls, floors and ceilings drawn on no prop: 529 passed
+  (98.6% of their drawn area), 26 automatic relief.py materials (0.01%) and 112 with no material (1.4%). The order:
   the automatic ones by area, then the ones with no material. 95 more are also drawn on a prop and go with their prop.
 - 2005's own 0x0500145D sand (128 px) was never redone (see Sand).
 - Every other relief.py material (3,468 in the 0.5 manifest, minus the reviewed set above) is automatic and unreviewed, including what the re-run remade.

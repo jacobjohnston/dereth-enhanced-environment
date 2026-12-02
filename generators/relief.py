@@ -99,7 +99,7 @@ def mixed(settings, Lb, px, rng, L=None, a=None):
     own, its edges where it meets another, and eased into the next. A rectangle named recipe:flip
     takes its own pale lines for mortar, recipe:noflip keeps its own light, whatever the whole
     picture's, :grid lays a flagstone's joints straight, :open makes no crease where it meets
-    another rectangle, :even drops shading that runs the whole way across, :rough=K adds its own cracks and grime, :moss lays moss over it flat, :ivy=K raises leaves K proud of it, :bare=K raises what is not green K proud of the green, :course makes ashlar one course, :block makes it one stone, :warm=K raises brown wood K proud of grey, :iron=K raises grey iron on wood (hinges, straps) K proud of it, :red=K raises red-brown metal (a copper or rusted band) K proud of the rest, :green=K raises moss that is greener than red (not yellow ochre) K proud of the rest, :tiles=K raises a coloured tile pattern K proud of its tan field, :shade takes its shape from its light, :smooth[=K] drops its pits (blurring K texels), :grassy lays grass where it is green, :sheet=K raises a pale sheet (parchment) K proud of the stone about it and its ink proud of the sheet, :glaze=K makes it smooth (roughness K), :cracks=K lays it nearly level with its thin dark cracks sunk K, :d=K scales its depth by K, and :at=K sets it K of the picture's range lower."""
+    another rectangle, :even drops shading that runs the whole way across, :rough=K adds its own cracks and grime, :moss lays moss over it flat, :ivy=K raises leaves K proud of it, :bare=K raises what is not green K proud of the green, :course makes ashlar one course, :block makes it one stone, :warm=K raises brown wood K proud of grey, :dark=K raises what is darker than the part's middle (a timber frame on pale plaster) K proud of the pale, :iron=K raises grey iron on wood (hinges, straps) K proud of it, :red=K raises red-brown metal (a copper or rusted band) K proud of the rest, :green=K raises moss that is greener than red (not yellow ochre) K proud of the rest, :blue=K raises black growth that is no browner than blue K proud of the rest, :tiles=K raises a coloured tile pattern K proud of its tan field, :shade takes its shape from its light, :smooth[=K] drops its pits (blurring K texels), :grassy lays grass where it is green, :sheet=K raises a pale sheet (parchment) K proud of the stone about it and its ink proud of the sheet, :glaze=K makes it smooth (roughness K), :cracks=K lays it nearly level with its thin dark cracks sunk K, :d=K scales its depth by K, and :at=K sets it K of the picture's range lower."""
     h, w = Lb.shape
     rs = rects(settings, w, h)
     edges = band_edges(rs, w, h, px)
@@ -188,6 +188,13 @@ def mixed(settings, Lb, px, rng, L=None, a=None):
             c = a[y0:y1, x0:x1, :3]
             m = np.clip(blur(np.clip((c[..., 0] - c[..., 2] - 0.08) / 0.08, 0, 1).astype(np.float32), 0.7 * px), 0, 1)
             s = s * m + np.clip(s - warm, 0, 1) * (1 - m)
+        dark = next((float(t[5:] or 0.3) for t in turns if t.startswith('dark=')), 0.0)
+        if dark and L is not None:
+            # recipe:dark=K: what is darker than the part's middle (a timber frame and its braces on pale plaster) stands K proud of the pale.
+            g = blur(L[y0:y1, x0:x1], 1.2 * px)
+            mid = (float(np.percentile(g, 15)) + float(np.percentile(g, 85))) / 2
+            m = np.clip(blur(np.clip((mid - g) / 0.04, 0, 1).astype(np.float32), 0.6 * px), 0, 1)
+            s = s * m + np.clip(s - dark, 0, 1) * (1 - m)
         iron = next((float(t[5:] or 0.3) for t in turns if t.startswith('iron')), 0.0)
         if iron and a is not None:
             # recipe:iron=K: grey iron on wood (hinges, straps) stands K proud of it, level; thin dark seams are no iron.
@@ -197,14 +204,15 @@ def mixed(settings, Lb, px, rng, L=None, a=None):
             cold = binary_opening(cold, iterations=max(1, round(1.2 * px)))
             m = np.clip(blur(cold.astype(np.float32), 0.6 * px) * 1.4, 0, 1)
             s = np.clip(s - iron, 0, 1) * (1 - m) + m
-        for hue, i, j, lo in (('red=', 0, 1, 0.07), ('green=', 1, 0, 0.03)):
+        for hue, i, j, lo in (('red=', 0, 1, 0.07), ('green=', 1, 0, 0.03), ('blue=', 2, 0, -0.04)):
             k = next((float(t[len(hue):] or 0.3) for t in turns if t.startswith(hue)), 0.0)
             if k and a is not None:
                 # recipe:red=K: red-brown metal (a copper or rusted band) stands K proud of the rest, level;
-                # recipe:green=K: moss greener than it is red (not yellow ochre) stands K proud of the rest.
+                # recipe:green=K: moss greener than it is red (not yellow ochre) stands K proud of the rest;
+                # recipe:blue=K: black growth no browner than it is blue (roots over brick) stands K proud of the rest, level.
                 c = a[y0:y1, x0:x1, :3]
                 m = np.clip(blur(np.clip((c[..., i] - c[..., j] - lo) / 0.04, 0, 1).astype(np.float32), 0.5 * px), 0, 1)
-                s = np.clip(s - k, 0, 1) * (1 - m) + (1.0 if hue == 'red=' else np.clip(s + 0.05, 0, 1)) * m
+                s = np.clip(s - k, 0, 1) * (1 - m) + (np.clip(s + 0.05, 0, 1) if hue == 'green=' else 1.0) * m
         tiles = next((float(t[6:] or 0.12) for t in turns if t.startswith('tiles')), 0.0)
         if tiles and a is not None:
             # recipe:tiles=K: a coloured tile pattern (blue, green, purple) stands K proud of its tan field, filled solid.
@@ -348,6 +356,20 @@ def make(job):
         hgt, depth, o, r, *fine = SHAPES[recipe](L if recipe == 'organic' else Lb, px, rng, **grid)
         fine = fine[0] if fine else 0
     r = r * one
+    # slice=x:y:r: a round slice (pepperoni) laid on top, centre and radius in parts of the picture; slices=K sets it K of the relief proud.
+    discs = [tuple(map(float, s[6:].split(':'))) for s in settings if s.startswith('slice=')]
+    if not flat and discs:
+        v, u = (np.mgrid[0:h, 0:w] + 0.5) / np.array([h, w])[:, None, None]
+        m = np.zeros((h, w), np.float32)
+        top = np.ones((h, w), np.float32)
+        for x, y, rad in discs:
+            d = np.hypot(u - x, v - y) / rad
+            m = np.maximum(m, np.clip((1 - d) / 0.2, 0, 1))
+            top = np.minimum(top, np.where(d < 1, 1 - 0.04 * d * d, 1))
+        k = setting(settings, 'slices=', 0.4)
+        hgt = (1 - k) * hgt * (1 - m) + top * m
+        r = r * (1 - m) + 0.5 * m
+        o = o * (1 - 0.5 * np.clip(blur(m, 1.5 * px) - m, 0, 1))
     clear = None
     if 'clearmap' in settings and setting(settings, 'clear=', 0.0):
         # clearmap: clear but where the picture is warm (a cork, a gold band), or under opaque=x:y:w:h[:oval].
