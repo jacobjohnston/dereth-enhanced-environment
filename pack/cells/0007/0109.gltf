@@ -1,0 +1,147 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "vault.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "arch brick",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 1
+   },
+   "occlusionTexture": {
+    "index": 3
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  }
+ ],
+ "images": [
+  {
+   "uri": "arch_albedo.png"
+  },
+  {
+   "uri": "arch_normal.png"
+  },
+  {
+   "uri": "arch_mr.png"
+  },
+  {
+   "uri": "arch_occlusion.png"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0109.bin",
+   "byteLength": 13552
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 4272
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4272,
+   "byteLength": 4272
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 8544,
+   "byteLength": 2848
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11392,
+   "byteLength": 2160
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 356,
+   "type": "VEC3",
+   "min": [
+    -2.1169991493225098,
+    0.0,
+    -5.050004482269287
+   ],
+   "max": [
+    2.117003917694092,
+    3.6304092407226562,
+    -4.4500041007995605
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 356,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 356,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 540,
+   "type": "SCALAR"
+  }
+ ]
+}

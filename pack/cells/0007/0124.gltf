@@ -1,0 +1,253 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "vault.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "vault tile",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 1
+   },
+   "occlusionTexture": {
+    "index": 3
+   }
+  },
+  {
+   "name": "arch brick",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 4
+    },
+    "metallicRoughnessTexture": {
+     "index": 6
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 5
+   },
+   "occlusionTexture": {
+    "index": 7
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  },
+  {
+   "source": 6
+  },
+  {
+   "source": 7
+  }
+ ],
+ "images": [
+  {
+   "uri": "tile_albedo.png"
+  },
+  {
+   "uri": "tile_normal.png"
+  },
+  {
+   "uri": "tile_mr.png"
+  },
+  {
+   "uri": "tile_occlusion.png"
+  },
+  {
+   "uri": "arch_albedo.png"
+  },
+  {
+   "uri": "arch_normal.png"
+  },
+  {
+   "uri": "arch_mr.png"
+  },
+  {
+   "uri": "arch_occlusion.png"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0124.bin",
+   "byteLength": 11240
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 864
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 864,
+   "byteLength": 864
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1728,
+   "byteLength": 576
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2304,
+   "byteLength": 792
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3096,
+   "byteLength": 2568
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 5664,
+   "byteLength": 2568
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 8232,
+   "byteLength": 1712
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9944,
+   "byteLength": 1296
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 72,
+   "type": "VEC3",
+   "min": [
+    -1.6670020818710327,
+    2.4644718170166016,
+    -5.000006198883057
+   ],
+   "max": [
+    1.6670020818710327,
+    3.0456888675689697,
+    -1.6670020818710327
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 72,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 72,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 198,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 214,
+   "type": "VEC3",
+   "min": [
+    -2.117002248764038,
+    0.0,
+    -5.05000638961792
+   ],
+   "max": [
+    2.117002248764038,
+    3.6304092407226562,
+    -4.620006084442139
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 214,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 214,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 324,
+   "type": "SCALAR"
+  }
+ ]
+}
