@@ -16,7 +16,7 @@ HAND = 'By hand'
 # The client's own tool a kind of entry is made with instead, from the player's own game files.
 CLIENT = {'fall': 'engine-view --bake-falls'}
 # The licenses an entry may carry: ours, and those of the outside work the README credits.
-LICENSES = {'CC0-1.0', 'MIT'}
+LICENSES = {'CC0-1.0', 'MIT', 'CC-BY-4.0'}
 # What an author must not be: the original game's art is the player's, not ours to ship.
 REFUSED = re.compile(r'retail|turbine|asheron', re.I)
 # Folders whose files are kept for entries to come, though nothing names them yet.

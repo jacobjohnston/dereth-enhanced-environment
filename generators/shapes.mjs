@@ -4198,3 +4198,79 @@ export function upright({ across, tall, sink = 0.5, leaves: look, heart }, lod, 
     { name: 'Leaves', look, mesh: crown },
   ];
 }
+
+// A clipped topiary on a short trunk: tiers of close-cut leaves over a dark heart, the top tier drawn up
+// to a point. `tiers`: [middle, below, above, radius] in metres, foot first; `leaf` sets how close the leaf cards
+// lie, `cover` how much larger than that each is drawn.
+export function topiary({ tiers, trunk = 0.04, sink = 0.05, bark, leaves: look, heart, leaf = 0.07, thick = 2.2, cover = 1 }, lod, random) {
+  const wood = newMesh();
+  const core = newMesh();
+  const crown = newMesh();
+  const last = tiers.length - 1;
+  const radius = (y) => {
+    let r = 0;
+    tiers.forEach(([mid, below, above, rim], k) => {
+      const t = (y - mid) / (y < mid ? below : above);
+      if (Math.abs(t) >= 1) return;
+      r = Math.max(r, k === last && t > 0 ? rim * (1 - t) * (1 + 0.45 * t) : rim * Math.sqrt(1 - t * t));
+    });
+    return r;
+  };
+  const low = tiers[0][0] - tiers[0][1];
+  const high = tiers[last][0] + tiers[last][2];
+  const slope = (y) => (radius(y + 0.004) - radius(y - 0.004)) / 0.008;
+  // The heart, a little inside the leaves so no light shows through; the leaves hide its facets.
+  const rows = Math.max(8, Math.round(16 * lod.seg));
+  const sides = Math.max(6, Math.round(10 * lod.seg));
+  const base = core.position.length / 3;
+  for (let i = 0; i <= rows; i++) {
+    const y = low + (high - low) * (i / rows);
+    const r = radius(y) * 0.9;
+    const s = slope(y);
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * TAU;
+      const rr = r * (1 + 0.03 * Math.sin(5 * a + y * 23) * Math.sin(3 * a - y * 11));
+      core.position.push(Math.cos(a) * rr, y, Math.sin(a) * rr);
+      core.normal.push(...unit([Math.cos(a), -s, Math.sin(a)]));
+      core.uv.push((j / sides) * 2, (y - low) / (high - low) * 3);
+    }
+  }
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < sides; j++) {
+      const p = base + i * (sides + 1) + j;
+      core.index.push(p, p + sides + 1, p + 1, p + 1, p + sides + 1, p + sides + 2);
+    }
+  }
+  // Leaves cut close: cards lying on the surface and facing out of it, laid evenly in rows down the
+  // profile and round each row, each nudged a little, so the coat has no bald patches.
+  const length = [0];
+  for (let i = 1; i <= 400; i++) {
+    const y0 = low + (high - low) * ((i - 1) / 400);
+    const y1 = low + (high - low) * (i / 400);
+    length.push(length[i - 1] + Math.hypot(y1 - y0, radius(y1) - radius(y0)));
+  }
+  const total = length[400];
+  const step = leaf / Math.sqrt(thick * lod.keep);
+  const size = leaf * cover * lod.grow ** 0.8;
+  const rowsOf = Math.max(2, Math.round(total / step));
+  for (let i = 0; i < rowsOf; i++) {
+    const at = ((i + 0.5 + (random() - 0.5) * 0.4) / rowsOf) * total;
+    const k = Math.min(399, length.findIndex((l) => l >= at));
+    const y = low + (high - low) * (k / 400);
+    const r = radius(y);
+    const round = Math.max(1, Math.round((TAU * r) / step));
+    const turn = random() * TAU;
+    for (let j = 0; j < round; j++) {
+      const a = turn + ((j + (random() - 0.5) * 0.5) / round) * TAU;
+      const out = unit([Math.cos(a) + (random() - 0.5) * 0.4, -slope(y) + (random() - 0.5) * 0.4, Math.sin(a) + (random() - 0.5) * 0.4]);
+      const lift = 0.004 + random() * 0.008;
+      facing(crown, [Math.cos(a) * (r + lift), y, Math.sin(a) * (r + lift)], out, size * (0.85 + random() * 0.3), random);
+    }
+  }
+  sweep(wood, [[0, -sink, 0], [0, low * 0.5, 0], [0, low + 0.12, 0]], (t) => trunk * (1.15 - 0.3 * t), Math.max(5, Math.round(8 * lod.seg)));
+  return [
+    { name: 'Heart', look: { color: 'Gen_LeafMass.png', tint: heart }, opaque: true, mesh: core },
+    { name: 'Bark', look: bark, opaque: true, mesh: wood },
+    { name: 'Leaves', look, mesh: crown },
+  ];
+}

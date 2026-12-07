@@ -59,6 +59,10 @@ pub const MANIFEST_FILE: &str = "manifest.toml";
 /// it stands for no retail object, and no retail object's id reaches it.
 pub const GROUND_COVER_IDS: u32 = 0xC000_0000;
 
+/// The number the first remade cell's model is known by (`[[variant.cell]]`), the cells after it
+/// counting up: it stands for no retail object, and no retail object's id reaches it.
+pub const CELL_MODEL_IDS: u32 = 0xC800_0000;
+
 /// A pack's manifest.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ArtPackManifest {
@@ -525,6 +529,22 @@ impl ArtPackManifest {
                 model(t).map_err(|e| ManifestError(format!("variant bare {}: {}", i + 1, e.0)))?,
             );
         }
+        // Local stand-ins (`[[variant.local]]`), each for its id's statics in some landblocks;
+        // packed as models are, after the bare-land looks, as Pyreal reads them. Their landblocks
+        // are Pyreal's.
+        let locals = match table.get("variant").and_then(|v| v.get("local")) {
+            None => &empty,
+            Some(toml::Value::Array(a)) => a,
+            Some(_) => return fail("`variant.local` is not a list of [[variant.local]] tables"),
+        };
+        for (i, t) in locals.iter().enumerate() {
+            let Some(t) = t.as_table() else {
+                return fail(format!("variant local {} is not a table", i + 1));
+            };
+            models.push(
+                model(t).map_err(|e| ManifestError(format!("variant local {}: {}", i + 1, e.0)))?,
+            );
+        }
         let mut ground_at: HashMap<(bool, Ground), Vec<usize>> = HashMap::new();
         let mut grounds: Vec<ManifestGround> = Vec::new();
         for (kind, steep) in [("terrain", false), ("steep", true)] {
@@ -694,6 +714,21 @@ impl ArtPackManifest {
         for (called, k) in with_variants(&table, "skin")? {
             let one = skin(k).map_err(|e| ManifestError(format!("{called}: {}", e.0)))?;
             skins.push(one);
+        }
+        // A remade cell's model, known by a number of its own, after every other model, as the
+        // client reads them.
+        let mut remade: Vec<(String, String, i64)> = Vec::new();
+        for (called, t) in with_variants(&table, "cell")? {
+            let place = |k: &str| t.get(k).and_then(toml::Value::as_str).unwrap_or_default().to_owned();
+            let one = (place("cell"), place("environment"), t.get("shape").and_then(toml::Value::as_integer).unwrap_or(-1));
+            if remade.contains(&one) {
+                return fail(format!("{called}: {} is remade already", one.0));
+            }
+            let id = DataId(CELL_MODEL_IDS + u32::try_from(remade.len()).unwrap_or(0xFF_FFFF));
+            let shape = model_known_as(t, id, false)
+                .map_err(|e| ManifestError(format!("{called}: {}", e.0)))?;
+            models.push(shape);
+            remade.push(one);
         }
         Ok(Self {
             name,

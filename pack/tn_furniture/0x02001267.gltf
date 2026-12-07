@@ -1,0 +1,359 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "tn_furniture.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "redwood",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 2
+   },
+   "occlusionTexture": {
+    "index": 3
+   }
+  },
+  {
+   "name": "redwoodv",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 4
+    },
+    "metallicRoughnessTexture": {
+     "index": 5
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 6
+   },
+   "occlusionTexture": {
+    "index": 7
+   }
+  },
+  {
+   "name": "gilt",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 8
+    },
+    "metallicRoughnessTexture": {
+     "index": 9
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 10
+   },
+   "occlusionTexture": {
+    "index": 11
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x02001267.bin",
+   "byteLength": 66960
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 6768
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 6768,
+   "byteLength": 6768
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 13536,
+   "byteLength": 4512
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 18048,
+   "byteLength": 2256
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 20304,
+   "byteLength": 9648
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 29952,
+   "byteLength": 9648
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 39600,
+   "byteLength": 6432
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 46032,
+   "byteLength": 3216
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 49248,
+   "byteLength": 5904
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 55152,
+   "byteLength": 5904
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 61056,
+   "byteLength": 3936
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 64992,
+   "byteLength": 1968
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 564,
+   "type": "VEC3",
+   "min": [
+    -0.33270004391670227,
+    0.46000000834465027,
+    -0.33270004391670227
+   ],
+   "max": [
+    0.33270004391670227,
+    0.550000011920929,
+    0.33270004391670227
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 564,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 564,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 564,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 804,
+   "type": "VEC3",
+   "min": [
+    -0.2749558687210083,
+    0.0322665311396122,
+    -0.278466135263443
+   ],
+   "max": [
+    0.36070141196250916,
+    1.3338093757629395,
+    0.278466135263443
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 804,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 804,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 804,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 492,
+   "type": "VEC3",
+   "min": [
+    -0.28273144364356995,
+    -0.005426815245300531,
+    -0.278466135263443
+   ],
+   "max": [
+    0.36070141196250916,
+    1.3338093757629395,
+    0.278466135263443
+   ]
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 492,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 492,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5125,
+   "count": 492,
+   "type": "SCALAR"
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  },
+  {
+   "source": 6
+  },
+  {
+   "source": 7
+  },
+  {
+   "source": 8
+  },
+  {
+   "source": 9
+  },
+  {
+   "source": 10
+  },
+  {
+   "source": 11
+  }
+ ],
+ "images": [
+  {
+   "uri": "redwood_albedo.png"
+  },
+  {
+   "uri": "redwood_mr.png"
+  },
+  {
+   "uri": "redwood_normal.png"
+  },
+  {
+   "uri": "redwood_ao.png"
+  },
+  {
+   "uri": "redwoodv_albedo.png"
+  },
+  {
+   "uri": "redwoodv_mr.png"
+  },
+  {
+   "uri": "redwoodv_normal.png"
+  },
+  {
+   "uri": "redwoodv_ao.png"
+  },
+  {
+   "uri": "gilt_albedo.png"
+  },
+  {
+   "uri": "gilt_mr.png"
+  },
+  {
+   "uri": "gilt_normal.png"
+  },
+  {
+   "uri": "gilt_ao.png"
+  }
+ ]
+}

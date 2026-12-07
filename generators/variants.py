@@ -10,12 +10,13 @@
 # ([[variant.look]], README "Looks") and a kind in ALWAYS (a soft body, [[variant.skin]], README "Soft
 # bodies"; an ambience, [[variant.ambience]], README "Ambiences"; a dated stand-in, [[variant.dated]]; an
 # object's several lights, [[variant.light]], README "Dated stand-ins"; a bare-land look, [[variant.bare]],
-# README "Bare-land looks"; a matter, [[variant.matter]], README "Bodies drawn with the retail surface") stay
+# README "Bare-land looks"; a matter, [[variant.matter]], README "Bodies drawn with the retail surface"; a remade
+# room, [[variant.cell]]; a local stand-in, [[variant.local]], README "Local stand-ins") stay
 # under [variant]: Dereth must not read them, and Pyreal 0.4.0 refuses a second [[light]] for an object.
 import json, re, sys
 
 KINDS = ('model', 'material')
-ALWAYS = ('skin', 'ambience', 'dated', 'light', 'bare', 'matter')
+ALWAYS = ('skin', 'ambience', 'dated', 'light', 'bare', 'matter', 'cell', 'local')
 
 
 def blocks(text):

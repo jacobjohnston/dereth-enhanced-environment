@@ -1,0 +1,229 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "planter.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "soil",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 1
+   },
+   "occlusionTexture": {
+    "index": 3
+   }
+  },
+  {
+   "name": "flowering plants",
+   "doubleSided": true,
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5,
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 4
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.8
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  }
+ ],
+ "images": [
+  {
+   "uri": "planter_soil.png"
+  },
+  {
+   "uri": "planter_soil_normal.png"
+  },
+  {
+   "uri": "planter_soil_mr.png"
+  },
+  {
+   "uri": "planter_soil_occlusion.png"
+  },
+  {
+   "uri": "planter_plants.png"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0144-planter.bin",
+   "byteLength": 207264
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 288
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 288,
+   "byteLength": 288
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 576,
+   "byteLength": 192
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 768,
+   "byteLength": 384
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1152,
+   "byteLength": 65088
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 66240,
+   "byteLength": 65088
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 131328,
+   "byteLength": 43392
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 174720,
+   "byteLength": 32544
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC3",
+   "min": [
+    -4.579999923706055,
+    0.4180833399295807,
+    -4.579999923706055
+   ],
+   "max": [
+    4.579999923706055,
+    0.4699999988079071,
+    4.579999923706055
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 24,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 96,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 5424,
+   "type": "VEC3",
+   "min": [
+    -4.684783935546875,
+    0.4217583239078522,
+    -4.723413467407227
+   ],
+   "max": [
+    4.781438827514648,
+    0.6998435854911804,
+    4.787361145019531
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 5424,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 5424,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 8136,
+   "type": "SCALAR"
+  }
+ ]
+}

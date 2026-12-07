@@ -1,0 +1,253 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "tn_furniture.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "staves",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 2
+   },
+   "occlusionTexture": {
+    "index": 3
+   }
+  },
+  {
+   "name": "hoop",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 4
+    },
+    "metallicRoughnessTexture": {
+     "index": 5
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 6
+   },
+   "occlusionTexture": {
+    "index": 7
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x020000A5.bin",
+   "byteLength": 37368
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 4680
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4680,
+   "byteLength": 4680
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9360,
+   "byteLength": 3120
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 12480,
+   "byteLength": 1560
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 14040,
+   "byteLength": 7776
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 21816,
+   "byteLength": 7776
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 29592,
+   "byteLength": 5184
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 34776,
+   "byteLength": 2592
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 390,
+   "type": "VEC3",
+   "min": [
+    -0.4043000042438507,
+    0.0,
+    -0.4043000042438507
+   ],
+   "max": [
+    0.4043000042438507,
+    1.0199999809265137,
+    0.4043000042438507
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 390,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 390,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 390,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 648,
+   "type": "VEC3",
+   "min": [
+    -0.4105475842952728,
+    0.0357000008225441,
+    -0.4105475842952728
+   ],
+   "max": [
+    0.4105475842952728,
+    0.9740999937057495,
+    0.4105475842952728
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 648,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 648,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5125,
+   "count": 648,
+   "type": "SCALAR"
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  },
+  {
+   "source": 6
+  },
+  {
+   "source": 7
+  }
+ ],
+ "images": [
+  {
+   "uri": "staves_albedo.png"
+  },
+  {
+   "uri": "staves_mr.png"
+  },
+  {
+   "uri": "staves_normal.png"
+  },
+  {
+   "uri": "staves_ao.png"
+  },
+  {
+   "uri": "hoop_albedo.png"
+  },
+  {
+   "uri": "hoop_mr.png"
+  },
+  {
+   "uri": "hoop_normal.png"
+  },
+  {
+   "uri": "hoop_ao.png"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "tn_furniture.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "pewter",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 2
+   },
+   "occlusionTexture": {
+    "index": 3
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x020000E8.bin",
+   "byteLength": 23760
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 7920
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7920,
+   "byteLength": 7920
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 15840,
+   "byteLength": 5280
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 21120,
+   "byteLength": 2640
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 660,
+   "type": "VEC3",
+   "min": [
+    -0.023000000044703484,
+    -0.09300000220537186,
+    -0.10670564323663712
+   ],
+   "max": [
+    0.14300000667572021,
+    0.1589999943971634,
+    0.0979376882314682
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 660,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 660,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 660,
+   "type": "SCALAR"
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  }
+ ],
+ "images": [
+  {
+   "uri": "pewter_albedo.png"
+  },
+  {
+   "uri": "pewter_mr.png"
+  },
+  {
+   "uri": "pewter_normal.png"
+  },
+  {
+   "uri": "pewter_ao.png"
+  }
+ ]
+}

@@ -109,7 +109,7 @@ pub struct Part<'a> {
 }
 
 /// Which model a card is drawn for: its id, and where the id has several models (era variants,
-/// looks, a dated stand-in, a bare-land look), its place among them in the pack's order.
+/// looks, a dated or local stand-in, a bare-land look), its place among them in the pack's order.
 pub type CardOf = (DataId, Option<usize>);
 
 /// Each of `models`' [`CardOf`].
