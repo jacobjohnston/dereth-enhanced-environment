@@ -979,6 +979,30 @@ Fixed:
 Left as it is:
 - Mannequin in a tunic 0x02001AAA: its tunic picture 0x05003068 is also the sandstone on dungeon 5756's walls (0x010047C7, 0x010047C8) and an enclosure (0x02001AB0, 0x02001AB1), so a woven material would turn those to cloth. A mannequin model was offered and the developer chose to leave it.
 
+### Town Network props (landblock 0x0007 alone, 2026-12-04)
+
+Remade for the Town Network only, as `[[variant.local]]` entries (blocks = ["0x0007"]); the same props elsewhere are
+drawn as before. Review page "Town Network Props". Pyreal reads the table from branch review/tn-local-models; the signs, being
+server objects, need review/tn-signs too. The signs were judged in chat from mock-ups and engine-view sheets.
+
+| Prop | Verdict | Made by | Triangles (retail) | Commit |
+|---|---|---|---|---|
+| Wooden bookcase 0x02000183 (32 in the library rooms) | fixed: open shelves through to the other side, solid books placed as the picture paints them | `bookcase.py` | 1,404 (12) | e0bda8a6, 21055fe8, f49fb063 (flicker) |
+| Clipped topiary 0x02001967 (16 round the hub's fountain) | redo ("a bit more uniform coating of leaves"), then fixed: leaves laid evenly over a shaded heart | `shapes.mjs` `topiary`, `gen_pack.mjs` | 3,412 near, 724 far (118) | 52b51271 |
+| Name signs 0x02001979-0x020019A2, 0x020019E5-0x020019F0 and 0x020019F2 (53 server objects over the hub's and halls' arches; 0x020019F1 is a painting) | redo of the mock (Pinyon Script "a little less scripty", then "tarnished silver" with silver letters), Cinzel chosen over EB Garamond, then all 53 fixed ("I like them all"): moulded frame, bead, bosses, raised bold letters, 6 cm off the wall to clear the arches | `signs.py` | 55,427 for all 53 after the trim, 109,407 before (retail 23 each) | a62697fc, 189b05a1 |
+| Name signs, wing colours (2026-12-07) | redo ("only the text color", "much more obvious", "Blue and Green need to be brighter"), then fixed: letters green for the Aluvian wing, yellow-gold for Gharu'ndim, blue for Sho, silver for the Annex, on a paler silver of their own; the hub's four signs carry the world map's town glyphs (house, dome, pagoda, settlement) | `signs.py` | 55,611 for all 53 | 6576172e |
+| Fountain 0x02000AA3 (the hub's one) | fixed, after a code-built rebuild was dropped: AlejandroCossi's "Outdoor two-tier stone fountain" (CC BY 4.0, made with Rodin Gen-1) at retail's size and stone tone, still aqua water in all three basins, a stream from each of the 20 notches and the cup's 2 spouts (review page "Town Network Fountain Y") | `fountain_y.py`, `fountain_y_decimate.py` | 14,062 (239) | 65554f9b |
+| Long plank table 0x020002FB (1 in the storeroom) | fixed (round 1), then redo ("make the legs match the original mesh, but keep the table skirt", then "darken the wood a tad and make it look a bit more worn"), then fixed: retail's legs, the skirt under the top, worn darker oak (review pages "Town Network Furniture" rounds 1-4) | `tn_furniture.py` | 108 (26) | 9945a9ac, 89f94afd |
+| Ring bar 0x020019A3 (4, one in each tavern) | fixed (round 1), then from the developer's reports a flicker at its foot and "modeled incorrectly": its front wall had faced inward in every version and the inside was open; redo ("clearly broken", "consider the entire wood piece to be one solid mesh", rail "floating where it stops", "darken... more glossy", weathering tried and undone, "add back the nice paneling", rail brackets "missing at the open C end"), then fixed: one closed solid lofted from retail's C outline, raised panels, a gilt rope frieze, dark polished mahogany of its own, its foot 7 cm under the floor, a brass rail bracketed at both ends ; then from a report of mugs sunk into the counter (retail places them so, and they stay): the counter given retail's two levels ("a lower-shelf and an upper shelf"), an upper counter at 1.27 over a lower front ledge at 1.22, the ledge's underside sloping back into the front wall | `tn_furniture.py` | 1,888 (270) | 9945a9ac, 9e327b37, 6d48977a |
+| Plank ramp 0x010000D6 (1, down into the cellar pit 0x00070103) | fixed as a staircase: 31 treads and risers between wooden strings, turned balusters, a moulded handrail and newels; the timber frame under it first drawn was redone as a red brick base ("make it a brick base"); the ramp's slope still carries the player; later from a report the 12 cm gap at its head closed with a landing board, its feet sunk under the floor | `tn_furniture.py` | 4,440 (3) | 9945a9ac, 2ce8df9d |
+| Carved square table 0x01003694 (26 in 17 rooms) | redo ("darker to match the original tone", then "messed up modeling... make the legs basically match the original mesh"), then fixed: retail's end boards and splayed legs, a carved top with a gilt rope band, darker red wood | `tn_furniture.py` | 444 (85) | 84dc71b4 |
+| Low carved table 0x0200129D (6 in 0x00070100) | redo (darker wood, then "the little hook design on the legs... match the original mesh"), then fixed: retail's trestles with their hooked wings, a thick top with a gilt frieze | `tn_furniture.py` | 428 (152) | 84dc71b4 |
+| Carved chair 0x02001267 (29 in 17 rooms) | redo ("seat and back are meant to be rounded", then "get the triangle count down"), then fixed: round rolled seat, oval back with a gilt rope rim and bosses, turned legs with gilt feet | `tn_furniture.py` | 620 (116) | 84dc71b4 |
+| Tap kegs 0x01003D56, 0x010036C1, 0x010036C0, 0x010036C2 (16 on the bars) | kept the game's own pictures and labels on a rounder keg, drawn through glTF extras.retail_surface (Pyreal review/tn-furniture c48f171b8); tap redone ("wider... like brass", "chromier", "polished brass"), then fixed: chrome spigot and spout, polished brass paddle handle | `tn_furniture.py` | 648 (140) | 89f94afd |
+| Casks 0x020000A5, 0x020000A4 (12 in the storeroom) | Poly Haven's barrel tried and dropped (10,820 triangles, its hoops break when cut down); the game's picture on a new body; then redo ("retexturing", "no more than 400", "one rivet per stave", "rethink the band... match the original", "proper material so it reflects", "more worn"), then fixed: a stave a face, worn oak, iron straps with a bevelled bright lip and a rivet a stave, metal throughout | `tn_furniture.py` | 380 (20) | d584a657 |
+| Garbage barrel 0x020000A4 (server objects wcid 34726, and 4 in the storeroom) | from a report ("used to have an open top"), fixed: the cask open, its staves' tops and inner faces and a floor inside; the casks' undersides no longer drawn | `tn_furniture.py` | 370 (19); the closed cask 346 | 2ce8df9d |
+| Pewter tankards 0x020000E8, 0x020000E9 and pitcher 0x020000EA (everywhere, as [[model]]) | asked for from a report; fixed (E8 first time; E9 and the pitcher after "get the polygon count down", "see the handle"): turned pewter tankards with strap handles, a bellied pewter pitcher on a dark wooden foot band; in the setups' own frames, so they stand where retail's did | `tn_furniture.py` | 220, 128, 206 (12, 12, 20) | 2ce8df9d, 735a85f9 |
+
 ### Looked at and left alone
 
 - Props with no depth-mapped picture: 895 of the 3,666 placed props (2,771 have one). Only depth-mapped props were put on cards. 516 of the 2,193 prop pictures have no height map.
@@ -1165,7 +1189,95 @@ The ice pictures with no material were drawn matte (ground ice as snow). Ground 
 changed only their roughness. Pyreal's own ice surface kind and reflections are on its branch review/ice-sheen. Shown to the
 developer as renders, not yet as a review round.
 
-### Not reviewed
+### Town Network (landblock 0x0007), rounds 1-3 (2026-12-04)
+
+The Town Network's own walls, floors and ceilings, painted anew by `generators/townnet.py` and vaulted by
+`generators/vault.py` on branch town-network. Its seven pictures (0x05002EA7, EA8, EA9, EAA, EAB, EAC, EB9) are drawn
+only there, in 0x7E04 and in a few rooms of 0x5768, and are not in the 2005 or 1999 files. Every brick, flag and slate
+is laid where the player's picture lays it. The flat ceiling 0x05002EAC is hidden in 126 cells and drawn as shallow
+vaults of dark glazed tile (`[[variant.cell]]`, which needs Pyreal's remade cells); the retail ceiling still stops
+the player.
+
+- R1 (cards at 8a2e56be): six pictures, the vault tile and nine places. Good: 0x05002EA8, 0x05002EA9, the vault
+  tile, eight places. Bad: 0x05002EA7, 0x05002EAA, 0x05002EB9 "The bottom brick row is getting too many grout lines";
+  0x05002EAB "These are relatively uniform square slate tiles, and each tile should be at varied heights"; the
+  fountain view "Make the starting room more of a dome - about 2m tall. Same hit box constraints though." Earlier
+  notes before the cards: walls with "actual brick depth" as "actual weathered red bricks"; the vaults "only about a
+  meter tall" and in "a dark tile". The bottom course had merged with the soldier course across the picture's edge;
+  the edge is now a bed joint.
+- R2 (cards at c1d3e4c9): the three walls, the inset slates, the hub's 2 m dome and four places. All good but
+  0x05002EAB: "These tiles are irregularly slanted, so we should make each tile sorta randomly gradiated in one
+  direction or another".
+- R3 (cards at 75fb3cf1): 0x05002EAB with each slate sloping its own way, and two places. All good.
+
+### Town Network hub planter, rounds 1-2 (2026-12-04)
+
+The hub's octagonal dais (0x020018C5 in cell 0x00070144) made a planter on branch town-network-planter by
+`generators/planter.py`: a soil ring under its sixteen topiaries and a shallow bed of low flowering plants in drifts of
+four colours, one model laid over the dais (`[[variant.cell]]` with `hide = []`, which needs Pyreal's
+review/tn-planter). The dais model and its slate top are unchanged, since both are shared with other dungeons.
+
+- R1 (cards at 36f90941): five places, two close-ups and the plants' and soil's paint. All good but the east corner
+  close-up: "Extend the dirt a bit more toward the edge so the trees are sitting in dirt. Let's also rework the bricks
+  here to match the reworked bricks we have in the rest of the area."
+- R2 (cards at 31dafa8b): soil to the dais's edge with a bare collar round each trunk (acd9b966), the dais's coping
+  0x05002EB0 painted by townnet.py (fbd6727f; drawn only on this dais, placed 24 times), clumps cut to two leaning
+  cards and one lying (2,744 triangles, from 3,648). All good.
+
+### Town Network doorway arches, rounds A1-A2 (2026-12-04)
+
+All 68 doorways of 0x0007 (each a square cut 3.33 m wide and 3 m tall) arched in brick by `generators/arches.py`
+on branch town-network-arches, drawn through vault.py into the cells' `[[variant.cell]]` models: a segmental arch
+(rise 0.6 m) of two rings of brick on edge on quoined jambs, 5 cm proud with rounded arrises, its underside running
+38 cm into the passage. 62 open from a hall onto a passage; the three 0.5 m thick doorways of the lower floor get an
+arch through the wall in place of their flat head 0x05002796 (drawn nowhere else in the Town Network). Collision is
+retail's. The surround is one picture painted anew brick by brick, shared and mirrored on alternate doorways.
+
+- A1 (cards at 44d6e28d): the surround picture and ten places. Good: the picture, both hall views, both faces of a
+  thick doorway, the hub, the fountain, a side hall. Bad: the views from inside a passage (looking out, looking up,
+  the corridor), "The roof arch should be brought in to align with the brick arch". Each arched passage's vault now
+  takes the arch's curve, 5 cm above its underside.
+- A2 (cards on the vault rework): the three passage views. All good.
+- Triangles, vaults and arches together: 6,454 for the vaults alone, 13,194 in A1 (arches 11,948 before their
+  minification pass, 6,740 after), 12,966 after A2.
+
+### Town Network lighting (landblock 0x0007), 2026-12-04
+
+Branch town-network-light. A room light (`[[variant.ambience]]` "The Town Network", by hand: ambient 0.38, between
+0.65, core 2.5 m, flicker 2.5, sway 3 cm, the island's values) and 64 brass chandeliers, one at each bare ceiling lamp
+under a vault (setups 0x02000361, 0x02000362, 0x02000365), drawn in the vaults' cell models by `generators/vault.py`
+with `generators/chandelier.py` from Poly Haven's Chandelier_02 (CC0), thinned from 21,514 to 3,522 triangles.
+The developer's notes while it was made: a chandelier "anywhere we already have a lighting source" shining on the
+ceiling, "part of the base asset pack"; "don't need to hang so low", then "now too high", then "about half way".
+
+- Light round 1 (cards at df41ef9c): ten places, three strengths of room light and the glare on the glazed tile. All
+  good. All three strengths were marked good, so the proposed one (the island's values) stays. The glaze stays as
+  it passed in round 1.
+- Flicker (the developer: the candles and chandeliers should flicker, "pretty mild"; then "flicker but not sway",
+  "0.5 a flame's"): rooms flicker 1.0 (was 2.5), sway 1 cm (was 3), lamps 0.5, the new `rooms.lamps` share from
+  Pyreal branch review/room-lamp-flicker. The bare lamps never sway. Clips of now, 0.35 and 0.2 on the review page
+  (round flicker1); the developer chose the value in chat.
+
+### Town Network grand chandelier (landblock 0x0007), 2026-12-07
+
+Branch tn-grand-chandelier. A grand gilt and dark iron chandelier from the hub dome's crown (8 m) over the fountain,
+drawn in the dome cell 0x000701A7's model by `generators/vault.py` with the new `generators/grand_chandelier.py`, in
+place of the Chandelier_02 that hung at the hub's centre lamp (0x02000365 in 0x00070144, which still lights it and
+flickers). Made from code after the spirit of a Moscow metro hall chandelier the developer showed: rose with acanthus
+leaves and beads, five chains (a painted cut-out picture on crossed strips), a 4.2 m ring of 15 candles, an upper tier
+of 10, an open cage round the lamp so its light reaches the dome, a lower tier of 5 and a finial at about 3.9 m.
+Worn gilt, rusty iron and chain pictures painted by the generator. The developer's notes while it was made: an
+"even grander chandelier" with "multiple chains" and "15-ish candles along the ring"; "the plate at the top looks a
+bit drab"; "make the chandeliers all look a bit more weathered" (the 63 Chandelier_02 brass pictures now tarnished
+and grimed, glass kept clean); the candle cups "can't be seen well from the bottom", "the chain more of a texture",
+"reduce ornament complexity".
+
+- Round gc2 (page "Town Network Grand Chandelier", db review/gc2): the hub at the developer's camera, closer, eye
+  level from the north corridor, under the dome, a weathered hall chandelier, and the triangle pass. All good.
+- Triangles 36,058 (mockup) to 11,908: chains 6,960 to 20, candles 6,480 to 1,050, the rose's ornament 6,072 to 928,
+  the rest 16,546 to 9,910. No coplanar faces in 01a7. vault.py's install now keeps other generators' cells (it
+  dropped the planter's).
+
 
 - After round 61 (12-01), 667 End of Retail pictures are walls, floors and ceilings drawn on no prop: 529 passed
   (98.6% of their drawn area), 26 automatic relief.py materials (0.01%) and 112 with no material (1.4%). The order:

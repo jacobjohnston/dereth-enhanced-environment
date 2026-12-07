@@ -13,7 +13,7 @@ Graphics is on.
 
 | Assets | Scripts | Folder |
 |---|---|---|
-| Shaped models: plants, mushrooms, palms, dead trees, embers and hay | `shapes.mjs`, `gen_pack.mjs`, `reshape.mjs`, `fit_trunks.py`, `foliage.py` | `pack/trees/` |
+| Shaped models: plants, mushrooms, palms, dead trees, embers, hay and the Town Network's clipped topiaries (there alone, `[[variant.local]]`) | `shapes.mjs`, `gen_pack.mjs`, `reshape.mjs`, `fit_trunks.py`, `foliage.py` | `pack/trees/` |
 | Trees and bushes | `gen_pack.mjs`, `fit_trunks.py`, `taper_trunks.py`, `foliage.py`, `grey_needles.py` (the conifers' needle picture), then `scale_models.py` once on the trees it lists, then `slim_trees.py`, which draws the grown trees with fewer triangles, then `twins.py`, which draws End of Retail's setups that build a pack tree or plant again under another id as that model | `pack/trees/` |
 | Boulders and rocks | `boulders.py` | `pack/trees/` |
 | The holiday decorations: the Little Pine Tree, the Pile of Presents, the wreaths, the Holiday Lights and their strand, and the giant tree that stands in for one spruce from the day after Thanksgiving to December 30 (`[[variant.dated]]`) | `holiday.mjs`, through `gen_pack.mjs` | `pack/trees/` |
@@ -29,6 +29,9 @@ Graphics is on.
 | The Bottle of Crystal Champagne painted anew in place of End of Retail's dark pictures: green glass, silver foil, a black collar with a gold seal, and a gold oval frame round a plaque lettered "Dom Pyrignon, Vintage P.Y. 10", with relief and a clear map (the foil, seal and frame metal) from the same shapes | `champagne.py`, after `relief.py` | `pack/materials/` |
 | The Cove Apple Wine bottle painted anew in place of End of Retail's dark brown pictures: apple-cider glass with soft highlights and a crinkled silver foil over the neck, with relief and a clear map (the foil metal) from the same shapes | `cider.py`, after `relief.py` | `pack/materials/` |
 | The painted cabinet's front and side and the game's two bookshelf pictures (the wooden bookcase and the stone-framed bookshelf, which paint the same books) shaped by hand over the player's own pictures: shelves set back behind the frame, every book rounded and placed where the picture paints it, standing, leaning or lying, and the wooden frame's grain, bolts and iron corner plates | `shelves.py`, after `relief.py` | `pack/materials/` |
+| The Town Network's fountain there alone (`[[variant.local]]`): AlejandroCossi's "Outdoor two-tier stone fountain" (credited below) at retail's size and stone tone, its bowls hollowed to hold aqua still water, and a spout at each of its notches pouring into the basin below | `fountain_y.py` | `pack/fountain/` |
+| The Town Network's wooden bookcases built anew there alone (`[[variant.local]]`): retail's outer box kept, three shelves open through to the other side, every book a solid book with a rounded spine, covers and pages, standing, leaning or lying where the game's picture paints one, in leather, gilt, stained wood and iron painted from code | `bookcase.py` | `pack/bookcase/` |
+| The Town Network's grand chandelier hung from the hub's dome over the fountain, drawn in the dome's own model (`[[variant.cell]]`): a gilt ceiling rose of acanthus leaves and beads, five iron chains to a great dark iron ring of fifteen candles with gilt edges, drops and scrolls, an upper tier of ten candles, an open gilt cage round the hub's lamp, a lower tier of five candles and a finial, in worn gilding and rusty iron painted from code | `grand_chandelier.py`, through `vault.py` | `pack/cells/0007/` |
 | The iron chest painted anew in each era: its sides, lid and lock plate at four times retail's texels, laid out as retail's so its picture coordinates fit, with bands, rivets, hinge scrolls, lid rings and rust, and relief in millimetres from the same shapes | `chest.py` | `pack/materials/` |
 | The five crafting forges (Lockpick, Fletching, Salvaging, Cooking and Alchemy) built anew as dwarven forges in retail's outline and size: granite blocks, fired brick, hammered iron and bronze, grey-green stone brick, oak, glowing coals, a green brew, an oven door and two bronze plaques, their shapes from measurements and their pictures from code | `forges.py`, then `quantise.py` | `pack/forges/` |
 | The cave reed clump painted anew in every era: dry reed blades in olive, ochre and rust at four times retail's texels, drawn from curves with smooth edges, its cut-away ground in its blades' colours so no dark rim shows | `reeds.py` | `pack/materials/` |
@@ -41,7 +44,7 @@ Graphics is on.
 | Moons | `moons.py` | `pack/sky/` |
 | Waterfalls modelled ahead of time: where the water of each fall goes, worked out on the land in the player's own copy of the game | The client's `engine-view --bake-falls` | `pack/falls/` |
 | Lights | By hand | `pack/manifest.toml` |
-| Ambiences: the Graveyard's purple-black sky and purple candles round its gravestones, in place of the original's spinning domes (see Ambiences) | By hand | `pack/manifest.toml` |
+| Ambiences: the Graveyard's purple-black sky and purple candles round its gravestones, in place of the original's spinning domes, and the Town Network's rooms lit by their own lamps (see Ambiences) | By hand | `pack/manifest.toml` |
 
 Every model then goes through `quantise.py`, last of all, after the scripts above. It stores
 positions, normals, picture coordinates, colours and indices as smaller integers, and moves no
@@ -164,6 +167,15 @@ ice. Pyreal 0.4.1 reads it; Dereth, and Pyreal before it, draw the entry everywh
 Large Pine Trees keep their snow at Frost Haven and are drawn green at the Woodsman's stall by
 Holtburg and in Glenden Wood.
 
+### Local stand-ins
+
+A `[[variant.local]]`, with its `[[variant.local.lod]]` tables and written as a `[[model]]` is, is
+drawn in place of its id's entry, or the game's own object, for a static (a dungeon room's, a
+landblock's or its scenery) or a server's object placed in one of its `blocks` (`["0x0007"]`);
+everywhere else the object is drawn as it would be. It needs no other entry of its id. Pyreal reads it from 0.5; Dereth,
+and Pyreal before it, draw the object as usual everywhere. The Town Network's remade furniture is
+written this way, so the same bookcase elsewhere keeps its own look, and so are its name signs.
+
 ### Bodies drawn with the retail surface
 
 A `[[variant.skin]]` is a body drawn in place of a setup's parts whose glTF materials name the setup's own
@@ -192,7 +204,10 @@ emitters it stands in for (`replaces`), and any of its sky (`zenith`, `horizon`,
 and their flames take (`colour`, `strength`). Colours are `"#RRGGBB"`, and mid grey keeps the
 brightness of what it tints. The Graveyard's fills the outline round its gravestones and the Blight
 Rat pit's stones and crystals, and 30 metres past it, in place of the turning domes the original
-draws there, and burns its candles purple. Dereth and Pyreal before 0.4.1 don't read
+draws there, and burns its candles purple. The Town Network's lights its rooms by their own lamps
+(`rooms`: their flat light, the share kept between the lamps, how far a lamp lights at its whole,
+how far its flames flicker and sway, and how much its steady lamps flicker; Pyreal before that
+key keeps them steady). Dereth and Pyreal before 0.4.1 don't read
 `[[variant.ambience]]` and draw the land as the region does. `generators/variants.py` keeps it under
 `[variant]`.
 
@@ -260,15 +275,18 @@ PNG, `.bin` and `.dat` files go through Git LFS (`.gitattributes`).
 
 ## Credits
 
-This pack uses openly licensed work. EZ-Tree's MIT license and Pinyon Script's Open Font License
-ask that their notices travel with their work. Those notices are in `licenses/EZ-Tree-MIT.txt` and
-`licenses/PinyonScript-OFL.txt`. The CC0 works ask for no credit. This section
-credits each work.
+This pack uses openly licensed work. EZ-Tree's MIT license and the Open Font License of Pinyon
+Script and Cinzel ask that their notices travel with their work. Those notices are in
+`licenses/EZ-Tree-MIT.txt`, `licenses/PinyonScript-OFL.txt` and `licenses/Cinzel-OFL.txt`. The CC BY 4.0
+work asks for the credit given in its row. The CC0 works ask for no credit. This section credits each work.
 
 | Work | By | License | Used for |
 |---|---|---|---|
 | [ambientCG](https://ambientcg.com) bark | The ambientCG authors and contributors | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The bark of the trees and some shaped trees |
 | [EZ-Tree](https://github.com/dgreenheck/ez-tree) | Daniel Greenheck | [MIT](https://github.com/dgreenheck/ez-tree/blob/main/LICENSE) | Growing the trees, and its leaf and needle pictures |
+| [Chandelier_02](https://polyhaven.com/a/Chandelier_02) | [Poly Haven](https://polyhaven.com) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The Town Network's chandeliers (`generators/chandelier.py`), its pictures weathered in `pack/cells/0007/brass_*.png` |
+| [Cinzel](https://github.com/NDISCOVER/Cinzel) | The Cinzel Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) | The raised letters of the Town Network's signs (`generators/signs.py`, `generators/fonts/`) |
+| [Outdoor two-tier stone fountain](https://sketchfab.com/3d-models/outdoor-two-tier-stone-fountain-ef997f4900bf40c2a81445fd18056f8d) | [AlejandroCossi](https://sketchfab.com/AlejandroCossi), made with Rodin Gen-1 | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) | The Town Network's fountain (`pack/fountain/`), changed: rescaled and darkened, its bowls hollowed, water and spouts added. This work is based on "Outdoor two-tier stone fountain" (https://sketchfab.com/3d-models/outdoor-two-tier-stone-fountain-ef997f4900bf40c2a81445fd18056f8d) by AlejandroCossi (https://sketchfab.com/AlejandroCossi) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) |
 | [Pinyon Script](https://github.com/SorkinType/Pinyon) | The Pinyon Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) | The lettering on the champagne's label (`generators/fonts/`) |
 | [Stylized Nature MegaKit](https://quaternius.com) | [Quaternius](https://quaternius.com) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The ground cover, and the leaves of some shaped plants |
 
@@ -304,5 +322,6 @@ The client opens a release's `.dat` with `--art-pack` or from the launcher's Lib
 This repository is dedicated to the public domain under [CC0 1.0](LICENSE). Anyone may use it for
 any purpose, with or without credit. The packer in `packer/` is copied from Pyreal and is MIT, as
 Pyreal is (`packer/LICENSE`). The outside work above keeps its own license. ambientCG's and
-Quaternius's work is CC0. EZ-Tree's work is MIT (`licenses/EZ-Tree-MIT.txt`). Pinyon Script is
-under the SIL Open Font License (`licenses/PinyonScript-OFL.txt`).
+Quaternius's work is CC0. AlejandroCossi's fountain is CC BY 4.0, credited in its row above. EZ-Tree's
+work is MIT (`licenses/EZ-Tree-MIT.txt`). Pinyon Script and Cinzel are under the SIL Open Font License
+(`licenses/PinyonScript-OFL.txt`, `licenses/Cinzel-OFL.txt`).
