@@ -331,7 +331,40 @@ const SHAPED = [
   ['0x02000BAE', 'deadwood', { across: 8.0, tall: 4.78, trunk: 0.12, stems: 3, limbs: 6, depth: 3, bark: { ...GREY, tint: [0.078, 0.078, 0.095, 1] } }, EOR],
   // The clump tree's red-trunked kin.
   ['0x02000A67', 'clumpTree', { across: 15.1, tall: 20, trunk: 2.2, leaf: [0.035, 0.083, 0.026, 1], bark: [0.36, 0.11, 0.06, 1] }],
-  ['0x02000F8E', 'clumpTree', { across: 17.3, tall: 39.5, trunk: 2.0, leaf: [0.035, 0.083, 0.026, 1], bark: [0.36, 0.11, 0.06, 1] }],
+  // The treehouse tree at 2B12, grown along its measured trunk and limbs with leaves where its retail
+  // clumps are, so its platform's hole and deck fit.
+  ['0x02000F8E', 'fittedTree', {
+    // Widths measured every 1.5 m: wide at the foot, narrowest above the low limb, wider again under the five
+    // crown limbs, which rise out of its top from 23 m; the trunk runs on as the middle one.
+    trunk: [[-0.08, 0.62, -1.2, 2.95], [-0.08, 0.62, 0, 2.82], [-0.09, 0.46, 1.55, 2.72], [-0.08, 0.4, 3.05, 2.58],
+      [-0.07, 0.35, 4.55, 2.45], [0.15, 0.24, 6.05, 2.32], [0.32, 0.01, 7.55, 2.19], [0.33, -0.01, 9.05, 2.07],
+      [0.4, -0.13, 10.55, 2.04], [0.3, 0, 12.05, 1.9], [0.25, 0.06, 13.5, 1.75], [0.23, 0.11, 14.75, 1.64],
+      [0.21, 0.15, 16.25, 1.68], [0.19, 0.2, 17.75, 1.72], [0.17, 0.24, 19.25, 1.76], [0.14, 0.28, 20.75, 1.8],
+      [0.12, 0.33, 22.25, 1.83], [0.1, 0.37, 23.75, 1.87], [0.09, 0.4, 24.6, 1.82], [0.08, 0.25, 25.4, 1.55], [0.05, -0.09, 26.2, 1.15],
+      [0.19, -0.3, 27.5, 0.89], [0.37, -0.4, 28.25, 0.79], [0.32, -0.51, 29, 0.69], [0.54, -0.82, 29.75, 0.54],
+      [0.74, -1.18, 32, 0.41], [1.07, -1.76, 35.75, 0.2], [1.27, -2.12, 38, 0.07], [1.38, -2.3, 39.18, 0.02]],
+    limbs: [
+      [[0.9, -1, 13.4, 0.9], [2.75, -3.09, 14.75, 0.75], [3.69, -4.07, 15.5, 0.55], [4.48, -4.58, 16.25, 0.52],
+        [5.13, -5.05, 17, 0.5], [5.79, -5.51, 17.75, 0.49], [6.03, -5.98, 18.5, 0.27], [6.35, -6.37, 20, 0.18],
+        [6.67, -6.76, 21.5, 0.09], [7.01, -7.17, 23.06, 0.02]],
+      [[5.8, -5.55, 17.9, 0.4], [7.01, -5.54, 18.5, 0.27], [8.2, -5.32, 19.25, 0.17], [9.39, -5.1, 20, 0.06], [10, -4.98, 20.39, 0.02]],
+      [[-0.72, 0.18, 23.2, 1], [-0.99, 0.11, 24.6, 0.8], [-1.4, 0.01, 26, 0.61], [-1.87, 0.05, 27.5, 0.47], [-2.34, 0.09, 29, 0.33],
+        [-2.82, 0.13, 30.5, 0.19], [-3.29, 0.16, 32, 0.05], [-3.47, 0.18, 32.58, 0.02]],
+      [[0.06, -0.47, 23.2, 1], [0.04, -0.76, 24.6, 0.88], [0, -1.6, 26, 0.83], [0, -2.52, 27.5, 0.71], [0, -2.7, 28.25, 0.53], [0, -3.02, 29, 0.4],
+        [-0.02, -3.47, 30.5, 0.3], [-0.04, -3.92, 32, 0.21], [-0.05, -4.37, 33.5, 0.11], [-0.07, -4.87, 35.18, 0.02]],
+      [[0.05, 1.1, 23.2, 0.95], [0.03, 1.3, 24.6, 0.85], [0, 1.51, 26, 0.78], [0, 2.38, 27.5, 0.64], [0, 3.24, 29, 0.45], [0, 3.91, 30.5, 0.43],
+        [0, 4.57, 32, 0.41], [-0.51, 4.79, 32.75, 0.25], [-1, 4.85, 33.5, 0.19], [-1.5, 4.92, 34.25, 0.13],
+        [-2, 4.98, 35, 0.08], [-2.67, 5.06, 36.02, 0.02]],
+      [[0, 4.5, 31.9, 0.35], [0.34, 4.75, 32.75, 0.26], [0.8, 4.76, 34.25, 0.17], [1.27, 4.77, 35.75, 0.08], [1.73, 4.78, 37.22, 0.02]],
+      [[0.9, 0.18, 23.2, 1], [1.17, 0.1, 24.6, 0.8], [1.51, 0, 26, 0.71], [1.94, 0, 27.5, 0.61], [2.6, 0, 28.25, 0.41], [2.96, 0.02, 29, 0.31],
+        [3.49, 0.06, 30.5, 0.19], [4.02, 0.1, 32, 0.08], [4.4, 0.14, 33.07, 0.02]],
+      [[0.3, -0.45, 29.3, 0.55], [0.12, -0.35, 29.75, 0.53], [-0.07, -0.35, 31.25, 0.43], [-0.34, -0.36, 33.5, 0.28],
+        [-0.62, -0.36, 35.75, 0.13], [-0.86, -0.37, 37.76, 0.02]]],
+    clumps: [[9.21, -4.99, 19.55, 2.19, 2.19, 2.33, 23.9], [6.23, -6.64, 21.68, 2.18, 3.05, 2.18, 23.9],
+      [-3.58, -0.22, 29.86, 2.31, 3.55, 2.72], [4.07, 0.26, 30.28, 3.23, 3.19, 2.79], [0.25, -4.98, 32.46, 3.12, 2.78, 2.73],
+      [-1.65, 4.58, 35.11, 2.37, 2.24, 2.07], [1.28, 5.07, 35.83, 2.83, 2.28, 2.48], [-0.93, -1.26, 36.21, 3.16, 2.64, 1.98],
+      [1.23, -1.55, 37.47, 2.58, 2.73, 2.04]],
+    leaf: [0.035, 0.083, 0.026, 1], bark: [0.42, 0.12, 0.06, 1] }],
   // The treasure some creatures leave instead of a corpse, on retail's footprint and as tall: six
   // looks, each object drawn as one of them (a `look` row is a [[variant.look]] of the first).
   ['0x02000EC4', 'hoard', { style: 'crown' }],
@@ -360,6 +393,13 @@ const SHAPED = [
   ['0x02001292', 'sprout', { across: 0.55, tall: 0.64, blades: 13, leaf: [0.24, 0.64, 0.12, 1] }, { distances: [12, 30, 60] }],
   // The Town Network's clipped topiaries, three tiers to a point as retail's, there alone (`local`, a [[variant.local]]).
   ['0x02001967', 'topiary', { across: 0.5, tall: 1.51, tiers: [[0.5, 0.3, 0.3, 0.25], [0.93, 0.23, 0.23, 0.2], [1.24, 0.2, 0.27, 0.16]], trunk: 0.05, bark: BROWN, leaves: TOPIARY, heart: TOPIARY_HEART, leaf: 0.06, thick: 3.5, cover: 1.25 }, { local: ['0x0007'], distances: [12, 30, 60] }],
+  // The treehouse platform (a building's shell, at 2B12 and on the canopy trees at F681 and F682): a round deck
+  // of logs over retail's 12-sided one, its walking surface and rim where retail's are.
+  ['0x01002C94', 'logDeck', { deck: 11.8, hole: 3.1, rim: 12.05, lip: 0.11, lashings: [-8.5, -4.8, 0, 4.8, 8.5], braces: [0, 90, 180, 270], tall: 1 }, { distances: [40, 120, 300] }],
+  // Oolutanga's rope walkways between its platforms: logs laid across to match the deck, their tops where
+  // retail's slats are, on stringers, with log posts and rope rails where retail's are.
+  ['0x02000E58', 'logBridge', { walk: [[-6, 0], [-5.5, 0], [-4.2, -0.12], [-3.05, -0.24], [-1.76, -0.37], [-0.6, -0.48], [6, -0.48]], posts: [[-5.7, 4.2], [0, 0.7], [5.7, 0.69]], rails: [[[-5.7, 2.6], [0, 0.45], [5.7, 0.41]], [[-5.7, 0.49], [0, -0.18], [5.7, -0.29]]], tall: 1 }, { distances: [30, 90, 200] }],
+  ['0x02000E5B', 'logBridge', { walk: [[-1, -0.48], [1, -0.48]], rails: [[[-1, 0.41], [1, 0.41]], [[-1, -0.29], [1, -0.29]]], tall: 1 }, { distances: [30, 90, 200] }],
 ];
 // Each level: the share of its sides and rows kept, of its leaves kept, and how much those grow.
 const SHAPE_LEVELS = [
@@ -398,6 +438,8 @@ const COVER_LEVELS = [
 
 const CREDITS = {
   shape: 'author = "Generated by shapes.mjs; leaves by Quaternius; bark by ambientCG"\ntool = "shapes.mjs"\nlicense = "MIT; leaves and bark CC0-1.0"\n',
+  // A shape drawn with ambientCG's bark and pictures made in shapes.mjs.
+  logs: 'author = "Generated by shapes.mjs; bark by ambientCG"\ntool = "shapes.mjs"\nlicense = "CC0-1.0"\n',
   // A shape drawn only with pictures made in shapes.mjs.
   made: 'author = "Generated by shapes.mjs"\ntool = "shapes.mjs"\nlicense = "CC0-1.0"\n',
   // A pack tree dressed by holiday.mjs.
@@ -1362,7 +1404,7 @@ let manifest = '[pack]\nname = "Enhanced Environment Models"\nformat = 2\n';
 // How much the wind moves each maker's shapes; rigid things stand still.
 // The least scale a maker's shapes are drawn at: a treasure pile the server sets at 0.4 is drawn at 0.8.
 const LEAST = { hoard: 0.8 };
-const WIND = { topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2 };
+const WIND = { logDeck: 0, logBridge: 0, fittedTree: 0, topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2 };
 // Models kept as 0.4.4's gen_pack.mjs (141f440b) grew them, with today's foot (the developer's reviews, 2026-11-21);
 // their rows here would grow them differently, so they are grown only when named in `--only`.
 // Retail's bushes there: mid green with yellowed tips, over a darker heart.
@@ -1422,7 +1464,7 @@ const KEPT = ['0x02000240', '0x02000246', '0x02000251', '0x020002D7', '0x020002D
 const wanted = (id) => (only ? only.includes(id) : !KEPT.includes(id));
 // The ids written so far: a later row for one is written under [variant], as variants.py settles it.
 const written = new Set();
-const treeEntry = (id, files, credit = CREDITS.tree, foliage = true, wind = 1, older = false, alike = false, least = 0, dated = null, bare = false, distances = null, blocks = null) => {
+const treeEntry = (id, files, credit = CREDITS.tree, foliage = true, wind = 1, older = false, alike = false, least = 0, dated = null, bare = false, distances = null, blocks = null, trunk = true) => {
   // Every era draws the plants, whatever shape its own files give them, but those made for an
   // older record or End of Retail's alone; `pyreal-art fingerprint` names that record from its era's files.
   // An `alike` entry is another look for the objects the id's first entry draws: a [[variant.look]].
@@ -1432,7 +1474,8 @@ const treeEntry = (id, files, credit = CREDITS.tree, foliage = true, wind = 1, o
   const table = dated ? 'variant.dated' : blocks ? 'variant.local' : bare ? 'variant.bare' : alike ? 'variant.look' : written.has(id) ? 'variant.model' : 'model';
   if (!dated && !bare && !blocks) written.add(id);
   // `least`: the least scale a server's object is drawn at (least_scale), where it names one.
-  manifest += `\n[[${table}]]\nid = "${id}"\ndraws_on = "${older ? 'matching' : 'any'}"\nfoliage = ${foliage}\nwind = ${wind}\n${least ? `least_scale = ${least}\n` : ''}${credit}`;
+  // `trunk` false: no collision with what is drawn, for something walked on.
+  manifest += `\n[[${table}]]\nid = "${id}"\ndraws_on = "${older ? 'matching' : 'any'}"\nfoliage = ${foliage}\nwind = ${wind}\n${trunk ? '' : 'trunk = false\n'}${least ? `least_scale = ${least}\n` : ''}${credit}`;
   if (dated) manifest += `block = "${dated.block}"\nat = [${dated.at.join(', ')}]\nfrom = "${dated.from}"\nuntil = "${dated.until}"\n`;
   if (blocks) manifest += `blocks = [${blocks.map((b) => `"${b}"`).join(', ')}]\n`;
   files.forEach((file, i) => {
@@ -1473,7 +1516,7 @@ SHAPED.forEach(([id, maker, size, how = {}], i) => {
   if (maker === 'retail' || !wanted(name)) return;
   // Plants small enough to skip the sun lit through them and the distant trees' farther blocks.
   const small = ['blossom', 'bladed', 'star', 'anemone', 'budStalk', 'webbed', 'tuft', 'frond', 'fern', 'ferns', 'lilies', 'spike', 'haystack', 'emberBed', 'hoard', 'presents', 'orb', 'strand', 'wreath', 'bedMat', 'bedRoll'].includes(maker) || size.tall < 3;
-  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['hoard', 'bedMat', 'bedRoll', 'sprout'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local);
+  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, maker !== 'logBridge');
 });
 ROCK_BUSHES.forEach(([id, rock, bushes], i) => {
   if (!wanted(id)) return;

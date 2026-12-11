@@ -26,13 +26,13 @@ const newMesh = () => ({ position: [], normal: [], uv: [], index: [] });
 
 // A tube through `points`, its radius `radius(t)`, its picture running on along it. `rib` and `ribs`
 // flute its sides; `facet` gives each side a flat face.
-function sweep(mesh, points, radius, sides, { rib = 0, ribs = 0, wraps = 1, perMeter = 1 / 3.4, facet = false } = {}) {
+function sweep(mesh, points, radius, sides, { rib = 0, ribs = 0, wraps = 1, perMeter = 1 / 3.4, facet = false, u0 = 0, v0 = 0 } = {}) {
   const n = points.length;
   const tangent = (k) => unit(add(points[Math.min(k + 1, n - 1)], points[Math.max(k - 1, 0)], -1));
   let t0 = tangent(0);
   let e = unit(cross(t0, Math.abs(t0[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]));
   const rings = [];
-  let v = 0;
+  let v = v0;
   for (let k = 0; k < n; k++) {
     const t = tangent(k);
     e = unit(add(e, t, -dot(e, t)));
@@ -43,7 +43,7 @@ function sweep(mesh, points, radius, sides, { rib = 0, ribs = 0, wraps = 1, perM
     for (let j = 0; j <= sides; j++) {
       const a = (j / sides) * TAU;
       const d = [0, 1, 2].map((c) => Math.cos(a) * e[c] + Math.sin(a) * f[c]);
-      ring.push({ p: add(points[k], d, r * (1 + rib * Math.cos(ribs * a))), n: d, u: (j / sides) * wraps, v });
+      ring.push({ p: add(points[k], d, r * (1 + rib * Math.cos(ribs * a))), n: d, u: u0 + (j / sides) * wraps, v });
     }
     rings.push(ring);
     t0 = t;
@@ -1387,6 +1387,40 @@ export function clumpTree({ across, tall, trunk, leaf = [0.26, 0.5, 0.3, 1], bar
     }
   };
   arm(stem[6], unit([Math.cos(a0) * 0.08, 1, Math.sin(a0) * 0.08]), tall * 0.2, trunk * 0.56, 2);
+  return [
+    { name: 'Bark', look: { ...ALIEN_BARK, tint: bark }, opaque: true, mesh: wood },
+    { name: 'Leaves', look: { color: 'Leaves_oak.png', tint: leaf, cutoff: 0.3 }, mesh: crown },
+  ];
+}
+
+// A tree grown along a measured skeleton, in the world's axes (x east, y north, z up, metres): `trunk`
+// and each of `limbs` are [x, y, z, radius] points (the trunk's first points make its flare), and each of
+// `clumps` is a leaf mass [x, y, z, half sizes x, y, z, and optionally the highest a card may reach].
+export function fittedTree({ trunk, limbs, clumps, leaf = [0.26, 0.5, 0.3, 1], bark = [0.2, 0.09, 0.055, 1] }, lod, random) {
+  const wood = newMesh();
+  const crown = newMesh();
+  const sides = Math.max(5, Math.round(11 * lod.seg));
+  const at = ([x, y, z]) => [x, z, -y];
+  // Far off, every other measured ring is enough.
+  const thin = (pts) => (lod.seg >= 0.6 ? pts : pts.filter((_, i) => i % 2 === 0 || i === pts.length - 1));
+  const tube = (all, n, opts) => {
+    const pts = thin(all);
+    sweep(wood, pts.map(at), (t) => pts[Math.round(t * (pts.length - 1))][3], n, opts);
+  };
+  tube(trunk, sides, { rib: 0.08, ribs: 6, wraps: 2, perMeter: 0.4 });
+  for (const l of limbs) tube(l, Math.max(4, sides - 4), { wraps: 1, perMeter: 0.5 });
+  for (const [x, y, z, sx, sy, sz, top = Infinity] of clumps) {
+    const count = Math.max(8, Math.round(40 * lod.keep * Math.cbrt(sx * sy * sz)));
+    const size = Math.min(sx, sy, sz) * 0.55 * lod.grow ** 0.7;
+    for (let c = 0; c < count; c++) {
+      // Most cards lie near the mass's skin, some further in, so it is leaves all through.
+      const u = random() * 2 - 1;
+      const a = random() * TAU;
+      const s = Math.sqrt(1 - u * u) * (c % 3 === 0 ? 0.45 : 0.82);
+      const h = Math.min(z + u * sz * 0.82, top - size * 0.5);
+      cards(crown, at([x + Math.cos(a) * s * sx, y + Math.sin(a) * s * sy, h]), size, random);
+    }
+  }
   return [
     { name: 'Bark', look: { ...ALIEN_BARK, tint: bark }, opaque: true, mesh: wood },
     { name: 'Leaves', look: { color: 'Leaves_oak.png', tint: leaf, cutoff: 0.3 }, mesh: crown },
@@ -4274,3 +4308,248 @@ export function topiary({ tiers, trunk = 0.04, sink = 0.05, bark, leaves: look, 
     { name: 'Leaves', look, mesh: crown },
   ];
 }
+
+// A round deck of logs laid north to south (metres, its walking surface at 0): logs of radius `log` out to
+// `deck`, parted round a `hole` for a trunk, a curved log rim at `rim` standing `lip` above the deck and bound
+// with rope in `ties` places, rope lashed across the logs at `lashings` (metres north), joists under the logs,
+// and `braces` poles from under the deck at `from` down to [radius, height] in the trunk.
+export function logDeck({ deck, hole, rim, lip = 0.1, log = 0.3, rimLog = 0.5, joist = 0.22, lashings = [], ties = 16, braces = [], from = 4.1, to = [0.9, -6.3], tint = [0.85, 0.72, 0.42, 1], rope = [0.1, 0.075, 0.05, 1] }, lod, random) {
+  const cord = newMesh();
+  // Three shades of wood, each log drawn in one, so the deck isn't one colour.
+  const shades = [[1, 1, 1], [0.78, 0.76, 0.74], [1.14, 1.06, 0.94]];
+  const woods = shades.map(() => newMesh());
+  const pick = () => woods[Math.floor(random() * woods.length)];
+  // A quarter turn: the logs run north to south and the rope crosses them, as retail's picture does.
+  const at = ([x, y, z]) => [-y, z, -x];
+  const sides = Math.max(5, Math.round(8 * lod.seg));
+  // Rope only where it can be seen: full near, lighter to 120 m, none past.
+  const roped = lod.seg >= 0.6;
+  const near = lod.seg >= 0.9;
+  // Each log's bark starts at its own place and scale in the picture.
+  const grain = (perMeter) => ({ u0: random(), v0: random() * 8, perMeter: perMeter * (0.8 + random() * 0.45) });
+  const along = (a, b, r, wobble) => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+    // The logs are nearly straight, so a ring every 4 m holds their bow.
+    const n = Math.max(2, Math.round((len / 4) * lod.seg) + 1);
+    const ph = random() * TAU;
+    const pts = Array.from({ length: n }, (_, k) => {
+      const t = k / (n - 1);
+      const w = wobble * Math.sin(t * Math.PI * 1.7 + ph) * (k > 0 && k < n - 1 ? 1 : 0.4);
+      return at([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + w, a[2] + (b[2] - a[2]) * t - Math.abs(w) * 0.3]);
+    });
+    sweep(pick(), pts, () => r, sides, { rib: 0.03, ribs: 5, wraps: 1, ...grain(0.35) });
+  };
+  const tops = [];
+  // The logs, side by side, each its own girth and bow, their tops at the walking surface.
+  for (let y = -deck + log; y <= deck - log; y += log * 1.96) {
+    const r = log * (0.9 + random() * 0.14);
+    const z = -r - random() * 0.015;
+    const c = Math.sqrt(deck * deck - y * y);
+    // They stop under the middle of the collar round the hole, so its log hides their ends.
+    const h = hole + 0.15;
+    const runs = Math.abs(y) < h ? [[-c, -Math.sqrt(h * h - y * y)], [Math.sqrt(h * h - y * y), c]] : [[-c, c]];
+    for (const [x0, x1] of runs) if (x1 - x0 > 0.3) along([x0, y, z], [x1, y, z], r, 0.02);
+    tops.push([y, r]);
+  }
+  // Rope over each log's top and down between them, across the logs.
+  const tie = (pts) => pts.length > 2 && sweep(cord, pts, () => 0.075, 3, { wraps: 1, perMeter: LAY });
+  for (const x of roped ? lashings : []) {
+    let pts = [];
+    for (const [y, r] of tops) {
+      // A rope that meets the hole stops there and starts again past it.
+      if (Math.hypot(x, y) > deck - 0.3 || Math.hypot(x, y) < hole + 0.4) {
+        tie(pts);
+        pts = [];
+        continue;
+      }
+      // Near, over each log's round top; farther off, over its top and down into the gap past it.
+      if (near) pts.push(at([x, y - r * 0.7, -r * 0.3]), at([x, y, 0.06]), at([x, y + r * 0.7, -r * 0.3]));
+      else pts.push(at([x, y, 0.06]), at([x, y + log * 0.98, -r * 0.5]));
+    }
+    tie(pts);
+  }
+  // Joists under them, across the logs, clear of the hole.
+  for (const x of [-9, -5.5, 5.5, 9]) {
+    const c = Math.sqrt(deck * deck - x * x) - 0.3;
+    along([x, -c, -2 * log - joist], [x, c, -2 * log - joist], joist, 0.02);
+  }
+  // The rim and the collar round the hole: logs bent to a circle.
+  const ring = (R, r, z) => {
+    const n = Math.max(12, Math.round(R * 4 * lod.seg));
+    const pts = Array.from({ length: n + 1 }, (_, k) => at([Math.cos((k / n) * TAU) * R, Math.sin((k / n) * TAU) * R, z]));
+    sweep(pick(), pts, () => r, sides, { rib: 0.04, ribs: 5, wraps: 2, ...grain(0.3) });
+  };
+  ring(rim, rimLog, lip - rimLog);
+  // Rope bound round the rim log every so often, two turns side by side.
+  const around = near ? 6 : 5;
+  for (let k = 0; k < (roped ? ties : 0); k++) {
+    const th = ((k + 0.5) / ties) * TAU;
+    const u = [Math.cos(th), Math.sin(th)];
+    // Two turns near, one thicker turn farther off.
+    for (const off of near ? [-0.08, 0.08] : [0]) {
+      const pts = Array.from({ length: around + 1 }, (_, j) => {
+        const f = (j / around) * TAU;
+        const d = (rimLog + 0.05) * Math.cos(f);
+        return at([u[0] * (rim + d) - u[1] * off, u[1] * (rim + d) + u[0] * off, lip - rimLog + (rimLog + 0.05) * Math.sin(f)]);
+      });
+      sweep(cord, pts, () => (near ? 0.06 : 0.09), 3, { wraps: 1, perMeter: LAY });
+    }
+  }
+  ring(hole + 0.15, 0.3, -0.12);
+  for (const a of braces) {
+    const d = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)];
+    along([d[0] * from, d[1] * from, -2 * log - joist], [d[0] * to[0], d[1] * to[0], to[1]], 0.18, 0.04);
+  }
+  return [
+    ...woods
+      .map((mesh, k) => ({ name: `Logs${k || ''}`, look: { ...BARK, tint: [...tint.slice(0, 3).map((c, i) => c * shades[k][i]), 1] }, opaque: true, mesh }))
+      .filter((part) => part.mesh.index.length),
+    ...(cord.index.length ? [{ name: 'Rope', look: ropeLook(rope), opaque: true, mesh: cord }] : []),
+  ];
+}
+
+// A walkway of logs laid across it to match logDeck (x along, y across, metres): logs of radius `log` out to
+// `half` either side, their tops at the walking heights `walk` ([x, z] pairs), lashed with rope at `lashings`
+// (metres across), two stringers under them at `under`, `posts` ([x, top] pairs) at `postAt` either side, and
+// rope `rails` (lines of [x, z]) at `railAt` either side.
+export function logBridge({ walk, half = 2.3, log = 0.25, lashings = [-1.2, 1.2], stringer = 0.16, under = 1.75, posts = [], postAt = 1.85, post = 0.22, rails = [], railAt = 2.0, tint = [0.85, 0.72, 0.42, 1], rope = [0.1, 0.075, 0.05, 1] }, lod, random) {
+  const cord = newMesh();
+  // The deck's three shades, each log drawn in one.
+  const shades = [[1, 1, 1], [0.78, 0.76, 0.74], [1.14, 1.06, 0.94]];
+  const woods = shades.map(() => newMesh());
+  const pick = () => woods[Math.floor(random() * woods.length)];
+  const at = ([x, y, z]) => [x, z, -y];
+  const sides = Math.max(5, Math.round(8 * lod.seg));
+  const roped = lod.seg >= 0.6;
+  const near = lod.seg >= 0.9;
+  const grain = (perMeter) => ({ u0: random(), v0: random() * 8, perMeter: perMeter * (0.8 + random() * 0.45) });
+  const height = (x) => {
+    const k = Math.max(0, walk.findIndex(([wx], i) => i > 0 && x <= wx) - 1);
+    const [a, b] = [walk[k], walk[Math.min(k + 1, walk.length - 1)]];
+    return b[0] === a[0] ? a[1] : a[1] + ((b[1] - a[1]) * (Math.min(Math.max(x, a[0]), b[0]) - a[0])) / (b[0] - a[0]);
+  };
+  // A disc closing a log's end, facing `n`.
+  const cap = (mesh, c, n, r) => {
+    const e = unit(cross(n, Math.abs(n[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1]));
+    const f = cross(n, e);
+    const base = mesh.position.length / 3;
+    mesh.position.push(...at(c));
+    mesh.normal.push(...at(n));
+    mesh.uv.push(0.5, 0.5);
+    for (let j = 0; j <= sides; j++) {
+      const a = (j / sides) * TAU;
+      mesh.position.push(...at(add(c, add(e.map((v) => v * Math.cos(a)), f, Math.sin(a)), r)));
+      mesh.normal.push(...at(n));
+      mesh.uv.push(0.5 + 0.12 * Math.cos(a), 0.5 + 0.12 * Math.sin(a));
+    }
+    for (let j = 0; j < sides; j++) mesh.index.push(base, base + 1 + j, base + 2 + j);
+  };
+  // A log from `a` to `b`: near with a slight bow, and its ends closed where they can be seen.
+  const timber = (a, b, r, bow = 0.02) => {
+    const m = pick();
+    const w = (random() - 0.5) * bow;
+    const mid = add(a, b).map((v) => v / 2);
+    mid[2] += w;
+    sweep(m, (near ? [a, mid, b] : [a, b]).map(at), () => r, sides, { rib: 0.03, ribs: 5, wraps: 1, ...grain(0.35) });
+    if (!roped) return;
+    const d = unit(add(b, a, -1));
+    cap(m, b, d, r);
+    cap(m, a, d.map((v) => -v), r);
+  };
+  const x0 = walk[0][0];
+  const x1 = walk[walk.length - 1][0];
+  const tops = [];
+  // The logs across, side by side, each its own girth and length, their tops at the walking heights.
+  for (let x = x0 + log; x <= x1 - log * 0.9; x += log * 1.96) {
+    const r = log * (0.9 + random() * 0.14);
+    const z = height(x) - r;
+    timber([x, -half + (random() - 0.5) * 0.16, z], [x, half + (random() - 0.5) * 0.16, z], r);
+    tops.push([x, r, height(x)]);
+  }
+  // Rope over each log's top and down between them, along the walkway.
+  for (const y of roped ? lashings : []) {
+    const pts = [];
+    for (const [x, r, top] of tops) {
+      if (near) pts.push(at([x - r * 0.7, y, top - r * 0.3]), at([x, y, top + 0.05]), at([x + r * 0.7, y, top - r * 0.3]));
+      else pts.push(at([x, y, top + 0.05]), at([x + log * 0.98, y, top - r * 0.5]));
+    }
+    if (pts.length > 2) sweep(cord, pts, () => 0.06, 3, { wraps: 1, perMeter: LAY });
+  }
+  // Two stringers under the logs, following the walk.
+  const low = (x) => height(x) - 2 * log - stringer;
+  for (const y of [-under, under]) {
+    const xs = [x0 + 0.15, ...walk.map(([x]) => x).filter((x) => x > x0 + 0.15 && x < x1 - 0.15), x1 - 0.15];
+    const pts = xs.map((x) => at([x, y, low(x)]));
+    const m = pick();
+    sweep(m, pts, () => stringer, sides, { rib: 0.03, ribs: 5, wraps: 1, ...grain(0.35) });
+    if (roped) {
+      cap(m, [x1 - 0.15, y, low(x1 - 0.15)], [1, 0, 0], stringer);
+      cap(m, [x0 + 0.15, y, low(x0 + 0.15)], [-1, 0, 0], stringer);
+    }
+  }
+  // Posts either side, from under the stringers to their tops.
+  for (const [x, top] of posts) for (const y of [-postAt, postAt]) timber([x, y, low(x) - stringer], [x, y, top], post * (0.92 + random() * 0.16), 0);
+  // Rope rails either side, sagging a little between the points they're tied at.
+  for (const line of rails) {
+    for (const y of [-railAt, railAt]) {
+      const pts = [];
+      line.forEach(([x, z], i) => {
+        if (i === 0) return pts.push(at([x, y, z]));
+        const [px, pz] = line[i - 1];
+        const n = near ? 4 : 2;
+        for (let k = 1; k <= n; k++) {
+          const t = k / n;
+          pts.push(at([px + (x - px) * t, y, pz + (z - pz) * t - 0.12 * Math.sin(t * Math.PI) * Math.min(1, Math.abs(x - px) / 4)]));
+        }
+      });
+      sweep(cord, pts, () => 0.055, near ? 4 : 3, { wraps: 1, perMeter: LAY });
+    }
+  }
+  // Near, each rail is tied round the post it meets: one turn of rope.
+  for (const line of near ? rails : []) {
+    for (const [x, z] of line) {
+      if (!posts.some(([px]) => Math.abs(px - x) < 0.01)) continue;
+      for (const y of [-postAt, postAt]) {
+        const pts = Array.from({ length: 7 }, (_, j) => {
+          const a = (j / 6) * TAU;
+          return at([x + Math.cos(a) * (post + 0.04), y + Math.sin(a) * (post + 0.04), z + 0.03 * Math.sin(a)]);
+        });
+        sweep(cord, pts, () => 0.045, 3, { wraps: 1, perMeter: LAY });
+      }
+    }
+  }
+  return [
+    ...woods
+      .map((mesh, k) => ({ name: `Logs${k || ''}`, look: { ...BARK, tint: [...tint.slice(0, 3).map((c, i) => c * shades[k][i]), 1] }, opaque: true, mesh }))
+      .filter((part) => part.mesh.index.length),
+    ...(cord.index.length ? [{ name: 'Rope', look: ropeLook(rope), opaque: true, mesh: cord }] : []),
+  ];
+}
+
+// Rope laid of three strands twisting round it (u round, v along: two full turns to the picture), each strand
+// rounded and fine-fibred, dark in the grooves between them.
+const ROPE = [128, 256];
+const ropeRise = (u, v) => {
+  const s = (((u * 3 + v * 2) % 1) + 1) % 1;
+  const strand = Math.sin(Math.PI * s) ** 0.55;
+  const fibre = 0.5 + 0.5 * Math.sin((u * 3 - v * 2) * TAU * 7 + s * 9);
+  return strand * (0.88 + 0.12 * fibre);
+};
+PICTURES['Gen_Rope.png'] = () => {
+  const noise = noiseOf(331);
+  return png((u, v) => {
+    const g = (0.22 + 0.78 * ropeRise(u, v)) * (0.86 + 0.28 * noise(u * 4, v * 8));
+    return [g, g * 0.86, g * 0.64, 1];
+  }, 0.3, ...ROPE);
+};
+PICTURES['Gen_Rope_Normal.png'] = () => {
+  const [eu, ev] = [1 / ROPE[0], 1 / ROPE[1]];
+  return png((u, v) => {
+    const n = unit([-(ropeRise(u + eu, v) - ropeRise(u - eu, v)) * 2.2, (ropeRise(u, v + ev) - ropeRise(u, v - ev)) * 2.2, 1]);
+    return [n[0] * 0.5 + 0.5, n[1] * 0.5 + 0.5, n[2] * 0.5 + 0.5, 1];
+  }, 0, ...ROPE);
+};
+// The rope's look: `tint` darkens or warms the painted hemp.
+const ropeLook = (tint) => generated('Gen_Rope.png', tint, { normal: 'Gen_Rope_Normal.png', rough: 0.92 });
+// Along a rope 0.12 m across, the picture's two turns span about 0.84 m.
+const LAY = 1.2;
