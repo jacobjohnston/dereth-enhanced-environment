@@ -1,0 +1,593 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "hub_overlay.py, quantised by quantise.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    0.01202082633972168,
+    3.0,
+    0.01202082633972168
+   ],
+   "scale": [
+    5.009192228317261,
+    5.009192228317261,
+    5.009192228317261
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "COLOR_0": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 5,
+      "NORMAL": 6,
+      "TEXCOORD_0": 7,
+      "COLOR_0": 8
+     },
+     "indices": 9,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 10,
+      "NORMAL": 11,
+      "TEXCOORD_0": 12
+     },
+     "indices": 13,
+     "material": 2
+    },
+    {
+     "attributes": {
+      "POSITION": 14,
+      "NORMAL": 15,
+      "TEXCOORD_0": 16
+     },
+     "indices": 17,
+     "material": 3
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "moss",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 2
+   },
+   "occlusionTexture": {
+    "index": 3
+   },
+   "extras": {
+    "coverage": true,
+    "height": {
+     "index": 4
+    }
+   }
+  },
+  {
+   "name": "ivymat",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 5
+    },
+    "metallicRoughnessTexture": {
+     "index": 6
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 7
+   },
+   "occlusionTexture": {
+    "index": 8
+   },
+   "extras": {
+    "coverage": true,
+    "height": {
+     "index": 9
+    }
+   },
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5
+  },
+  {
+   "name": "liana",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 10
+    },
+    "metallicRoughnessTexture": {
+     "index": 11
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 12
+   },
+   "occlusionTexture": {
+    "index": 13
+   },
+   "extras": {
+    "height": {
+     "index": 14
+    }
+   },
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5,
+   "doubleSided": true
+  },
+  {
+   "name": "plants",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 15
+    },
+    "metallicRoughnessTexture": {
+     "index": 16
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 17
+   },
+   "occlusionTexture": {
+    "index": 18
+   },
+   "extras": {
+    "height": {
+     "index": 19
+    }
+   },
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5,
+   "doubleSided": true
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0121-east.bin",
+   "byteLength": 11276
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 896,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 896,
+   "byteLength": 448,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1344,
+   "byteLength": 896,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2240,
+   "byteLength": 896,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3136,
+   "byteLength": 1056,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4192,
+   "byteLength": 808,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 5000,
+   "byteLength": 404,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 5404,
+   "byteLength": 808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 6212,
+   "byteLength": 808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7020,
+   "byteLength": 768,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7788,
+   "byteLength": 896,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 8684,
+   "byteLength": 448,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9132,
+   "byteLength": 896,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 10028,
+   "byteLength": 336,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 10364,
+   "byteLength": 384,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 10748,
+   "byteLength": 192,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 10940,
+   "byteLength": 192,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11132,
+   "byteLength": 144,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 112,
+   "type": "VEC3",
+   "min": [
+    -32767,
+    -19624,
+    -32767
+   ],
+   "max": [
+    32647,
+    19624,
+    32647
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 112,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 112,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 112,
+   "type": "VEC4",
+   "normalized": true
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5123,
+   "count": 528,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5122,
+   "count": 101,
+   "type": "VEC3",
+   "min": [
+    -32647,
+    -19624,
+    -32647
+   ],
+   "max": [
+    32767,
+    19624,
+    32767
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5120,
+   "count": 101,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 101,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5123,
+   "count": 101,
+   "type": "VEC4",
+   "normalized": true
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5123,
+   "count": 384,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5122,
+   "count": 112,
+   "type": "VEC3",
+   "min": [
+    -30455,
+    -2922,
+    -25842
+   ],
+   "max": [
+    26864,
+    19493,
+    31894
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5120,
+   "count": 112,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 112,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5123,
+   "count": 168,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5122,
+   "count": 48,
+   "type": "VEC3",
+   "min": [
+    -22149,
+    -19624,
+    -21448
+   ],
+   "max": [
+    24263,
+    -13409,
+    24689
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5120,
+   "count": 48,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5123,
+   "count": 48,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5123,
+   "count": 72,
+   "type": "SCALAR"
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  },
+  {
+   "source": 6
+  },
+  {
+   "source": 7
+  },
+  {
+   "source": 8
+  },
+  {
+   "source": 9
+  },
+  {
+   "source": 10
+  },
+  {
+   "source": 11
+  },
+  {
+   "source": 12
+  },
+  {
+   "source": 13
+  },
+  {
+   "source": 14
+  },
+  {
+   "source": 15
+  },
+  {
+   "source": 16
+  },
+  {
+   "source": 17
+  },
+  {
+   "source": 18
+  },
+  {
+   "source": 19
+  }
+ ],
+ "images": [
+  {
+   "uri": "jungle_moss_albedo.png"
+  },
+  {
+   "uri": "jungle_moss_mr.png"
+  },
+  {
+   "uri": "jungle_moss_normal.png"
+  },
+  {
+   "uri": "jungle_moss_ao.png"
+  },
+  {
+   "uri": "jungle_moss_height.png"
+  },
+  {
+   "uri": "jungle_ivymat_albedo.png"
+  },
+  {
+   "uri": "jungle_ivymat_mr.png"
+  },
+  {
+   "uri": "jungle_ivymat_normal.png"
+  },
+  {
+   "uri": "jungle_ivymat_ao.png"
+  },
+  {
+   "uri": "jungle_ivymat_height.png"
+  },
+  {
+   "uri": "jungle_lianas_albedo.png"
+  },
+  {
+   "uri": "jungle_lianas_mr.png"
+  },
+  {
+   "uri": "jungle_lianas_normal.png"
+  },
+  {
+   "uri": "jungle_lianas_ao.png"
+  },
+  {
+   "uri": "jungle_lianas_height.png"
+  },
+  {
+   "uri": "jungle_plants_albedo.png"
+  },
+  {
+   "uri": "jungle_plants_mr.png"
+  },
+  {
+   "uri": "jungle_plants_normal.png"
+  },
+  {
+   "uri": "jungle_plants_ao.png"
+  },
+  {
+   "uri": "jungle_plants_height.png"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}

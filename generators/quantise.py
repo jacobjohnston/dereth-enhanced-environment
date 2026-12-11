@@ -3,7 +3,7 @@
 # integers; picture coordinates as 16-bit integers where they lie within -1..1; colours as 16-bit
 # integers where they lie within 0..1, and none where they are all white; indices as 16-bit numbers.
 # What would not fit, or would move a point more than POSITION_ERROR, stays as it was. Run it last,
-# after gen_pack.mjs, clump_cover.py, foliage.py, boulders.py, cactus.py, forges.py and reshape.mjs, since they
+# after gen_pack.mjs, clump_cover.py, foliage.py, boulders.py, cactus.py and reshape.mjs, since they
 # read and write the models as floats; a second run changes nothing.
 # A body with a skeleton (a [[skin]]) is left as it is. Needs only Python.
 # quantise.py <pack folder>

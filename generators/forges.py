@@ -8,6 +8,7 @@ import json, os, re, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import quantise  # noqa: E402
 
 TOOL = 'forges.py'
 OUT = 'forges'
@@ -774,7 +775,19 @@ def build(spec):
 
 # --- glTF and the manifest --------------------------------------------------------------------
 
-def write_gltf(path, mesh):
+def welded(pos, nor, uv):
+    """Corners alike in place, normal and picture as one vertex, in the order first met: the vertices and the
+    triangles' indices."""
+    rows = np.ascontiguousarray(np.hstack([pos, nor, uv]))
+    _, first, back = np.unique(rows.view(np.dtype((np.void, rows.dtype.itemsize * rows.shape[1]))).ravel(),
+                               return_index=True, return_inverse=True)
+    order = np.argsort(first)
+    rank = np.empty_like(order); rank[order] = np.arange(len(order))
+    keep = first[order]
+    return pos[keep], nor[keep], uv[keep], rank[back.ravel()].astype(np.uint32)
+
+
+def write_gltf(path, mesh, weld=False):
     name = os.path.splitext(os.path.basename(path))[0]
     chunks, views, acc, prims, materials, images = [], [], [], [], [], []
     offset = 0
@@ -795,12 +808,16 @@ def write_gltf(path, mesh):
         pos = (v[:, [0, 2, 1]] * [1, 1, -1]).astype(np.float32)
         nor = (n[:, [0, 2, 1]] * [1, 1, -1]).astype(np.float32)
         nor /= np.linalg.norm(nor, axis=1, keepdims=True) + 1e-12
+        uv = uv.astype(np.float32)
+        f = np.arange(len(v), dtype=np.uint32)
+        if weld:
+            pos, nor, uv, f = welded(pos, nor, uv)
+            v = pos
         attributes = {
             'POSITION': add(pos, componentType=5126, count=len(v), type='VEC3', min=pos.min(0).tolist(), max=pos.max(0).tolist()),
             'NORMAL': add(nor, componentType=5126, count=len(v), type='VEC3'),
-            'TEXCOORD_0': add(uv.astype(np.float32), componentType=5126, count=len(v), type='VEC2'),
+            'TEXCOORD_0': add(uv, componentType=5126, count=len(v), type='VEC2'),
         }
-        f = np.arange(len(v), dtype=np.uint32)
         indices = add(f, componentType=5125, count=int(f.size), type='SCALAR')
         spec = MATERIALS[mat]
         pic = spec['picture']
@@ -827,6 +844,7 @@ def write_gltf(path, mesh):
            'bufferViews': views, 'accessors': acc}
     open(os.path.join(os.path.dirname(path), f'{name}.bin'), 'wb').write(b''.join(chunks))
     open(path, 'w').write(json.dumps(doc, indent=1))
+    quantise.quantise(path)  # the pack keeps every model quantised
     return sum(len(x) for vs in mesh.parts.values() for x in vs[0]) // 3
 
 

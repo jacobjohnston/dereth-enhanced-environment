@@ -44,7 +44,11 @@ def entries(path):
         else:
             k, _, v = line.partition('=')
             v = v.strip()
-            target[k.strip()] = json.loads(v) if v[:1] in '"[' else v
+            try:
+                target[k.strip()] = json.loads(v) if v[:1] in '"[' else v
+            except ValueError:
+                # A list of inline tables (a cell's `statics`) is kept as its text.
+                target[k.strip()] = v
     return out
 
 
@@ -77,6 +81,7 @@ def provenance():
     if pack.get('format') != '1':
         why.append('manifest: [pack] must be format = 1')
     named = {'manifest.toml'}
+    checked = set()
     # Dereth refuses a pack whose [[model]] or [[material]] tables name an id twice.
     seen = set()
     for e in es:
@@ -120,6 +125,12 @@ def provenance():
         for file in gltfs:
             named.add(file)
             doc = json.load(open(os.path.join(PACK, file)))
+            # quantise.py stores every normal in bytes, and leaves a body with a skeleton as it is.
+            if (file not in checked and len(doc.get('buffers', [])) == 1 and not (doc.get('skins') or doc.get('animations'))
+                    and any(doc['accessors'][i]['componentType'] == 5126 for m in doc.get('meshes', [])
+                            for p in m['primitives'] for k, i in p['attributes'].items() if k in ('NORMAL', 'TANGENT'))):
+                why.append(f'{label}: {file} is not quantised; run generators/quantise.py pack')
+            checked.add(file)
             # Pack paths are spelled with '/', as the manifest spells them, on every system.
             d = posixpath.dirname(file)
             for ref in [b['uri'] for b in doc.get('buffers', [])] + [i.get('uri', '') for i in doc.get('images', [])]:

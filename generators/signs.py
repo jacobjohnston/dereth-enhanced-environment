@@ -17,6 +17,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.basePen import BasePen
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import quantise  # noqa: E402
 import forges as F
 
 TOOL = 'signs.py'
@@ -449,7 +450,7 @@ def build(name, id=None):
 
 # --- glTF and the manifest --------------------------------------------------------------------
 
-def write_gltf(path, mesh, tint=None):
+def write_gltf(path, mesh, tint=None, weld=False):
     name = os.path.splitext(os.path.basename(path))[0]
     chunks, views, acc, prims, materials, images = [], [], [], [], [], []
     offset = 0
@@ -472,10 +473,22 @@ def write_gltf(path, mesh, tint=None):
         nor = unit((n[:, [0, 2, 1]] * [1, 1, -1])).astype(np.float32)
         # The setup frame is right-handed with z up; turning it to glTF's y up keeps the winding.
         idx = t.astype(np.uint32).reshape(-1)
+        uv = uv.astype(np.float32)
+        if weld:
+            # Corners alike in place, normal and picture are one vertex, in the order first met.
+            rows = np.ascontiguousarray(np.hstack([pos, nor, uv]))
+            _, first, back = np.unique(rows.view(np.dtype((np.void, rows.dtype.itemsize * rows.shape[1]))).ravel(),
+                                       return_index=True, return_inverse=True)
+            order = np.argsort(first)
+            rank = np.empty_like(order); rank[order] = np.arange(len(order))
+            keep = first[order]
+            idx = rank[back.ravel()][idx].astype(np.uint32)
+            pos, nor, uv = pos[keep], nor[keep], uv[keep]
+            v = pos
         attributes = {
             'POSITION': add(pos, componentType=5126, count=len(v), type='VEC3', min=pos.min(0).tolist(), max=pos.max(0).tolist()),
             'NORMAL': add(nor, componentType=5126, count=len(v), type='VEC3'),
-            'TEXCOORD_0': add(uv.astype(np.float32), componentType=5126, count=len(v), type='VEC2'),
+            'TEXCOORD_0': add(uv, componentType=5126, count=len(v), type='VEC2'),
         }
         indices = add(idx, componentType=5125, count=int(idx.size), type='SCALAR')
         materials.append({'name': mat, 'pbrMetallicRoughness': {
@@ -496,6 +509,7 @@ def write_gltf(path, mesh, tint=None):
            'bufferViews': views, 'accessors': acc}
     open(os.path.join(os.path.dirname(path), f'{name}.bin'), 'wb').write(b''.join(chunks))
     open(path, 'w').write(json.dumps(doc, indent=1))
+    quantise.quantise(path)  # the pack keeps every model quantised
     return mesh.triangles()
 
 

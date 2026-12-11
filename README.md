@@ -32,10 +32,16 @@ Graphics is on.
 | The Town Network's fountain there alone (`[[variant.local]]`): AlejandroCossi's "Outdoor two-tier stone fountain" (credited below) at retail's size and stone tone, its bowls hollowed to hold aqua still water, and a spout at each of its notches pouring into the basin below | `fountain_y.py` | `pack/fountain/` |
 | The Town Network's wooden bookcases built anew there alone (`[[variant.local]]`): retail's outer box kept, three shelves open through to the other side, every book a solid book with a rounded spine, covers and pages, standing, leaning or lying where the game's picture paints one, in leather, gilt, stained wood and iron painted from code | `bookcase.py` | `pack/bookcase/` |
 | The Town Network's grand chandelier hung from the hub's dome over the fountain, drawn in the dome's own model (`[[variant.cell]]`): a gilt ceiling rose of acanthus leaves and beads, five iron chains to a great dark iron ring of fifteen candles with gilt edges, drops and scrolls, an upper tier of ten candles, an open gilt cage round the hub's lamp, a lower tier of five candles and a finial, in worn gilding and rusty iron painted from code | `grand_chandelier.py`, through `vault.py` | `pack/cells/0007/` |
+| The Facility Hub's entrance room there alone (`[[variant.local]]`, `[[variant.cell]]`): the Town Network's casks; the table, chairs and corner torches built anew in oak and hammered iron; ivy and cave moss hanging from the walls, laid over the plaster as layers clear of the posters | `hub_furniture.py`, `hub_ivy.py`, `tn_furniture.py` (the casks) | `pack/hub_furniture/`, `pack/cells/8A02/` |
+| The Facility Hub's two halls turning toward where they lead, on down their stairs and into the portal rooms below, laid over the stone as thin layers with their own depth (`[[variant.cell]]`, glTF `extras.coverage` and `extras.height`): west, the Olthoi rooms' own walls, floors and ceilings from the player's files (`extras.retail_surface_id`) in two layers; east, moss close over the stone, ivy hanging in strands, and lianas and broad-leaved plants as cut-out cards, lianas hanging all over the portal room's roof; each place grown by how far it is to walk from the hall's start; the west portal level floored wholly in the Olthoi rooms' own floor; retail's wall torch down both halls, staggered, and a little of the Olthoi rooms' own purple and green light and mist on the west side (`statics`) | `hub_overlay.py`, with `hub_halls.py`'s growth, from a dump of the block's polygons | `pack/cells/8A02/` |
+| The Facility Hub's level plates there alone (`[[variant.cell]]`, `[[variant.local]]`): each number one plate in the Town Network signs' style, its metal rising with the levels from bronze through silver and gold to platinum, where retail's two digit tiles stood; retail's tiles hidden behind them in the hub | `hub_plates.py`, from the same dump | `pack/cells/8A02/` |
 | The iron chest painted anew in each era: its sides, lid and lock plate at four times retail's texels, laid out as retail's so its picture coordinates fit, with bands, rivets, hinge scrolls, lid rings and rust, and relief in millimetres from the same shapes | `chest.py` | `pack/materials/` |
-| The five crafting forges (Lockpick, Fletching, Salvaging, Cooking and Alchemy) built anew as dwarven forges in retail's outline and size: granite blocks, fired brick, hammered iron and bronze, grey-green stone brick, oak, glowing coals, a green brew, an oven door and two bronze plaques, their shapes from measurements and their pictures from code | `forges.py`, then `quantise.py` | `pack/forges/` |
+| The five crafting forges (Lockpick, Fletching, Salvaging, Cooking and Alchemy) built anew as dwarven forges in retail's outline and size: granite blocks, fired brick, hammered iron and bronze, grey-green stone brick, oak, glowing coals, a green brew, an oven door and two bronze plaques, their shapes from measurements and their pictures from code | `forges.py` | `pack/forges/` |
 | The cave reed clump painted anew in every era: dry reed blades in olive, ochre and rust at four times retail's texels, drawn from curves with smooth edges, its cut-away ground in its blades' colours so no dark rim shows | `reeds.py` | `pack/materials/` |
+| The wooden double door's leaf with relief, roughness and a metal map at four times retail's texels: its bevelled edge, grain, two scrolled iron hinges and a ring pull, metal only on the iron, over the player's own picture | `door.py`, after `relief.py` | `pack/materials/` |
+| The caster orbs drawn round: each orb's own mesh from the player's files cut finer, the points of its ball laid on a true sphere (or, for an orb turned on its axis, a smooth lathe through its rings), within 400 triangles, keeping its pictures, texture mapping and retail surfaces | `orbs.py` | `pack/orbs/` |
 | Arms and armour that shine: blades, mace heads, gilt guards, grips, the heater shield and the Training Academy's two suits of plate, each with a metal map where steel or gold share a picture with leather | `arms.py`, with `relief.py` | `pack/materials/` |
+| Armour and clothing worn by players, part by part from each picture's palette: quilted and plain leather, studs, buckles, chain, scale and plate, with a metal map for the metal parts. Each picture's maps are kept at half size where its relief holds no finer detail | `armor.py`, then `halve.py` | `pack/materials/` |
 | The K'naths as cut gems: a faceted crystal slab of the retail slab's size for each K'nath, drawn with the K'nath's own colour or picture as clear, sparkling gem, the dark ones smoky, the glowing light some K'naths and the K'nath Mother carry inside shining through (see Bodies drawn with the retail surface) | `knath_crystals.py` | `pack/knath/` |
 | Gelatin and the Gumdrops as soft jelly: Gelatin a rounded jelly mould of the K'nath slab's size, drawn for its weenie alone, and the Gumdrops sugar-coated gumdrops of the retail gumdrop's size, both in the creature's own colour, wobbling as they move; L'il Pat of Butter a soft, satin pat of butter in butter's own yellow, wobbling the same way; and the Gummy Ursuin its own parts made of red gummy gel | `jellies.py` | `pack/jelly/` |
 | Stone for surfaces with no picture: the Bael'Zharon statues' dark red, chiselled, laid along the world's axes over the surface's own colour | `solids.py` | `pack/materials/solid/` |
@@ -44,12 +50,16 @@ Graphics is on.
 | Moons | `moons.py` | `pack/sky/` |
 | Waterfalls modelled ahead of time: where the water of each fall goes, worked out on the land in the player's own copy of the game | The client's `engine-view --bake-falls` | `pack/falls/` |
 | Lights | By hand | `pack/manifest.toml` |
-| Ambiences: the Graveyard's purple-black sky and purple candles round its gravestones, in place of the original's spinning domes, and the Town Network's rooms lit by their own lamps (see Ambiences) | By hand | `pack/manifest.toml` |
+| Ambiences: the Graveyard's purple-black sky and purple candles round its gravestones, in place of the original's spinning domes, and the Town Network's and the Facility Hub's rooms lit by their own lamps (see Ambiences) | By hand | `pack/manifest.toml` |
 
 Every model then goes through `quantise.py`, last of all, after the scripts above. It stores
 positions, normals, picture coordinates, colours and indices as smaller integers, and moves no
-point more than a millimetre. A second run changes nothing. The scripts above read and write the
-models as floats, so run `quantise.py pack` again after any of them.
+point more than a millimetre. A second run changes nothing. The tree, plant and rock scripts read
+and write the models as floats, so run `quantise.py pack` again after any of them. The scripts that
+write a model whole (`forges.py`, `signs.py`, `tn_furniture.py`, `vault.py`, `planter.py`,
+`fountain_y.py`, `hub_overlay.py` and those that write through them) quantise it as they write it.
+`build.py` refuses a model whose normals are still floats, except a body with a skeleton (the
+jellies and the K'nath crystals), which `quantise.py` leaves as it is.
 
 Each model and material names the fingerprint of the original record it was made from, so a client
 drawing an older era's files draws it only where that era's record is the same. Run
@@ -176,12 +186,23 @@ everywhere else the object is drawn as it would be. It needs no other entry of i
 and Pyreal before it, draw the object as usual everywhere. The Town Network's remade furniture is
 written this way, so the same bookcase elsewhere keeps its own look, and so are its name signs.
 
+### Local materials
+
+A `[[variant.local_material]]`, written as a `[[material]]` is, is drawn on its pictures in the rooms
+(dungeon and building cells) of its `blocks` (`["0x8A02"]`); everywhere else, and on objects, the
+pictures are drawn as they would be. It may share a picture with a `[[material]]`, but not with
+another local material for one of its landblocks, and names no palettes. Pyreal reads it from 0.5;
+Dereth, and Pyreal before it, draw the pictures as usual everywhere. The Facility Hub's walls and
+floors are written this way, so the same pictures keep their look in other dungeons.
+
 ### Bodies drawn with the retail surface
 
 A `[[variant.skin]]` is a body drawn in place of a setup's parts whose glTF materials name the setup's own
 surface (`extras.retail_surface`, `extras.retail_part`) and say what it is made of (`clear`, `refraction`,
 `gloss`, `glow`, `solid`, and `sparkle` for a cut gem's flashing facets), so the body keeps each creature's
-colour or picture. A row may name the weenies it is drawn for alone (`weenies`) and make the body soft (`jiggle`:
+colour or picture. Any pack model's material may instead name one of the game's surfaces by its id
+(`extras.retail_surface_id`, `"0x08..."`), drawn with the pack's material for its picture; the Facility Hub's halls
+draw the Olthoi hive's walls this way. Pyreal reads it from 0.5. A row may name the weenies it is drawn for alone (`weenies`) and make the body soft (`jiggle`:
 `stiffness`, `damping`, `lean`, `twist`); a material may coat it in sugar (`sugar`). Dereth and Pyreal before 0.4.1 don't read `[[variant.skin]]` and draw the setup's own parts.
 `generators/variants.py` keeps it under `[variant]`, and `quantise.py` leaves a body with a skeleton as it is.
 
@@ -285,7 +306,7 @@ work asks for the credit given in its row. The CC0 works ask for no credit. This
 | [ambientCG](https://ambientcg.com) bark | The ambientCG authors and contributors | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The bark of the trees and some shaped trees |
 | [EZ-Tree](https://github.com/dgreenheck/ez-tree) | Daniel Greenheck | [MIT](https://github.com/dgreenheck/ez-tree/blob/main/LICENSE) | Growing the trees, and its leaf and needle pictures |
 | [Chandelier_02](https://polyhaven.com/a/Chandelier_02) | [Poly Haven](https://polyhaven.com) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The Town Network's chandeliers (`generators/chandelier.py`), its pictures weathered in `pack/cells/0007/brass_*.png` |
-| [Cinzel](https://github.com/NDISCOVER/Cinzel) | The Cinzel Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) | The raised letters of the Town Network's signs (`generators/signs.py`, `generators/fonts/`) |
+| [Cinzel](https://github.com/NDISCOVER/Cinzel) | The Cinzel Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) | The raised letters of the Town Network's signs and the Facility Hub's level plates (`generators/signs.py`, `generators/hub_plates.py`, `generators/fonts/`) |
 | [Outdoor two-tier stone fountain](https://sketchfab.com/3d-models/outdoor-two-tier-stone-fountain-ef997f4900bf40c2a81445fd18056f8d) | [AlejandroCossi](https://sketchfab.com/AlejandroCossi), made with Rodin Gen-1 | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) | The Town Network's fountain (`pack/fountain/`), changed: rescaled and darkened, its bowls hollowed, water and spouts added. This work is based on "Outdoor two-tier stone fountain" (https://sketchfab.com/3d-models/outdoor-two-tier-stone-fountain-ef997f4900bf40c2a81445fd18056f8d) by AlejandroCossi (https://sketchfab.com/AlejandroCossi) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) |
 | [Pinyon Script](https://github.com/SorkinType/Pinyon) | The Pinyon Project Authors | [SIL Open Font License 1.1](https://openfontlicense.org) | The lettering on the champagne's label (`generators/fonts/`) |
 | [Stylized Nature MegaKit](https://quaternius.com) | [Quaternius](https://quaternius.com) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The ground cover, and the leaves of some shaped plants |

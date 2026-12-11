@@ -8,6 +8,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import quantise  # noqa: E402
 import townnet
 
 TOOL = 'planter.py'
@@ -286,6 +287,7 @@ def write_gltf(path, prims):
            'bufferViews': views, 'accessors': acc}
     open(os.path.join(os.path.dirname(path), f'{name}.bin'), 'wb').write(b''.join(chunks))
     open(path, 'w').write(json.dumps(doc, indent=1))
+    quantise.quantise(path)  # the pack keeps every model quantised
 
 BLOCK = f'''[[variant.cell]]
 cell = "{CELL}"

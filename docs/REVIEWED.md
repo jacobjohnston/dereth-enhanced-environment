@@ -979,6 +979,18 @@ Fixed:
 Left as it is:
 - Mannequin in a tunic 0x02001AAA: its tunic picture 0x05003068 is also the sandstone on dungeon 5756's walls (0x010047C7, 0x010047C8) and an enclosure (0x02001AB0, 0x02001AB1), so a woven material would turn those to cloth. A mannequin model was offered and the developer chose to leave it.
 
+#### Wooden Double Door (12-11)
+- The double door 0x02000C9D (3,024 End of Retail placements, the Facility Hub's among them), its leaf picture 0x05002AA8 given relief, roughness and a metal map by `door.py` at four times retail's texels, in millimetres at the leaf's 1.67 by 2.97 m: the painted bevel all round and the crease inside it, fine grain down the leaf, the two scrolled hinges as 4 mm forged plates with their scrolls raised, and the ring pull as a bar bent round an oval. Metal only where the picture's iron is cold against the wood's red (a tenth of the picture), brightened twice there alone. Its edge picture 0x05001ED2 has relief.py's wood.
+- Why: the developer undid the hub's remodelled door (a traced-iron model, 32,896 triangles) for retail's shape and relief maps, and asked for metal on the metal parts and wood on the wooden part. relief.py's mixed wood-and-iron recipe and arms.py's steel mask were tried first and looked barely different from retail: "we can do way better on both the relief and material mapping". The door.py maps passed (studio renders retail, base pack and door.py side by side, light raking across).
+- Open-licensed replacement doors were surveyed (Poly Haven's Large Castle Door, CC0; about twenty CC-BY doors on Sketchfab); most are arched where retail's leaf is a flat-topped slab. The developer kept retail's door.
+
+#### Orbs (12-11)
+- The caster orbs drawn rounder by `orbs.py`, at most 400 triangles each (the developer's limit): retail's own mesh read from the player's files, every triangle cut alike and the points of its ball laid on a true sphere with normals out from its middle; panels through an orb's middle and parts off its ball keep their shape. Each triangle keeps its texture coordinates and its retail surface (glTF `extras.retail_surface_id`).
+- Round 1 passed: the plain Orb 0x0100066E (Orb, the crystal and recall orbs, Quiddity Orb; 18 polygons to 384 triangles), the Mukkir orbs 0x01003CF1 (380), Elysa's Wondrous Orbs 0x010031B8 and 0x010031B9 (282 each), the Asteliary orbs 0x010027A0 (256), the Winter Orb and Orb of Eternal Frost 0x01003D5F (256) and the Pursuit Orb 0x01003D8C (384).
+- Round 1 redo: the seven element orbs 0x0100355A-60 ("Fix swirls": Pyreal drew a remade model's both-sided glass one-sided, so the shell hid the swirl; fixed in Pyreal review/orb-surfaces) and the Orb of Black Fire 0x01002D8F ("an upper dome, a slightly wider center disc, and then a lower oblong/egg-shaped dome": now a smooth lathe through its rings). Round 2 passed all eight: the element orbs at 272 triangles each (their swirl panels kept flat inside) and the Orb of Black Fire at 360.
+- Left as retail draws them: the Blue Orb, Drudge Scrying Orb and Banished Orb (already 88 to 112 triangles), the Assault, Hieromancer's, Splendor and Ironsea orbs (more setting than ball) and the Rift Orb (a carved face).
+- Most orbs take their colour from the item's palette (ClothingBase), which Pyreal does not yet lay on a pack model drawn for a server object's part: these need that Pyreal change before they go in a build.
+
 ### Town Network props (landblock 0x0007 alone, 2026-12-04)
 
 Remade for the Town Network only, as `[[variant.local]]` entries (blocks = ["0x0007"]); the same props elsewhere are
@@ -1002,6 +1014,21 @@ server objects, need review/tn-signs too. The signs were judged in chat from moc
 | Casks 0x020000A5, 0x020000A4 (12 in the storeroom) | Poly Haven's barrel tried and dropped (10,820 triangles, its hoops break when cut down); the game's picture on a new body; then redo ("retexturing", "no more than 400", "one rivet per stave", "rethink the band... match the original", "proper material so it reflects", "more worn"), then fixed: a stave a face, worn oak, iron straps with a bevelled bright lip and a rivet a stave, metal throughout | `tn_furniture.py` | 380 (20) | d584a657 |
 | Garbage barrel 0x020000A4 (server objects wcid 34726, and 4 in the storeroom) | from a report ("used to have an open top"), fixed: the cask open, its staves' tops and inner faces and a floor inside; the casks' undersides no longer drawn | `tn_furniture.py` | 370 (19); the closed cask 346 | 2ce8df9d |
 | Pewter tankards 0x020000E8, 0x020000E9 and pitcher 0x020000EA (everywhere, as [[model]]) | asked for from a report; fixed (E8 first time; E9 and the pitcher after "get the polygon count down", "see the handle"): turned pewter tankards with strap handles, a bellied pewter pitcher on a dark wooden foot band; in the setups' own frames, so they stand where retail's did | `tn_furniture.py` | 220, 128, 206 (12, 12, 20) | 2ce8df9d, 735a85f9 |
+
+### Treehouse and Oolutanga walkways (2026-12-10)
+
+Remade from a report at 0x2B11 looking north, judged in chat from engine-view sheets (retail beside the branch, in the
+studio and at 2B12 and Oolutanga's Refuge, F681/F682). Pack models are visual only: the logs' tops sit at retail's
+walking surfaces.
+
+| Prop | Verdict | Made by | Triangles (retail) | Commit |
+|---|---|---|---|---|
+| Treehouse platform 0x01002C94 (a building shell: 2B12, F682 twice, F681) | redo ("rounder... loggier", wood "too uniform", logs and lashings "in the wrong direction", "a lashing down the center", ties round the edge ring, a simplification pass), then fixed: a round deck of logs north to south in three shades, five rope lashings, a curved rim log bound in 16 places, a collar log round the trunk hole, joists and four braces | `shapes.mjs` `logDeck` | 7,900 near, 890 far (240) | 78ce2df2, e9ea668f (rope) |
+| Rope walkways 0x02000E58 (10) and 0x02000E5B (1), Oolutanga only | fixed ("matching wood planks", then "make the rope way nicer"): logs laid across on two stringers, lashed, log posts and sagging rope rails where retail's are; every rope here a painted three-strand twist (Gen_Rope) | `shapes.mjs` `logBridge` | 3,204 near, 516 far (310); 516, 108 (52) | e9ea668f |
+| Treehouse tree 0x02000F8E (2B12 only), 2026-12-11 | redo ("blend into its branches a bit better"), then fixed: grown from measurements only, the trunk's width every 1.5 m (wide at the foot, narrowest at 14.75 m, wider again at 25 m) and each limb's path, forks and thickness; five crown limbs rise out of the trunk's top from 23 m; leaves where retail's clumps are | `shapes.mjs` `fittedTree` | 1,414 bark near, 388 far (173 bark) | 58c6d3e7 |
+
+The treehouse tree holds no retail points: a smoothed copy of retail's trunk was turned down because it can't ship in
+the pack, so only the trunk's widths and the limbs' paths were measured.
 
 ### Looked at and left alone
 
@@ -1278,6 +1305,85 @@ and grimed, glass kept clean); the candle cups "can't be seen well from the bott
   the rest 16,546 to 9,910. No coplanar faces in 01a7. vault.py's install now keeps other generators' cells (it
   dropped the planter's).
 
+
+### Facility Hub entrance room and halls (landblock 0x8A02), 2026-12-10 to 2026-12-11
+
+Branch facility-hub. The developer turned the first approach (repainting the hub's walls, `generators/facility.py`,
+set aside and left out) into a remodel of the entrance room's models, then the two halls.
+
+- Entrance room 0x8A020212, round e1 (page "Facility Hub Entrance"): the Town Network's casks (0x020000A5, now
+  `blocks = ["0x0007", "0x8A02"]`); the corner torch 0x020001E5, table 0x0200011F and chair 0x02000121 built anew by
+  `hub_furniture.py`; the door leaf 0x01002936 as retail's box with its painted iron raised in relief traced from
+  0x05002AA8 (since undone, below); ivy and cave moss hanging from the walls (`hub_ivy.py`); the room lit by its own lamps
+  (`[[variant.ambience]]` "The Facility Hub"). Passed on the developer's word in chat ("All look good").
+- Halls, rounds h1-h2 (page "Facility Hub Halls", db review/h1, review/h2): round 1's resin, bone ribs and moss were
+  turned down. Round 2: the west hall, its stairs and the west portal room drawn with the Olthoi hive's own surfaces
+  0x080003F9 (walls, 4.6 m a repeat) and 0x080003FA (floors) from dungeon 0x0282's room 0x0282021A, chosen by the
+  developer, with nothing modelled on top; the east side moss in patches and ivy, philodendron, creepers, vines,
+  lianas and roots in clumps, leaves in eight tones. Growth by metres walked from each hall's start (70% at a hall's
+  end, 88% at its stairs' foot, full at its room's far side); the rooms' upper halves and the halls' ceilings over
+  them grow as the rooms, eased in over the hall's first 8 m. 16 spots, all good ("All look good").
+- Triangles: west 252,225 over 47 cells, east 938,215 over 47 cells, the entrance's ivy 159,928; 1,329,254 vertices
+  in all. Needs Pyreal's `extras.retail_surface_id` and Body/Drawn block change (review/facility-hub).
+- 2026-12-11, branch hub-weld: as first merged (e0a936ec) every triangle had its own three corners, 7.1 million
+  vertices, more than the 5.2 million Pyreal's whole vertex pool holds, so in the hub people's armour and some rooms
+  were not drawn. The corners are now shared, stems and lianas take every other point with fewer sides, the surfaces
+  keep 8% of their grid (was 15%) and the jungle leaves' outlines 16 points (was 20). Spots w0-er2 and the entrance
+  rendered alike before and after; the hub uses 37% of the pool in game with the Steward whole.
+- 2026-12-11, branch hub-overlay: the developer asked for the growth as layers over the stone rather than modelled
+  ("not hundreds of thousands" of triangles). `hub_overlay.py` lays a close layer (moss east, the hive's surface
+  west) and an outer one (ivy strands east, the hive's swellings west) over each polygon, whole metres where they
+  cover or not and their share per corner where a front crosses; lianas hang as crossed cards. 94 cells, about 25,000
+  triangles. Needs Pyreal's overlay materials (review/hub-overlay). Rounds r1-r3 rendered; waiting on the
+  developer's look in game. The entrance room's ivy and hanging moss went the same way (`hub_ivy.py`, drawn into
+  hub_posters.py's room model, kept clear of the frames): 248,504 triangles to 4,052 with the posters and papers.
+- Later the same day, on the developer's word: the west portal level is floored wholly in the hive from the foot of
+  the hall's stairs; its floor is now the Olthoi rooms' own (0x080003F9, picture 0x05002737, 4.6 m a repeat, as
+  in room 0x0282021A), not 0x080003FA, their walls' picture. Both halls gained facing pairs of retail's wall torch
+  0x020001E5, now one on each stretch of solid wall on alternate walls (staggered, 8 in all), as `[[variant.cell]]` `statics` (needs Pyreal's room
+  statics). The entrance tables' papers are single sheets 2 mm or more apart, as stacked sheets flickered.
+  The west side has a little of the Olthoi rooms' own air, as room 0x0282021A holds it: on the portal level a
+  purple (0x02000819) or green (0x02000810) light in every other cell and the green mist (0x02000693) in every
+  third, and the mist alone down the west hall's far half (8 lights, 9 mists).
+- Fewer triangles, from the Props session's polygon check: the wall torch 0x020001E5 from 2,032 triangles
+  (6,096 vertices) to 966 (1,318), with a far level of 457 past 9 m (collars, prongs, beads and turned parts with
+  fewer points and sides; corners shared). Close up in the studio it looks as before.
+- Lianas and standing plants as crossed cut-out cards, on the developer's word: lianas from where walls meet the
+  ceiling (whole wall spans, a triangle's corner included) and all over the portal level's roofs, 0.5 to 0.8 m
+  wide and up to 4.5 m long there; clumps of broad-leaved plants (`jungle_plants`, four in a picture) along the
+  walls' feet; both start where the jungle is a fifth grown. About 470 lianas and 130 plants, 1,200 cards.
+- The door's remodel undone, on the developer's word ("bring it back down to nothing more than the old shape and
+  relief maps"): no stand-in for its leaf 0x01002936 any more, nor its code in `hub_furniture.py`. The door
+  0x02000C9D draws retail's mesh with the base pack's relief, as before 0a6df224.
+- Then, on the developer's word, the hive walls and ceilings took the Olthoi rooms' own surfaces too: walls
+  0x080003FA (picture 0x05002738, 2.93 m a repeat) in both layers, ceilings 0x080003FC (0x0500273A, 5.0 m).
+  Their 0x080003FB (0x05002739) is a strip for a wall's foot, hive fading to grey stone; tiled up a wall it
+  banded, so it is left out.
+- Open: the hive's edge shows the 3 cm grid up close (a soft fade would need a shader change); the north part of
+  the portal level (0x8A020106-0110, 0114-0117) is reached by other stairs and is unchanged.
+- Entrance room posters and papers, rounds p1-p2 (page "Facility Hub Posters", branch hub-posters, 2026-12-11):
+  `hub_posters.py` draws three wartime recruitment posters into the room's one cell model with `hub_ivy.py`'s ivy
+  (WE WANT YOU / TO JOIN THE WARDENS, PROVE YOU'RE READY / TALK TO A STEWARD, THE OLTHOI ARE LISTENING), each in
+  a modelled mitred wooden frame hung on a wire from a nail, and clipboards, forms, notes and leaflet stacks on the
+  two tables (the table model 0x0200011F unchanged). Lettering in a block alphabet drawn in `poster_ink.py`. Round
+  p1 had printed silhouettes; for p2 the developer supplied generated pictures of the hub's Warden, Steward and an
+  Olthoi (`generators/hub_posters/*.webp`, CC0, the developer's own) and asked for them as they are, not dot-printed,
+  for wooden frames, and for PRUNE FOR VICTORY to be dropped. Passed on the developer's word in chat. Later the
+  developer dropped the second WE WANT YOU by the door for THE OLTHOI ARE LISTENING, over the west barrel there. 248,504
+  triangles with the ivy.
+
+### Facility Hub level plates (landblock 0x8A02), 2026-12-11
+
+Branch hub-plates, round p1 (page "Facility Hub Level Plates", db review/p1), `generators/hub_plates.py`. Retail's
+green numbers are pairs of digit tiles (0x010028F9 1, F7 2, F0 3, F2 4; F5 5, F6 0) shared between rooms, so each
+number is one plate in its room's model (`[[variant.cell]]` 0x8A0201DA, 01FD, 01AD, 018B, `hide = []`) and the six
+tiles draw a speck hidden behind it in 0x8A02 alone (`[[variant.local]]`). The plates follow the Town Network signs:
+a moulded frame, corner bosses and raised Cinzel numbers, 0.44 by 0.32 m on the wall where each pair stood, in
+bronze (10, 15), silver (20, 25), gold (30, 35) and platinum (40, 45, on a dark blue field). Lowered metalness
+(frame 0.6, field 0.3, raised work 0.7) lets each metal's colour carry in the hub's lamplight. 12 spots, passed on the
+developer's word in chat ("These look good"). The round also showed an iron "Levels 15 to 40" plate over each lower
+hall's mouth in the junction 0x8A02015E; the developer had them taken out ("we don't need those"). Triangles: 4,069
+over the four rooms.
 
 - After round 61 (12-01), 667 End of Retail pictures are walls, floors and ceilings drawn on no prop: 529 passed
   (98.6% of their drawn area), 26 automatic relief.py materials (0.01%) and 112 with no material (1.4%). The order:

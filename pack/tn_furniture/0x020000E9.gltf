@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "tn_furniture.py"
+  "generator": "tn_furniture.py, quantised by quantise.py"
  },
  "scenes": [
   {
@@ -13,7 +13,17 @@
  "scene": 0,
  "nodes": [
   {
-   "mesh": 0
+   "mesh": 0,
+   "translation": [
+    0.06000000098720193,
+    0.04249999672174454,
+    -0.008775793015956879
+   ],
+   "scale": [
+    0.11649999767541885,
+    0.11649999767541885,
+    0.11649999767541885
+   ]
   }
  ],
  "meshes": [
@@ -55,53 +65,61 @@
  "buffers": [
   {
    "uri": "0x020000E9.bin",
-   "byteLength": 13824
+   "byteLength": 8448
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 4608
+   "byteLength": 3072,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3072,
+   "byteLength": 1536,
+   "target": 34962,
+   "byteStride": 4
   },
   {
    "buffer": 0,
    "byteOffset": 4608,
-   "byteLength": 4608
+   "byteLength": 3072,
+   "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 9216,
-   "byteLength": 3072
-  },
-  {
-   "buffer": 0,
-   "byteOffset": 12288,
-   "byteLength": 1536
+   "byteOffset": 7680,
+   "byteLength": 768,
+   "target": 34963
   }
  ],
  "accessors": [
   {
    "bufferView": 0,
-   "componentType": 5126,
+   "componentType": 5122,
    "count": 384,
    "type": "VEC3",
    "min": [
-    -0.006000000052154064,
-    -0.07400000095367432,
-    -0.10855158418416977
+    -18563,
+    -32767,
+    -28063
    ],
    "max": [
-    0.12600000202655792,
-    0.1589999943971634,
-    0.09099999815225601
-   ]
+    18563,
+    32767,
+    28063
+   ],
+   "normalized": true
   },
   {
    "bufferView": 1,
-   "componentType": 5126,
+   "componentType": 5120,
    "count": 384,
-   "type": "VEC3"
+   "type": "VEC3",
+   "normalized": true
   },
   {
    "bufferView": 2,
@@ -111,7 +129,7 @@
   },
   {
    "bufferView": 3,
-   "componentType": 5125,
+   "componentType": 5123,
    "count": 384,
    "type": "SCALAR"
   }
@@ -143,5 +161,8 @@
   {
    "uri": "pewter_ao.png"
   }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
  ]
 }
