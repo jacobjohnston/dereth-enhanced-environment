@@ -19,6 +19,7 @@ sys.path.insert(0, HERE)
 import variants
 import relief
 import fallback as FALLBACK
+import halve
 from masonry import blur
 from recipes import crevices
 from relief import option
@@ -345,6 +346,7 @@ def arm(pack, pictures, idx_dir, id, suit, spec, print_, masks):
     relief.grey(at('roughness'), np.clip(blur(rough, 0.4 * px), SMOOTHEST, ROUGHEST))
     metal = np.clip(blur(metal, 0.4 * px), 0, 1)
     relief.grey(at('metal'), metal)
+    halve.material(at('normal'))
     FALLBACK.write(at('fallback'), FALLBACK.average(path))
     if masks:
         relief.grey(os.path.join(masks, f'{id}_metal.png'), metal)
