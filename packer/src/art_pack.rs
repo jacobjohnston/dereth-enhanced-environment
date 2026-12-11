@@ -22,6 +22,8 @@ pub struct PackMaterial {
     pub normal_image: Option<u32>,
     pub metal_rough_image: Option<u32>,
     pub occlusion_image: Option<u32>,
+    /// The height picture its relief is drawn from (`extras.height`).
+    pub height_image: Option<u32>,
     /// The alpha a pixel is cut below, for a cut-out material.
     pub alpha_cutoff: Option<f32>,
     /// Whether both faces are drawn.
@@ -406,6 +408,7 @@ pub fn open(
                         normal_image: picture(&m.normal_image, false, None, views)?,
                         metal_rough_image: picture(&m.metal_rough_image, false, None, views)?,
                         occlusion_image: picture(&m.occlusion_image, false, None, views)?,
+                        height_image: picture(&m.height_image, false, None, views)?,
                         alpha_cutoff: m.alpha_cutoff,
                         double_sided: m.double_sided,
                     })
@@ -477,6 +480,7 @@ pub fn open(
                     m.normal_image,
                     m.metal_rough_image,
                     m.occlusion_image,
+                    m.height_image,
                 ]
             })
             .flatten()

@@ -2,11 +2,11 @@
 //!
 //! What is read: the default scene's nodes and their transforms, triangle primitives, their
 //! positions, normals, tangents, first texture coordinates, first colours and indices, and their
-//! metallic-roughness materials (base colour, normal, metallic-roughness and occlusion pictures,
-//! their factors, the alpha mode and whether both faces are drawn). Buffers and pictures are files
-//! beside the model. Anything else a model needs (embedded or binary buffers, sparse accessors,
-//! other primitive modes, a second set of texture coordinates) refuses the model, so a pack never
-//! draws half of one.
+//! metallic-roughness materials (base colour, normal, metallic-roughness, occlusion and height
+//! pictures, their factors, the alpha mode and whether both faces are drawn). Buffers and pictures
+//! are files beside the model. Anything else a model needs (embedded or binary buffers, sparse
+//! accessors, other primitive modes, a second set of texture coordinates) refuses the model, so a
+//! pack never draws half of one.
 //!
 //! glTF's height is its second axis and the world's its third: every position and direction is
 //! turned onto the world's axes as it is read, so a model exported upright from a modelling tool
@@ -56,6 +56,9 @@ pub struct Material {
     pub occlusion_image: Option<String>,
     /// The occlusion's strength.
     pub occlusion_strength: f32,
+    /// The height picture its relief is drawn from, height in red (`extras.height`, a texture
+    /// reference as glTF's own).
+    pub height_image: Option<String>,
     /// The alpha a pixel is cut below, for a cut-out material.
     pub alpha_cutoff: Option<f32>,
     /// Whether both faces are drawn.
@@ -73,6 +76,7 @@ impl Default for Material {
             metallic: 1.0,
             roughness: 1.0,
             occlusion_image: None,
+            height_image: None,
             occlusion_strength: 1.0,
             alpha_cutoff: None,
             double_sided: false,
@@ -360,6 +364,7 @@ fn material(doc: &Value, at: &str, i: Option<usize>) -> Result<Material, Refusal
         roughness: num(pbr_v, "roughnessFactor", 1.0),
         occlusion_image: picture(doc, at, occlusion)?,
         occlusion_strength: occlusion.map_or(1.0, |o| num(o, "strength", 1.0)),
+        height_image: picture(doc, at, m.get("extras").and_then(|e| e.get("height")))?,
         alpha_cutoff: match m.get("alphaMode").and_then(Value::as_str) {
             Some("MASK") => Some(num(m, "alphaCutoff", 0.5)),
             _ => None,

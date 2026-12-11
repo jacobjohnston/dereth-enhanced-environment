@@ -16,7 +16,7 @@
 import json, re, sys
 
 KINDS = ('model', 'material')
-ALWAYS = ('skin', 'ambience', 'dated', 'light', 'bare', 'matter', 'cell', 'local')
+ALWAYS = ('skin', 'ambience', 'dated', 'light', 'bare', 'matter', 'cell', 'local', 'local_material')
 
 
 def blocks(text):

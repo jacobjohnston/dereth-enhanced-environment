@@ -631,6 +631,25 @@ impl ArtPackManifest {
             }
             materials.push(material);
         }
+        // Local materials (`[[variant.local_material]]`), each for its pictures in some landblocks'
+        // rooms; packed as materials are, after the solids, as Pyreal reads them. Their
+        // landblocks are Pyreal's.
+        let listed = match table.get("variant").and_then(|v| v.get("local_material")) {
+            None => &empty,
+            Some(toml::Value::Array(a)) => a,
+            Some(_) => {
+                return fail(
+                    "`variant.local_material` is not a list of [[variant.local_material]] tables",
+                );
+            }
+        };
+        for (i, m) in listed.iter().enumerate() {
+            let at = format!("variant local material {}", i + 1);
+            let Some(m) = m.as_table() else {
+                return fail(format!("{at} is not a table"));
+            };
+            materials.push(material(m).map_err(|e| ManifestError(format!("{at}: {}", e.0)))?);
+        }
         let listed = match table.get("ground_cover") {
             None => &empty,
             Some(toml::Value::Array(a)) => a,
