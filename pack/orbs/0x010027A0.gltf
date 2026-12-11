@@ -1,0 +1,139 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "orbs.py, quantised by quantise.py"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale": [
+    0.15000022947788239,
+    0.15000022947788239,
+    0.15000022947788239
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "surface 0",
+   "doubleSided": false,
+   "extras": {
+    "retail_surface_id": "0x08000052"
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x010027A0.bin",
+   "byteLength": 3760
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 1112,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1112,
+   "byteLength": 556,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1668,
+   "byteLength": 556,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2224,
+   "byteLength": 1536,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 139,
+   "type": "VEC3",
+   "min": [
+    -32767,
+    -32767,
+    -32767
+   ],
+   "max": [
+    32767,
+    32767,
+    32767
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 139,
+   "type": "VEC3",
+   "min": [
+    -0.999999999999,
+    -0.999999999999,
+    -0.999999999999
+   ],
+   "max": [
+    0.999999999999,
+    0.999999999999,
+    0.999999999999
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 139,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 768,
+   "type": "SCALAR"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}

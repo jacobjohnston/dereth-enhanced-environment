@@ -1,0 +1,139 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "orbs.py, quantised by quantise.py"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    0.00028108060359954834,
+    0.030189089477062225,
+    0.04210890084505081
+   ],
+   "scale": [
+    0.14312537014484406,
+    0.14312537014484406,
+    0.14312537014484406
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "surface 0",
+   "doubleSided": false,
+   "extras": {
+    "retail_surface_id": "0x08001276"
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x01003CF1.bin",
+   "byteLength": 5688
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 1704,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1704,
+   "byteLength": 852,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2556,
+   "byteLength": 852,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3408,
+   "byteLength": 2280,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 213,
+   "type": "VEC3",
+   "min": [
+    -32767,
+    -24613,
+    -22725
+   ],
+   "max": [
+    32767,
+    24613,
+    22725
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 213,
+   "type": "VEC3",
+   "min": [
+    -0.9961360955373856,
+    -0.8182110410045582,
+    -0.3833651917386851
+   ],
+   "max": [
+    0.9961940807536307,
+    0.9999046535743147,
+    0.9983517009035248
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 213,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 1140,
+   "type": "SCALAR"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}
