@@ -397,9 +397,11 @@ const SHAPED = [
   // of logs over retail's 12-sided one, its walking surface and rim where retail's are.
   ['0x01002C94', 'logDeck', { deck: 11.8, hole: 3.1, rim: 12.05, lip: 0.11, lashings: [-8.5, -4.8, 0, 4.8, 8.5], braces: [0, 90, 180, 270], tall: 1 }, { distances: [40, 120, 300] }],
   // Oolutanga's rope walkways between its platforms: logs laid across to match the deck, their tops where
-  // retail's slats are, on stringers, with log posts and rope rails where retail's are.
-  ['0x02000E58', 'logBridge', { walk: [[-6, 0], [-5.5, 0], [-4.2, -0.12], [-3.05, -0.24], [-1.76, -0.37], [-0.6, -0.48], [6, -0.48]], posts: [[-5.7, 4.2], [0, 0.7], [5.7, 0.69]], rails: [[[-5.7, 2.6], [0, 0.45], [5.7, 0.41]], [[-5.7, 0.49], [0, -0.18], [5.7, -0.29]]], tall: 1 }, { distances: [30, 90, 200] }],
-  ['0x02000E5B', 'logBridge', { walk: [[-1, -0.48], [1, -0.48]], rails: [[[-1, 0.41], [1, 0.41]], [[-1, -0.29], [1, -0.29]]], tall: 1 }, { distances: [30, 90, 200] }],
+  // retail's slats are, on stringers, with log posts and rope rails where retail's are. The pieces meet end to
+  // end, turned, so each builds half of every joint: a header, a sleeper and lashed posts.
+  ['0x02000E58', 'logBridge', { walk: [[-6, 0], [-5.5, 0], [-4.2, -0.12], [-3.05, -0.24], [-1.76, -0.37], [-0.6, -0.48], [6, -0.48]], posts: [[-5.7, 4.2], [0, 0.7], [5.7, 0.69]], rails: [[[-5.7, 2.6], [0, 0.45], [5.7, 0.41]], [[-5.7, 0.49], [0, -0.18], [5.7, -0.29]]], joins: [[6, 1]], tall: 1 }, { distances: [30, 90, 200] }],
+  // The short piece between two long ones, its joints reaching over the gaps retail leaves either side of it.
+  ['0x02000E5B', 'logBridge', { walk: [[-1, -0.48], [1, -0.48]], posts: [[-0.83, 0.69], [0.83, 0.69]], rails: [[[-0.83, 0.41], [0.83, 0.41]], [[-0.83, -0.29], [0.83, -0.29]]], joins: [[-1.13, -1], [1.13, 1]], tall: 1 }, { distances: [30, 90, 200] }],
 ];
 // Each level: the share of its sides and rows kept, of its leaves kept, and how much those grow.
 const SHAPE_LEVELS = [
