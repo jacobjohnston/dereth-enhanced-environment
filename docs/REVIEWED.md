@@ -991,6 +991,24 @@ Left as it is:
 - Left as retail draws them: the Blue Orb, Drudge Scrying Orb and Banished Orb (already 88 to 112 triangles), the Assault, Hieromancer's, Splendor and Ironsea orbs (more setting than ball) and the Rift Orb (a carved face).
 - Most orbs take their colour from the item's palette (ClothingBase), which Pyreal does not yet lay on a pack model drawn for a server object's part: these need that Pyreal change before they go in a build.
 
+#### Oolutanga walkway joints (12-12)
+- The remade rope walkway pieces 0x02000E58 (12 m) and 0x02000E5B (2 m) at F682 left a slit across the deck at every join: the deck logs stop about 0.23 m short of a long piece's end, and retail leaves about 0.26 m either side of the short piece (Pyreal's bridge-gaps survey). The developer asked for each join to be a deliberate feature, not stretched logs.
+- The pieces meet end to end, turned, so `logBridge` `joins` builds half of each joint up to the seam and the next piece's half meets it: a dark header timber across the deck's end (top 15 mm proud of the walk), a dark sleeper across under the seam that the join posts stand on, rope bound twice round the header at each lashing, and each join post banded at two heights with a tie across to the next piece's post. The short piece gets join posts of its own, and its joints reach 0.13 m past its ends over retail's gaps. Passed by the developer in renders at F682 (12-12).
+
+#### Casino Wheel of Fortune (12-12)
+- The developer asked for the casino symbol, the Wheel of Fortune 0x02000A31 (weenies 10706, 23929 and the Wheel of Knowledge 34282; casinos at A9B2, 7E64, DB54, 7308), in its rough shape but far more elaborate and lit like a modern casino, noticeable at night.
+- `casino_wheel.py` writes a `[[variant.skin]]` on retail's three parts (dais, gem, star; the star turns with retail's motion table 0x090000B6) and four coloured `[[variant.light]]`s. Small crystals blink in chasing groups by glTF `extras.blink`, which Pyreal review/blink-lights adds; an older Pyreal draws them lit steadily. Blink periods divide the shader clock's ten-minute wrap.
+- The first look (gold, lacquer, bulbs and neon) was reworked to the developer's note: everything of stone and crystal, loosely a roulette wheel. The dais is a stone crescent moon, the star's points glowing ruby and emerald, the gem a sapphire picker pointing up at them, and the lights glowing crystals. The stone and gems are drawn with the wheel's own retail surfaces by part and slot.
+- Second note: no wheel in the star's middle (its points meet there as retail's do), the stand back to retail's horned form rather than a crescent, and no crystals along the star's arms (only at the tips).
+- Third note: the star's points cut as retail's are (one solid, an eight-pointed outline with valleys between the tips rising to a single peak in each face, so each arm is a diamond with its ridge from the peak to its tip), and its lowest point square over the sapphire: retail's setup rests the star turned 1.8 degrees, so the star is turned back by as much.
+- Fourth note: the tip crystals shine a steady bright warm white, larger (0.18 m on the star, 0.14 m on the horns). Passed by the developer in renders (12-12).
+- Triangle pass (the developer asked for about 1,000): the crystal rods four-sided instead of six and the stand's rods bent half as often, 1280 to 952 triangles with no change seen at noon or night.
+
+#### Hay heaps (12-12)
+- The small haystack 0x0100069A and the large hay pile 0x0200040F glowed at night (a report at landblock 0x2B11): both their materials had a glTF `emissiveFactor` of 0.65, which Pyreal draws as a luminous surface, while retail's hay surface 0x0800012A has no luminosity. The glow hid a second fault: the heap's mound was wound inward, so the two-sided material was lit from behind and drew nearly black.
+- `shapes.mjs` haystack now winds the mound outward, gives off no light, and tints the heap golden (linear 0.74, 0.67, 0.36) so it reads like retail's straw at noon.
+- The straws sticking out are cards, not modelled: crossed cards of a few straws fanning from a shared foot (`Gen_StrawCard.png`, cut out), and flat cards for loose straw on the floor, each at its own height 2 mm apart. The old modelled-straw picture `Gen_Strand.png` is gone. Not yet shown to the developer in game.
+
 ### Town Network props (landblock 0x0007 alone, 2026-12-04)
 
 Remade for the Town Network only, as `[[variant.local]]` entries (blocks = ["0x0007"]); the same props elsewhere are

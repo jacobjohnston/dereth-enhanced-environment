@@ -1834,12 +1834,12 @@ export function emberBed({ across, rise, tall = 0.12 }, lod, random) {
 // A heap of straw: a broad, lumpy mound sloping to the floor, its top a little off its middle and its
 // edge uneven. The straw is in its picture, with a few strands sticking out of its wall and shoulders and
 // lying round its foot. Its tint is linear, as glTF's colour factor is: retail's golden straw over the
-// picture's pale straw. The mound glows a little gold of its own, so its picture's gaps do not turn black.
+// picture's pale straw. It gives off no light of its own: retail's hay is lit like the ground round it.
 // `foot`, when given, is the radius its mound stops at, with a steep wall under it, as retail's barrel does.
 // `slope` and `round` shape its profile (higher `slope` keeps it full further out, `round` under 1
 // softens its shoulders), `lumpy` scales its lumps, `ragged` how uneven its edge is, `aside` how far
 // its top sits off its middle and `straws` how many strands stick out.
-export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy = 1, ragged = 1, aside = 0.12, straws = 1, tint = [0.87, 0.7, 0.23, 1], heapTint = [1, 1, 1, 1] }, lod, random) {
+export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy = 1, ragged = 1, aside = 0.12, straws = 1, tint = [0.87, 0.7, 0.23, 1], heapTint = [0.74, 0.67, 0.36, 1] }, lod, random) {
   const mound = newMesh();
   const straw = newMesh();
   const R = across / 2;
@@ -1908,20 +1908,34 @@ export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy =
   for (let k = 0; k < rows - 1; k++) {
     for (let j = 0; j < sides; j++) {
       const p = base + k * row + j;
-      mound.index.push(p, p + row, p + 1, p + 1, p + row, p + row + 1);
+      // Wound to face out and up, as its normals do; two-sided, a mound wound inward is lit from behind.
+      mound.index.push(p, p + 1, p + row, p + 1, p + row + 1, p + row);
     }
   }
-  // Strands sticking out of the heap where they show against the sky and the floor: its wall and shoulders, and loose straw round its foot.
+  // Bunches of straw sticking out of the heap where they show against the sky and the floor: its wall and
+  // shoulders, and loose straw round its foot. Each bunch is a card of a few straws (Gen_StrawCard.png),
+  // crossed where it sticks out and lying flat on the floor.
   const span = foot ? (foot * 2) / 0.89 : across;
-  const strands = Math.max(30, Math.round(260 * straws * (span / 3.3) ** 2 * lod.seg ** 1.5));
-  const girth = Math.max(0.009, 0.014 * lod.grow);
-  const stick = (from, out, long, lift, hang) => {
+  const strands = Math.max(16, Math.round(120 * straws * (span / 3.3) ** 2 * lod.seg ** 1.5));
+  const wide = () => 0.07 + random() * 0.05;
+  let laid = 0;
+  const bunch = (path, w, flat) => {
+    const width = (t) => w * (1 - t * 0.3);
+    if (flat) return ribbon(straw, path, width, WHOLE, [0, 1, 0], 0);
+    const along = unit(add(path[path.length - 1], path[0], -1));
+    const side = Math.abs(along[1]) > 0.95 ? [1, 0, 0] : unit(cross(along, [0, 1, 0]));
+    ribbon(straw, path, width, WHOLE, unit(cross(side, along)), 0);
+    ribbon(straw, path, width, WHOLE, side, 0);
+  };
+  const stick = (from, out, long, lift, hang, rise = 0.25) => {
     const turn = random() * TAU;
-    const d0 = unit(add(add([Math.cos(turn), 0, Math.sin(turn)], out, 0.25), [0, -hang, 0]));
+    const d0 = unit(add(add([Math.cos(turn), 0, Math.sin(turn)], out, rise), [0, -hang, 0]));
     const p1 = add(add(from, d0, long * 0.5), out, lift * 0.6);
     const d1 = unit(add(add(d0, [0, -0.4, 0]), [(random() - 0.5) * 0.6, 0, (random() - 0.5) * 0.6]));
     const p2 = add(add(p1, d1, long * 0.5), out, lift * 0.4);
-    sweep(straw, [from, [p1[0], Math.max(0.01, p1[1]), p1[2]], [p2[0], Math.max(0.01, p2[1]), p2[2]]], (t) => girth * (1 - t * 0.6), 3, { wraps: 1, perMeter: 2 });
+    const root = add(from, out, -0.02);
+    const tip = [p2[0], Math.max(0.01, p2[1]), p2[2]];
+    bunch([root, add(root, add(tip, root, -1), 0.5), tip], wide(), false);
   };
   for (let i = 0; i < strands; i++) {
     const a = random() * TAU;
@@ -1934,8 +1948,10 @@ export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy =
       const turn = random() * TAU;
       const x = Math.cos(a) * r;
       const z = Math.sin(a) * r;
-      const mid = [x + Math.cos(turn) * long * 0.5, 0.012, z + Math.sin(turn) * long * 0.5];
-      sweep(straw, [[x, 0.01, z], mid, [mid[0] + Math.cos(turn + 0.3) * long * 0.5, 0.01, mid[2] + Math.sin(turn + 0.3) * long * 0.5]], (t) => girth * (1 - t * 0.6), 3, { wraps: 1, perMeter: 2 });
+      // Each flat card at its own height, 2 mm apart, so crossing straws never share one.
+      const y = 0.012 + 0.002 * (laid++ % 10);
+      const mid = [x + Math.cos(turn) * long * 0.5, y, z + Math.sin(turn) * long * 0.5];
+      bunch([[x, y, z], mid, [mid[0] + Math.cos(turn + 0.3) * long * 0.5, y, mid[2] + Math.sin(turn + 0.3) * long * 0.5]], wide(), true);
     } else if (foot && kind < 0.65) {
       // Sticking out of the wall.
       const lip = height(Math.cos(a) * rim * 0.995, Math.sin(a) * rim * 0.995);
@@ -1948,7 +1964,7 @@ export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy =
       const x = Math.cos(a) * rim * f + top[0] * (1 - f);
       const z = Math.sin(a) * rim * f + top[1] * (1 - f);
       const n = surface(x, z);
-      stick([x, Math.max(0.006, height(x, z)), z], n, long * 0.8, 0.03 + random() * 0.05, 0.2);
+      stick([x, Math.max(0.006, height(x, z)), z], n, long * 0.8, 0.03 + random() * 0.05, 0.2, 0.9);
     }
   }
   const tone = noiseOf(213);
@@ -1957,10 +1973,9 @@ export function haystack({ across, tall, foot, slope = 2.2, round = 0.8, lumpy =
     return [g, g * (0.98 + 0.04 * tone(z * 3, x * 3)), g * 0.96];
   });
   const heap = heapTint;
-  const glow = [0.65, 0.65, 0.65];
   return [
-    { name: 'Heap', look: { color: 'Gen_Hay.png', tint: heap, normal: 'Gen_Hay_Normal.png', emissive: glow }, opaque: true, mesh: mound },
-    { name: 'Straw', look: generated('Gen_Strand.png', [tint[0] * 0.78, tint[1] * 0.76, tint[2] * 0.7, 1], { emissive: glow }), opaque: true, mesh: straw },
+    { name: 'Heap', look: { color: 'Gen_Hay.png', tint: heap, normal: 'Gen_Hay_Normal.png' }, opaque: true, mesh: mound },
+    { name: 'Straw', look: { color: 'Gen_StrawCard.png', tint: [tint[0] * 0.78, tint[1] * 0.76, tint[2] * 0.7, 1], cutoff: 0.4 }, mesh: straw },
   ];
 }
 
@@ -2131,15 +2146,28 @@ PICTURES['Gen_Ember.png'] = () => {
     return [heat, heat * 0.2, heat * 0.05, 1];
   }, 0.75);
 };
-PICTURES['Gen_Strand.png'] = () => {
-  const noise = noiseOf(223);
+// A few loose straws fanning out from a shared foot at the bottom, each its own length and slant, on a clear
+// ground: a bunch sticking out of a hay heap.
+PICTURES['Gen_StrawCard.png'] = () => {
+  const random = seeded(4423);
+  const noise = noiseOf(229);
+  const straws = [];
+  for (let i = 0; i < 5; i++) {
+    const end = 0.08 + 0.84 * ((i + 0.5) / 5) + (random() - 0.5) * 0.12;
+    const x = 0.42 + random() * 0.16;
+    straws.push({ x, lean: end - x, half: 0.022 + 0.012 * random(), tip: random() * 0.45, tone: 0.8 + 0.3 * random(), bow: (random() - 0.5) * 0.12 });
+  }
   return png((u, v) => {
-    const a = noise(u * 2, v * 2) * 9;
-    const x = u * Math.cos(a) + v * Math.sin(a);
-    const fibre = 0.5 + 0.5 * Math.sin(x * TAU * 60 + noise(u * 8, v * 8) * 8);
-    const g = 0.42 + 0.72 * fibre ** 1.6 + 0.22 * noise(u * 16, v * 16);
-    return [g, g * 0.97, g * 0.84, 1];
-  }, 0.75);
+    for (const s of straws) {
+      if (v < s.tip) continue;
+      const t = (1 - v) / (1 - s.tip);
+      const d = Math.abs(u - s.x - s.lean * t - s.bow * t * (1 - t) * 4) / s.half;
+      if (d >= 1) continue;
+      const g = s.tone * (0.72 + 0.28 * Math.sqrt(1 - d * d)) * (0.92 + 0.16 * noise(u * 4, v * 40));
+      return [g, g * 0.97, g * 0.84, 1];
+    }
+    return [0.8, 0.78, 0.67, 0];
+  }, 0.3, 128, 512);
 };
 // A pile of straw seen from above: thousands of strands lying every which way, the later ones on top, over dark gaps.
 const STRAW = 512;
@@ -4411,13 +4439,15 @@ export function logDeck({ deck, hole, rim, lip = 0.1, log = 0.3, rimLog = 0.5, j
 // A walkway of logs laid across it to match logDeck (x along, y across, metres): logs of radius `log` out to
 // `half` either side, their tops at the walking heights `walk` ([x, z] pairs), lashed with rope at `lashings`
 // (metres across), two stringers under them at `under`, `posts` ([x, top] pairs) at `postAt` either side, and
-// rope `rails` (lines of [x, z]) at `railAt` either side.
-export function logBridge({ walk, half = 2.3, log = 0.25, lashings = [-1.2, 1.2], stringer = 0.16, under = 1.75, posts = [], postAt = 1.85, post = 0.22, rails = [], railAt = 2.0, tint = [0.85, 0.72, 0.42, 1], rope = [0.1, 0.075, 0.05, 1] }, lod, random) {
+// rope `rails` (lines of [x, z]) at `railAt` either side. Each of `joins` ([seam x, outward 1 or -1]) is where the
+// next piece meets this one, turned end to end: this piece builds its half of the joint up to the seam and the
+// next piece's half meets it there.
+export function logBridge({ walk, half = 2.3, log = 0.25, lashings = [-1.2, 1.2], stringer = 0.16, under = 1.75, posts = [], postAt = 1.85, post = 0.22, rails = [], railAt = 2.0, joins = [], tint = [0.85, 0.72, 0.42, 1], rope = [0.1, 0.075, 0.05, 1] }, lod, random) {
   const cord = newMesh();
-  // The deck's three shades, each log drawn in one.
-  const shades = [[1, 1, 1], [0.78, 0.76, 0.74], [1.14, 1.06, 0.94]];
+  // The deck's three shades, each log drawn in one, and a darker fourth for the joints' timbers.
+  const shades = [[1, 1, 1], [0.78, 0.76, 0.74], [1.14, 1.06, 0.94], [0.58, 0.5, 0.42]];
   const woods = shades.map(() => newMesh());
-  const pick = () => woods[Math.floor(random() * woods.length)];
+  const pick = () => woods[Math.floor(random() * 3)];
   const at = ([x, y, z]) => [x, z, -y];
   const sides = Math.max(5, Math.round(8 * lod.seg));
   const roped = lod.seg >= 0.6;
@@ -4445,8 +4475,7 @@ export function logBridge({ walk, half = 2.3, log = 0.25, lashings = [-1.2, 1.2]
     for (let j = 0; j < sides; j++) mesh.index.push(base, base + 1 + j, base + 2 + j);
   };
   // A log from `a` to `b`: near with a slight bow, and its ends closed where they can be seen.
-  const timber = (a, b, r, bow = 0.02) => {
-    const m = pick();
+  const timber = (a, b, r, bow = 0.02, m = pick()) => {
     const w = (random() - 0.5) * bow;
     const mid = add(a, b).map((v) => v / 2);
     mid[2] += w;
@@ -4515,6 +4544,44 @@ export function logBridge({ walk, half = 2.3, log = 0.25, lashings = [-1.2, 1.2]
           return at([x + Math.cos(a) * (post + 0.04), y + Math.sin(a) * (post + 0.04), z + 0.03 * Math.sin(a)]);
         });
         sweep(cord, pts, () => 0.045, 3, { wraps: 1, perMeter: LAY });
+      }
+    }
+  }
+  // The joints, each a feature of its own: a header across the deck's end with its top just proud of the walk,
+  // a sleeper across under the seam that the join posts stand on, rope bound round the header at each lashing,
+  // and each join post banded twice with a tie across to the next piece's post.
+  const rh = 0.13;
+  const rs = 0.15;
+  for (const [seam, out] of joins) {
+    const top = height(seam - out * rh) + 0.015;
+    const hx = seam - out * rh;
+    timber([hx, -half - 0.15, top - rh], [hx, half + 0.15, top - rh], rh, 0.01, woods[3]);
+    const sz = low(seam) - stringer - rs;
+    timber([seam - out * rs, -half - 0.25, sz], [seam - out * rs, half + 0.25, sz], rs, 0.01, woods[3]);
+    if (!roped) continue;
+    for (const y of lashings) {
+      const R = rh + 0.03;
+      const pts = [];
+      for (let j = 0; j <= 16; j++) {
+        const f = (j / 16) * TAU * 2;
+        pts.push(at([hx + out * R * Math.cos(f), y - 0.06 + 0.12 * (j / 16), top - rh + R * Math.sin(f)]));
+      }
+      sweep(cord, pts, () => 0.04, 3, { wraps: 1, perMeter: LAY });
+    }
+    for (const [px, ptop] of posts) {
+      if (Math.abs(seam - px) > 0.6) continue;
+      for (const y of [-postAt, postAt]) {
+        for (const z of [height(px) + 0.3, ptop - 0.22]) {
+          const R = post + 0.035;
+          const w = post * 0.7;
+          const pts = [at([seam, y - w, z])];
+          for (let j = 0; j <= 10; j++) {
+            const a = -Math.PI / 2 - (j / 10) * Math.PI;
+            pts.push(at([px + out * R * Math.cos(a), y + R * Math.sin(a), z]));
+          }
+          pts.push(at([seam, y + w, z]));
+          sweep(cord, pts, () => 0.045, 3, { wraps: 1, perMeter: LAY });
+        }
       }
     }
   }
