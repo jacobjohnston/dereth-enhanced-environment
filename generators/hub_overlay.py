@@ -369,8 +369,16 @@ def layer(f, key, lift):
         return None
     uv = np.array(pts)
     cover = share(f, key, uv[:, 0], uv[:, 1])
+    # A triangle stays only if one of its own corners has share: a square's other half may be bare at every
+    # corner, and a GPU that interpolates a bare overlay a hair off its value may draw it whole.
+    tris = np.array(tris, np.int64)
+    tris = tris[cover[tris].max(1) > 0.002]
+    if not len(tris):
+        return None
+    used, tris = np.unique(tris, return_inverse=True)
+    uv, cover = uv[used], cover[used]
     local = f['o'] + uv[:, :1] * f['e1'] + uv[:, 1:] * f['e2'] + lift * f['n']
-    return local, cover, np.array(tris, np.int64)
+    return local, cover, tris.reshape(-1, 3)
 
 
 def planar_uv(cell, local, wn, repeat, shift=0.0):

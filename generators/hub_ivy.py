@@ -21,6 +21,7 @@ HALF, TOP, RAIL = 4.5, 3.0, 0.94
 # The doorway in the wall at y 4.5, and the torches in the corners, their flames 1.9 up.
 DOOR = 1.9
 TORCH = 0.75
+TORCH_TOP = 2.7
 
 
 # --- Pictures ---------------------------------------------------------------------------------
@@ -80,11 +81,11 @@ def walls():
 
 
 def clear(p):
-    """Whether a point on the walls is clear of the doorway and of the torches' flames."""
-    if p[1] > HALF - 0.05 and abs(p[0]) < DOOR:
+    """Whether a point on the walls is clear of the doorway and of the torches' flames, their edges kept bare."""
+    if p[1] > HALF - 0.05 and abs(p[0]) <= DOOR + 1e-6:
         return False
     corner = min(np.hypot(abs(p[0]) - HALF, abs(p[1]) - HALF), 9)
-    return not (corner < TORCH and p[2] < 2.7)
+    return not (corner <= TORCH + 1e-6 and p[2] <= TORCH_TOP + 1e-6)
 
 
 def tube(mesh, mat, path, radius, sides=5, every=1):
@@ -154,8 +155,11 @@ def overlay():
     triangles) in the room's frame, half metres along a wall and quarter metres up it, none where the wall is bare."""
     rng = np.random.default_rng(8212)
     parts = []
-    xs = np.arange(-HALF, HALF + 1e-6, 0.5)
-    zs = np.linspace(RAIL, TOP, 9)
+    # Grid lines on the doorway's and the torch corners' edges too, so the share is none right at each edge and
+    # does not run on past a door frame or into a flame.
+    xs = np.unique(np.round(np.concatenate([np.arange(-HALF, HALF + 1e-6, 0.5), [-DOOR, DOOR],
+                                            [-(HALF - TORCH), HALF - TORCH]]), 6))
+    zs = np.unique(np.round(np.concatenate([np.linspace(RAIL, TOP, 9), [TORCH_TOP]]), 6))
     for origin, run, into in walls():
         # Patchy: thicker in some stretches of the wall than others, the ivy hanging deeper there.
         a, b = rng.uniform(0.6, 1.1), rng.uniform(0, 6)
@@ -179,7 +183,8 @@ def overlay():
                     quad = [(base, base + 1, base + 2), (base, base + 2, base + 3)]
                     if np.dot(face, into) < 0:
                         quad = [(t[0], t[2], t[1]) for t in quad]
-                    tris += quad
+                    # Only a triangle with share at one of its own corners: the quad's other half may be bare.
+                    tris += [t for t in quad if max(cov[k] for k in t) > 0.002]
             if not pts:
                 continue
             pts = np.array(pts)

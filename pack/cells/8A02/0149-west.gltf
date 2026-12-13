@@ -105,7 +105,7 @@
  "buffers": [
   {
    "uri": "0149-west.bin",
-   "byteLength": 11168
+   "byteLength": 11162
   }
  ],
  "bufferViews": [
@@ -234,7 +234,7 @@
   {
    "buffer": 0,
    "byteOffset": 10448,
-   "byteLength": 720,
+   "byteLength": 714,
    "target": 34963
   }
  ],
@@ -408,7 +408,7 @@
   {
    "bufferView": 19,
    "componentType": 5123,
-   "count": 360,
+   "count": 357,
    "type": "SCALAR"
   }
  ],

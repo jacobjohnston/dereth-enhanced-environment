@@ -71,7 +71,7 @@
  "buffers": [
   {
    "uri": "0134-west.bin",
-   "byteLength": 7144
+   "byteLength": 7090
   }
  ],
  "bufferViews": [
@@ -104,39 +104,39 @@
   {
    "buffer": 0,
    "byteOffset": 2940,
-   "byteLength": 768,
+   "byteLength": 744,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 3708,
+   "byteOffset": 3684,
    "byteLength": 800,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 4508,
+   "byteOffset": 4484,
    "byteLength": 400,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 4908,
+   "byteOffset": 4884,
    "byteLength": 800,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 5708,
+   "byteOffset": 5684,
    "byteLength": 800,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 6508,
-   "byteLength": 636,
+   "byteOffset": 6484,
+   "byteLength": 606,
    "target": 34963
   }
  ],
@@ -181,7 +181,7 @@
   {
    "bufferView": 4,
    "componentType": 5123,
-   "count": 384,
+   "count": 372,
    "type": "SCALAR"
   },
   {
@@ -224,7 +224,7 @@
   {
    "bufferView": 9,
    "componentType": 5123,
-   "count": 318,
+   "count": 303,
    "type": "SCALAR"
   }
  ],

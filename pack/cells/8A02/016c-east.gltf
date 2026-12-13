@@ -181,7 +181,7 @@
  "buffers": [
   {
    "uri": "016c-east.bin",
-   "byteLength": 20784
+   "byteLength": 20520
   }
  ],
  "bufferViews": [
@@ -214,90 +214,90 @@
   {
    "buffer": 0,
    "byteOffset": 4928,
-   "byteLength": 1632,
+   "byteLength": 1596,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 6560,
-   "byteLength": 1368,
+   "byteOffset": 6524,
+   "byteLength": 1344,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 7928,
-   "byteLength": 684,
+   "byteOffset": 7868,
+   "byteLength": 672,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 8612,
-   "byteLength": 1368,
+   "byteOffset": 8540,
+   "byteLength": 1344,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 9980,
-   "byteLength": 1368,
+   "byteOffset": 9884,
+   "byteLength": 1344,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 11348,
-   "byteLength": 1404,
+   "byteOffset": 11228,
+   "byteLength": 1260,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 12752,
+   "byteOffset": 12488,
    "byteLength": 2688,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 15440,
+   "byteOffset": 15176,
    "byteLength": 1344,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 16784,
+   "byteOffset": 16520,
    "byteLength": 2688,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 19472,
+   "byteOffset": 19208,
    "byteLength": 1008,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 20480,
+   "byteOffset": 20216,
    "byteLength": 128,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 20608,
+   "byteOffset": 20344,
    "byteLength": 64,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 20672,
+   "byteOffset": 20408,
    "byteLength": 64,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 20736,
+   "byteOffset": 20472,
    "byteLength": 48,
    "target": 34963
   }
@@ -343,13 +343,13 @@
   {
    "bufferView": 4,
    "componentType": 5123,
-   "count": 816,
+   "count": 798,
    "type": "SCALAR"
   },
   {
    "bufferView": 5,
    "componentType": 5122,
-   "count": 171,
+   "count": 168,
    "type": "VEC3",
    "min": [
     -31289,
@@ -366,27 +366,27 @@
   {
    "bufferView": 6,
    "componentType": 5120,
-   "count": 171,
+   "count": 168,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 7,
    "componentType": 5126,
-   "count": 171,
+   "count": 168,
    "type": "VEC2"
   },
   {
    "bufferView": 8,
    "componentType": 5123,
-   "count": 171,
+   "count": 168,
    "type": "VEC4",
    "normalized": true
   },
   {
    "bufferView": 9,
    "componentType": 5123,
-   "count": 702,
+   "count": 630,
    "type": "SCALAR"
   },
   {

@@ -181,7 +181,7 @@
  "buffers": [
   {
    "uri": "0176-east.bin",
-   "byteLength": 22108
+   "byteLength": 21920
   }
  ],
  "bufferViews": [
@@ -214,90 +214,90 @@
   {
    "buffer": 0,
    "byteOffset": 4928,
-   "byteLength": 1644,
+   "byteLength": 1578,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 6572,
+   "byteOffset": 6508,
    "byteLength": 1400,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 7972,
+   "byteOffset": 7908,
    "byteLength": 700,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 8672,
+   "byteOffset": 8608,
    "byteLength": 1400,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 10072,
+   "byteOffset": 10008,
    "byteLength": 1400,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 11472,
-   "byteLength": 1596,
+   "byteOffset": 11408,
+   "byteLength": 1470,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 13068,
+   "byteOffset": 12880,
    "byteLength": 2880,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 15948,
+   "byteOffset": 15760,
    "byteLength": 1440,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 17388,
+   "byteOffset": 17200,
    "byteLength": 2880,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 20268,
+   "byteOffset": 20080,
    "byteLength": 1080,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 21348,
+   "byteOffset": 21160,
    "byteLength": 320,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 21668,
+   "byteOffset": 21480,
    "byteLength": 160,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 21828,
+   "byteOffset": 21640,
    "byteLength": 160,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 21988,
+   "byteOffset": 21800,
    "byteLength": 120,
    "target": 34963
   }
@@ -343,7 +343,7 @@
   {
    "bufferView": 4,
    "componentType": 5123,
-   "count": 822,
+   "count": 789,
    "type": "SCALAR"
   },
   {
@@ -386,7 +386,7 @@
   {
    "bufferView": 9,
    "componentType": 5123,
-   "count": 798,
+   "count": 735,
    "type": "SCALAR"
   },
   {

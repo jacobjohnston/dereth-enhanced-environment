@@ -1390,6 +1390,10 @@ set aside and left out) into a remodel of the entrance room's models, then the t
   developer dropped the second WE WANT YOU by the door for THE OLTHOI ARE LISTENING, over the west barrel there. 248,504
   triangles with the ivy.
 
+#### Overlay triangles and the entrance doorway (12-12)
+- A stray moss triangle over the entrance door frame (preview.7, DLSS on NVIDIA): Pyreal main d7284a076 tells the overlay shade kinds apart mid-gap, and the pack no longer feeds it bare triangles. `hub_overlay.py` and `hub_ivy.py` kept both triangles of a square or quad when any point had share, so the other half was often bare at all three corners: 1,633 such triangles in 91 of the 95 hub overlay files in 0.5.10. Each triangle is now kept only if one of its own corners has share; none are left (24,670 overlay triangles, from 26,017).
+- `hub_ivy.py`'s half-metre grid straddled the doorway (cleared at |x| < 1.9, grid at 1.5 and 2.0), so moss ran across the door frame into the opening, 2 cm off the wall. Grid lines now run on the doorway's edges and the torch corners' (|x| 1.9 and 3.75, 2.7 m up), with each edge itself bare. The halls render the same with Pyreal's fix; with an engine that interpolates overlays a hair low, pack main's stray triangles in the doorway and the east hall are gone. Not yet shown to the developer.
+
 ### Facility Hub level plates (landblock 0x8A02), 2026-12-11
 
 Branch hub-plates, round p1 (page "Facility Hub Level Plates", db review/p1), `generators/hub_plates.py`. Retail's
