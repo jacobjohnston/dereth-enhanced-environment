@@ -4,11 +4,12 @@
 # drawn from measurements alone and their pictures from code, so no retail vertex or pixel is kept.
 # Needs Python with numpy, and ImageMagick (`magick`).
 # forges.py <pack folder>
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, zlib
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import quantise  # noqa: E402
+import lean_pictures  # noqa: E402
 
 TOOL = 'forges.py'
 OUT = 'forges'
@@ -151,7 +152,7 @@ def oak(rng):
     open_ = gap < 0.004
     c = np.where(open_[..., None], hexc('#1e140c'), c)
     H = np.where(open_, 0.0, 0.6 + 0.4 * smooth((gap - 0.004) / 0.01)) + 0.03 * streak
-    return dict(repeat=repeat, depth=0.004, albedo=c, H=H, rough=np.where(open_, 0.95, 0.7 + 0.05 * streak),
+    return dict(repeat=repeat, depth=0.004, albedo=c, H=H, wood=True, rough=np.where(open_, 0.95, 0.7 + 0.05 * streak),
                 metal=0 * H, ao=np.where(open_, 0.5, 1.0), edge=gap, joint=0.004)
 
 
@@ -356,10 +357,54 @@ def write(path, a):
                    input=(np.clip(np.nan_to_num(a), 0, 1) * 255 + 0.5).astype(np.uint8).tobytes(), check=True)
 
 
+WOOD_LINES = 0.6     # how much of its darkness wood's grain, pores and scratches keep (the developer's)
+
+
+def blurred(a, s, wrap):
+    """A Gaussian blur `s` pixels across, round the picture's edges when it tiles, else mirrored at them."""
+    p = int(3 * s) + 1
+    b = np.pad(a, p, mode='wrap' if wrap else 'reflect')
+    fy, fx = np.fft.fftfreq(b.shape[0]), np.fft.rfftfreq(b.shape[1])
+    k = np.exp(-2 * (np.pi * s) ** 2 * (fy[:, None] ** 2 + fx[None, :] ** 2))
+    return np.fft.irfft2(np.fft.rfft2(b) * k, b.shape)[p:-p, p:-p]
+
+
+def lighter_lines(albedo, k, wrap):
+    """Wood's colour with whatever is darker than the wood round it, its grain, pores and scratches, keeping `k` of
+    that darkness."""
+    lum = albedo.mean(-1)
+    r = lum / np.maximum(blurred(lum, albedo.shape[1] / 90, wrap), 1e-4)
+    return np.clip(albedo * (np.where(r < 1, 1 - k * (1 - r), r) / np.maximum(r, 1e-4))[..., None], 0, 1)
+
+
+def knotted(albedo, H, name, knot):
+    """One or two subtle knots in a wood picture laid once over its piece, placed by its name: a dark heart drawn out
+    along the grain and a faint ring round it. `knot` is a knot's half width across the grain and half length along
+    it in the picture's pixels, and whether the grain runs along u."""
+    rng = np.random.default_rng(zlib.crc32(name.encode()))
+    h, w = H.shape
+    across, along, along_u = knot
+    y, x = np.mgrid[0:h, 0:w].astype(np.float64)
+    for _ in range(rng.integers(1, 3)):
+        cy, cx = rng.uniform(0.2, 0.8) * h, rng.uniform(0.2, 0.8) * w
+        s = rng.uniform(0.8, 1.25)
+        d = np.hypot((x - cx) / (s * (along if along_u else across)), (y - cy) / (s * (across if along_u else along)))
+        heart = smooth((1 - d) / 0.45)
+        ring = np.exp(-((d - 1.45) / 0.4) ** 2)
+        albedo = albedo * ((1 - 0.42 * heart) * (1 - 0.16 * ring))[..., None]
+        H = H - 0.4 * H.std() * heart
+    return albedo, H
+
+
 def save(pack, name, m):
-    """A picture's colour, normal, roughness and metal (glTF's green and blue) and occlusion files."""
+    """A picture's colour, normal, roughness and metal (glTF's green and blue) and occlusion files; a wood picture
+    (`wood` set) with its lines kept at WOOD_LINES, and a knot or two when it gives their size (`knot`)."""
     out = os.path.join(pack, OUT)
     H = m['H'].astype(np.float32)
+    albedo = m['albedo']
+    if m.get('knot'):
+        albedo, H = knotted(albedo, H, name, m['knot'])
+        H = H.astype(np.float32)
     h, w = H.shape
     one = np.ones((h, w), np.float32)
     texel = (m['repeat'] or 1.0) / w
@@ -368,14 +413,16 @@ def save(pack, name, m):
     dy = (np.roll(H, -1, 0) - np.roll(H, 1, 0)) / 2
     nx, ny = -dx * k, dy * k
     l = np.sqrt(nx * nx + ny * ny + 1)
-    write(f'{out}/{name}_albedo.png', np.dstack([m['albedo'], one]))
+    albedo = lighter_lines(albedo, WOOD_LINES, m['repeat'] is not None) if m.get('wood') else albedo
+    write(f'{out}/{name}_albedo.png', np.dstack([albedo, m.get('alpha', one)]))
     write(f'{out}/{name}_normal.png', np.dstack([nx / l / 2 + 0.5, ny / l / 2 + 0.5, 1 / l / 2 + 0.5, one]))
     write(f'{out}/{name}_mr.png', np.dstack([one, m['rough'], m['metal'], one]))
     ao = np.clip(m['ao'], 0, 1)
     write(f'{out}/{name}_ao.png', np.dstack([ao, ao, ao, one]))
 
 
-# Each material: its pictures, metres a repeat covers (None: laid by hand), and what the glTF adds.
+# Each material: its pictures, metres a repeat covers (None: laid by hand), and what the glTF adds ('cut': cut out
+# below that alpha, the picture's alpha its own `alpha`).
 PICTURES = {'granite': granite, 'brick': brick, 'greenbrick': greenbrick, 'oak': oak, 'iron': iron, 'bronze': bronze, 'coals': coals, 'brew': brew,
             'keyhole': lambda rng: plaque(rng, 1.0, 0.3, 'keyhole'), 'arrow': lambda rng: plaque(rng, 1.24, 0.42, 'arrow')}
 MATERIALS = {
@@ -787,7 +834,8 @@ def welded(pos, nor, uv):
     return pos[keep], nor[keep], uv[keep], rank[back.ravel()].astype(np.uint32)
 
 
-def write_gltf(path, mesh, weld=False):
+def write_gltf(path, mesh, weld=False, final=True):
+    """final=False: the caller rewrites the model's materials after and makes it lean itself."""
     name = os.path.splitext(os.path.basename(path))[0]
     chunks, views, acc, prims, materials, images = [], [], [], [], [], []
     offset = 0
@@ -831,8 +879,12 @@ def write_gltf(path, mesh, weld=False):
             m['pbrMetallicRoughness']['baseColorFactor'] = spec['colour'] + [1.0]
         if 'glow' in spec:
             m['emissiveFactor'] = [spec['glow']] * 3
+        if 'cut' in spec:
+            m['alphaMode'], m['alphaCutoff'] = 'MASK', spec['cut']
         if 'brew' in spec:
             m['extras'] = {'brew': spec['brew']}
+        if 'cut' in spec:
+            m.update(alphaMode='MASK', alphaCutoff=spec['cut'], doubleSided=True)
         prims.append({'attributes': attributes, 'indices': indices, 'material': len(materials)})
         materials.append(m)
     doc = {'asset': {'version': '2.0', 'generator': TOOL},
@@ -845,6 +897,8 @@ def write_gltf(path, mesh, weld=False):
     open(os.path.join(os.path.dirname(path), f'{name}.bin'), 'wb').write(b''.join(chunks))
     open(path, 'w').write(json.dumps(doc, indent=1))
     quantise.quantise(path)  # the pack keeps every model quantised
+    if final:
+        lean_pictures.lean(path)  # flat pictures as factors, occlusion in the metal-rough picture's red
     return sum(len(x) for vs in mesh.parts.values() for x in vs[0]) // 3
 
 

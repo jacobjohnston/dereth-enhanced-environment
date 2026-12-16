@@ -3840,14 +3840,14 @@ const PELT = (() => {
   const hair = noiseOf(659);
   return {
     // Felted padding quilted in diamonds, filthy: grime worked into broad patches, darker stains.
-    // `gap`: metres past the seam where the skin begins.
-    padding(X, Y, vig, gap) {
+    // `gap`: metres past the seam where the skin begins; `clean` scales the grime and stains.
+    padding(X, Y, vig, gap, clean = 1) {
       const q = Math.min(Math.abs(fract((X + Y) / 0.16) - 0.5), Math.abs(fract((X - Y) / 0.16) - 0.5));
       const stitch = smooth01((0.035 - q) / 0.02);
       const f = felt(X * 3, Y * 3);
       // Scales chosen so no patch or stain repeats across the mat.
-      const dirt = smooth01((grime(X * 0.85 + 0.3, Y * 0.85) - 0.3) * 1.5);
-      const blot = smooth01((stain(X * 0.88 + 0.13, Y * 0.88) - 0.6) * 5) * (0.6 + 0.4 * stain(X * 3.1, Y * 3.1));
+      const dirt = smooth01((grime(X * 0.85 + 0.3, Y * 0.85) - 0.3) * 1.5) * clean;
+      const blot = smooth01((stain(X * 0.88 + 0.13, Y * 0.88) - 0.6) * 5) * (0.6 + 0.4 * stain(X * 3.1, Y * 3.1)) * clean;
       const seam = Math.exp(-(((gap + 0.01332) / 0.01332) ** 2));
       const g = (0.8 + 0.22 * f) * (1 - 0.04 * stitch) * (1 - 0.25 * dirt) * (1 - 0.3 * blot) * vig * (1 - 0.6 * seam);
       return {
@@ -3859,11 +3859,11 @@ const PELT = (() => {
     },
     // The pelt's skin side: rawhide, creased down from the fold, stained and greyed, its edge darker.
     // `down`: 0 at the fold to 1 at the ragged edge; `gap` metres past the fold's seam; `pore` grain.
-    hide(X, Y, vig, down, gap, pore) {
+    hide(X, Y, vig, down, gap, pore, clean = 1) {
       const crease = Math.sin(X * TAU / 0.07 + 3 * skin(X * 2, 0.4)) * (1 - 0.6 * down) + 0.5 * Math.sin(X * TAU / 0.031 + 5 * skin(X * 4, 0.7));
       const fold = Math.exp(-(((gap - 0.02664) / 0.02664) ** 2));
       const edge = smooth01((down - 0.82) / 0.18);
-      const st = smooth01((skin(X * 0.9 + 1, Y * 0.9) - 0.55) * 4) * (0.5 + 0.5 * skin(X * 3.3, Y * 3.3));
+      const st = smooth01((skin(X * 0.9 + 1, Y * 0.9) - 0.55) * 4) * (0.5 + 0.5 * skin(X * 3.3, Y * 3.3)) * clean;
       const g = (0.92 + 0.06 * crease + 0.1 * fold) * (1 - 0.1 * st) * (1 - 0.3 * edge) * vig;
       return {
         c: [0.69 * g, 0.63 * g, 0.5 * g * (1 - 0.06 * st)],
@@ -3874,10 +3874,10 @@ const PELT = (() => {
     },
     // Fur: grizzled grey-brown, lighter tips speckling it, matted and dusty. `gap`: metres past the
     // skin's ragged edge, which shades the fur just under it.
-    fur(X, Y, vig, gap) {
+    fur(X, Y, vig, gap, clean = 1) {
       const m = lock(X / 0.5, Y / 0.5);
       const under = Math.exp(-((gap / 0.02664) ** 2));
-      const dirt = smooth01((grime(X * 1.3, Y * 1.3 + 0.5) - 0.35) * 1.5);
+      const dirt = smooth01((grime(X * 1.3, Y * 1.3 + 0.5) - 0.35) * 1.5) * clean;
       let g = 0.15;
       let h = 0.35;
       let rough = 0.95;
@@ -3908,6 +3908,22 @@ const MAT = cloth('Gen_MatPelt', (u, v) => {
   const edge = matEdge(u);
   if (part === 1) return PELT.hide(X, Y, vig, (v - MAT_SEAM) / Math.max(0.05, edge - MAT_SEAM), Y - seam, GRAIN(u * 3, v * 6));
   return PELT.fur(X, Y, vig, Y - edge * MAT_LONG);
+}, 5, 0.2, 512, 1024);
+
+// The bed's pelt, which aged_furniture.py lays over the bed's mattress: the mat's, its skin's edge a third as
+// shredded, and the whole half as dirty and less darkened at its edges.
+const bedShreds = shredsOf(613, 619, matRag, 0.35);
+const bedEdge = (u) => 0.668 + bedShreds(u) / MAT_LONG - 0.13 * smooth01((Math.abs(u - 0.5) - 0.39) / 0.09);
+export const BED_PELT = cloth('Gen_BedPelt', (u, v) => {
+  const X = u * MAT_WIDE;
+  const Y = v * MAT_LONG;
+  const rim = Math.min(X, MAT_WIDE - X, Y, MAT_LONG - Y);
+  const vig = 0.75 + 0.25 * smooth01(rim / 0.07);
+  const seam = MAT_SEAM * MAT_LONG;
+  const edge = bedEdge(u);
+  if (v < MAT_SEAM) return PELT.padding(X, Y, vig, Y - seam, 0.5);
+  if (v < edge) return PELT.hide(X, Y, vig, (v - MAT_SEAM) / Math.max(0.05, edge - MAT_SEAM), Y - seam, GRAIN(u * 3, v * 6), 0.5);
+  return PELT.fur(X, Y, vig, Y - edge * MAT_LONG, 0.5);
 }, 5, 0.2, 512, 1024);
 
 // The mat itself: retail's slab, its sides rounded down to the floor, the fur standing proud of the

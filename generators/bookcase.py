@@ -3,6 +3,8 @@
 # and every book standing, leaning or lying where the game's picture paints one, as a solid book with a rounded
 # spine, covers and a page block. The book places are the measurements shelves.py took; the shapes and every
 # picture (spines, covers, pages, stained wood, iron) are drawn from code, so no retail vertex or pixel is kept.
+# contents_light and book's light form are the books aged_furniture.py draws everywhere else, in its bookcase with a
+# closed back.
 # Needs Python with numpy, and ImageMagick (`magick`).
 # bookcase.py <pack folder>
 import os, re, sys
@@ -151,7 +153,7 @@ def stained(rng):
     col = F.hexc('#3f2615') * (1 - 0.4 * late[..., None]) * (0.85 + 0.3 * cloud[..., None])
     col = np.where(pores[..., None], col * 0.6, col)
     H = 0.5 - 0.15 * late - 0.2 * pores
-    return dict(repeat=repeat, depth=0.0008, albedo=np.clip(col, 0, 1), H=H, rough=0.58 + 0.1 * late, metal=0 * H,
+    return dict(repeat=repeat, depth=0.0008, albedo=np.clip(col, 0, 1), H=H, wood=True, rough=0.58 + 0.1 * late, metal=0 * H,
                 ao=np.ones_like(H))
 
 
@@ -196,9 +198,11 @@ def carcass(mesh):
                 mesh.rivet('iron', (px(xf), face, pz(zf)), (0, n, 0), r=0.018)
 
 
-def book(mesh, rng, look, origin, along, across, length, thick, depth, ends):
+def book(mesh, rng, look, origin, along, across, length, thick, depth, ends, light=False, covers=(True, True), mat='books'):
     """One book: its spine (rounded) to the front, covers on both sides and its page block behind the spine, the
-    pages between the covers at the ends drawn (`ends`: 'top', or 'both' for one lying or leaning)."""
+    pages between the covers at the ends drawn (`ends`: 'top', or 'both' for one lying or leaning). `light`, the
+    light form drawn everywhere: no fore-edge (only an open back shows it), a flat spine, the pages alone at the
+    ends, and only the `covers` a neighbour does not hide. `mat` names its atlas of looks."""
     o, L, T, D = np.asarray(origin, float), np.asarray(along, float), np.asarray(across, float), np.array([0.0, 1.0, 0.0])
     p = lambda l, t, d: o + l * L + t * T + d * D
     u0, u1 = look / COLS, (look + 1) / COLS
@@ -208,21 +212,31 @@ def book(mesh, rng, look, origin, along, across, length, thick, depth, ends):
     # The spine in two faces, raised along its middle.
     mid = lambda l: o + l * L + thick / 2 * T - bulge * D
     um = (u0 + u1) / 2
-    mesh.face('books', [p(0, 0, 0), mid(0), mid(length), p(length, 0, 0)], -T - D, [(u0, 0.5), (um, 0.5), (um, 0), (u0, 0)])
-    mesh.face('books', [mid(0), p(0, thick, 0), p(length, thick, 0), mid(length)], T - D, [(um, 0.5), (u1, 0.5), (u1, 0), (um, 0)])
+    if light:
+        mesh.face(mat, [p(0, 0, 0), p(0, thick, 0), p(length, thick, 0), p(length, 0, 0)], -D, [(u0, 0.5), (u1, 0.5), (u1, 0), (u0, 0)])
+    else:
+        mesh.face(mat, [p(0, 0, 0), mid(0), mid(length), p(length, 0, 0)], -T - D, [(u0, 0.5), (um, 0.5), (um, 0), (u0, 0)])
+        mesh.face(mat, [mid(0), p(0, thick, 0), p(length, thick, 0), mid(length)], T - D, [(um, 0.5), (u1, 0.5), (u1, 0), (um, 0)])
     # Covers.
-    for t, out in ((0, -T), (thick, T)):
-        mesh.face('books', [p(0, t, 0), p(0, t, depth), p(length, t, depth), p(length, t, 0)], out,
+    for (t, out), shown in zip(((0, -T), (thick, T)), covers):
+        if not shown:
+            continue
+        mesh.face(mat, [p(0, t, 0), p(0, t, depth), p(length, t, depth), p(length, t, 0)], out,
                   [(u0, cover), (u1, cover), (u1, 0.5), (u0, 0.5)])
     # The fore-edge, seen through the open back: the column's foot, its sheets running along the book.
     e0 = 0.5 + 0.5 * EDGE_AT + 0.004
-    mesh.face('books', [p(c, c, depth), p(c, thick - c, depth), p(length - c, thick - c, depth), p(length - c, c, depth)], D,
-              [(u0, 1), (u1, 1), (u1, e0), (u0, e0)])
+    if not light:
+        mesh.face(mat, [p(c, c, depth), p(c, thick - c, depth), p(length - c, thick - c, depth), p(length - c, c, depth)], D,
+                  [(u0, 1), (u1, 1), (u1, e0), (u0, e0)])
     for l, out in ((length, L), (0.0, -L)) if ends == 'both' else ((length, L),):
         # The covers' edges and the pages between them, flush (a few millimetres' recess no one sees in play).
         rim = [(u0, 0.5), (u0 + 0.002, 0.5), (u0 + 0.002, 0.49), (u0, 0.49)]
-        mesh.face('books', [p(l, 0, 0), p(l, c, 0), p(l, c, depth), p(l, 0, depth)], out, rim)
-        mesh.face('books', [p(l, thick - c, 0), p(l, thick, 0), p(l, thick, depth), p(l, thick - c, depth)], out, rim)
+        if light:
+            mesh.face('pages', [p(l, 0, 0), p(l, thick, 0), p(l, thick, depth), p(l, 0, depth)], out,
+                      [(0, 0), (0, thick / 0.02), (depth / 0.2, thick / 0.02), (depth / 0.2, 0)])
+            continue
+        mesh.face(mat, [p(l, 0, 0), p(l, c, 0), p(l, c, depth), p(l, 0, depth)], out, rim)
+        mesh.face(mat, [p(l, thick - c, 0), p(l, thick, 0), p(l, thick, depth), p(l, thick - c, depth)], out, rim)
         mesh.face('pages', [p(l, c, 0), p(l, thick - c, 0), p(l, thick - c, depth), p(l, c, depth)], out,
                   [(0, 0), (0, thick / 0.02), (depth / 0.2, thick / 0.02), (depth / 0.2, 0)])
 
@@ -277,6 +291,70 @@ def contents(mesh, rng):
                 o = np.array([foot[0], 0, foot[1]]) - (thick / 2) * np.array(across)
                 lift = -min(0.0, o[2] - floor, o[2] + thick * across[2] - floor)
                 book(mesh, rng, next(looks), (o[0], front(), o[2] + lift), along, across, length, thick, deep(), 'both')
+
+
+def contents_light(mesh, rng):
+    """contents' books in the light form drawn everywhere (see book)."""
+    floors = {0.305: pz(0.31), 0.607: pz(0.62), 0.915: pz(0.925)}
+    looks = iter(rng.permutation(np.tile(np.arange(COLS), 8)))
+    front = lambda: YF + 0.012 + rng.uniform(0, 0.022)
+    deep = lambda: rng.uniform(0.17, 0.25)
+    shelf_of = lambda yf: min(floors, key=lambda f: abs(f - yf) if f >= yf - 0.03 else 9)
+    uprights = [(x0, x0 + w, top + h, top) for kind, x0, top, w, h, _ in (b for b in shelf_books() if b[0] == 'spine')]
+
+    def resting(xa, xb, y):
+        """The height a book lying from xa to xb (parts of the picture) at y rests at: the tallest upright under it."""
+        floor = shelf_of(y)
+        under = [pz(top) for x0, x1, f, top in uprights if shelf_of(f) == floor and x1 > xa and x0 < xb]
+        return max(under, default=floors[floor])
+
+    # The upright books first, every one on one front and back line: where each stands, and which covers its
+    # neighbours hide (one within a centimetre and as tall: the slit between is dark either way).
+    stood = []
+    for kind, *rest in shelf_books():
+        if kind == 'spine':
+            x0, top, w, h, _ = rest
+            floor = shelf_of(top + h)
+            # Clear of each other and of the stiles at the shelf's ends.
+            a_, b_ = max(px(x0) + GAP / 2, px(0.13) + 2 * GAP), min(px(x0 + w) - GAP / 2, px(0.87) - 2 * GAP)
+            y = YF + 0.022
+            stood.append(dict(look=next(looks), a=a_, b=b_, y=y, floor=floors[floor], tall=(floor - top) * H,
+                              deep=YF + 0.28 - y))
+    for s_ in stood:
+        hides = lambda n: (n is not s_ and n['floor'] == s_['floor'] and n['tall'] >= s_['tall'] - 0.002 and n['y'] <= s_['y'] + 0.001)
+        left = any(hides(n) and 0 <= s_['a'] - n['b'] < 0.01 for n in stood)
+        right = any(hides(n) and 0 <= n['a'] - s_['b'] < 0.01 for n in stood)
+        book(mesh, rng, s_['look'], (s_['a'], s_['y'], s_['floor']), (0, 0, 1), (1, 0, 0), s_['tall'], s_['b'] - s_['a'],
+             s_['deep'], 'top', True, (not left, not right))
+    for kind, *rest in shelf_books():
+        if kind == 'spine':
+            continue
+        elif kind == 'box':
+            x0, y0, w, h, _ = rest
+            # A tome lying flat, its spine to the front.
+            book(mesh, rng, next(looks), (px(x0), front(), pz(y0 + h)), (1, 0, 0), (0, 0, 1), w * W, h * H, 0.26, 'both', True)
+        else:
+            (xa, ya), (xb, yb), w, _ = rest
+            if abs(ya - yb) < 1e-6:
+                # Lying across the books below it.
+                thick = max(w * H, 0.02)
+                x0, x1 = min(xa, xb), max(xa, xb)
+                book(mesh, rng, next(looks), (px(x0), front(), resting(x0, x1, ya) + 0.003), (1, 0, 0), (0, 0, 1),
+                     abs(xb - xa) * W, thick, deep(), 'both', True)
+            else:
+                # Leaning: from its foot on the shelf to its top against its neighbour.
+                (fx, fy), (tx, ty) = ((xa, ya), (xb, yb)) if ya > yb else ((xb, yb), (xa, ya))
+                floor = floors[shelf_of(fy)]
+                foot, head = np.array([px(fx), floor]), np.array([px(tx), pz(ty)])
+                run = head - foot
+                length = float(np.linalg.norm(run)) * 1.04
+                Lx, Lz = run / np.linalg.norm(run)
+                along, across = (Lx, 0, Lz), (Lz, 0, -Lx)
+                thick = max(w * W, 0.024)
+                # The lower corner of the cover facing the floor stands on it.
+                o = np.array([foot[0], 0, foot[1]]) - (thick / 2) * np.array(across)
+                lift = -min(0.0, o[2] - floor, o[2] + thick * across[2] - floor)
+                book(mesh, rng, next(looks), (o[0], front(), o[2] + lift), along, across, length, thick, deep(), 'both', True)
 
 
 def build():

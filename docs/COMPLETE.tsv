@@ -1,0 +1,20 @@
+# Props the developer has called complete without a model of their own; a prop with a [[model]] is complete by that.
+# id: the setup (0x02...) or graphics object (0x01...). why: kept (the game's model with the pack's pictures is
+# enough), flat (a decal, web or sheet a model adds nothing to), or elsewhere (another thread owns it).
+# decided: the date, and the round, page or chat that decided it.
+id	name	why	decided
+0x0200068F	Mag-Ma! lava patch	flat	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x0100093B	Cobweb	elsewhere: Pyreal spins its own silk webs over the card (webs.rs)	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x02000450	Pressure plate	flat	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x010000DE	Wooden post 6 m	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x02000376	Hanged bodies	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x020008F4	Blue crystals	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x02000344	Stone fireplace	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x020001E7	Wooden door frame	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x010000D1	Wooden stairs	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x02000AA9	Mantis statues	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x02000866	Fallen figure statues	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x0200007C	Iron chest	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x010017B7	Blood stains	flat	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x02000898	Iron grate floor and wall	flat	2026-12-15, "Prop Review, Aerfalle Keep Remaining"
+0x010002E9	Weapons on the walls	kept	2026-12-15, "Prop Review, Aerfalle Keep Remaining": its base looked mangled only where the studio sank it into the floor

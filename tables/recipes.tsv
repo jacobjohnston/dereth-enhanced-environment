@@ -1427,3 +1427,9 @@
 0x050012EB	surface	surface	0	mm=6	repeat=0.477	repeatv=0.436
 0x05002A00	surface	surface	0	mm=8	repeat=1.050	repeatv=0.670
 0x05002EE7	surface	surface	0	mm=2	repeat=2.000	repeatv=2.000
+# The skeleton remains' and the skull's pictures, drawn as retail draws them.
+0x05002B9C	flat	none	0
+0x05000E2B	flat	none	0
+0x05000E2D	flat	none	0
+0x05000E31	flat	none	0
+0x05000E32	flat	none	0
