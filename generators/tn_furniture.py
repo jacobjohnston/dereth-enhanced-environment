@@ -10,6 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import quantise  # noqa: E402
+import lean_pictures  # noqa: E402
 import forges as F
 
 TOOL = 'tn_furniture.py'
@@ -47,7 +48,7 @@ def grain(rng, colour, rough, figure=0.0, rings=70, n=512, depth=0.0006):
     col = col * (1 + figure * 0.18 * ribbon[..., None])
     col = np.where(pores[..., None], col * 0.65, col)
     H = 0.5 - 0.15 * late - 0.2 * pores
-    return dict(repeat=1.0, depth=depth, albedo=np.clip(col, 0, 1), H=H, rough=rough + 0.08 * late, metal=0 * H,
+    return dict(repeat=1.0, depth=depth, albedo=np.clip(col, 0, 1), H=H, wood=True, rough=rough + 0.08 * late, metal=0 * H,
                 ao=np.ones_like(H))
 
 
@@ -1143,6 +1144,7 @@ def write_gltf(path, mesh, weld=False):
     open(os.path.join(os.path.dirname(path), f'{name}.bin'), 'wb').write(b''.join(chunks))
     open(path, 'w').write(json.dumps(doc, indent=1))
     quantise.quantise(path)  # the pack keeps every model quantised
+    lean_pictures.lean(path)  # flat pictures as factors, occlusion in the metal-rough picture's red
     return sum(len(x) for vs in mesh.parts.values() for x in vs[0]) // 3
 
 

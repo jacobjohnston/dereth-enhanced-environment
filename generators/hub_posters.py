@@ -316,7 +316,7 @@ def frame_wood(rng):
     col = P.hexc('#7a5030') + (P.hexc('#a87444') - P.hexc('#7a5030')) * F.smooth(grain * 0.35 + 0.5)[..., None]
     col *= (1 - 0.12 * np.clip(pores - 1.2, 0, 1))[..., None]
     H = 0.5 + 0.1 * grain - 0.1 * np.clip(pores - 1.2, 0, 1)
-    return dict(repeat=0.6, depth=0.0004, albedo=col, H=H, rough=np.full((n, n), 0.5, np.float32) + 0.15 * np.clip(pores - 1, 0, 1),
+    return dict(repeat=0.6, depth=0.0004, albedo=col, H=H, wood=True, rough=np.full((n, n), 0.5, np.float32) + 0.15 * np.clip(pores - 1, 0, 1),
                 metal=0 * H, ao=np.ones_like(H))
 
 
