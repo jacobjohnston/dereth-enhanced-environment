@@ -1022,4 +1022,3 @@ eor	0x05001924	0x05001924	ground	ground:stony
 eor	0x05001C3A	0x05001C3A	ground	ground:grass
 eor	0x05001C3B	0x05001C3B	ground	ground:grass
 eor	0x05001C3C	0x05001C3C	ground	ground:soil
-eor	0x05001458	0x05001458	ground	ground:mixed 0,0,1,1,rock:open:smooth=2

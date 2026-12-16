@@ -1,0 +1,6 @@
+# Pictures relief.py draws flat, given a material here: picture, its size, its average colour (the fallback).
+0x0500287E	64x128	106,80,43
+0x05001211	128x128	118,94,70
+0x05002753	256x256	116,96,76
+0x0500298F	128x64	102,100,77
+0x05002688	64x64	63,94,14
