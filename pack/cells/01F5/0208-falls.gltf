@@ -1,0 +1,171 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "shelf_vents.py, quantised by quantise.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    -4.575404644012451,
+    3.0007660388946533,
+    0.14920473098754883
+   ],
+   "scale": [
+    5.081912994384766,
+    5.081912994384766,
+    5.081912994384766
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "material": 0,
+     "indices": 3
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "lava-molten",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.34902
+   },
+   "normalTexture": {
+    "index": 1
+   },
+   "occlusionTexture": {
+    "index": 2
+   },
+   "emissiveFactor": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "doubleSided": true,
+   "extras": {
+    "scroll": [
+     0.0,
+     -0.2
+    ]
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  }
+ ],
+ "images": [
+  {
+   "uri": "lava-molten_albedo.png"
+  },
+  {
+   "uri": "lava-molten_normal.png"
+  },
+  {
+   "uri": "lava-molten_ao.png"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0208-falls.bin",
+   "byteLength": 34684
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 12064,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 12064,
+   "byteLength": 6032,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 18096,
+   "byteLength": 12064,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 30160,
+   "byteLength": 4524,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 1508,
+   "type": "VEC3",
+   "min": [
+    -1082,
+    -19348,
+    -32767
+   ],
+   "max": [
+    1082,
+    19348,
+    32767
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 1508,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1508,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 2262,
+   "type": "SCALAR"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}
