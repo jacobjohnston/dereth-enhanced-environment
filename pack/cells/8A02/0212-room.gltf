@@ -192,7 +192,7 @@
     "index": 2
    },
    "occlusionTexture": {
-    "index": 3
+    "index": 1
    },
    "alphaMode": "MASK",
    "alphaCutoff": 0.5,
@@ -202,10 +202,10 @@
    "name": "frame_oak",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 4
+     "index": 3
     },
     "metallicRoughnessTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0,
@@ -217,33 +217,74 @@
     ]
    },
    "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
+    "index": 5
    }
   },
   {
    "name": "nails",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 8
+     "index": 6
     },
     "metallicRoughnessTexture": {
-     "index": 9
+     "index": 7
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 10
+    "index": 8
    },
    "occlusionTexture": {
-    "index": 11
+    "index": 7
    }
   },
   {
    "name": "poster_ready",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 9
+    },
+    "metallicRoughnessTexture": {
+     "index": 10
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 11
+   },
+   "occlusionTexture": {
+    "index": 10
+   },
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.5,
+   "doubleSided": true
+  },
+  {
+   "name": "frame_dark",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicRoughnessTexture": {
+     "index": 4
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0,
+    "baseColorFactor": [
+     0.42,
+     0.33,
+     0.27,
+     1.0
+    ]
+   },
+   "normalTexture": {
+    "index": 5
+   }
+  },
+  {
+   "name": "poster_want",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
      "index": 12
@@ -258,54 +299,7 @@
     "index": 14
    },
    "occlusionTexture": {
-    "index": 15
-   },
-   "alphaMode": "MASK",
-   "alphaCutoff": 0.5,
-   "doubleSided": true
-  },
-  {
-   "name": "frame_dark",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 4
-    },
-    "metallicRoughnessTexture": {
-     "index": 5
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0,
-    "baseColorFactor": [
-     0.42,
-     0.33,
-     0.27,
-     1.0
-    ]
-   },
-   "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
-   }
-  },
-  {
-   "name": "poster_want",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 16
-    },
-    "metallicRoughnessTexture": {
-     "index": 17
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
-   },
-   "normalTexture": {
-    "index": 18
-   },
-   "occlusionTexture": {
-    "index": 19
+    "index": 13
    },
    "alphaMode": "MASK",
    "alphaCutoff": 0.5,
@@ -315,19 +309,16 @@
    "name": "desk",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 20
+     "index": 15
     },
     "metallicRoughnessTexture": {
-     "index": 21
+     "index": 16
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 22
-   },
-   "occlusionTexture": {
-    "index": 23
+    "index": 17
    },
    "doubleSided": true
   },
@@ -335,24 +326,24 @@
    "name": "ivystrands",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 24
+     "index": 18
     },
     "metallicRoughnessTexture": {
-     "index": 25
+     "index": 19
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 26
+    "index": 20
    },
    "occlusionTexture": {
-    "index": 27
+    "index": 19
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 28
+     "index": 21
     }
    },
    "alphaMode": "MASK",
@@ -362,24 +353,21 @@
    "name": "hangmoss",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 29
+     "index": 22
     },
-    "metallicRoughnessTexture": {
-     "index": 30
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.901961
    },
    "normalTexture": {
-    "index": 31
+    "index": 23
    },
    "occlusionTexture": {
-    "index": 32
+    "index": 24
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 33
+     "index": 25
     }
    },
    "alphaMode": "MASK",
@@ -389,24 +377,24 @@
    "name": "ivystrands",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 24
+     "index": 18
     },
     "metallicRoughnessTexture": {
-     "index": 25
+     "index": 19
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 26
+    "index": 20
    },
    "occlusionTexture": {
-    "index": 27
+    "index": 19
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 28
+     "index": 21
     }
    },
    "alphaMode": "MASK",
@@ -416,24 +404,21 @@
    "name": "hangmoss",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 29
+     "index": 22
     },
-    "metallicRoughnessTexture": {
-     "index": 30
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.901961
    },
    "normalTexture": {
-    "index": 31
+    "index": 23
    },
    "occlusionTexture": {
-    "index": 32
+    "index": 24
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 33
+     "index": 25
     }
    },
    "alphaMode": "MASK",
@@ -443,24 +428,24 @@
    "name": "ivystrands",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 24
+     "index": 18
     },
     "metallicRoughnessTexture": {
-     "index": 25
+     "index": 19
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 26
+    "index": 20
    },
    "occlusionTexture": {
-    "index": 27
+    "index": 19
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 28
+     "index": 21
     }
    },
    "alphaMode": "MASK",
@@ -470,24 +455,21 @@
    "name": "hangmoss",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 29
+     "index": 22
     },
-    "metallicRoughnessTexture": {
-     "index": 30
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.901961
    },
    "normalTexture": {
-    "index": 31
+    "index": 23
    },
    "occlusionTexture": {
-    "index": 32
+    "index": 24
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 33
+     "index": 25
     }
    },
    "alphaMode": "MASK",
@@ -497,24 +479,24 @@
    "name": "ivystrands",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 24
+     "index": 18
     },
     "metallicRoughnessTexture": {
-     "index": 25
+     "index": 19
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 26
+    "index": 20
    },
    "occlusionTexture": {
-    "index": 27
+    "index": 19
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 28
+     "index": 21
     }
    },
    "alphaMode": "MASK",
@@ -524,24 +506,21 @@
    "name": "hangmoss",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 29
+     "index": 22
     },
-    "metallicRoughnessTexture": {
-     "index": 30
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.901961
    },
    "normalTexture": {
-    "index": 31
+    "index": 23
    },
    "occlusionTexture": {
-    "index": 32
+    "index": 24
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 33
+     "index": 25
     }
    },
    "alphaMode": "MASK",
@@ -1676,30 +1655,6 @@
   },
   {
    "source": 25
-  },
-  {
-   "source": 26
-  },
-  {
-   "source": 27
-  },
-  {
-   "source": 28
-  },
-  {
-   "source": 29
-  },
-  {
-   "source": 30
-  },
-  {
-   "source": 31
-  },
-  {
-   "source": 32
-  },
-  {
-   "source": 33
   }
  ],
  "images": [
@@ -1713,9 +1668,6 @@
    "uri": "poster_olthoi_normal.png"
   },
   {
-   "uri": "poster_olthoi_ao.png"
-  },
-  {
    "uri": "poster_frame_albedo.png"
   },
   {
@@ -1723,9 +1675,6 @@
   },
   {
    "uri": "poster_frame_normal.png"
-  },
-  {
-   "uri": "poster_frame_ao.png"
   },
   {
    "uri": "poster_iron_albedo.png"
@@ -1737,9 +1686,6 @@
    "uri": "poster_iron_normal.png"
   },
   {
-   "uri": "poster_iron_ao.png"
-  },
-  {
    "uri": "poster_ready_albedo.png"
   },
   {
@@ -1747,9 +1693,6 @@
   },
   {
    "uri": "poster_ready_normal.png"
-  },
-  {
-   "uri": "poster_ready_ao.png"
   },
   {
    "uri": "poster_want_albedo.png"
@@ -1761,9 +1704,6 @@
    "uri": "poster_want_normal.png"
   },
   {
-   "uri": "poster_want_ao.png"
-  },
-  {
    "uri": "desk_papers_albedo.png"
   },
   {
@@ -1771,9 +1711,6 @@
   },
   {
    "uri": "desk_papers_normal.png"
-  },
-  {
-   "uri": "desk_papers_ao.png"
   },
   {
    "uri": "ivy_strands_albedo.png"
@@ -1785,16 +1722,10 @@
    "uri": "ivy_strands_normal.png"
   },
   {
-   "uri": "ivy_strands_ao.png"
-  },
-  {
    "uri": "ivy_strands_height.png"
   },
   {
    "uri": "ivy_hangmoss_albedo.png"
-  },
-  {
-   "uri": "ivy_hangmoss_mr.png"
   },
   {
    "uri": "ivy_hangmoss_normal.png"

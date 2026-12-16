@@ -101,51 +101,61 @@
    },
    "normalTexture": {
     "index": 2
-   },
-   "occlusionTexture": {
-    "index": 3
    }
   },
   {
    "name": "darkoakv",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 4
+     "index": 3
     },
     "metallicRoughnessTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
+    "index": 5
    }
   },
   {
    "name": "mahog",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 8
+     "index": 6
     },
     "metallicRoughnessTexture": {
-     "index": 9
+     "index": 7
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 10
-   },
-   "occlusionTexture": {
-    "index": 11
+    "index": 8
    }
   },
   {
    "name": "brick",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 9
+    },
+    "metallicRoughnessTexture": {
+     "index": 10
+    },
+    "metallicFactor": 1.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 11
+   },
+   "occlusionTexture": {
+    "index": 10
+   }
+  },
+  {
+   "name": "mahogv",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
      "index": 12
@@ -158,47 +168,25 @@
    },
    "normalTexture": {
     "index": 14
-   },
-   "occlusionTexture": {
-    "index": 15
-   }
-  },
-  {
-   "name": "mahogv",
-   "pbrMetallicRoughness": {
-    "baseColorTexture": {
-     "index": 16
-    },
-    "metallicRoughnessTexture": {
-     "index": 17
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
-   },
-   "normalTexture": {
-    "index": 18
-   },
-   "occlusionTexture": {
-    "index": 19
    }
   },
   {
    "name": "gilt",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 20
+     "index": 15
     },
     "metallicRoughnessTexture": {
-     "index": 21
+     "index": 16
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 22
+    "index": 17
    },
    "occlusionTexture": {
-    "index": 23
+    "index": 16
    }
   }
  ],
@@ -639,24 +627,6 @@
   },
   {
    "source": 17
-  },
-  {
-   "source": 18
-  },
-  {
-   "source": 19
-  },
-  {
-   "source": 20
-  },
-  {
-   "source": 21
-  },
-  {
-   "source": 22
-  },
-  {
-   "source": 23
   }
  ],
  "images": [
@@ -670,9 +640,6 @@
    "uri": "darkoak_normal.png"
   },
   {
-   "uri": "darkoak_ao.png"
-  },
-  {
    "uri": "darkoakv_albedo.png"
   },
   {
@@ -680,9 +647,6 @@
   },
   {
    "uri": "darkoakv_normal.png"
-  },
-  {
-   "uri": "darkoakv_ao.png"
   },
   {
    "uri": "mahog_albedo.png"
@@ -694,9 +658,6 @@
    "uri": "mahog_normal.png"
   },
   {
-   "uri": "mahog_ao.png"
-  },
-  {
    "uri": "brick_albedo.png"
   },
   {
@@ -704,9 +665,6 @@
   },
   {
    "uri": "brick_normal.png"
-  },
-  {
-   "uri": "brick_ao.png"
   },
   {
    "uri": "mahogv_albedo.png"
@@ -718,9 +676,6 @@
    "uri": "mahogv_normal.png"
   },
   {
-   "uri": "mahogv_ao.png"
-  },
-  {
    "uri": "gilt_albedo.png"
   },
   {
@@ -728,9 +683,6 @@
   },
   {
    "uri": "gilt_normal.png"
-  },
-  {
-   "uri": "gilt_ao.png"
   }
  ],
  "extensionsUsed": [

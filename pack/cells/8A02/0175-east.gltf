@@ -69,12 +69,12 @@
     "index": 2
    },
    "occlusionTexture": {
-    "index": 3
+    "index": 1
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 4
+     "index": 3
     }
    }
   },
@@ -82,24 +82,24 @@
    "name": "ivymat",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicRoughnessTexture": {
-     "index": 6
+     "index": 5
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 7
+    "index": 6
    },
    "occlusionTexture": {
-    "index": 8
+    "index": 5
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 9
+     "index": 7
     }
    },
    "alphaMode": "MASK",
@@ -290,12 +290,6 @@
   },
   {
    "source": 7
-  },
-  {
-   "source": 8
-  },
-  {
-   "source": 9
   }
  ],
  "images": [
@@ -309,9 +303,6 @@
    "uri": "jungle_moss_normal.png"
   },
   {
-   "uri": "jungle_moss_ao.png"
-  },
-  {
    "uri": "jungle_moss_height.png"
   },
   {
@@ -322,9 +313,6 @@
   },
   {
    "uri": "jungle_ivymat_normal.png"
-  },
-  {
-   "uri": "jungle_ivymat_ao.png"
   },
   {
    "uri": "jungle_ivymat_height.png"

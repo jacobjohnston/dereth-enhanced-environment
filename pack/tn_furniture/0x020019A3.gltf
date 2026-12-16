@@ -83,66 +83,54 @@
    },
    "normalTexture": {
     "index": 2
-   },
-   "occlusionTexture": {
-    "index": 3
    }
   },
   {
    "name": "barwooddk",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 4
+     "index": 3
     },
     "metallicRoughnessTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
+    "index": 5
    }
   },
   {
    "name": "gilt",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 8
+     "index": 6
     },
     "metallicRoughnessTexture": {
-     "index": 9
+     "index": 7
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 10
+    "index": 8
    },
    "occlusionTexture": {
-    "index": 11
+    "index": 7
    }
   },
   {
    "name": "brass",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 12
+     "index": 9
     },
     "metallicRoughnessTexture": {
-     "index": 13
+     "index": 10
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
-   },
-   "normalTexture": {
-    "index": 14
-   },
-   "occlusionTexture": {
-    "index": 15
    }
   }
  ],
@@ -437,21 +425,6 @@
   },
   {
    "source": 10
-  },
-  {
-   "source": 11
-  },
-  {
-   "source": 12
-  },
-  {
-   "source": 13
-  },
-  {
-   "source": 14
-  },
-  {
-   "source": 15
   }
  ],
  "images": [
@@ -465,9 +438,6 @@
    "uri": "barwood_normal.png"
   },
   {
-   "uri": "barwood_ao.png"
-  },
-  {
    "uri": "barwooddk_albedo.png"
   },
   {
@@ -475,9 +445,6 @@
   },
   {
    "uri": "barwooddk_normal.png"
-  },
-  {
-   "uri": "barwooddk_ao.png"
   },
   {
    "uri": "gilt_albedo.png"
@@ -489,19 +456,10 @@
    "uri": "gilt_normal.png"
   },
   {
-   "uri": "gilt_ao.png"
-  },
-  {
    "uri": "brass_albedo.png"
   },
   {
    "uri": "brass_mr.png"
-  },
-  {
-   "uri": "brass_normal.png"
-  },
-  {
-   "uri": "brass_ao.png"
   }
  ],
  "extensionsUsed": [

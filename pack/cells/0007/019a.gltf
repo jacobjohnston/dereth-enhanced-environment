@@ -58,7 +58,7 @@
     "index": 1
    },
    "occlusionTexture": {
-    "index": 3
+    "index": 2
    }
   }
  ],
@@ -71,9 +71,6 @@
   },
   {
    "source": 2
-  },
-  {
-   "source": 3
   }
  ],
  "images": [
@@ -85,9 +82,6 @@
   },
   {
    "uri": "tile_mr.png"
-  },
-  {
-   "uri": "tile_occlusion.png"
   }
  ],
  "buffers": [

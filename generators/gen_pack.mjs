@@ -6,6 +6,7 @@
 // pictures copied here.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { Tree } from 'eztree/index.js';
 import * as shapes from './shapes.mjs';
 import * as holiday from './holiday.mjs';
@@ -1549,5 +1550,11 @@ for (const picture of used) {
     fs.writeFileSync(path.join(out, picture), make());
   } else if (!only || !fs.existsSync(path.join(out, picture))) {
     fs.copyFileSync(path.join(pictures, picture), path.join(out, picture));
+    // At most 1024 texels a side, as lean_pictures.py keeps model pictures (width and height from the PNG header).
+    const head = fs.readFileSync(path.join(out, picture)).subarray(16, 24);
+    if (Math.max(head.readUInt32BE(0), head.readUInt32BE(4)) > 1024) {
+      execFileSync('magick', [path.join(out, picture), '-filter', 'Lanczos', '-resize', '1024x1024>', '-define',
+        'png:exclude-chunks=date,time', path.join(out, picture)]);
+    }
   }
 }

@@ -74,47 +74,41 @@
    },
    "normalTexture": {
     "index": 2
-   },
-   "occlusionTexture": {
-    "index": 3
    }
   },
   {
    "name": "oak",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 4
+     "index": 3
     },
     "metallicRoughnessTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
+    "index": 5
    }
   },
   {
    "name": "wrought",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 8
+     "index": 6
     },
     "metallicRoughnessTexture": {
-     "index": 9
+     "index": 7
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 10
+    "index": 8
    },
    "occlusionTexture": {
-    "index": 11
+    "index": 7
    }
   }
  ],
@@ -145,15 +139,6 @@
   },
   {
    "source": 8
-  },
-  {
-   "source": 9
-  },
-  {
-   "source": 10
-  },
-  {
-   "source": 11
   }
  ],
  "images": [
@@ -167,9 +152,6 @@
    "uri": "oakv_normal.png"
   },
   {
-   "uri": "oakv_ao.png"
-  },
-  {
    "uri": "oak_albedo.png"
   },
   {
@@ -179,9 +161,6 @@
    "uri": "oak_normal.png"
   },
   {
-   "uri": "oak_ao.png"
-  },
-  {
    "uri": "wrought_albedo.png"
   },
   {
@@ -189,9 +168,6 @@
   },
   {
    "uri": "wrought_normal.png"
-  },
-  {
-   "uri": "wrought_ao.png"
   }
  ],
  "buffers": [

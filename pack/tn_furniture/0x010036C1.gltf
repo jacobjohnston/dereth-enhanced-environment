@@ -102,36 +102,18 @@
     "baseColorTexture": {
      "index": 0
     },
-    "metallicRoughnessTexture": {
-     "index": 1
-    },
     "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
-   },
-   "normalTexture": {
-    "index": 2
-   },
-   "occlusionTexture": {
-    "index": 3
+    "roughnessFactor": 0.101961
    }
   },
   {
    "name": "polbrass",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 4
-    },
-    "metallicRoughnessTexture": {
-     "index": 5
+     "index": 1
     },
     "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
-   },
-   "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
+    "roughnessFactor": 0.141176
    }
   }
  ],
@@ -464,24 +446,6 @@
   },
   {
    "source": 1
-  },
-  {
-   "source": 2
-  },
-  {
-   "source": 3
-  },
-  {
-   "source": 4
-  },
-  {
-   "source": 5
-  },
-  {
-   "source": 6
-  },
-  {
-   "source": 7
   }
  ],
  "images": [
@@ -489,25 +453,7 @@
    "uri": "chrome_albedo.png"
   },
   {
-   "uri": "chrome_mr.png"
-  },
-  {
-   "uri": "chrome_normal.png"
-  },
-  {
-   "uri": "chrome_ao.png"
-  },
-  {
    "uri": "polbrass_albedo.png"
-  },
-  {
-   "uri": "polbrass_mr.png"
-  },
-  {
-   "uri": "polbrass_normal.png"
-  },
-  {
-   "uri": "polbrass_ao.png"
   }
  ],
  "extensionsUsed": [

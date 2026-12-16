@@ -15,6 +15,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import quantise  # noqa: E402
+import lean_pictures  # noqa: E402
 import townnet
 import arches
 import chandelier
@@ -444,6 +445,7 @@ def write_gltf(path, prims):
     open(os.path.join(os.path.dirname(path), f'{name}.bin'), 'wb').write(b''.join(chunks))
     open(path, 'w').write(json.dumps(doc, indent=1))
     quantise.quantise(path)  # the pack keeps every model quantised
+    lean_pictures.lean(path)  # flat pictures as factors, occlusion in the metal-rough picture's red
 
 def install(pack, blocks):
     """The [[variant.cell]] blocks in place of those vault.py wrote before for the same cells, where the first of them

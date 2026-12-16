@@ -92,85 +92,73 @@
    },
    "normalTexture": {
     "index": 2
-   },
-   "occlusionTexture": {
-    "index": 3
    }
   },
   {
    "name": "wood",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 4
+     "index": 3
     },
     "metallicRoughnessTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 6
-   },
-   "occlusionTexture": {
-    "index": 7
+    "index": 5
    }
   },
   {
    "name": "iron",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 8
+     "index": 6
     },
     "metallicRoughnessTexture": {
-     "index": 9
+     "index": 7
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 10
+    "index": 8
    },
    "occlusionTexture": {
-    "index": 11
+    "index": 7
    }
   },
   {
    "name": "books",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 12
+     "index": 9
     },
     "metallicRoughnessTexture": {
-     "index": 13
+     "index": 10
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 14
-   },
-   "occlusionTexture": {
-    "index": 15
+    "index": 11
    }
   },
   {
    "name": "pages",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 16
+     "index": 12
     },
-    "metallicRoughnessTexture": {
-     "index": 17
-    },
-    "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.85098
    },
    "normalTexture": {
-    "index": 18
+    "index": 13
    },
    "occlusionTexture": {
-    "index": 19
+    "index": 14
    }
   }
  ],
@@ -219,21 +207,6 @@
   },
   {
    "source": 14
-  },
-  {
-   "source": 15
-  },
-  {
-   "source": 16
-  },
-  {
-   "source": 17
-  },
-  {
-   "source": 18
-  },
-  {
-   "source": 19
   }
  ],
  "images": [
@@ -247,9 +220,6 @@
    "uri": "woodv_normal.png"
   },
   {
-   "uri": "woodv_ao.png"
-  },
-  {
    "uri": "wood_albedo.png"
   },
   {
@@ -257,9 +227,6 @@
   },
   {
    "uri": "wood_normal.png"
-  },
-  {
-   "uri": "wood_ao.png"
   },
   {
    "uri": "iron_albedo.png"
@@ -271,9 +238,6 @@
    "uri": "iron_normal.png"
   },
   {
-   "uri": "iron_ao.png"
-  },
-  {
    "uri": "books_albedo.png"
   },
   {
@@ -283,13 +247,7 @@
    "uri": "books_normal.png"
   },
   {
-   "uri": "books_ao.png"
-  },
-  {
    "uri": "pages_albedo.png"
-  },
-  {
-   "uri": "pages_mr.png"
   },
   {
    "uri": "pages_normal.png"

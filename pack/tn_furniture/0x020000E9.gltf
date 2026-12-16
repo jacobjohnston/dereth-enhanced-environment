@@ -48,17 +48,8 @@
     "baseColorTexture": {
      "index": 0
     },
-    "metallicRoughnessTexture": {
-     "index": 1
-    },
     "metallicFactor": 1.0,
-    "roughnessFactor": 1.0
-   },
-   "normalTexture": {
-    "index": 2
-   },
-   "occlusionTexture": {
-    "index": 3
+    "roughnessFactor": 0.321569
    }
   }
  ],
@@ -137,29 +128,11 @@
  "textures": [
   {
    "source": 0
-  },
-  {
-   "source": 1
-  },
-  {
-   "source": 2
-  },
-  {
-   "source": 3
   }
  ],
  "images": [
   {
    "uri": "pewter_albedo.png"
-  },
-  {
-   "uri": "pewter_mr.png"
-  },
-  {
-   "uri": "pewter_normal.png"
-  },
-  {
-   "uri": "pewter_ao.png"
   }
  ],
  "extensionsUsed": [

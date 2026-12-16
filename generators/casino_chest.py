@@ -13,6 +13,7 @@ import argparse, json, math, os, re, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lean_pictures
 import townnet
 from grand_chandelier import normals
 
@@ -532,6 +533,7 @@ def main(pack, sun, seed=9473):
     b, l = body(), lid()
     text, data = gltf([(b, BODY_AT), (l, HINGE)], 'casino_chest')
     open(os.path.join(out, 'casino_chest.gltf'), 'w').write(text)
+    lean_pictures.lean(os.path.join(out, 'casino_chest.gltf'))  # flat pictures as factors, occlusion in the metal-rough picture's red
     open(os.path.join(out, 'casino_chest.bin'), 'wb').write(data)
     tris = sum(len(q[3]) for p in (b, l) for v in p.values() for q in v)
     # The row, in place of the last run's or after the last body's, every other line as it stands.

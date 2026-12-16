@@ -18,6 +18,7 @@ from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import forges as F
+import lean_pictures
 import hub_ivy as I
 
 TOOL = 'hub_halls.py'
@@ -882,7 +883,7 @@ def build(path, pack, only=None):
             continue
         env, shape = allc[c]['env'].split('/')
         file = f'{c & 0xFFFF:04x}-{name}'
-        n = F.write_gltf(os.path.join(pack, OUT, f'{file}.gltf'), mesh, weld=True)
+        n = F.write_gltf(os.path.join(pack, OUT, f'{file}.gltf'), mesh, weld=True, final=False)
         doc = json.load(open(os.path.join(pack, OUT, f'{file}.gltf')))
         for k, m in enumerate(doc['materials']):
             if m['name'] in TWO_SIDED:
@@ -901,6 +902,7 @@ def build(path, pack, only=None):
         if not doc['images']:
             del doc['images'], doc['textures']
         open(os.path.join(pack, OUT, f'{file}.gltf'), 'w').write(json.dumps(doc, indent=1))
+        lean_pictures.lean(os.path.join(pack, OUT, f'{file}.gltf'))  # flat pictures as factors, occlusion in the metal-rough picture's red
         made.append((c, env, int(shape), name, file, n))
         print(f'0x{c:08X} {name} {n} triangles')
     return made

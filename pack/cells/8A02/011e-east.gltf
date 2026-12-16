@@ -59,12 +59,12 @@
     "index": 2
    },
    "occlusionTexture": {
-    "index": 3
+    "index": 1
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 4
+     "index": 3
     }
    }
   }
@@ -166,9 +166,6 @@
   },
   {
    "source": 3
-  },
-  {
-   "source": 4
   }
  ],
  "images": [
@@ -180,9 +177,6 @@
   },
   {
    "uri": "jungle_moss_normal.png"
-  },
-  {
-   "uri": "jungle_moss_ao.png"
   },
   {
    "uri": "jungle_moss_height.png"

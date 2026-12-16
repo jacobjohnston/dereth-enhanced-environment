@@ -13,6 +13,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import quantise  # noqa: E402
+import lean_pictures  # noqa: E402
 
 ID = '0x02000AA3'
 OUT = 'fountain'
@@ -110,6 +111,7 @@ def write(pack, folder, P, N, UV, I, water, fountain):
     open(os.path.join(out, f'{ID}.bin'), 'wb').write(b''.join(chunks))
     open(os.path.join(out, f'{ID}.gltf'), 'w').write(json.dumps(doc, indent=1))
     quantise.quantise(os.path.join(out, f'{ID}.gltf'))  # the pack keeps every model quantised
+    lean_pictures.lean(os.path.join(out, f'{ID}.gltf'))  # flat pictures as factors, occlusion in the metal-rough picture's red
     return len(I) + len(water[3])
 
 

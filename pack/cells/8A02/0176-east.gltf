@@ -87,12 +87,12 @@
     "index": 2
    },
    "occlusionTexture": {
-    "index": 3
+    "index": 1
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 4
+     "index": 3
     }
    }
   },
@@ -100,24 +100,24 @@
    "name": "ivymat",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 5
+     "index": 4
     },
     "metallicRoughnessTexture": {
-     "index": 6
+     "index": 5
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 7
+    "index": 6
    },
    "occlusionTexture": {
-    "index": 8
+    "index": 5
    },
    "extras": {
     "coverage": true,
     "height": {
-     "index": 9
+     "index": 7
     }
    },
    "alphaMode": "MASK",
@@ -127,23 +127,23 @@
    "name": "liana",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 10
+     "index": 8
     },
     "metallicRoughnessTexture": {
-     "index": 11
+     "index": 9
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 12
+    "index": 10
    },
    "occlusionTexture": {
-    "index": 13
+    "index": 9
    },
    "extras": {
     "height": {
-     "index": 14
+     "index": 11
     }
    },
    "alphaMode": "MASK",
@@ -154,23 +154,23 @@
    "name": "plants",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 15
+     "index": 12
     },
     "metallicRoughnessTexture": {
-     "index": 16
+     "index": 13
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 17
+    "index": 14
    },
    "occlusionTexture": {
-    "index": 18
+    "index": 13
    },
    "extras": {
     "height": {
-     "index": 19
+     "index": 15
     }
    },
    "alphaMode": "MASK",
@@ -511,18 +511,6 @@
   },
   {
    "source": 15
-  },
-  {
-   "source": 16
-  },
-  {
-   "source": 17
-  },
-  {
-   "source": 18
-  },
-  {
-   "source": 19
   }
  ],
  "images": [
@@ -534,9 +522,6 @@
   },
   {
    "uri": "jungle_moss_normal.png"
-  },
-  {
-   "uri": "jungle_moss_ao.png"
   },
   {
    "uri": "jungle_moss_height.png"
@@ -551,9 +536,6 @@
    "uri": "jungle_ivymat_normal.png"
   },
   {
-   "uri": "jungle_ivymat_ao.png"
-  },
-  {
    "uri": "jungle_ivymat_height.png"
   },
   {
@@ -566,9 +548,6 @@
    "uri": "jungle_lianas_normal.png"
   },
   {
-   "uri": "jungle_lianas_ao.png"
-  },
-  {
    "uri": "jungle_lianas_height.png"
   },
   {
@@ -579,9 +558,6 @@
   },
   {
    "uri": "jungle_plants_normal.png"
-  },
-  {
-   "uri": "jungle_plants_ao.png"
   },
   {
    "uri": "jungle_plants_height.png"

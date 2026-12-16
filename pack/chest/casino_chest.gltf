@@ -152,12 +152,6 @@
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
-   "normalTexture": {
-    "index": 2
-   },
-   "occlusionTexture": {
-    "index": 1
-   },
    "extras": {
     "mirror": "tinted"
    }
@@ -166,19 +160,19 @@
    "name": "engraved",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 3
+     "index": 2
     },
     "metallicRoughnessTexture": {
-     "index": 4
+     "index": 3
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 5
+    "index": 4
    },
    "occlusionTexture": {
-    "index": 4
+    "index": 3
    },
    "extras": {
     "mirror": "tinted"
@@ -188,19 +182,19 @@
    "name": "sun",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 6
+     "index": 5
     },
     "metallicRoughnessTexture": {
-     "index": 7
+     "index": 6
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 8
+    "index": 7
    },
    "occlusionTexture": {
-    "index": 7
+    "index": 6
    },
    "alphaMode": "MASK",
    "alphaCutoff": 0.5,
@@ -212,19 +206,19 @@
    "name": "velvet",
    "pbrMetallicRoughness": {
     "baseColorTexture": {
-     "index": 9
+     "index": 8
     },
     "metallicRoughnessTexture": {
-     "index": 10
+     "index": 9
     },
     "metallicFactor": 1.0,
     "roughnessFactor": 1.0
    },
    "normalTexture": {
-    "index": 11
+    "index": 10
    },
    "occlusionTexture": {
-    "index": 10
+    "index": 9
    }
   },
   {
@@ -320,9 +314,6 @@
   },
   {
    "source": 10
-  },
-  {
-   "source": 11
   }
  ],
  "images": [
@@ -331,9 +322,6 @@
   },
   {
    "uri": "gold_arm.png"
-  },
-  {
-   "uri": "gold_normal.png"
   },
   {
    "uri": "engraved_albedo.png"
