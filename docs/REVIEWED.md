@@ -340,7 +340,7 @@ and its Rework.
 | Plank table 0x0200011F, chair 0x02000121 and long table 0x020002FB | fixed in "Prop Review, Aerfalle Keep Wood": never remodelled in the keep before (their models were the Facility Hub's and the Town Network's [[variant.local]] alone); tables as the others, the chair with its back legs rising as leaning stiles, a seat and back of the crate's boards and iron corner plates. Keyed by setup alone, so the Hub and Town Network keep theirs | `aged_furniture.py` | 84, 144, 84 (52 each, limit 260) | d94570f0 |
 | Rope-hung platform 0x02000222 | fixed in "Prop Review, Aerfalle Keep Wood" ("the same techniques we did for other rope bridges, but the aged wood"): three boards across for each of the game's ten planks, where it walks, its gaps kept; two stringers along the sag; wedge end posts iron-banded; eight-sided middle posts under iron caps; round three-strand ropes (shapes.mjs's Gen_Rope twist, painted here) where the game's rope cards hang; wood in 0x05002620's colour | `aged_furniture.py` | 1,592 (332, limit 1,660) | d94570f0 |
 | Paper lantern 0x020001BD (1 in the keep), 0x0200010C, 0x020001BA-0x020001BF, 0x02000283, 0x02000284, the Aluvian Lamp 0x02001005 and gfx 0x01000621 (about 5,470 in the game) | fixed in "Prop Review, Aerfalle Keep Lantern" round 2 after round 1's metal top, bottom and frame went back ("all elements of the lamp, outside of the glass itself, ... somewhat shiny/reflective metal (but relatively brushed / diffuse)"): the game's six-sided body, wider roof and folded strap; everything but the paper fully metal and brushed (copper roof in five spun bands darkening to its rim, copper strap, bronze posts, rails and plinth), lighter than the game's pictures so they keep its hues in a dim room; the paper painted as lit from behind and glowing, matched to the game's paper; the game's lamp kept | `lantern.py` | 150 (30, limit 150) | 5fb954b6 |
-| Lady of Aerlinthe's Ornate Chest 0x02000F7A (weenie 28047, 1 in the keep) | fixed in "Prop Review, Lady of Aerlinthe's Ornate Chest" ("Redo this chest entirely"; then the developer's Gemini texture set, "all of the turquoise sections a gemstone material, the rest metal"): a new body and lid in the game's outline as a `[[variant.skin]]` on the game's two parts, so the lid still opens; panels set back 8 mm between chamfered corner posts, a rim and a base band; the game's five-sided lid with end straps and lips; the lock plate 8 mm proud with four modelled sapphires. Gemini's four sheets ("Generated with Gemini", `generators/ornate_chest/`) laid over whole faces inside and out as the game's are, stretched onto the modelled posts, rim, band and frame; iron matched to the game's by brightness in its tint, turquoise by colour; turquoise polished stone (no metal), the rest metal. Pyreal's clear, refraction and sparkle need a whole material bound to a retail surface, so the turquoise has none | `ornate_chest.py` | 234 (60, limit 300) | 328b7565 |
+| Lady of Aerlinthe's Ornate Chest 0x02000F7A (weenie 28047, 1 in the keep) | fixed in "Prop Review, Lady of Aerlinthe's Ornate Chest" ("Redo this chest entirely"; then the developer's Gemini texture set, "all of the turquoise sections a gemstone material, the rest metal"): a new body and lid in the game's outline as a `[[variant.skin]]` on the game's two parts, so the lid still opens; panels set back 8 mm between chamfered corner posts, a rim and a base band; the game's five-sided lid with end straps and lips; the lock plate 8 mm proud with four modelled sapphires. Gemini's four sheets ("Generated with Gemini", `generators/ornate_chest/`) laid over whole faces inside and out as the game's are, stretched onto the modelled posts, rim, band and frame; iron matched to the game's by brightness in its tint, turquoise by colour; turquoise polished stone (no metal), the rest metal. Pyreal's clear, refraction and sparkle need a whole material bound to a retail surface, so the turquoise has none. On 2026-12-17 its side emblem was made to glow softly (see Legendary Chest below) | `ornate_chest.py` | 234 (60, limit 300) | 328b7565 |
 | Skeleton remains 0x020003CC, 0x020003CD and skull 0x02000305 (their pictures 0x05002B9C; 0x05000E2B, 0x05000E2D, 0x05000E31, 0x05000E32) | abandoned in "Prop Review, Aerfalle Keep bones": round 1's models cut from an open CT scan (NIH 3D 3DPX-016838) were "completely mangled" at the raised limits of 2,900 and 900; round 2's Gemini colour, height and normal maps on retail's meshes were "worse than retail". On the developer's word every skeleton change came out, relief maps included: the five pictures' materials (relief.py's for the remains, armor.py's for the skull, and relief.py's 2005 jaw) are gone, their armor.tsv rows removed, and tables/recipes.tsv lists them as none, so they draw as retail does. To be approached again another time | none | retail 288 and 60 | 23e2bd85 |
 | Wooden bridge 0x02000225 (Aerfalle Keep's server object over the lava hall; 92 places in the game's dungeons) | fixed in "Prop Review, Aerfalle Keep Bridges 2" after round 1 ("use similar generators to the other bridge models"): built as the rope bridge is, from its board picture, rope and timbers; three boards across for each of the game's planks, each bundle shod in riveted iron at both ends as the game's planks are (the band colours of 0x05002620, new picture `shoe`); two stringers; six-sided posts on the deck, halved at its ends with their backs closed, iron-banded at the foot; straight rope rails at the game's two heights in iron sleeves. Every bridge post's top coated in tar after a metal cap was turned down ("simply-colored", then "I don't like the metal cap at all ... black somewhat-reflective ... tar-coating", then "a little too glossy"): flat, near black, a soft sheen, 3 mm thick and 3 cm down the sides | `aged_furniture.py` | 1,256 (256, limit 1,280) | e56f730e |
 | Rope-hung platform 0x02000222, again | fixed in "Prop Review, Aerfalle Keep Bridges 2" to match the other two bridges ("give metal caps to all to be consistent", then tar): every post's top tarred, the middle posts back to the game's 0.7 m, their iron (foot bands) in the wooden bridge's grey-green; its straight under rope two points, not five | `aged_furniture.py` | 1,588 (332, limit 1,660) | e56f730e |
@@ -1080,6 +1080,10 @@ Left as it is:
 - Fourth note: the tip crystals shine a steady bright warm white, larger (0.18 m on the star, 0.14 m on the horns). Passed by the developer in renders (12-12).
 - Triangle pass (the developer asked for about 1,000): the crystal rods four-sided instead of six and the stand's rods bent half as often, 1280 to 952 triangles with no change seen at noon or night.
 
+#### Casino chest metals (12-17)
+- The developer asked for each casino chest on setup 0x02000A23 to be told apart by its metal, with no new model. Retail draws all five alike; their loot tiers (wiki) are 6 for the Golden Chests (pickable, lock 5,000) and the Grand Casino Chest (key only), and 7 for the Exquisite Casino Chest.
+- `casino_chest.py` writes one body per metal (METALS) as `[[variant.skin]]` rows with `weenies`, which Pyreal draws for those weenies alone: Monty's 9460 in Holtburg's Aluvian green and Gan-Zo's 9462 in Shoushi's Sho blue (signs.py TINTS), Arshid's 9461 in a Yaraq orange (the Gharu'ndim letters' gold was too near the Exquisite's), the Grand Casino Chest 38942 in bronze gold, and the Exquisite Casino Chest and any other weenie in bright yellow gold. All stay polished mirrors sharing one mesh. Passed by the developer in studio renders (12-17).
+
 #### Hay heaps (12-12)
 - The small haystack 0x0100069A and the large hay pile 0x0200040F glowed at night (a report at landblock 0x2B11): both their materials had a glTF `emissiveFactor` of 0.65, which Pyreal draws as a luminous surface, while retail's hay surface 0x0800012A has no luminosity. The glow hid a second fault: the heap's mound was wound inward, so the two-sided material was lit from behind and drew nearly black.
 - `shapes.mjs` haystack now winds the mound outward, gives off no light, and tints the heap golden (linear 0.74, 0.67, 0.36) so it reads like retail's straw at noon.
@@ -1120,6 +1124,27 @@ server objects, need review/tn-signs too. The signs were judged in chat from moc
 | Garbage barrel 0x020000A4 (server objects wcid 34726, and 4 in the storeroom) | from a report ("used to have an open top"), fixed: the cask open, its staves' tops and inner faces and a floor inside; the casks' undersides no longer drawn | `tn_furniture.py` | 370 (19); the closed cask 346 | 2ce8df9d |
 | Pewter tankards 0x020000E8, 0x020000E9 and pitcher 0x020000EA (everywhere, as [[model]]) | asked for from a report; fixed (E8 first time; E9 and the pitcher after "get the polygon count down", "see the handle"): turned pewter tankards with strap handles, a bellied pewter pitcher on a dark wooden foot band; in the setups' own frames, so they stand where retail's did | `tn_furniture.py` | 220, 128, 206 (12, 12, 20) | 2ce8df9d, 735a85f9 |
 
+### Legendary Chest (2026-12-17)
+
+The Legendary Chest (setup 0x02000F34, loot tier 8) keeps the game's model. Its four pictures (0x05002114 lock,
+0x05002115 lid, 0x05002116 front, 0x05002117 side) are retail's Ornate Chest pictures in green, so on the developer's
+word they take the Lady of Aerlinthe's Ornate Chest's Gemini sheets ("Generated with Gemini",
+`generators/ornate_chest/`) re-tinted from turquoise to the Legendary's green. `legendary_chest.py` lays each as a
+`[[material]]` with colours matched to the game's, iron by brightness in its tint and the jade by colour, the dark iron
+and the lid's blue steel kept iron. The small emblem on each side glows softly through a glow map (`glow = 0.4`), and
+the Ornate Chest's emblem through an emissive picture. Both glows need Pyreal review/material-glow-map 6a3a8f2b5.
+Judged in the studio against retail and pack main, and passed by the developer.
+
+In the first test build (Pyreal dc91df58) neither emblem showed in the Lady of Aerlinthe's room. Pyreal dropped a glow
+map on a picture that also has a metal map, as the Legendary's side has; Pyreal review/legendary-glow be0629576 lays the
+two as one picture. The Ornate's emblem glowed but faintly at 0.4, so the developer raised it to 0.7 from renders at the
+report spot.
+
+| Prop | Verdict | Made by | Commit |
+|---|---|---|---|
+| Legendary Chest 0x02000F34 (pictures 0x05002114-0x05002117) | fixed: the Ornate Chest's Gemini pictures in green, the side emblem glowing | `legendary_chest.py` | c4d13eb0, f194526a |
+| Lady of Aerlinthe's Ornate Chest 0x02000F7A | fixed: the side emblem glowing through the model's emissive picture, at 0.7 | `ornate_chest.py` | 921a7495, ornate-glow |
+
 ### Treehouse and Oolutanga walkways (2026-12-10)
 
 Remade from a report at 0x2B11 looking north, judged in chat from engine-view sheets (retail beside the branch, in the
@@ -1144,6 +1169,25 @@ hinge with no Pyreal change; the game still collides with retail's leaf. The fra
 | Prop | Verdict | Made by | Triangles (retail) | Commit |
 |---|---|---|---|---|
 | Barred prison door leaf 0x01000C2F (drawn twice by 0x02000281, 24 in Aerfalle Keep, about 3,600 in all) | redo (a keyhole on one side, "darker, dirtier", the 5x triangle cap, "tarnished deep/dark (near black) bronze", "darker and more reflective", "the entire gate ... is bronze", the lock "more of an old steel"), then fixed: two stiles, rails and six bars all in glossy tarnished bronze, the bars and bands grimed, hinge bands, plates, ring pull and rivets painted with relief, the lock plate, box and keyhole in old pitted steel | `door_prison.py` | 134 (27); the door 292 with retail's frame (78) | ed9c0c0e |
+
+### Black Marrow Reliquary (2026-12-17)
+
+The Black Marrow Reliquary (setup 0x020012E4, weenies 30792-30797, 31417, 31660 and 32026-32028) and the Ancient
+Reliquaries that share its model (33818, 87568, 87601) keep the game's model and pictures. The developer had Gemini
+work their pictures from the game's own, and asked for only the height and normal panels ("Generated with Gemini",
+`generators/black_marrow/`: height beside normal, the colour panels left out), and for the black panels as shiny
+obsidian. `black_marrow.py` lays them over the player's own pictures. Judged in the studio and in 0x00320141, closed
+and open, against retail and pack main, with the walls and the Noble chests that share the pictures, and passed by
+the developer everywhere.
+
+| Picture | Verdict | Made by | Commit |
+|---|---|---|---|
+| Brick 0x05002790 (the front and top, and 678 dungeon walls) | fixed: the player's picture kept, Gemini's relief at relief.py's full depth, tiled | `black_marrow.py` | e2285e7d |
+| Lock plate 0x050024D2 (the reliquary, and 109 dungeon statics such as the Noble chests 0x02001149) | fixed: the player's picture kept, Gemini's relief 5 mm deep, a metal; out of `arms.py` | `black_marrow.py` | e2285e7d |
+| Smoky panel 0x050025DD (the sides, back and the door's inside; drawn nowhere else placed) | fixed: painted anew as polished black obsidian with grey smoke veils, at the player's picture's brightness | `black_marrow.py` | e2285e7d |
+| Skull niche 0x05002619 (inside, seen when open) | left to `skeleton_vault.py`'s painting, chosen by the developer over the player's picture with Gemini's relief | `skeleton_vault.py` | 92a2c842 |
+
+- relief.py's rows for the brick and the lock plate are gone from `tables/recipes.tsv`.
 
 ### Wooden doors (2026-12-14 to 2026-12-16)
 
@@ -1174,6 +1218,26 @@ The horns and fleur-de-lis stay on the cut-out card: following their curls with 
 budget. The door limits are now 750 for each face's iron plus 200 for the boards and frame (3,200 for the double doors,
 1,700 for the single leaves).
 
+### Skeleton Vault (2026-12-17)
+
+The Skeletal Falatacot Reliquary (setup 0x0200169A, weenies 73261-73266, six in dungeon 0x00CE) and the Small
+Skeletal Falatacot Reliquary (0x0200169B, weenie 35047, in dungeons 0x0062 and 0x006C) keep the game's models. The
+developer had Gemini paint four of their five pictures from the game's own ("Generated with Gemini",
+`generators/skeleton_vault/`: colour, height and normal panels in the game picture's layout). `skeleton_vault.py`
+lays each as a `[[material]]` with its own base colour, colours matched to the game's, and cuts the skull pile and
+the brick to tile. Judged in the studio and in 0x00CE0123 against retail and pack main, and passed by the developer
+with the runes glowing (Pyreal review/material-glow-map 6f92fda2b).
+
+| Picture | Verdict | Made by | Commit |
+|---|---|---|---|
+| Skull pile 0x05002D3F (both reliquaries only) | fixed: relief 6 cm deep, bone smoother than its gaps | `skeleton_vault.py` | 326defdd |
+| Rune panel 0x05002355 (the large reliquary, and the lid of about 950 dungeon coffins 0x02001051) | fixed: carved 2.5 cm, its red runes glowing through `glow_map` (Pyreal draws it once review/material-glow-map is merged; Dereth ignores the key) | `skeleton_vault.py` | 326defdd |
+| Mossy brick 0x05002706 (the large reliquary's sides, and about 1,010,000 m2 of dungeon ceilings and 3,600 m2 of walls) | fixed: relief 3 cm deep; the developer accepted it everywhere after seeing a dungeon ceiling | `skeleton_vault.py` | 326defdd |
+| Skull niche 0x05002619 (the large reliquary's top, and about 21,000 m2 of dungeon walls) | fixed: relief 12 cm deep, tiled across only; accepted everywhere after seeing the niche walls in 0x00EF011D | `skeleton_vault.py` | 326defdd |
+
+- The small reliquary's poles (wood 0x05001953) keep relief.py's material: no Gemini sheet came for them.
+- relief.py's rows for the four pictures are gone from `tables/recipes.tsv`. The 2005 pictures that took two of them (0x05002355, and 0x05000BBA for the niche) keep them in `tables/recipes-2005.tsv`; their 2005 blocks are unchanged.
+
 ### Gear lever (Aerfalle Keep survey, 2026-12-15)
 
 Remade on branch gear-lever, judged on the review page "Gear Lever Review, Round 1" (retail beside the pack and the new
@@ -1184,6 +1248,71 @@ degrees forward and back and turns the wheel half round. Pack models are visual 
 | Prop | Verdict | Made by | Triangles (retail) | Commit |
 |---|---|---|---|---|
 | Gear lever 0x02000261 ("Lever", 310 placed in 144 landblocks): housing 0x010006B4, arm 0x010007B2, wheel 0x010006B5 | fixed in round 1 after the developer asked mid-round for a modelled wheel that spins and matches retail's simple star in bronze: a rolled black iron frame with eight rivets round a rusted iron panel; an oak axle with steel end bands and retail's widening oak grip with a steel ferrule; the wheel retail's star as rounded polished bronze rods (four straight spokes, four with cross bars) meeting in a domed hub | `gear_lever.py` | housing 34 (10), arm 122 (26), wheel 140 (2, the developer's limit 300); 296 in all (38) | 856bd141 |
+
+### Virindi chests (2026-12-17)
+
+Setup 0x02000A09, its one surface 0x08000DD6 with picture 0x05001BDA. Each chest dresses it in clothing 0x100002B5
+over palette base 0x040009B2, and its palette template lays one whole palette: 2 0x040010C3 (indigo), 8 0x04001344
+(green), 10 0x0400138C (blue), 13 0x040010C4 (purple), 14 0x040010C5 (red). The developer asked for glowing crystal
+on retail's model and picture instead of new pictures. Judged in the studio in every template and in dungeon 0x018A
+(the Singularity Trove, Directive's Cache and Master's Holding), against four strengths.
+
+| Prop | Verdict | Made by | Commit |
+|---|---|---|---|
+| The Singularity Trove (9288, template 13), Martinate Singularity Trove (14871, 8), Directive's Cache (9286, 2), Master's Holding (9287, 14), Hea Raiders' Cache (10934, 14), Habitat Cache (10935, 13), Singularity Chest (20907, 10), Asylum Chest (22906, 14), Sanatorium Chest (22907, 8), Rynthid Cache (72032, 14), Galvanic Chests (72736, 72737, 2) | fixed: a `[[variant.material]]` naming the five palettes as laid, keeping the retail picture with no relief, clear 0.55, refraction 1.75, gloss 0.85, glow 1.0 (the first of four strengths shown) | `virindi_chests.py` | a8d18254 |
+
+- relief.py's material for 0x05001BDA now names the picture's own palette 0x040009B2, so the 12 dungeon statics of this model and the Strange Devices (36776-36779, no palette laid) keep their relief.
+- The glow is the surface's own emissive: it lights the chest, not the room round it.
+
+### Colosseum and Gauntlet Vaults (2026-12-17)
+
+The Colosseum Vault (weenie 34608, loot tier 7) and the Gauntlet Vault (52794, tier 8) share setup 0x020016A2 with the
+Sealed Vaults, the Forge Vault and the Sealed Treasury Vault. The model and retail's pictures stay: the developer asked
+for retail's colours with new relief. Each picture takes the height and normal of a Gemini sheet (colour, height,
+normal; the colour panel unused), laid by `walls.py`, which tiles them and makes roughness and occlusion from the
+height. Judged in studio renders and at 0x00AF0110 and 0x596B0108, retail beside pack main and the fix.
+
+| Picture | What it is | Also drawn on | Verdict | Commit |
+|---|---|---|---|---|
+| 0x05002D41 | gem lid, inside the front by the foot | this model only | fixed | 3d0fd4d0 |
+| 0x0500138C | carved glyph panel, a new material | about 2,000 dungeon statics | fixed | 3d0fd4d0 |
+| 0x05002753 | triangle stone with the knot medallion; replaces the Holtburg walls' Gemini sheet | about 4,600 walls, buildings and statics | fixed after two reworks: the knot's strands all at one height, sunk below the ring | 3d0fd4d0 |
+| 0x05002857 | triangle stone | buildings and interiors | fixed | 3d0fd4d0 |
+
+Their rows left `tables/recipes.tsv`. The two vaults still look alike: telling them apart by weenie
+(`[[variant.skin]]` with `weenies`) was offered and not asked for.
+
+### Henge stones (2026-12-18)
+
+The standing stones of the stone rings (Holtburg's at 0xA9B30007), setups 0x02000374 and 0x02000375, one gfxobj
+each, both drawing picture 0x05000E21 (64x64) stretched over the whole face. Made anew by `henge_stones.py` as
+`[[model]]`s keyed by setup: retail's eight corners kept (footprint, taper, sloping top and height; the game collides
+with retail's), every edge rounded (upright edges 7 cm, top edges about a fifth of the top's width, uneven from corner
+to corner, top corners rounded as a ball's), the sides carried 15 cm below the ground. New weathered sandstone painted
+from noise at its true size (1.6 m a repeat on the sides, 0.8 m on the top) in retail's brown: colour, normal,
+roughness, occlusion and height. Judged in the studio and at the report spot, retail beside pack main and the new stones.
+
+| Prop | Placed | Verdict | Triangles (retail) | Commit |
+|---|---|---|---|---|
+| Tall stone 0x02000374, 1.70 x 1.10 m, top 3.34-3.69 m | 467 (209 outdoors, 198 in dungeons, 60 indoors) | fixed after one rework: the first model's upright edges were sharp and its top's rounding mitred, so the developer asked for every edge rounded; the 46-triangle version was picked over a 114-triangle smooth one | 46 (10) | 5530097b |
+| Short stone 0x02000375, 1.39 x 0.85 m, top 2.26-2.86 m | 346 (147 outdoors, 181 in dungeons, 18 indoors) | fixed, as the tall stone | 46 (12) | 5530097b |
+
+- relief.py's material for 0x05000E21 stays: the picture is drawn on about 27,000 placed statics, most of them in dungeons.
+### Destroyed portal platform (2026-12-18)
+
+The platform under Holtburg's "Destroyed Portal to Redspire" (weenie 11960) is the dat static 0x02000B61 (16 placed):
+a twelve-sided disc 6 m across and three obelisks. The developer had Gemini repaint its four pictures from the game's
+("Generated with Gemini", `generators/portal_platform/`: colour, height and normal panels). `portal_platform.py`
+lays them on retail's meshes as `[[model]]`s keyed by setup, with no new triangles. Colours are matched to the
+game's percentiles, and the obelisks to its brightness down their length, with a wash of its colour over the top.
+Normals come from the height panels. Judged in the studio and at the report spot in 0xA9B4000E, retail beside pack
+main and the fix.
+
+| Model | Verdict | Made by | Triangles | Commit |
+|---|---|---|---|---|
+| Destroyed portal platform 0x02000B61 (disc 0x050028A1; green 0x05001D76, red 0x050028A0 and blue 0x05002787 obelisks) and the bare disc 0x020014F3, 0x02001650 | fixed after three color rounds ("color correct", "a little darker black and whiter-white", then "way less white to give it the weathered look"), then "tone down the gloss level on the base": the disc black with a worn grey carving at roughness 0.62, the obelisks at 0.42. The sigil is shrunk onto the disc's top face, and the side walls draw plain stone at their own angle, where retail stretches the sigil's edge down them | `portal_platform.py` | 128, 92, 92 (retail's own) | 130c0433 |
+
+| Tall obelisks 0x02000ABC (blue), 0x02000ABD (green), 0x02000ABE (red), one of each outdoors, and the thin dungeon obelisks 0x02000BE0 (blue), 0x02000BE1 (green), four of each in dungeons 0x010B and 0x0144 | fixed ("do the obelisks"): the portal's obelisk pictures on retail's meshes; the tall obelisks' pot keeps the game's surface 0x08000764 | `portal_platform.py` | 158 each, 14 each (retail's own) | a0ac6790 |
 
 ### Looked at and left alone
 
