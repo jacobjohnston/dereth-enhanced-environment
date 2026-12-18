@@ -1407,6 +1407,11 @@ let manifest = '[pack]\nname = "Enhanced Environment Models"\nformat = 2\n';
 // How much the wind moves each maker's shapes; rigid things stand still.
 // The least scale a maker's shapes are drawn at: a treasure pile the server sets at 0.4 is drawn at 0.8.
 const LEAST = { hoard: 0.8 };
+// The makers that grow a trunk or stem a character walks into: trees, dead trees, mushrooms, cacti
+// and the like. Bushes, mounds and low plants have none, nor anything that does not grow.
+const GROWTH = new Set(['tiers', 'bonsai', 'elm', 'crowned', 'clumpTree', 'deadwood', 'snag', 'palm', 'jungle', 'stalk', 'wingTree', 'puffTree', 'mushroom', 'cactus', 'flower', 'cycad', 'weeper', 'fruitTree', 'fittedTree', 'xmasTree', 'topiary']);
+// Rows of a growth maker that make a bush: the spreading bush.
+const BUSHES = new Set(['0x020002F6']);
 const WIND = { logDeck: 0, logBridge: 0, fittedTree: 0, topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2 };
 // Models kept as 0.4.4's gen_pack.mjs (141f440b) grew them, with today's foot (the developer's reviews, 2026-11-21);
 // their rows here would grow them differently, so they are grown only when named in `--only`.
@@ -1478,7 +1483,7 @@ const treeEntry = (id, files, credit = CREDITS.tree, foliage = true, wind = 1, o
   if (!dated && !bare && !blocks) written.add(id);
   // `least`: the least scale a server's object is drawn at (least_scale), where it names one.
   // `trunk` false: no collision with what is drawn, for something walked on.
-  manifest += `\n[[${table}]]\nid = "${id}"\ndraws_on = "${older ? 'matching' : 'any'}"\nfoliage = ${foliage}\nwind = ${wind}\n${trunk ? '' : 'trunk = false\n'}${least ? `least_scale = ${least}\n` : ''}${credit}`;
+  manifest += `\n[[${table}]]\nid = "${id}"\ndraws_on = "${older ? 'matching' : 'any'}"\nfoliage = ${foliage}\nwind = ${wind}\n${trunk ? 'trunk = true\n' : ''}${least ? `least_scale = ${least}\n` : ''}${credit}`;
   if (dated) manifest += `block = "${dated.block}"\nat = [${dated.at.join(', ')}]\nfrom = "${dated.from}"\nuntil = "${dated.until}"\n`;
   if (blocks) manifest += `blocks = [${blocks.map((b) => `"${b}"`).join(', ')}]\n`;
   files.forEach((file, i) => {
@@ -1519,12 +1524,12 @@ SHAPED.forEach(([id, maker, size, how = {}], i) => {
   if (maker === 'retail' || !wanted(name)) return;
   // Plants small enough to skip the sun lit through them and the distant trees' farther blocks.
   const small = ['blossom', 'bladed', 'star', 'anemone', 'budStalk', 'webbed', 'tuft', 'frond', 'fern', 'ferns', 'lilies', 'spike', 'haystack', 'emberBed', 'hoard', 'presents', 'orb', 'strand', 'wreath', 'bedMat', 'bedRoll'].includes(maker) || size.tall < 3;
-  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, maker !== 'logBridge');
+  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, GROWTH.has(maker) && !BUSHES.has(id));
 });
 ROCK_BUSHES.forEach(([id, rock, bushes], i) => {
   if (!wanted(id)) return;
   const files = buildRockBush(id, rock, bushes, 6007 + 97 * i);
-  treeEntry(id, files, CREDITS.rockBush, true, 0, true, false, 0, null, false, ROCK_LEVELS.map((l) => l.distance));
+  treeEntry(id, files, CREDITS.rockBush, true, 0, true, false, 0, null, false, ROCK_LEVELS.map((l) => l.distance), null, false);
 });
 RESIZED.forEach(([id, from, across, tall, bare]) => {
   if (!wanted(id)) return;
