@@ -287,12 +287,12 @@
 0x0500270F	rock	rock	0.85	repeat=3.333	repeatv=2.132
 0x05002710	mixed	mixed	0.85	repeat=2.500	repeatv=5.099	0,0,1,0.19,design	0,0.19,1,0.81,design:flip
 0x05002711	mixed	mixed	0.85	repeat=1.667	repeatv=1.500	0,0,1,0.93,design:flip	0,0.93,1,0.07,design
-0x05002712	rock	rock	0	repeat=3.333	repeatv=3.333
-0x05002713	mixed	mixed	0	repeat=3.333	repeatv=3.333	0,0,1,1,rock
+0x05002712	flat	none	0	repeat=3.333	repeatv=3.333
+0x05002713	flat	none	0	repeat=3.333	repeatv=3.333
 0x05002714	rock	rock	0.85	repeat=5.000	repeatv=6.000
-0x05002715	rock	rock	0.85	repeat=5.000	repeatv=6.000
+0x05002715	flat	none	0	repeat=5.000	repeatv=6.000
 0x05002716	mixed	mixed	0.85	repeat=2.000	repeatv=3.000	0,0,1,1,design:flip:d=0.8:at=0.2	0,0,1,0.09,flat	0,0.94,1,0.06,flat
-0x05002717	rock	rock	0.85	repeat=5.000	repeatv=4.000
+0x05002717	flat	none	0	repeat=5.000	repeatv=4.000
 0x0500271C	rock	rock	0.85	repeat=5.000	repeatv=3.000
 0x0500271D	rock	rock	0	repeat=4.600	repeatv=3.499
 0x0500271E	rock	rock	0.85	repeat=4.714	repeatv=3.000
