@@ -505,7 +505,8 @@ def gltf(parts, name, metal=''):
                  'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (len(P), 1)), '<f4', 5126, 'VEC4', 34962)}
         prims.append({'attributes': attrs, 'indices': add(I.reshape(-1), '<u4', 5125, 'SCALAR', 34963), 'material': k})
     pre = lambda m: f'{metal}_' if metal and m != 'velvet' else ''
-    images = [{'uri': f'{pre(m)}{m}_{c}.png'} for m in names[:4] for c in ('albedo', 'arm', 'normal')]
+    # Only the colour is the metal's own: every chest shares the first's metal-rough and normal pictures.
+    images = [{'uri': f'{pre(m) if c == "albedo" else ""}{m}_{c}.png'} for m in names[:4] for c in ('albedo', 'arm', 'normal')]
     tex = lambda m, c: {'index': names.index(m) * 3 + ('albedo', 'arm', 'normal').index(c)}
     # The gold is a mirror tinted by its colour (Pyreal from 0.5), blurred by its pictures' roughness.
     mats = [{'name': m, 'pbrMetallicRoughness': {'baseColorTexture': tex(m, 'albedo'), 'metallicRoughnessTexture': tex(m, 'arm'),
@@ -537,14 +538,15 @@ def main(pack, sun, seed=9473):
     open(os.path.join(out, 'casino_chest.bin'), 'wb').write(data)
     rows = []
     for metal, colour, weenies in METALS:
-        # Every metal's pictures from the same noise; the velvet is the first's alone.
+        # Every metal's pictures from the same noise; the velvet and the metal-rough and normal pictures are the first's alone.
         rng, gold, pre = np.random.default_rng(seed), srgb(colour), f'{metal}_' if metal else ''
         for kind in ('gold', 'engraved', 'velvet'):
             for c, a in zip(('albedo', 'arm', 'normal'), gold_pictures(rng, kind, gold)):
-                if kind != 'velvet' or not metal:
+                if not metal or (kind != 'velvet' and c == 'albedo'):
                     townnet.write(os.path.join(out, f'{"" if kind == "velvet" else pre}{kind}_{c}.png'), a)
         for c, a in zip(('albedo', 'arm', 'normal'), sun_pictures(sun, gold)):
-            townnet.write(os.path.join(out, f'{pre}sun_{c}.png'), a)
+            if not metal or c == 'albedo':
+                townnet.write(os.path.join(out, f'{pre}sun_{c}.png'), a)
         file = f'casino_chest{"_" + metal if metal else ""}.gltf'
         open(os.path.join(out, file), 'w').write(gltf([(b, BODY_AT), (l, HINGE)], 'casino_chest', metal)[0])
         lean_pictures.lean(os.path.join(out, file))  # flat pictures as factors, occlusion in the metal-rough picture's red
