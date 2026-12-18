@@ -6,7 +6,8 @@
 # columns, chased scrollwork plaques with ruby bosses, ring handles, a sun lock plate, a ribbed and studded domed
 # lid with a crest, beads and a hasp, and red velvet inside. It keeps the retail outline (0.90 x 0.50 x 0.64 m).
 # The sun on its lock plate is the developer's generated picture (casino_chest/sun.webp), laid in gold relief.
-#   python3 casino_chest.py pack [--sun PICTURE]    writes pack/chest/ and the manifest's row; a second run
+# Each chest has its own metal (METALS): one body per metal, a row for each, the Golden Chests in their towns' colours.
+#   python3 casino_chest.py pack [--sun PICTURE]    writes pack/chest/ and the manifest's rows; a second run
 #                                                   changes nothing.
 import argparse, json, math, os, re, sys
 
@@ -30,8 +31,15 @@ STONES = {'ruby': [0.5, 0.012, 0.03, 1], 'emerald': [0.01, 0.32, 0.07, 1], 'sapp
 # The lid's diamond: the diamond golems' gem surface (0x08000549, picture 0x0500190C, drawn with golems.py's gem
 # material), clear and bending light hard enough to part its colours, its facets flashing.
 DIAMOND = {'retail_surface_id': '0x08000549', 'clear': 0.7, 'refraction': 2.2, 'gloss': 0.98, 'sparkle': 0.9}
-# Polished gold, the pictures' colour (sRGB) and the reflectance the mirror takes from it: real gold, linear (1.0, 0.78, 0.34).
-GOLD = np.array([1.0, 0.89, 0.62])
+# Each chest's polished metal, linear, the reflectance the mirror takes from its pictures: the name its files take
+# (none for the first, every chest not listed) and its weenies. The Golden Chests take the Town Network signs'
+# colours (signs.py TINTS), Arshid's an orange, as the Gharu'ndim letters' gold is too near the Exquisite's.
+METALS = [('', (1.0, 0.74, 0.14), []),                 # the Exquisite Casino Chest's bright yellow gold
+          ('grand', (0.78, 0.46, 0.18), [38942]),     # the Grand Casino Chest's bronze gold
+          ('monty', (0.18, 0.9, 0.24), [9460]),       # Monty's, Holtburg's Aluvian green
+          ('arshid', (0.95, 0.4, 0.05), [9461]),      # Arshid's, Yaraq's orange
+          ('ganzo', (0.14, 0.42, 1.0), [9462])]       # Gan-Zo's, Shoushi's Sho blue
+srgb = lambda c: np.where(np.array(c) <= 0.0031308, 12.92 * np.array(c), 1.055 * np.array(c) ** (1 / 2.4) - 0.055)
 TILE, SIDE = 0.4, 512                           # metres one repeat of the plain pictures covers, and their size
 
 
@@ -407,11 +415,11 @@ def scrolls():
     return out
 
 
-def gold_pictures(rng, kind):
-    """Colour, occlusion-roughness-metal and normal pictures: polished gold, gold chased with scrollwork, or velvet."""
+def gold_pictures(rng, kind, gold):
+    """Colour, occlusion-roughness-metal and normal pictures: polished metal of colour `gold` (sRGB), the metal
+    chased with scrollwork, or velvet."""
     S = (SIDE, SIDE)
     big, mid, fine = (townnet.noise(rng, S, w) for w in (80, 16, 2))
-    gold = GOLD
     if kind == 'gold':
         rgb = gold * (1 + 0.025 * mid[..., None] + 0.015 * fine[..., None])
         rough = 0.03 + 0.008 * big + 0.004 * fine
@@ -437,7 +445,7 @@ def gold_pictures(rng, kind):
     return np.clip(rgb, 0, 1), np.clip(arm, 0, 1), nrm
 
 
-def sun_pictures(src):
+def sun_pictures(src, gold):
     """The sun plate in gold from a grey picture of the sun (light stands proud, dark lines sink), cut out where its
     dark ground shows."""
     S = SUN_SIDE
@@ -450,7 +458,6 @@ def sun_pictures(src):
     shape = townnet.blur((g > 0.3).astype(np.float32), 5) > 0.3
     yy, xx = np.mgrid[0:S, 0:S] / (S - 1)
     shape |= np.hypot(xx - SUN_MID[0], yy - SUN_MID[1]) < SUN_RING + 0.004
-    gold = GOLD
     rgb = gold * (0.3 + 0.7 * g[..., None])
     rough = 0.03 + 0.2 * (1 - g)
     arm = np.dstack([0.6 + 0.4 * g, rough, np.ones((S, S))])
@@ -460,7 +467,7 @@ def sun_pictures(src):
 
 # --- the glTF ----------------------------------------------------------------------------------------------------
 
-def gltf(parts, name):
+def gltf(parts, name, metal=''):
     """glTF text and buffer: each material one primitive, its points on joint part_00 (the chest) or part_01 (the
     lid), each in its part's own space (an identity bind), glTF's height on its second axis."""
     buf, views, accs, prims = bytearray(), [], [], []
@@ -497,7 +504,8 @@ def gltf(parts, name):
                  'JOINTS_0': add(np.stack([J, 0 * J, 0 * J, 0 * J], 1), '<u2', 5123, 'VEC4', 34962),
                  'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (len(P), 1)), '<f4', 5126, 'VEC4', 34962)}
         prims.append({'attributes': attrs, 'indices': add(I.reshape(-1), '<u4', 5125, 'SCALAR', 34963), 'material': k})
-    images = [{'uri': f'{m}_{c}.png'} for m in names[:4] for c in ('albedo', 'arm', 'normal')]
+    pre = lambda m: f'{metal}_' if metal and m != 'velvet' else ''
+    images = [{'uri': f'{pre(m)}{m}_{c}.png'} for m in names[:4] for c in ('albedo', 'arm', 'normal')]
     tex = lambda m, c: {'index': names.index(m) * 3 + ('albedo', 'arm', 'normal').index(c)}
     # The gold is a mirror tinted by its colour (Pyreal from 0.5), blurred by its pictures' roughness.
     mats = [{'name': m, 'pbrMetallicRoughness': {'baseColorTexture': tex(m, 'albedo'), 'metallicRoughnessTexture': tex(m, 'arm'),
@@ -524,30 +532,40 @@ def gltf(parts, name):
 def main(pack, sun, seed=9473):
     out = os.path.join(pack, 'chest')
     os.makedirs(out, exist_ok=True)
-    rng = np.random.default_rng(seed)
-    for kind in ('gold', 'engraved', 'velvet'):
-        for c, a in zip(('albedo', 'arm', 'normal'), gold_pictures(rng, kind)):
-            townnet.write(os.path.join(out, f'{kind}_{c}.png'), a)
-    for c, a in zip(('albedo', 'arm', 'normal'), sun_pictures(sun)):
-        townnet.write(os.path.join(out, f'sun_{c}.png'), a)
     b, l = body(), lid()
     text, data = gltf([(b, BODY_AT), (l, HINGE)], 'casino_chest')
-    open(os.path.join(out, 'casino_chest.gltf'), 'w').write(text)
-    lean_pictures.lean(os.path.join(out, 'casino_chest.gltf'))  # flat pictures as factors, occlusion in the metal-rough picture's red
     open(os.path.join(out, 'casino_chest.bin'), 'wb').write(data)
+    rows = []
+    for metal, colour, weenies in METALS:
+        # Every metal's pictures from the same noise; the velvet is the first's alone.
+        rng, gold, pre = np.random.default_rng(seed), srgb(colour), f'{metal}_' if metal else ''
+        for kind in ('gold', 'engraved', 'velvet'):
+            for c, a in zip(('albedo', 'arm', 'normal'), gold_pictures(rng, kind, gold)):
+                if kind != 'velvet' or not metal:
+                    townnet.write(os.path.join(out, f'{"" if kind == "velvet" else pre}{kind}_{c}.png'), a)
+        for c, a in zip(('albedo', 'arm', 'normal'), sun_pictures(sun, gold)):
+            townnet.write(os.path.join(out, f'{pre}sun_{c}.png'), a)
+        file = f'casino_chest{"_" + metal if metal else ""}.gltf'
+        open(os.path.join(out, file), 'w').write(gltf([(b, BODY_AT), (l, HINGE)], 'casino_chest', metal)[0])
+        lean_pictures.lean(os.path.join(out, file))  # flat pictures as factors, occlusion in the metal-rough picture's red
+        rows.append(f'[[variant.skin]]\nsetup = "{SETUP}"\n' + (f'weenies = {weenies}\n' if weenies else '')
+                    + f'file = "chest/{file}"\n{CREDIT}')
     tris = sum(len(q[3]) for p in (b, l) for v in p.values() for q in v)
-    # The row, in place of the last run's or after the last body's, every other line as it stands.
+    # The rows, in place of the last run's or after the last body's, every other line as it stands.
     path = os.path.join(pack, 'manifest.toml')
     text = open(path).read()
-    row = f'[[variant.skin]]\nsetup = "{SETUP}"\nfile = "chest/casino_chest.gltf"\n{CREDIT}'
-    mine = re.search(r'(?m)^\[\[variant\.skin\]\]\nsetup = "%s"\n(?:(?!\[).*\n)*?license = .*\n' % SETUP, text)
+    skin = r'(?m)^\[\[variant\.skin\]\]\nsetup = "%s"\n(?:(?!\[).*\n)*?license = .*\n'
+    mine = list(re.finditer(skin % SETUP, text))
     if mine:
-        text = text[:mine.start()] + row + text[mine.end():]
+        at = mine[0].start()
+        for m in reversed(mine):
+            text = text[:m.start()] + text[m.end():].lstrip('\n') if m is not mine[0] else text[:m.start()] + text[m.end():]
+        text = text[:at] + '\n'.join(rows) + text[at:]
     else:
-        last = list(re.finditer(r'(?m)^\[\[variant\.skin\]\]\n(?:(?!\[).*\n)*?license = .*\n', text))[-1]
-        text = text[:last.end()] + '\n' + row + text[last.end():]
+        last = list(re.finditer(skin % '0x[0-9A-F]+', text))[-1]
+        text = text[:last.end()] + '\n' + '\n'.join(rows) + text[last.end():]
     open(path, 'w').write(text)
-    print(f'{out}: the casino chest, {tris} triangles')
+    print(f'{out}: the casino chest in {len(METALS)} metals, {tris} triangles')
 
 
 if __name__ == '__main__':

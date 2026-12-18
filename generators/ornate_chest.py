@@ -69,6 +69,10 @@ REGIONS = {
     'lock': ('lock', 2 * LOCK[0], LOCK[2] - LOCK[1], 4.5, ([0, 2 * LOCK[0]], [0, 1]), ([0, LOCK[2] - LOCK[1]], [0, 1])),
 }
 GUTTER = 8
+# The side's emblem glows softly (the developer's review, 12-17; 0.7 from the in-game check): its turquoise inside this
+# box of the sheet (y0, y1, x0, x1 of 1000), brighter where it is paler, a full texel at GLOW (glTF emissiveTexture and
+# emissiveFactor).
+EMBLEM, GLOW = {'side': (150, 675, 205, 795)}, 0.7
 
 
 # --- geometry: faces with picture places in metres within an atlas region ----------------------------------------
@@ -330,7 +334,8 @@ def pack_regions():
 
 
 def region(k, w, h, ppm, sheets):
-    """A region's colour, arm and normal: its sheet sampled through the knots, the turquoise gemstone, the rest metal."""
+    """A region's colour, arm, normal and glow: its sheet sampled through the knots, the turquoise gemstone, the rest
+    metal, and the emblem lit."""
     name, w_m, h_m, f, (ux, uf), (vx, vf) = REGIONS[k]
     p = sheets[name]
     u = np.interp((np.arange(w) + 0.5) / ppm, ux, uf) * 1000 - 0.5
@@ -348,12 +353,19 @@ def region(k, w, h, ppm, sheets):
     r = np.clip(0.3 + 0.45 * rough, 0, 1) * (1 - jade) + np.clip(0.04 + 0.08 * rough, 0, 1) * jade
     s = max(ppm * 0.006, 1.5)
     occ = 1 - 0.5 * np.clip((ndimage.gaussian_filter(hgt, s) - hgt) * 4, 0, 1)
-    return np.clip(alb, 0, 1), np.dstack([occ, r, metal]), nrm * 0.5 + 0.5
+    glow = np.zeros_like(jade)
+    if name in EMBLEM:
+        y0, y1, x0, x1 = EMBLEM[name]
+        box = np.zeros((1000, 1000), np.float32)
+        box[y0:y1, x0:x1] = 1
+        lum = alb.mean(2)
+        glow = jade * take(box) * np.clip(lum / max(float(np.percentile(lum[jade > 0.5], 95)), 1e-3), 0, 1)
+    return np.clip(alb, 0, 1), np.dstack([occ, r, metal]), nrm * 0.5 + 0.5, np.dstack([glow] * 3)
 
 
 def atlas(layout):
     sheets = {n: sheet(n) for n in ('front', 'side', 'lid', 'lock')}
-    out = [np.zeros((ATLAS, ATLAS, 3), np.float32) for _ in range(3)]
+    out = [np.zeros((ATLAS, ATLAS, 3), np.float32) for _ in range(4)]
     out[2][:] = (0.5, 0.5, 1.0)
     for k in sorted(layout):
         x0, y0, w, h, ppm = layout[k]
@@ -408,11 +420,12 @@ def gltf(m, layout, name):
                  'JOINTS_0': add(np.stack([J, 0 * J, 0 * J, 0 * J], 1), '<u2', 5123, 'VEC4', 34962),
                  'WEIGHTS_0': add(np.tile([1.0, 0, 0, 0], (len(P), 1)), '<f4', 5126, 'VEC4', 34962)}
         prims.append({'attributes': attrs, 'indices': add(np.array(I).reshape(-1), '<u4', 5125, 'SCALAR', 34963), 'material': k})
-    images = [{'uri': f'{m_}_{c}.png'} for m_ in names[:1] for c in ('albedo', 'arm', 'normal')]
-    tex = lambda m_, c: {'index': names.index(m_) * 3 + ('albedo', 'arm', 'normal').index(c)}
+    images = [{'uri': f'{m_}_{c}.png'} for m_ in names[:1] for c in ('albedo', 'arm', 'normal', 'glow')]
+    tex = lambda m_, c: {'index': names.index(m_) * 4 + ('albedo', 'arm', 'normal', 'glow').index(c)}
     mats = [{'name': m_, 'pbrMetallicRoughness': {'baseColorTexture': tex(m_, 'albedo'), 'metallicRoughnessTexture': tex(m_, 'arm'),
                                                   'metallicFactor': 1.0, 'roughnessFactor': 1.0},
-             'normalTexture': tex(m_, 'normal'), 'occlusionTexture': tex(m_, 'arm')} for m_ in names[:1]]
+             'normalTexture': tex(m_, 'normal'), 'occlusionTexture': tex(m_, 'arm'),
+             'emissiveTexture': tex(m_, 'glow'), 'emissiveFactor': [GLOW] * 3} for m_ in names[:1]]
     mats.append({'name': 'sapphire', 'pbrMetallicRoughness': {'baseColorFactor': SAPPHIRE, 'metallicFactor': 0.0, 'roughnessFactor': 0.06}})
     binds = add(np.tile(np.eye(4, dtype=np.float32).reshape(1, 16), (2, 1)), '<f4', 5126, 'MAT4')
     glt = lambda p: [round(float(p[0]), 4), round(float(p[2]), 4), round(float(-p[1]), 4)]
@@ -435,7 +448,7 @@ def main(pack):
     bad = m.mirrored()
     assert not bad, f'pictures laid backwards on {bad}'
     layout = pack_regions()
-    for c, a in zip(('albedo', 'arm', 'normal'), atlas(layout)):
+    for c, a in zip(('albedo', 'arm', 'normal', 'glow'), atlas(layout)):
         townnet.write(os.path.join(out, f'chest_{c}.png'), a)
     text, data = gltf(m, layout, 'ornate_chest')
     open(os.path.join(out, 'ornate_chest.gltf'), 'w').write(text)

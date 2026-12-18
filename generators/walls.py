@@ -1,11 +1,17 @@
-# Writes Holtburg's outside walls a height, normal, roughness and occlusion from walls/<picture>.jpg, each the height
-# (left) and normal (right) generated with Gemini from that picture, which the client keeps drawing. walls.py <pack folder>
+# Writes Holtburg's outside walls and the Colosseum and Gauntlet Vaults a height, normal, roughness and occlusion from
+# walls/<picture>.jpg, each the height (left) and normal (right) generated with Gemini from that picture, which the client
+# keeps drawing; a sheet of three panels has Gemini's colour first, left unused. walls.py <pack folder>
 import os, re, subprocess, sys
 import numpy as np
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = sys.argv[1]
 SCALE, BAND = 2, 12   # maps at twice the picture's size; each edge evened over BAND texels
+THREE = {'0x05002753', '0x05002857', '0x0500138C', '0x05002D41'}   # the vaults' sheets: colour, height, normal
+# A round middle set below its ring: centre x, y and radii (parts of the picture) where it ends and its trench is; its
+# strands cut where Gemini's height passes CUT, all at one height TOP over a floor GAP (the medallion's knot).
+SINK = {'0x05002753': (0.511, 0.493, 0.126, 0.136, 0.18, 0.36, 0.45)}
+STRAND = 12.0   # the strands' edges' slope, height per texel at 512, as a normal
 def load(src, crop, w, h, c):
     raw = subprocess.run(['magick', src, '-crop', crop, '+repage', '-resize', f'{w}x{h}!', '-colorspace', 'gray' if c == 1 else 'sRGB',
                           '-depth', '16', '-endian', 'MSB', 'gray:-' if c == 1 else 'rgb:-'], capture_output=True, check=True).stdout
@@ -44,9 +50,25 @@ for name in sorted(f for f in os.listdir(os.path.join(HERE, 'walls')) if f.endsw
     pw, ph = map(int, m.groups()) if m else new[id][0]
     w, h = pw * SCALE, ph * SCALE
     sw, sh = map(int, subprocess.run(['magick', 'identify', '-format', '%w %h', src], capture_output=True, text=True, check=True).stdout.split())
-    hgt = nd.gaussian_filter(even(load(src, f'{sw // 2}x{sh}+0+0', w, h, 1)), 0.5, mode='wrap')
+    # Three panels are cut a few texels in from their seams.
+    k3 = id in THREE
+    pc, cut = (sw // 3, 3) if k3 else (sw // 2, 0)
+    hp, np_ = f'{pc - 2 * cut}x{sh}+{(pc if k3 else 0) + cut}+0', f'{pc - 2 * cut}x{sh}+{(2 if k3 else 1) * pc + cut}+0'
+    hgt = nd.gaussian_filter(even(load(src, hp, w, h, 1)), 0.5, mode='wrap')
     lo, hi = np.percentile(hgt, 0.5), np.percentile(hgt, 99.5); hgt = np.clip((hgt - lo) / (hi - lo), 0, 1)
-    n = even(load(src, f'{sw // 2}x{sh}+{sw // 2}+0', w, h, 3) * 2 - 1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    n = even(load(src, np_, w, h, 3) * 2 - 1)
+    if id in SINK:
+        cx, cy, r0, r1, gap, top, edge = SINK[id]
+        yy, xx = (np.mgrid[0:h, 0:w] + 0.5) / np.array([h, w])[:, None, None]
+        m = np.clip((r1 - np.hypot(xx - cx, yy - cy)) / (r1 - r0), 0, 1)
+        strand = np.clip((nd.gaussian_filter(hgt, 0.8 * w / 512) - edge) / 0.12 + 0.5, 0, 1)
+        knot = gap + (top - gap) * strand
+        hgt = hgt * (1 - m) + knot * m
+        sy, sx = np.gradient(knot)
+        kn = np.dstack([-sx * STRAND * w / 512, sy * STRAND * w / 512, np.ones_like(knot)])
+        kn /= np.linalg.norm(kn, axis=-1, keepdims=True)
+        n = n * (1 - m[..., None]) + kn * m[..., None]
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
     # A normal channel leaning against the height's own slope (Gemini's thatch) is turned round.
     sy, sx = np.gradient(nd.gaussian_filter(hgt, 1.0, mode='wrap'))
     for ch, slope in ((0, -sx), (1, sy)):
@@ -63,7 +85,7 @@ for name in sorted(f for f in os.listdir(os.path.join(HERE, 'walls')) if f.endsw
     blocks[k] = '\n'.join(l for l in ['[[material]]', get('texture'), get('fingerprint'), get('base_color'), 'keep_retail_picture = true',
         f'normal = "materials/{id}_normal.png"', f'roughness = "materials/{id}_roughness.png"', f'occlusion = "materials/{id}_occlusion.png"',
         f'height = "materials/{id}_height.png"', get('damp'), get('grit'), get('grit_repeat'),
-        'author = "Height and normal generated with Gemini from the wall\'s picture; tiled by walls.py"',
+        f'author = "Height and normal generated with Gemini from the {"vault" if id in THREE else "wall"}\'s picture; tiled by walls.py"',
         'tool = "walls.py"', 'license = "CC0-1.0"', ''] if l is not None)
     print(id, f'{w}x{h}')
 open(path, 'w').write('\n'.join(blocks))
