@@ -1314,6 +1314,25 @@ main and the fix.
 
 | Tall obelisks 0x02000ABC (blue), 0x02000ABD (green), 0x02000ABE (red), one of each outdoors, and the thin dungeon obelisks 0x02000BE0 (blue), 0x02000BE1 (green), four of each in dungeons 0x010B and 0x0144 | fixed ("do the obelisks"): the portal's obelisk pictures on retail's meshes; the tall obelisks' pot keeps the game's surface 0x08000764 | `portal_platform.py` | 158 each, 14 each (retail's own) | a0ac6790 |
 
+### Town Network portal platform (2026-12-18)
+
+The platform under every "Portal to Town Network" (weenie 43065 in Holtburg, and the same platform in about 52 towns)
+is the dat static 0x020019E3 (52 outdoors, 3 in dungeons, End of Retail only): a twelve-sided disc 6 m across and 0.3 m
+high and three obelisks, all drawing one picture, 0x05002F82. The developer asked for it "more ornate", clean and white
+with the destroyed portals' patterns as etching, and "much less cracked/worn", then had Gemini carve them anew in
+marble ("Generated with Gemini", `generators/town_portal_platform/`: colour, height and normal panels for the sigil, the
+leaf band, the palmettes and the runes). `town_portal_platform.py` remodels it as a `[[model]]` keyed by setup: the
+game's footprint and its top at 0.30 m, stepped as a plinth with the palmettes, a tread, and a riser with the leaf band
+under a chamfered top carved with the sigil. The obelisks keep the game's outline in its blue-white hue, each with one
+band alone at the middle of its shaft, and the game's light band set 1.2 cm in as a cut gem that glows (glTF emissive,
+0.7). Judged in the studio and at the report spot in 0xA9B40003, retail beside pack main and the fix.
+
+| Model | Verdict | Made by | Triangles | Commit |
+|---|---|---|---|---|
+| Town Network portal platform 0x020019E3 (picture 0x05002F82) | fixed after one note: the bands first stood where each sheet drew them, then "consistent places - center probably looks nicest" | `town_portal_platform.py` | 300 (82) | 16745b41 |
+
+- relief.py's material for 0x05002F82 stays: the model replaces every place the picture is drawn.
+
 ### Looked at and left alone
 
 - Props with no depth-mapped picture: 895 of the 3,666 placed props (2,771 have one). Only depth-mapped props were put on cards. 516 of the 2,193 prop pictures have no height map.
@@ -1681,6 +1700,26 @@ over the four rooms.
 - 2005's own 0x0500145D sand (128 px) was never redone (see Sand).
 - Every other relief.py material (3,468 in the 0.5 manifest, minus the reviewed set above) is automatic and unreviewed, including what the re-run remade.
 - 2005 and 1999 pictures except the stand-ins named above; the 0.5 squash dropped tables/eras.tsv rows for pictures Pyreal swaps (drawn-as-eor).
+
+### Violet rock void (2026-12-17 to 2026-12-18)
+
+DreamWeave's Skeleton Vault (weenie 1008900, setup 0x020016A2) wears the violet dungeon rock through its object
+description, which led here. On the developer's word the rock lost its relief and became a deep drifting void, named for
+the Temple of Stirring Shadows (0x0045): the picture seen in layers below the surface, a near layer a foot down and two
+far layers at no distance, each drifting its own way. `void_floor.py` writes the four blocks (`keep_retail_picture`
+with `void_depth`, `void_drift`, `void_tile` and, on the walls, `void_rect` for the rock part alone). Pyreal draws them
+once review/deep-void is merged; Dereth ignores the keys. Judged in game at the developer's report spots in 0x0045
+(0x00450111, 0x00450101, 0x0045010F) against retail, and passed by the developer.
+
+| Picture | Verdict | Made by | Commit |
+|---|---|---|---|
+| Violet rock floor 0x05002712 (about 200,000 m2: Stirring Shadows, the Black Spear temples, the Mausoleums and more) | void, 3 m a repeat | `void_floor.py` | 8de3cef9 |
+| Violet rock ceiling 0x05002713 (about 174,000 m2) | void, 3 m a repeat | `void_floor.py` | 8de3cef9 |
+| Violet rock wall 0x05002715 (trim at the foot) | void over the rock, trim kept on the surface, 2 m a repeat | `void_floor.py` | 8de3cef9 |
+| Violet rock wall 0x05002717 (trim at the top) | void over the rock, trim kept on the surface, 2 m a repeat | `void_floor.py` | 8de3cef9 |
+
+- relief.py's rows for the four pictures are `flat none` in `tables/recipes.tsv`, and their relief maps are gone.
+- The vault's other pictures (the glyph tablet 0x0500138C and the gem lid 0x05002D41, both shared with other objects) were left as they are.
 
 ### Branches
 
