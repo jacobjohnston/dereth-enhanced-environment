@@ -4233,6 +4233,167 @@ PICTURES['Gen_Blade.png'] = () => {
   });
 };
 
+// A flat strip along `spine`, `width(t)` across, drawn with the picture's `region` foot to tip; its
+// normals lean up so a strip seen edge-on still takes the sky's light.
+function strip(mesh, spine, width, region, up) {
+  const n = spine.length;
+  const base = mesh.position.length / 3;
+  for (let k = 0; k < n; k++) {
+    const t = k / (n - 1);
+    const along = unit(add(spine[Math.min(k + 1, n - 1)], spine[Math.max(k - 1, 0)], -1));
+    const side = unit(cross(along, up));
+    const face = unit(add(unit(cross(side, along)), [0, 1, 0], 0.5));
+    const w = width(t);
+    const v = region.y1 + (region.y0 - region.y1) * t;
+    for (const s of [-1, 1]) {
+      mesh.position.push(...add(spine[k], side, s * w * 0.5));
+      mesh.normal.push(...face);
+      mesh.uv.push(s < 0 ? region.x0 : region.x1, v);
+    }
+  }
+  for (let k = 0; k + 1 < n; k++) {
+    const p = base + k * 2;
+    mesh.index.push(p, p + 1, p + 2, p + 1, p + 3, p + 2);
+  }
+}
+
+// End of Retail's swamp cattails: strips of painted blades fanning from a few clumps along the
+// clump's length, rising from under the water, and brown cattails on stalks above them. `at` is
+// retail's middle (east, north) and `long` its length north to south.
+export function cattails({ across, long, tall, at = [0, 0], clumps = 3, strips = 26, heads = 8 }, lod, random) {
+  const blades = newMesh();
+  const tails = newMesh();
+  const rows = Math.max(1, Math.round(3 * lod.seg));
+  const middles = Array.from({ length: clumps }, (_, c) => {
+    const t = clumps > 1 ? c / (clumps - 1) - 0.5 : 0;
+    return [at[0] + (random() - 0.5) * across * 0.25, -(at[1] + t * long * 0.62 + (random() - 0.5) * long * 0.1)];
+  });
+  const count = Math.max(clumps * 2, Math.round(strips * lod.keep));
+  for (let i = 0; i < count; i++) {
+    const [cx, cz] = middles[i % clumps];
+    const a = random() * TAU;
+    const r = across * 0.16 * Math.sqrt(random());
+    const from = [cx + Math.cos(a) * r, -0.45, cz + Math.sin(a) * r];
+    const high = tall * (0.45 + 0.45 * random());
+    // Outer blades lean out the most, as retail's fan.
+    const lean = high * (0.2 + 0.45 * random()) * (0.5 + r / (across * 0.16));
+    const spine = Array.from({ length: rows + 1 }, (_, k) => {
+      const t = k / rows;
+      return [from[0] + Math.cos(a) * lean * t * t, from[1] + (high + 0.45) * t * (1 - 0.12 * t * t), from[2] + Math.sin(a) * lean * t * t];
+    });
+    const wide = tall * (0.22 + 0.08 * random()) * lod.grow ** 0.35;
+    const half = random() < 0.5 ? 0 : 0.5;
+    const facing = random() < 0.7 ? [Math.cos(a), 0, Math.sin(a)] : [-Math.sin(a), 0, Math.cos(a)];
+    strip(blades, spine, (t) => wide * (1 - 0.3 * t), { x0: half, y0: 0, x1: half + 0.5, y1: 1 }, facing);
+  }
+  const stalks = Math.max(1, Math.round(heads * lod.keep));
+  const sides = lod.seg > 0.6 ? 4 : 3;
+  for (let i = 0; i < stalks; i++) {
+    const [cx, cz] = middles[i % clumps];
+    const a = random() * TAU;
+    const r = across * 0.1 * Math.sqrt(random());
+    const from = [cx + Math.cos(a) * r, -0.4, cz + Math.sin(a) * r];
+    const high = tall * (0.5 + 0.22 * random());
+    const lean = high * (0.1 + 0.15 * random());
+    const top = [from[0] + Math.cos(a) * lean, high, from[2] + Math.sin(a) * lean];
+    const way = unit(add(top, from, -1));
+    // A hotdog head, its ends rounded, and the stalk running on through it as a thin spike.
+    const head = tall * (0.08 + 0.02 * random());
+    const foot = add(top, way, -head);
+    const tip = add(top, way, tall * 0.035);
+    const stem = tall * 0.01 * lod.grow ** 0.5;
+    strip(tails, [from, tip], (t) => stem * (1 - 0.6 * t), { x0: 0.2, y0: 0.55, x1: 0.8, y1: 0.98 }, [-Math.sin(a), 0, Math.cos(a)]);
+    const girth = tall * 0.012 * lod.grow ** 0.3;
+    const ends = lod.seg > 0.6 ? [0, 0.14, 0.86, 1] : [0, 1];
+    sweep(tails, ends.map((f) => add(foot, way, head * f)), (t) => girth * (t === 0 || t === 1 ? (ends.length > 2 ? 0.6 : 1) : 1), sides, { perMeter: 0.44 / head, v0: 0.02 });
+  }
+  return [
+    { name: 'Blades', look: { color: 'Gen_Swamp_Blades.png', tint: [1, 1, 1, 1], cutoff: 0.4 }, mesh: blades },
+    { name: 'Cattails', look: { color: 'Gen_Cattail.png', tint: [1, 1, 1, 1] }, opaque: true, mesh: tails },
+  ];
+}
+
+// The swamp's dry reed tuft: bent strips of painted straw-brown blades fanning from one foot.
+export function dryTuft({ across, tall, at = [0, 0], strips = 8 }, lod, random) {
+  const blades = newMesh();
+  const rows = lod.seg > 0.6 ? 2 : 1;
+  const count = Math.max(3, Math.round(strips * (0.4 + 0.6 * lod.keep)));
+  const a0 = random() * TAU;
+  for (let i = 0; i < count; i++) {
+    const a = a0 + ((i + random() * 0.5) / count) * TAU;
+    const from = [at[0] + Math.cos(a) * across * 0.05, -0.2, -at[1] + Math.sin(a) * across * 0.05];
+    const high = tall * (0.7 + 0.3 * random());
+    const out = (across / 2) * (0.35 + 0.4 * random());
+    const spine = Array.from({ length: rows + 1 }, (_, k) => {
+      const t = k / rows;
+      return [from[0] + Math.cos(a) * out * t ** 1.6, from[1] + (high + 0.2) * t, from[2] + Math.sin(a) * out * t ** 1.6];
+    });
+    const wide = across * (0.36 + 0.1 * random()) * lod.grow ** 0.3;
+    const half = i % 2 ? 0 : 0.5;
+    strip(blades, spine, (t) => wide * (1 - 0.3 * t), { x0: half, y0: 0, x1: half + 0.5, y1: 1 }, [-Math.sin(a), 0, Math.cos(a)]);
+  }
+  return [{ name: 'Blades', look: { color: 'Gen_Dry_Blades.png', tint: [1, 1, 1, 1], cutoff: 0.4 }, mesh: blades }];
+}
+
+// Tapering blades side by side, in two halves a strip draws one of: each blade's foot `foot`, its
+// body `body` and some tips `tip`, leaning and a few bent over; clear between them.
+function bladeStrips(foot, body, tip, { seed, per = 6, bent = 0.2, wide = 0.11 }) {
+  const random = seeded(seed);
+  const noise = noiseOf(seed + 1);
+  const blades = [];
+  for (const h of [0, 0.5]) {
+    for (let i = 0; i < per; i++) {
+      blades.push({
+        x: h + 0.05 + 0.4 * (i + 0.2 + random() * 0.6) / per,
+        lean: (random() - 0.5) * 0.16,
+        top: 0.55 + 0.43 * random(),
+        w: wide * (0.6 + 0.5 * random()) / 2,
+        bend: random() < bent ? 0.6 + random() * 0.25 : 2,
+        shade: 0.8 + 0.3 * random(),
+        tipped: random(),
+        h,
+      });
+    }
+  }
+  return () => png((u, v) => {
+    const up = 1 - v;
+    for (let k = blades.length - 1; k >= 0; k--) {
+      const b = blades[k];
+      if (u < b.h || u > b.h + 0.5 || up > b.top) continue;
+      const t = up / b.top;
+      // A bent blade folds over past `bend` and hangs on down toward its side.
+      const drop = t > b.bend ? ((t - b.bend) / (1 - b.bend)) ** 2 * 0.22 : 0;
+      const cx = b.x + b.lean * t * t + drop * Math.sign(b.lean || 1);
+      const half = b.w * (1 - t) ** 0.8;
+      const off = u - cx;
+      if (Math.abs(off) > half) continue;
+      const side = off < 0 ? 0.82 : 1;
+      const rib = Math.abs(off) < half * 0.12 ? 1.12 : 1;
+      const vein = 0.92 + 0.08 * Math.cos((off / (half + 1e-4)) * 9 + noise(u, v) * 2);
+      const c = t < 0.25 ? mixed(foot, body, t / 0.25) : t > 0.75 && b.tipped < 0.45 ? mixed(body, tip, (t - 0.75) / 0.25) : body;
+      const k2 = side * rib * vein * b.shade * (0.88 + noise(u * 3, v * 2) * 0.24);
+      return [c[0] * k2, c[1] * k2, c[2] * k2, 1];
+    }
+    return [0, 0, 0, 0];
+  }, 0.4, 256, 512);
+}
+// Retail's swamp green: dark and brownish at the water, mid green, a few tips yellowed.
+PICTURES['Gen_Swamp_Blades.png'] = bladeStrips([0.15, 0.22, 0.08], [0.34, 0.58, 0.19], [0.6, 0.62, 0.25], { seed: 271, per: 13, bent: 0.18, wide: 0.06 });
+// Retail's dry tuft: straw and ochre over a dark foot, some blades burnt orange.
+PICTURES['Gen_Dry_Blades.png'] = bladeStrips([0.14, 0.1, 0.03], [0.48, 0.37, 0.12], [0.66, 0.38, 0.12], { seed: 277, per: 8, bent: 0.3, wide: 0.1 });
+// A cattail: velvet brown head above, its olive stalk below.
+PICTURES['Gen_Cattail.png'] = () => {
+  const noise = noiseOf(281);
+  return png((u, v) => {
+    if (v < 0.5) {
+      const g = 0.85 + noise(u * 4, v * 8) * 0.3;
+      return [0.3 * g, 0.19 * g, 0.1 * g, 1];
+    }
+    const g = 0.9 + noise(u * 2, v * 6) * 0.2;
+    return [0.32 * g, 0.38 * g, 0.16 * g, 1];
+  }, 0.5, 128, 256);
+};
+
 // An upright bush leafy to the ground, widest a third of the way up and drawn to a point, as a
 // flame: leafy twigs over a dark heart of its shape.
 export function upright({ across, tall, sink = 0.5, leaves: look, heart }, lod, random) {
