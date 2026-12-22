@@ -91,6 +91,21 @@ def metal(rng, colour, metalness, rough, key, matte=False, middle=False):
     return bright(m, key)
 
 
+def forged(rng, metal=0.7, rough=0.4, lift=1.0):
+    """The candlesticks' forged iron: even, at `lift` times the game's middle brightness in its hue (the game's whole
+    spread is a painted highlight, which stretched onto clouds turns them into pale blotches; a metal needs the lift to
+    show a sheen), finely pitted: small dull dark pits a texel or two across."""
+    n = 256
+    cloud = F.noise(rng, (n, n), 2.4, 2, 12)
+    fine = F.noise(rng, (n, n), 1.2, 30, 120)
+    pits = F.smooth((F.noise(rng, (n, n), 0.5, 70, 128) - 1.2) / 0.5)
+    lum = 1 + 0.04 * cloud + 0.05 * fine - 0.3 * pits
+    col = F.hexc('#4a4a46') * lum[..., None]
+    col = col * lift * np.array(MATCH['iron'][2]) / np.median(col.reshape(-1, 3), 0)
+    return dict(repeat=0.3, depth=0.0008, albedo=np.clip(col, 0, 1), H=0.6 + 0.04 * fine - 0.5 * pits,
+                rough=np.clip(rough + 0.05 * cloud + 0.35 * pits, 0, 1), metal=metal * (1 - 0.5 * pits), ao=1 - 0.2 * pits)
+
+
 def wood(rng):
     """The Bronze Candlestick's turned wood: a reddish hardwood, its grain round it, in the game's colours."""
     g, H = A.grain(rng, 256, 6)
@@ -102,7 +117,7 @@ def wood(rng):
 
 PAINTERS = {
     'wax': (wax, 5101),
-    'iron': (lambda rng: metal(rng, '#4a4a46', 0.3, 0.8, 'iron', matte=True), 5102),
+    'iron': (lambda rng: forged(rng, 0.8, 0.3, 1.9), 5102),
     'brass': (lambda rng: metal(rng, '#b89a3a', 0.85, 0.42, 'brass', middle=True), 5103),
     'silver': (lambda rng: metal(rng, '#b8b8b8', 0.8, 0.4, 'silver'), 5104),
     'wood': (wood, 5105),
