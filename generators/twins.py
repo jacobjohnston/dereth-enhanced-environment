@@ -32,8 +32,8 @@ TWINS = {
     '0x02000AC8': ('0x02000CA6', 1, None),
     '0x02000AC9': ('0x02000CA5', 1, None),
 }
-# Not here: the braziers 0x02000104, 0x02000286-0287, 0x020005B5, 0x02000625-062A build 0x02000285 again, but its
-# embers lie over the retail brazier only for the ids Pyreal's art_pack::lays_over names.
+# Not here: the braziers 0x02000104, 0x02000286-0287, 0x020005B5, 0x02000625-062A build 0x02000285 again; braziers.py
+# draws them all as one fire bowl.
 TOOL = 'twins.py'
 
 

@@ -1,6 +1,5 @@
 # The game's stone fire bowl and iron braziers built anew, drawn everywhere as [[model]] entries: the stone fire
-# bowl on its three stone legs (every setup that places graphics object 0x01000687, but 0x02000285, whose ember bed
-# is gen_pack.mjs's), the wall brazier and the hanging triple brazier. Each keeps retail's outline and footprint, so
+# bowl on its three stone legs (every setup that places graphics object 0x01000687), the wall brazier and the hanging triple brazier. Each keeps retail's outline and footprint, so
 # the game still stops you where it did, and the game's own flames and lights burn where they did; the coals glow.
 # Every picture is painted from code in the game's colours (each channel's 2, 10, 50, 90 and 98% texels, measured once
 # and kept in MATCH), so no pixel of the game's is kept. Within the developer's limits: the fire bowl 445 triangles,
@@ -446,7 +445,7 @@ SEVERAL.update({i: [(100000, 9.0, tuple(np.array([x, y, 2.0]) - WALL_LAMP))
 # --- The pieces ----------------------------------------------------------------------------------
 
 PIECES = {
-    'firebowl': (firebowl, ['0x02000104', '0x02000286', '0x02000287', '0x020005B5', '0x020005B6', '0x02000625', '0x02000626',
+    'firebowl': (firebowl, ['0x02000104', '0x02000285', '0x02000286', '0x02000287', '0x020005B5', '0x020005B6', '0x02000625', '0x02000626',
                             '0x02000627', '0x02000628', '0x02000629', '0x0200062A', '0x02001944', '0x02001A7E', '0x01000687']),
     'wallbrazier': (wallbrazier, ['0x02000346', '0x0200034B', '0x0200034C', '0x01000E5E']),
     'triplebrazier': (triplebrazier, ['0x02000355', '0x02000356', '0x02000357', '0x02000358', '0x01000E5A']),
