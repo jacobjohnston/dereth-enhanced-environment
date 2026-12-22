@@ -1,6 +1,7 @@
-# Writes Holtburg's outside walls and the Colosseum and Gauntlet Vaults a height, normal, roughness and occlusion from
-# walls/<picture>.jpg, each the height (left) and normal (right) generated with Gemini from that picture, which the client
-# keeps drawing; a sheet of three panels has Gemini's colour first, left unused. walls.py <pack folder>
+# Writes Holtburg's outside walls, the Colosseum and Gauntlet Vaults and Westwatch's mossy logs a height, normal,
+# roughness and occlusion from walls/<picture>.jpg, each the height (left) and normal (right) generated with Gemini from
+# that picture, which the client keeps drawing; a sheet of three panels has Gemini's colour first, left unused.
+# walls.py <pack folder>
 import os, re, subprocess, sys
 import numpy as np
 from scipy import ndimage as nd
@@ -8,6 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PACK = sys.argv[1]
 SCALE, BAND = 2, 12   # maps at twice the picture's size; each edge evened over BAND texels
 THREE = {'0x05002753', '0x05002857', '0x0500138C', '0x05002D41'}   # the vaults' sheets: colour, height, normal
+LOGS = {'0x050028E0', '0x050028E1'}   # Westwatch's mossy logs, each picture once round a 14 m log: maps at four times
 # A round middle set below its ring: centre x, y and radii (parts of the picture) where it ends and its trench is; its
 # strands cut where Gemini's height passes CUT, all at one height TOP over a floor GAP (the medallion's knot).
 SINK = {'0x05002753': (0.511, 0.493, 0.126, 0.136, 0.18, 0.36, 0.45)}
@@ -48,7 +50,7 @@ for name in sorted(f for f in os.listdir(os.path.join(HERE, 'walls')) if f.endsw
     b = blocks[k]
     m = re.search(r'fingerprint = "picture (\d+)x(\d+)', b)
     pw, ph = map(int, m.groups()) if m else new[id][0]
-    w, h = pw * SCALE, ph * SCALE
+    w, h = (pw * 4, ph * 4) if id in LOGS else (pw * SCALE, ph * SCALE)
     sw, sh = map(int, subprocess.run(['magick', 'identify', '-format', '%w %h', src], capture_output=True, text=True, check=True).stdout.split())
     # Three panels are cut a few texels in from their seams.
     k3 = id in THREE
@@ -85,7 +87,7 @@ for name in sorted(f for f in os.listdir(os.path.join(HERE, 'walls')) if f.endsw
     blocks[k] = '\n'.join(l for l in ['[[material]]', get('texture'), get('fingerprint'), get('base_color'), 'keep_retail_picture = true',
         f'normal = "materials/{id}_normal.png"', f'roughness = "materials/{id}_roughness.png"', f'occlusion = "materials/{id}_occlusion.png"',
         f'height = "materials/{id}_height.png"', get('damp'), get('grit'), get('grit_repeat'),
-        f'author = "Height and normal generated with Gemini from the {"vault" if id in THREE else "wall"}\'s picture; tiled by walls.py"',
+        f'author = "Height and normal generated with Gemini from the {"vault" if id in THREE else "log" if id in LOGS else "wall"}\'s picture; tiled by walls.py"',
         'tool = "walls.py"', 'license = "CC0-1.0"', ''] if l is not None)
     print(id, f'{w}x{h}')
 open(path, 'w').write('\n'.join(blocks))
