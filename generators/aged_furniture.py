@@ -1,7 +1,7 @@
 # Furniture built anew for one place, drawn everywhere else as [[model]] entries in the game's own colours, and
 # furniture built anew for everywhere: the Town Network's bookcase (closed at the back, its books in a lighter form,
 # and five other looks with their own shelving and books, [[variant.look]] entries each bookcase takes one of by where
-# it stands) and cask, the Facility Hub's wall torch (in a lighter form), the plank crates, alone and stacked, and the plank bed,
+# it stands), cask and open cask (the garbage barrel), the Facility Hub's wall torch (in a lighter form), the plank crates, alone and stacked, and the plank bed,
 # made up with a pelt painted as the sleeping mat's is and the bedroll for a pillow (gen_pack.mjs's own model and
 # pictures, read from the pack), and the red crystals, as clear crystal in the game's own red. Each keeps retail's outline, so the game still stops you where it did, and stays
 # within its triangle limit (LIMITS). Every picture is painted from code in the game's colours for that piece,
@@ -28,7 +28,7 @@ AXES = np.eye(3)
 
 # The most triangles each piece's nearest level may have, as the developer set them: five times retail's unless
 # given.
-LIMITS = {'redcrystal': 80, 'redcrystals': 260, 'vat': 400, 'lectern': 250, 'bookcase': 600, **{f'bookcase{k}': 600 for k in range(2, 7)}, 'torch': 300, 'cask': 400, 'crate': 300, 'crates2': 600, 'crates3': 900, 'crates5': 1500,
+LIMITS = {'redcrystal': 80, 'redcrystals': 260, 'vat': 400, 'lectern': 250, 'bookcase': 600, **{f'bookcase{k}': 600 for k in range(2, 7)}, 'torch': 300, 'cask': 400, 'opencask': 400, 'crate': 300, 'crates2': 600, 'crates3': 900, 'crates5': 1500,
           'bed': 500, 'bench': 160, 'stool': 260, 'desk': 290, 'roundtable': 190, 'table': 260, 'chair': 260, 'longtable': 260, 'ropebridge': 1660, 'woodbridge': 1280, 'mixedbridge': 1470}
 
 
@@ -617,6 +617,11 @@ def torch():
 def cask():
     """The Town Network's closed cask, as it passed: twelve staves round and its hoops whole."""
     return T.cask()
+
+
+def opencask():
+    """The garbage barrel: the cask with its top open, as the Town Network's passed."""
+    return T.cask(True)
 
 
 # --- The bed -------------------------------------------------------------------------------------
@@ -1374,8 +1379,12 @@ def mixedbridge():
 PIECES = {
     'bookcase': (bookcase, None, ['0x02000183']),
     **{f'bookcase{k + 2}': ((lambda k=k: bookcase(k)), None, []) for k in range(len(LOOKS))},
-    'torch': (torch, None, ['0x020001E5', '0x020001EA']),
+    # Every setup of the wall torch's graphics object 0x01000938 (they differ only in their light's reach), and the
+    # graphics object placed bare.
+    'torch': (torch, None, ['0x020001E5', '0x020001EA', '0x020001E8', '0x020001EB', '0x0200026D', '0x0200026E',
+                            '0x02000E16', '0x0200111F', '0x01000938']),
     'cask': (cask, None, ['0x020000A5']),
+    'opencask': (opencask, None, ['0x020000A4']),
     'crate': (lambda: crates(1, 0.805), None, ['0x0200011E', '0x010006B7']),
     'crates2': (lambda: crates(2, 1.6), None, ['0x02000267', '0x01000A4A']),
     'crates3': (lambda: crates(3, 2.4), None, ['0x02000266', '0x01000A49']),

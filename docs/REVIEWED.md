@@ -51,6 +51,7 @@ shapes.mjs and cactus.py. Review page "Pack Trees Review", with a separate keep 
 | Giant tree | 11-24 | 18 | End of Retail's trees and plants that reuse a pack model's parts under another id, found from a report of the giant tree at 0xBB80 (`twins.py`): 325 is the giant elm 251 at 1.5x; 3A1 the giant spruce 2DA in teal needles; F06, 2F1, 1C35, 1003, 1C3A, 7BE, 7DB, AC0, AC4, AC6, AC8 and AC9 as their twins. BAD and BAE are bare grey deadwood on End of Retail's record; A67 and F8E red-barked clump trees. Clump trees' trunk and first limb are one tube, with no crack at the fork (A35 too, on its first seed). The developer: keep. Braziers 104, 286, 287, 5B5, 625-62A wait on Pyreal's `lays_over` | d513391d, 54be21db, 25195ff4 (giant-tree) |
 | Halaetan Isles mounds | 11-30 | 3 | From a report on Corcosi Island above Sanamar (0x33DD): the flowering mounds 1293 (violet) and 1294 (gold) and the blade tuft 1292, retail's models until now, made anew in shapes.mjs (`mound`, `sprout`) with newly painted flower and blade pictures, at retail's spread and height. About 30,000 grow on the Isles, so their levels step down at 15, 35 and 80 m (tuft 12, 30, 60). Slimmed as the other plants: crossed twig pairs near, one card grown 1.25 for each farther off, fewer blade rows; mounds 616, 246, 132, 84 triangles, tuft 208, 120, 72, 64. End of Retail only: older files have no such ids. Not yet shown to the developer | (trees-33dd) |
 | Boulder with bushes | 11-30 | 1 | 35F, the bush beside the boulder at the centre of the same report: End of Retail's record (a 9.7 m rock and two bushes, 6.2 m and 2.9 m tall) drawn anew as one model, since a static's parts can't be swapped alone. The rock is boulders.py's from retail's rock part (`generators/rocks`) in rockgen.py's new granite 0x050025F6_stone; the bushes are `upright` flames of leafy twigs over a dark heart, leafy to the ground, where retail's stand, slimmed as the mounds (3200, 972, 402 triangles; the rock on boulders.py's slimmed levels). About 26,000 across the world. 1999 and 2005 keep their own 35F (another model). The rock's small loose stones are lost to boulders.py's grid. Not yet shown to the developer | (trees-33dd) |
+| Swamp cattails and dry tufts | 12-19 | 2 | From a report in the End of Retail swamp at 0x0EB9: the cattail clump 3D3 (about 18,000, most in standing water) and the dry reed tuft 3F7 (about 6,700), retail's flat cards until now, made anew in shapes.mjs (`cattails`, `dryTuft`) with newly painted blade and cattail pictures. Cattails: blade strips fanning out from three clumps along retail's length from under the water, and hotdog heads with the stalk running on as a spike (the developer: the first heads "look like cones"), 364 triangles (retail 73), wind 1.5. Tuft: bent straw strips, 32 triangles (retail 8), wind 1. No trunk on either. Both sway outdoors only, as all pack models. The developer: both pass | 83fc92fd, bb270f07 (swamp-plants) |
 
 ### Per tree
 
@@ -143,6 +144,8 @@ shapes.mjs and cactus.py. Review page "Pack Trees Review", with a separate keep 
 | 0x02000B3B | Green mushroom, broad | Mushroom maker | g |  |  |  |  |  |  |  |  |  |
 | 0x02000B39 | Green mushroom, flat | Mushroom maker | g |  |  |  |  |  |  |  |  |  |
 | 0x02000B38 | Green mushroom, tall | Mushroom maker | g |  |  |  |  |  |  |  |  |  |
+| 0x020003D3 | Swamp cattails | Cattail maker | g |  |  |  |  |  |  |  |  |  |
+| 0x020003F7 | Dry reed tuft | Dry tuft maker | g |  |  |  |  |  |  |  |  |  |
 | 0x02000B3A | Green mushroom, domed | Mushroom maker | g |  |  |  |  |  |  |  |  |  |
 | 0x02000C68 | Pale mushroom, tall | Mushroom maker | g |  |  |  |  |  |  |  |  |  |
 | 0x02000C69 | Pale mushroom, flat | Mushroom maker | g |  |  |  |  |  |  |  |  |  |
@@ -309,6 +312,7 @@ and its Rework.
 | Wooden bookcase 0x02000183 (61 in the keep, 5,137 in the game) | redo ("dirty and splattered", "gradiate the ends of the boards towards darker wood", under 600), then fixed: the Town Network's bookcase closed at the back, its books lighter (flat spines, pages alone at the ends, no cover a taller neighbour hides), the frame in the game's bookcase colours | `aged_furniture.py`, `bookcase.py` (light form) | 548 (12, 600) | cab684ea |
 | Bookcase, five more looks (`[[variant.look]]` of 0x02000183) | asked for ("5 more variations... a random one on each instance"), fixed: each its own shelving (runs, gaps, a leaning book, at most one flat stack a shelf) and its own mix of three book atlases (the first, faded cloth and vellum, dark leather with bright gilt); a static takes a look by where it stands | `aged_furniture.py` | 586, 518, 538, 578, 554 (12, 600) | cab684ea |
 | Wall torch 0x020001E5, 0x020001EA (39 in the keep, 34,556 in the game) | redo (under 300), then fixed: the Facility Hub's torch built lighter (fewer points in its back plate, a plain brace, four prongs), its pictures matched to the game's torch | `aged_furniture.py` | 255 (10, 300) | cab684ea |
+| Wall torch, its other setups 0x020001E8, 0x020001EB, 0x0200026D, 0x0200026E, 0x02000E16, 0x0200111F and gfx 0x01000938 (12,830 in the game) | fixed 2026-12-21 from a report in dungeon 0x019E ("Why do the two torches in this scene have different models"): all eight setups draw graphics object 0x01000938 and differ only in their light's reach, but only two had the remodel; the rest now draw it too. A rebuild on retail's steel wedge and tapering torch was shown and turned down ("Use option A") | `aged_furniture.py` | 255 (10, 300) | c5da5f9f |
 | Cask 0x020000A5 (17 in the keep, 10,758 in the game) | fixed, then cut to 205 triangles and rolled back on the developer's word ("closer to how it was, around 400"): the Town Network's cask, its staves and hoops in the game's cask colours, matte | `aged_furniture.py` | 346 (44, 400) | cab684ea |
 | Crate 0x0200011E and gfx 0x010006B7 (6 in the keep, 2,038 in the game) | redo (new pictures, not the game's; "dirty rather than aged", the frame "too light/new"), then fixed: a frame standing 28 mm proud round each face, upright boards sunk between, a corner iron a single face each with its rivets painted | `aged_furniture.py` | 162 (12, 300 a crate) | cab684ea |
 | Stacked crates 0x02000267/0x01000A4A, 0x02000266/0x01000A49, 0x01004904 (16 in the keep, 4,286 in the game) | as the crate, each crate of the stack its own, a lid on the top one | `aged_furniture.py` | 298, 434, 706 (12, 12, 44) | cab684ea |
@@ -1332,6 +1336,90 @@ band alone at the middle of its shaft, and the game's light band set 1.2 cm in a
 | Town Network portal platform 0x020019E3 (picture 0x05002F82) | fixed after one note: the bands first stood where each sheet drew them, then "consistent places - center probably looks nicest" | `town_portal_platform.py` | 300 (82) | 16745b41 |
 
 - relief.py's material for 0x05002F82 stays: the model replaces every place the picture is drawn.
+
+### Iron candlesticks' iron (2026-12-21)
+
+From a report in the dungeon 0x019E (cell 0x019E0102) the developer found the iron candlesticks "splotchy". They are
+candles.py's models of 0x020005D8 and 0x020005D9 (and their twins 0x020016B3, 0x02001AAE, 0x01001774, 0x0200190D,
+0x02001AAF, 0x01001775), drawing candles.py's own painted iron, which the wall candle 0x02000BE9 shares. Its soft clouds
+and pits were stretched onto the game's whole spread for 0x0500141A, and that spread is a highlight painted into the
+picture's middle, so the clouds came out as pale grey blotches. `forged` in candles.py now paints the iron even in the
+game's hue. Judged in the studio and at the report spot, retail beside pack main and the fix.
+
+| Model | Verdict | Made by | Triangles | Commit |
+|---|---|---|---|---|
+| Iron candlesticks 0x020005D8, 0x020005D9 and the wall candle 0x02000BE9 (iron picture `candles/iron`) | fixed after one note, "a bit of fine-grained pitting" and "somewhat of a metallic sheen": pits a texel or two across on about 9% of the iron, dull, dark and slightly sunk; metal 0.8, roughness 0.3, and the picture at 1.9 times the game's middle brightness so the metal shows a sheen | `candles.py` | unchanged | d40eace7, eda706ae |
+
+### Drudge Hideout (landblock 0x019E, 2026-12-21)
+
+Every prop in the hideout that the pack had not reworked: 164 dat statics in 24 kinds and 45 server objects in 17 kinds
+surveyed, eight props put to the developer on a scope page ("Prop Review, Drudge Hideout"), then built in passes on the
+pack branch drudge-hideout. Judged in the studio and in the hideout's rooms, retail beside pack main and the fix.
+Pictures painted from code in the game's colours (each channel's 2, 10, 50, 90 and 98% texels, kept in MATCH).
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Cooking gear 0x02000345 (237 places) | fixed in "Prop Review, Drudge Hideout 3" after "remodel this one entirely ... gruel ... bubbling" and "a bundle of rope wrapped around the handle of the pot - it looks detached": three round poles lashed where they cross at the game's apex, tall iron shoes, a three-strand rope down to a bundle of it wound round the bail's top, a flared riveted iron pot with a rolled rim and two grooves, the gruel simmering by glTF extras.brew (swirl 0.15, boil 0.45) | `drudge_hideout.py` | 288 (59, 295) | 54bf4e4f |
+| Stone fire bowl 0x02000285 | fixed in "Prop Review, Drudge Hideout 3": drawn as braziers.py's fire bowl (the same graphics object 0x01000687 as 0x02000287), its gen_pack.mjs ember bed and Gen_Ember.png gone; needs Pyreal without `lays_over` (review/pack-replaces-pits) | `braziers.py` | 492 (89, 500) | 2e772427 |
+| Fire pit 0x02000354 (under every cooking tripod) | fixed in "Prop Review, Drudge Hideout 4" after "You added effect on TOP of existing model. Let's remodel this instead ... natural stone firepit with our new coals inside" and "The coals seem to be floating in the pit": ten rounded, flat-topped stones on the game's footprint in the fire bowls' granular stone (0x05000E21's colours), the glowing coals heaped inside with their edge under the stones, the game's lamp replaced by an ember light (`[[light]]`, flicker embers, 1500 K, 8 m); gen_pack.mjs's 2,132-triangle ember bed gone; needs Pyreal without `lays_over` (review/pack-replaces-pits) | `drudge_hideout.py` | 210 (46, 230) | 1381195d |
+| Cooking pot of 0x02000345, again | fixed in "Prop Review, Drudge Hideout 5" after "The soup texture is clipping through the pot" and "make the pot look a bit more worn and scorched on the bottom": the yellow streak was the pot picture's single brass rivet stretched over two panels (a green gruel left it in place), so the rivet is gone; the gruel lowered 4 cm under the rim with its swell under it, the rim turned in and down inside past the gruel; soot from the bottom to halfway up in a ragged edge, a faint heat tint over it, scratches, the rim worn bright and the iron duller | `drudge_hideout.py` | 288 (59, 295) | 05ebac8f |
+| Seed bag 0x02000181 (server objects) | fixed in "Prop Review, Drudge Hideout 5" after "remodel and redraw the sack from scratch": a round, lumpy sack on the game's pear outline, tied at the neck at the game's height, a ragged tuft turned in over the gathered cloth, smooth-shaded; the developer's Gemini sheet ("Generated with Gemini", `generators/drudge_hideout/sack.jpg`, cut to 512x1024) laid front to back as the game lays its picture, its colour at the game's mean and its height for the bumps | `drudge_hideout.py` | 200 (40, 200) | 09165efa |
+| Closed book 0x02000153 | fixed in "Prop Review, Drudge Hideout 5" after "Send me the texture, I will have gemini upgrade it": two cloth boards standing 4 mm past the leaves, the page block with its fore-edge sunk 3 mm, a rounded spine; the developer's Gemini cover and spine (`book_cover.jpg` 512, `book_spine.jpg` 512x128), the brass corners and gold leaf metal, the cloth and leather at the game's mean colours; the page edges painted from code | `drudge_hideout.py` | 46 (12, 60) | 05ebac8f |
+
+- The four iron-banded timbers (post 0x010000DE, corner brace 0x02000382, crossed braces 0x02000201, timber archway
+  0x020001E7) were built anew in pass 1 and taken out again: "I merely wanted the material definitions to be
+  corrected", and then "They're fine, skip". Their pictures 0x05002620 and 0x05002638 keep iron.py's metal maps (the
+  bands metal) and relief.py's fibre grit (the rest wood).
+- Skeleton remains 0x020003CD left as retail: "we've tried to redo those in the past, but they need extra special care".
+- The cobweb cards 0x0100093B are Pyreal's Silk Cobwebs; 0x020005B2 is one 5 cm triangle.
+- Retail gives the cooking gear only a 0.1 m sphere at its foot and the fire pit and fire bowl no collision; the
+  pack models keep that.
+- The developer's second sack sheet (plain folded burlap) is not used.
+- Seen in passing: the pack's open book 0x02000154 shows blank pages where retail's pages carry writing (cell 0x019E0100).
+
+### Westwatch mossy logs (2026-12-21)
+
+The two fallen mossy logs on Lotila Island by Westwatch (landblock 0x23DA, End of Retail only) are bare gfxobj statics,
+three of each: 0x010036D8 (133 triangles, 14.3 m, grey craggy bark under heavy moss, picture 0x050028E0) and
+0x010036D9 (92 triangles, 15.1 m, brown furrowed bark with moss streaks, picture 0x050028E1). Each picture wraps once
+round its log. A remodel (round rings fitted to retail's outline, painted bark and a moss overlay layer) was tried and
+stopped by the developer. The models and retail's pictures stay: the developer had Gemini draw a height and normal for
+each picture from the picture itself (`generators/walls/`, height left, normal right), laid by `walls.py` at four times
+the picture's size (1024x2048). Gemini's height matches its picture 0.97 and 0.96 with no offset. Judged in the studio
+and at both report spots (0x23DA0039 and 0x23DA000E), retail beside pack main and the fix.
+
+| Picture | What it is | Also drawn on | Verdict | Commit |
+|---|---|---|---|---|
+| 0x050028E0 | grey mossy log 0x010036D8 | this log only | fixed | adf8f1ef |
+| 0x050028E1 | brown mossy log 0x010036D9 | this log only | fixed | adf8f1ef |
+
+### Rolling Ball of Death (2026-12-21)
+
+The giant ball of the creature spell Rolling Death (spells 2791-2794; setups 0x02000DDC acid, 0x02000DDD flame,
+0x02000DDE frost, 0x02000DDF lightning, rolled in Gaerlan's Citadel, the Proving Grounds, Oswald's Dirk Quest and by the
+Harbinger), coloured by its element's palette (ClothingBase 0x100003F4: palette sets 0x0F0002F4-F7). Judged in the studio,
+retail beside pack main and the fix, by day and by night with the ball's own light.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| The ball 0x01002BA2 (also 0x02001689-8B and the Ball of Fire 0x020017E0) | passed ("Looks good"): drawn round as orbs.py rounds an orb, bound to its two retail surfaces by index so every element's palette still tints it, in every era | `balls.py` | 320 (80, 400) | 6123136a |
+| Its magma picture 0x05002021 (End of Retail and 2005) | passed ("Looks good"): the game's picture kept under a height and normal generated with Gemini from it (`generators/magma/gemini.jpg`), made to tile, roughness and occlusion following the height, and a glow map of its vein network (glow 1) so the veins glow in each palette's colour. The retail lights are kept | `magma.py` | | 6123136a |
+
+- The picture is shared, so the Elementals (0x02001549-4C: Child of Fire, Frost, Acid and Lightning, the Proctors and
+  Elemental Protectors), the Guardian of the Monolith, Ashbane, the Salvaging Forge and Smelting Vat and a Wood Stove wear
+  the same material; the developer chose the shared glow map over a ball-only one, which would need a Pyreal change.
+
+### Garbage Barrel everywhere (2026-12-21)
+
+The open Garbage Barrel (setup 0x020000A4, wcid 34726) had a pack model only as the Town Network's `[[variant.local]]`
+(landblock 0x0007), so it drew as retail's open barrel elsewhere: Aerfalle Keep (from a report at 0x01F50224),
+Cragstone, Hebian-To, Zaikhal, dungeons 0x00AF and 0x2B11, and the dat statics of 0x020000A4. It now has a `[[model]]`
+in the aged-furniture style beside the aged cask 0x020000A5. The Town Network's variant stays. Judged in the studio
+and at the report spot, retail beside pack main and the fix.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Garbage barrel 0x020000A4 | passed: the aged cask open, as the Town Network's garbage barrel is, its staves' tops and inner faces and a floor inside | `aged_furniture.py` | 370 (40 two-sided, 400) | e9a54f79 |
 
 ### Looked at and left alone
 

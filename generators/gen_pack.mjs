@@ -215,7 +215,9 @@ const SHAPED = [
   ['0x0100069A', 'haystack', { across: 1.7, tall: 0.4 }],
   // As tall as retail's mound, whose shape the game walks on, and no wider than its barrel.
   ['0x0200040F', 'haystack', { across: 4.8, tall: 2.5, foot: 1.58, slope: 2.6, round: 1, lumpy: 0.35, ragged: 0.35, aside: 0.03, straws: 0.6 }],
+  // Drawn by braziers.py since 2026-12; the row stays so the rows after it keep their seeds.
   ['0x02000285', 'emberBed', { across: 1.25, rise: 2.04, tall: 0.26 }],
+  // Drawn by drudge_hideout.py since 2026-12; the row stays so the rows after it keep their seeds.
   ['0x02000354', 'emberBed', { across: 0.86, rise: 0.17, tall: 0.1 }],
   ['0x020007D4', 'tiers', { across: 41.8, tall: 28.69, trunk: 0.85, bark: CREAM, leaves: toned(BROAD, [0.962, 1, 0.747]) }],
   ['0x020007D9', 'bonsai', { across: 17.1, tall: 15.36, trunk: 0.6, bark: { ...PALE, tint: [0.9, 0.89, 0.85, 1] }, leaves: toned(VIVID, [0.73, 0.547, 1]), flat: true, lean: 0.14, heading: 0.45 }],
@@ -403,6 +405,9 @@ const SHAPED = [
   ['0x02000E58', 'logBridge', { walk: [[-6, 0], [-5.5, 0], [-4.2, -0.12], [-3.05, -0.24], [-1.76, -0.37], [-0.6, -0.48], [6, -0.48]], posts: [[-5.7, 4.2], [0, 0.7], [5.7, 0.69]], rails: [[[-5.7, 2.6], [0, 0.45], [5.7, 0.41]], [[-5.7, 0.49], [0, -0.18], [5.7, -0.29]]], joins: [[6, 1]], tall: 1 }, { distances: [30, 90, 200] }],
   // The short piece between two long ones, its joints reaching over the gaps retail leaves either side of it.
   ['0x02000E5B', 'logBridge', { walk: [[-1, -0.48], [1, -0.48]], posts: [[-0.83, 0.69], [0.83, 0.69]], rails: [[[-0.83, 0.41], [0.83, 0.41]], [[-0.83, -0.29], [0.83, -0.29]]], joins: [[-1.13, -1], [1.13, 1]], tall: 1 }, { distances: [30, 90, 200] }],
+  // End of Retail's swamp cattails and dry reed tufts (some 18,000 and 6,700), at retail's middles.
+  ['0x020003D3', 'cattails', { across: 5, long: 8, tall: 5.6, at: [-1, 0] }, { distances: [20, 50, 110] }],
+  ['0x020003F7', 'dryTuft', { across: 2.9, tall: 2.25, at: [0.4, 0] }, { distances: [12, 30, 70] }],
 ];
 // Each level: the share of its sides and rows kept, of its leaves kept, and how much those grow.
 const SHAPE_LEVELS = [
@@ -1412,7 +1417,7 @@ const LEAST = { hoard: 0.8 };
 const GROWTH = new Set(['tiers', 'bonsai', 'elm', 'crowned', 'clumpTree', 'deadwood', 'snag', 'palm', 'jungle', 'stalk', 'wingTree', 'puffTree', 'mushroom', 'cactus', 'flower', 'cycad', 'weeper', 'fruitTree', 'fittedTree', 'xmasTree', 'topiary']);
 // Rows of a growth maker that make a bush: the spreading bush.
 const BUSHES = new Set(['0x020002F6']);
-const WIND = { logDeck: 0, logBridge: 0, fittedTree: 0, topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2 };
+const WIND = { logDeck: 0, logBridge: 0, fittedTree: 0, topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2, cattails: 1.5 };
 // Models kept as 0.4.4's gen_pack.mjs (141f440b) grew them, with today's foot (the developer's reviews, 2026-11-21);
 // their rows here would grow them differently, so they are grown only when named in `--only`.
 // Retail's bushes there: mid green with yellowed tips, over a darker heart.
@@ -1524,7 +1529,7 @@ SHAPED.forEach(([id, maker, size, how = {}], i) => {
   if (maker === 'retail' || !wanted(name)) return;
   // Plants small enough to skip the sun lit through them and the distant trees' farther blocks.
   const small = ['blossom', 'bladed', 'star', 'anemone', 'budStalk', 'webbed', 'tuft', 'frond', 'fern', 'ferns', 'lilies', 'spike', 'haystack', 'emberBed', 'hoard', 'presents', 'orb', 'strand', 'wreath', 'bedMat', 'bedRoll'].includes(maker) || size.tall < 3;
-  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, GROWTH.has(maker) && !BUSHES.has(id));
+  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout', 'cattails', 'dryTuft'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, GROWTH.has(maker) && !BUSHES.has(id));
 });
 ROCK_BUSHES.forEach(([id, rock, bushes], i) => {
   if (!wanted(id)) return;
