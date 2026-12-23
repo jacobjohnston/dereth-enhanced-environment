@@ -32,23 +32,22 @@ pub fn default_out(dir: &Path) -> PathBuf {
 }
 
 /// The folder `dir` packed, in memory.
-fn build(dir: &Path, layout: u32) -> Result<packed::Packed, String> {
+fn build(dir: &Path) -> Result<packed::Packed, String> {
     let at = dir.join(MANIFEST_FILE);
     let manifest = std::fs::read_to_string(&at).map_err(|e| format!("{}: {e}", at.display()))?;
     packed::pack(
         &manifest,
         &mut |path| std::fs::read(dir.join(path)).map_err(|e| format!("{path}: {e}")),
-        layout,
     )
 }
 
-/// Pack the folder `dir` into the file `out` in `layout`, in place of any there. It is written
+/// Pack the folder `dir` into the file `out`, in place of any there. It is written
 /// beside `out` first and then moved over it, so a pack that fails leaves the file that was there.
 ///
 /// # Errors
 /// The pack will not open or is too large for one file, or the file will not write.
-pub fn pack(dir: &Path, out: &Path, layout: u32) -> Result<Report, String> {
-    let made = build(dir, layout)?;
+pub fn pack(dir: &Path, out: &Path) -> Result<Report, String> {
+    let made = build(dir)?;
     let partial = out.with_file_name(format!(
         "{}.partial",
         out.file_name()
@@ -82,13 +81,13 @@ pub enum Freshness {
     Missing,
 }
 
-/// Whether the file `out` is what the folder `dir` packs into now in `layout`: packed again in
+/// Whether the file `out` is what the folder `dir` packs into now: packed again in
 /// memory and compared byte for byte.
 ///
 /// # Errors
 /// The pack will not open or is too large for one file, or the file will not read.
-pub fn check(dir: &Path, out: &Path, layout: u32) -> Result<Freshness, String> {
-    let made = build(dir, layout)?;
+pub fn check(dir: &Path, out: &Path) -> Result<Freshness, String> {
+    let made = build(dir)?;
     let have = match std::fs::read(out) {
         Ok(bytes) => bytes,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Freshness::Missing),

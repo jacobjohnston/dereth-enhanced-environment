@@ -9,7 +9,7 @@
 
 use crate::manifest::ManifestMaterial;
 
-use super::images::{self, BlockFormat, Image};
+use super::images::{self, BlockFormat, Blocks, Image};
 
 /// A material's pictures, packed for drawing: its base color (none where it keeps the retail
 /// picture), its normal and its surface.
@@ -67,8 +67,8 @@ fn bent(v: u8, scale: f32) -> f32 {
     (f32::from(v) / 255.0 * 2.0 - 1.0) * scale
 }
 
-/// A material's metal map from its file, its red with its levels, in BC4.
-pub(super) fn metal(bytes: &[u8], path: &str) -> Result<Image, String> {
+/// A material's metal or glow map from its file, its red with its levels, in BC4.
+pub(super) fn metal(bytes: &[u8], path: &str, blocks: Blocks) -> Result<Image, String> {
     let (w, h, mut rgba) = images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))?;
     if w == 0 || h == 0 {
         return Err(format!("{path}: an empty picture"));
@@ -80,12 +80,13 @@ pub(super) fn metal(bytes: &[u8], path: &str) -> Result<Image, String> {
     Ok(images::compressed(
         images::with_levels(w, h, rgba, false, None),
         BlockFormat::Bc4,
+        blocks,
     ))
 }
 
 /// A clear map from its file: where it is clear in red and where what is not clear is a metal in
 /// green, with its levels, in BC5.
-pub(super) fn clear(bytes: &[u8], path: &str) -> Result<Image, String> {
+pub(super) fn clear(bytes: &[u8], path: &str, blocks: Blocks) -> Result<Image, String> {
     let (w, h, mut rgba) = images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))?;
     if w == 0 || h == 0 {
         return Err(format!("{path}: an empty picture"));
@@ -97,12 +98,13 @@ pub(super) fn clear(bytes: &[u8], path: &str) -> Result<Image, String> {
     Ok(images::compressed(
         images::with_levels(w, h, rgba, false, None),
         BlockFormat::Bc5,
+        blocks,
     ))
 }
 
 /// A grit picture from its file, with its levels, in BC7: its smaller levels average to no bend and
 /// no speckle, so it fades with distance rather than shimmers.
-pub(super) fn grit(bytes: &[u8], path: &str) -> Result<Image, String> {
+pub(super) fn grit(bytes: &[u8], path: &str, blocks: Blocks) -> Result<Image, String> {
     let (w, h, rgba) = images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))?;
     if w == 0 || h == 0 {
         return Err(format!("{path}: an empty picture"));
@@ -111,6 +113,27 @@ pub(super) fn grit(bytes: &[u8], path: &str) -> Result<Image, String> {
     Ok(images::compressed(
         images::with_levels(w, h, rgba, false, None),
         BlockFormat::Bc7,
+        blocks,
+    ))
+}
+
+/// A ground's detail grain from its file, its gray (the mean of its colour) in red, with its
+/// levels, in BC4.
+pub(super) fn detail(bytes: &[u8], path: &str, blocks: Blocks) -> Result<Image, String> {
+    let (w, h, mut rgba) = images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))?;
+    if w == 0 || h == 0 {
+        return Err(format!("{path}: an empty picture"));
+    }
+    for px in rgba.as_chunks_mut::<4>().0 {
+        let gray = u8::try_from((u32::from(px[0]) + u32::from(px[1]) + u32::from(px[2])) / 3)
+            .unwrap_or(u8::MAX);
+        *px = [gray, gray, gray, 255];
+    }
+    let (w, h, rgba) = images::to_whole_blocks(w, h, rgba);
+    Ok(images::compressed(
+        images::with_levels(w, h, rgba, false, None),
+        BlockFormat::Bc4,
+        blocks,
     ))
 }
 
@@ -122,6 +145,7 @@ pub(super) fn grit(bytes: &[u8], path: &str) -> Result<Image, String> {
 pub(super) fn material(
     entry: &ManifestMaterial,
     files: &MaterialFiles,
+    blocks: Blocks,
 ) -> Result<MaterialPictures, String> {
     let picture = |bytes: &[u8], path: &str| -> Result<(u32, u32, Vec<u8>), String> {
         let (w, h, rgba) = images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))?;
@@ -144,8 +168,8 @@ pub(super) fn material(
             let (w, h, first) = picture(bytes, path)?;
             images::to_whole_blocks(w, h, first)
         }
-        // One that only says what it is made of: one block of each map.
-        None if !entry.matter.is_plain() => (FLAT, FLAT, Vec::new()),
+        // One that only says what it is made of, or that it is a void: one block of each map.
+        None if !entry.matter.is_plain() || entry.void => (FLAT, FLAT, Vec::new()),
         None => return Err("keeps the retail picture and names no picture of its own".to_owned()),
     };
     let base = files.base.is_some().then_some(first);
@@ -230,6 +254,7 @@ pub(super) fn material(
         ..images::compressed(
             images::with_levels(w, h, base, true, None),
             BlockFormat::Bc7,
+            blocks,
         )
     });
     Ok(MaterialPictures {
@@ -237,10 +262,12 @@ pub(super) fn material(
         normal: images::compressed(
             images::with_levels(nw, nh, bends, false, None),
             BlockFormat::Bc5,
+            blocks,
         ),
         surface: images::compressed(
             images::with_levels(hw, hh, surface, false, None),
             BlockFormat::Bc7,
+            blocks,
         ),
     })
 }

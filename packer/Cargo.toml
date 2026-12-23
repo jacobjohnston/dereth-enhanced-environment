@@ -1,6 +1,6 @@
 [package]
 name = "ee-pack"
-description = "Packs the Enhanced Environment art pack's folder into the one file the Dereth client opens."
+description = "Packs the Enhanced Environment art pack's folder into the one file Pyreal opens."
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.98"

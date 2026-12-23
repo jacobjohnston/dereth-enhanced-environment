@@ -8,9 +8,9 @@
 //! one identical to an earlier record is not written again but takes its id. Numbers are
 //! little-endian, and a string is a 32-bit length and its UTF-8.
 //!
-//! **Layouts.** In layout 1 ([`PLAIN`]) a record is stored as it is. In layout 2 ([`COMPRESSED`])
-//! a record is stored as a zstd frame, or as it is where the frame would be no shorter; the
-//! contents are never compressed.
+//! **Layouts.** The pack is written in layout 2 ([`COMPRESSED`]): a record is stored as a zstd frame,
+//! or as it is where the frame would be no shorter; the contents are never compressed. Layout 1
+//! ([`PLAIN`]), which releases up to 0.6.3 have, stores every record as it is.
 //!
 //! **The contents**: `DAPK`, the layout, the manifest format, the pack's name, and the hash of the
 //! folder it was packed from. Then a count and, for each record, its kind (0 a file, 1 pictures),
@@ -19,8 +19,8 @@
 //!
 //! **A file** is keyed by its path in the pack. **Pictures** are keyed by how they are made, a
 //! `:` between the parts ([`model_key`], [`ground_key`], [`material_key`], [`metal_key`],
-//! [`grit_key`], [`moon_key`], [`card_key`]). A pictures record holds a count, then each picture: its width and
-//! height, whether it holds color (1) or data (0), its blocks (0 for four bytes a texel, 4 for
+//! [`clear_key`], [`glow_key`], [`detail_key`], [`grit_key`], [`moon_key`], [`card_key`]). A pictures
+//! record holds a count, then each picture: its width and height, whether it holds color (1) or data (0), its blocks (0 for four bytes a texel, 4 for
 //! BC4, 5 for BC5, 7 for BC7) and its level count, then each level, largest first, as its length
 //! and its bytes.
 
@@ -28,7 +28,7 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 
 use crate::dat::{self, Container};
-use crate::images::{BlockFormat, Image};
+use crate::images::{BlockFormat, Blocks, Image};
 use crate::manifest::{DataId, ManifestGround, ManifestMaterial, FORMAT};
 use crate::{art_pack, cards};
 
@@ -303,6 +303,18 @@ pub fn clear_key(path: &str) -> String {
     format!("clear:{path}")
 }
 
+/// What a packed pack keeps a material's glow map under, whichever materials share it.
+#[must_use]
+pub fn glow_key(path: &str) -> String {
+    format!("glow:{path}")
+}
+
+/// What a packed pack keeps a ground's detail grain under, whichever grounds share it.
+#[must_use]
+pub fn detail_key(path: &str) -> String {
+    format!("detail:{path}")
+}
+
 /// What a packed pack keeps a grit picture under, whichever materials share it.
 #[must_use]
 pub fn grit_key(path: &str) -> String {
@@ -376,7 +388,7 @@ pub struct Packed {
 }
 
 /// The pack whose manifest is `manifest`, every file it names read through `read` by its path
-/// relative to the pack, packed into one file in `layout`: opened as the client opens it, with
+/// relative to the pack, packed into one file: opened as the client opens it, with
 /// every file it read for itself and every picture it made. The same files always give the same
 /// bytes: the records are written in their keys' order, with no date, into a container exactly as
 /// large as they need, each identical record written once.
@@ -387,17 +399,13 @@ pub struct Packed {
 pub fn pack(
     manifest: &str,
     read: &mut dyn FnMut(&str) -> Result<Vec<u8>, String>,
-    layout: u32,
 ) -> Result<Packed, String> {
     let block = BLOCK;
-    if ![PLAIN, COMPRESSED].contains(&layout) {
-        return Err(format!("no layout {layout}: {PLAIN} or {COMPRESSED}"));
-    }
-    let opened = art_pack::open(manifest, read)?;
+    let opened = art_pack::open(manifest, read, Blocks::SMALL)?;
     let (files, pictures) = (&opened.files, &opened.pictures);
     let too_large = |what: &str| format!("{what} is larger than one record holds");
     let mut contents = Contents {
-        layout,
+        layout: COMPRESSED,
         format: u32::try_from(FORMAT).unwrap_or(u32::MAX),
         name: opened.name.clone(),
         hash: opened.hash.clone(),
@@ -444,7 +452,7 @@ pub fn pack(
             Kind::Pictures => Cow::Owned(encode_pictures(&pictures[&r.key])),
         }
     };
-    // Each record written once as it is stored, compressed side by side in layout 2.
+    // Each record written once as it is stored, compressed side by side.
     let fresh: Vec<&Record> = contents
         .records
         .iter()
@@ -454,9 +462,8 @@ pub fn pack(
         .collect();
     let stored: Vec<(DataId, Vec<u8>)> = crate::images::par_map(fresh, &|r: &Record| {
         let bytes = bytes_of(r);
-        let frame = (layout == COMPRESSED)
-            .then(|| zstd::bulk::compress(&bytes, ZSTD_LEVEL).ok())
-            .flatten()
+        let frame = zstd::bulk::compress(&bytes, ZSTD_LEVEL)
+            .ok()
             .filter(|f| f.len() < bytes.len());
         (r.id, frame.unwrap_or_else(|| bytes.into_owned()))
     });

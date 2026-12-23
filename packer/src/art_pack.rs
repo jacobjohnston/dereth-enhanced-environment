@@ -10,6 +10,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::manifest::{ArtPackManifest, DataId, ManifestGround, Views, MANIFEST_FILE};
+use crate::images::Blocks;
 use crate::{cards, gltf, images, materials, packed, Image};
 
 /// A metallic-roughness material, its pictures by index into the pack's pictures: what a card is
@@ -22,6 +23,8 @@ pub struct PackMaterial {
     pub normal_image: Option<u32>,
     pub metal_rough_image: Option<u32>,
     pub occlusion_image: Option<u32>,
+    /// Where it glows.
+    pub emissive_image: Option<u32>,
     /// The height picture its relief is drawn from (`extras.height`).
     pub height_image: Option<u32>,
     /// The alpha a pixel is cut below, for a cut-out material.
@@ -92,6 +95,7 @@ fn ground_pictures(
     normal: Vec<u8>,
     surface: &[u8],
     constant: [bool; 2],
+    blocks: Blocks,
 ) -> [Image; 3] {
     let half = (side / 2).max(1);
     let block = |rgba: &[u8]| rgba[..4].repeat(16);
@@ -110,14 +114,16 @@ fn ground_pictures(
         ..images::with_levels(side, side, albedo, false, None)
     };
     [
-        images::compressed(albedo, images::BlockFormat::Bc7),
+        images::compressed(albedo, images::BlockFormat::Bc7, blocks),
         images::compressed(
             images::with_levels(nside, nside, normal, false, None),
             images::BlockFormat::Bc5,
+            blocks,
         ),
         images::compressed(
             images::with_levels(half, half, surface, false, None),
             images::BlockFormat::Bc5,
+            blocks,
         ),
     ]
 }
@@ -189,6 +195,7 @@ fn ground(
     entry: &ManifestGround,
     files: &GroundFiles,
     size: Option<u32>,
+    blocks: Blocks,
 ) -> Result<[Image; 3], String> {
     let picture = |bytes: &[u8], path: &str| -> Result<(u32, u32, Vec<u8>), String> {
         images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))
@@ -244,8 +251,16 @@ fn ground(
         bent,
         &surface,
         [normal.is_none(), roughness.is_none() && occlusion.is_none()],
+        blocks,
     ))
 }
+
+/// The channels of a model's data picture its shaders read: a normal's bend in red and green, a
+/// height or an occlusion in red.
+const RED: u8 = 1;
+const RED_GREEN: u8 = 3;
+/// Every channel, as a colour's and a metal-rough picture's.
+const ALL: u8 = 15;
 
 /// A picture of a pack's models, to be made from its file.
 struct PendingPicture {
@@ -256,6 +271,8 @@ struct PendingPicture {
     cutoff: Option<f32>,
     /// A picture of a level of pictures of its model seen from round it.
     views: bool,
+    /// The channels its materials read ([`RED`]), of every use it has.
+    channels: u8,
 }
 
 impl PendingPicture {
@@ -263,19 +280,33 @@ impl PendingPicture {
     fn key(&self) -> String {
         packed::model_key(&self.path, self.srgb, self.cutoff, self.views)
     }
-}
 
-/// The picture made from a model's picture file's `bytes`: decoded, stretched to whole blocks,
-/// given its levels and compressed.
-fn make(path: &str, bytes: &[u8], srgb: bool, cutoff: Option<f32>, views: bool) -> Result<Image, String> {
-    let (w, h, rgba) = images::decode_png(bytes).map_err(|e| format!("{path}: {e}"))?;
-    let (w, h, rgba) = images::to_whole_blocks(w, h, rgba);
-    let levels = if views {
-        images::with_view_levels(w, h, rgba, srgb)
-    } else {
-        images::with_levels(w, h, rgba, srgb, cutoff)
-    };
-    Ok(images::compressed(levels, images::BlockFormat::Bc7))
+    /// The picture made from its file's `bytes`: decoded, stretched to whole blocks, given its
+    /// levels and compressed, one or two channels alone where that is all its materials read.
+    fn make(&self, blocks: Blocks) -> Result<Image, String> {
+        let (w, h, rgba) =
+            images::decode_png(&self.bytes).map_err(|e| format!("{}: {e}", self.path))?;
+        let (w, h, rgba) = images::to_whole_blocks(w, h, rgba);
+        let levels = if self.views {
+            images::with_view_levels(w, h, rgba, self.srgb)
+        } else {
+            images::with_levels(w, h, rgba, self.srgb, self.cutoff)
+        };
+        // A picture seen from round its model keeps a depth or a whole direction in its data, so
+        // it takes every channel and less error.
+        let format = match self.channels {
+            _ if self.views => images::BlockFormat::Bc7,
+            RED => images::BlockFormat::Bc4,
+            RED_GREEN => images::BlockFormat::Bc5,
+            _ => images::BlockFormat::Bc7,
+        };
+        let blocks = if self.views && !self.srgb {
+            blocks.finer()
+        } else {
+            blocks
+        };
+        Ok(images::compressed(levels, format, blocks))
+    }
 }
 
 /// What an opening pack reads its files through: each hashed as it is read, and the files read
@@ -302,6 +333,36 @@ impl Reader<'_> {
     }
 }
 
+/// Queues the picture at `path` (`srgb`, cut-out below `cutoff`, a level of `views`, read for its
+/// `channels`) once, reading its file now; its place in the pictures.
+fn queue_picture(
+    reader: &mut Reader<'_>,
+    pending: &mut Vec<PendingPicture>,
+    by_path: &mut HashMap<(String, bool, bool), u32>,
+    path: Option<&str>,
+    (srgb, cutoff, views, channels): (bool, Option<f32>, bool, u8),
+) -> Result<Option<u32>, String> {
+    let Some(path) = path else {
+        return Ok(None);
+    };
+    if let Some(i) = by_path.get(&(path.to_owned(), srgb, views)) {
+        pending[*i as usize].channels |= channels;
+        return Ok(Some(*i));
+    }
+    let bytes = reader.for_picture(path)?;
+    let i = u32::try_from(pending.len()).map_err(|_| "too many pictures".to_owned())?;
+    pending.push(PendingPicture {
+        path: path.to_owned(),
+        bytes,
+        srgb,
+        cutoff,
+        views,
+        channels,
+    });
+    by_path.insert((path.to_owned(), srgb, views), i);
+    Ok(Some(i))
+}
+
 /// A short hash of what a pack read: the first eight bytes of its BLAKE3 hash in hex, each file
 /// framed by the lengths of its path and its bytes (the client's report hash).
 #[derive(Debug, Clone, Default)]
@@ -325,7 +386,8 @@ impl ContentHash {
 }
 
 /// The pack whose manifest is `manifest_text`, its files read through `read_file` by path
-/// relative to the pack, opened as the client opens a folder: what it read and made.
+/// relative to the pack, opened as the client opens a folder, its pictures' blocks chosen as
+/// `blocks` says: what it read and made.
 ///
 /// # Errors
 /// The manifest will not read, or names models none of which reads.
@@ -333,6 +395,7 @@ impl ContentHash {
 pub fn open(
     manifest_text: &str,
     read_file: &mut dyn FnMut(&str) -> Result<Vec<u8>, String>,
+    blocks: Blocks,
 ) -> Result<Opened, String> {
     // Every file read is hashed as it is read, after the manifest.
     let mut reader = Reader {
@@ -374,25 +437,15 @@ pub fn open(
         let mut picture = |path: &Option<String>,
                            srgb: bool,
                            cutoff: Option<f32>,
-                           views: bool|
-         -> Result<Option<u32>, String> {
-            let Some(path) = path else {
-                return Ok(None);
-            };
-            if let Some(i) = by_path.get(&(path.clone(), srgb, views)) {
-                return Ok(Some(*i));
-            }
-            let bytes = reader.for_picture(path)?;
-            let i = u32::try_from(pending.len()).map_err(|_| "too many pictures".to_owned())?;
-            pending.push(PendingPicture {
-                path: path.clone(),
-                bytes,
-                srgb,
-                cutoff,
-                views,
-            });
-            by_path.insert((path.clone(), srgb, views), i);
-            Ok(Some(i))
+                           views: bool,
+                           channels: u8| {
+            queue_picture(
+                &mut reader,
+                &mut pending,
+                &mut by_path,
+                path.as_deref(),
+                (srgb, cutoff, views, channels),
+            )
         };
         let mut built = Vec::with_capacity(lods.len());
         let mut broken = None;
@@ -404,11 +457,12 @@ pub fn open(
                 let material = (|| -> Result<PackMaterial, String> {
                     Ok(PackMaterial {
                         base_color: m.base_color,
-                        base_color_image: picture(&m.base_color_image, true, m.alpha_cutoff, views)?,
-                        normal_image: picture(&m.normal_image, false, None, views)?,
-                        metal_rough_image: picture(&m.metal_rough_image, false, None, views)?,
-                        occlusion_image: picture(&m.occlusion_image, false, None, views)?,
-                        height_image: picture(&m.height_image, false, None, views)?,
+                        base_color_image: picture(&m.base_color_image, true, m.alpha_cutoff, views, ALL)?,
+                        normal_image: picture(&m.normal_image, false, None, views, RED_GREEN)?,
+                        metal_rough_image: picture(&m.metal_rough_image, false, None, views, ALL)?,
+                        occlusion_image: picture(&m.occlusion_image, false, None, views, RED)?,
+                        emissive_image: picture(&m.emissive_image, false, None, views, ALL)?,
+                        height_image: picture(&m.height_image, false, None, views, RED)?,
                         alpha_cutoff: m.alpha_cutoff,
                         double_sided: m.double_sided,
                     })
@@ -445,20 +499,40 @@ pub fn open(
             lods: built,
         });
     }
-    // The bodies' glTF files and buffers, read as the client reads them; a body with pictures of
-    // its own is not packed here.
+    // The bodies' glTF files and buffers, their pictures queued with the models'.
     for entry in &manifest.skins {
         let read = reader
             .file(&entry.file)
-            .and_then(|json| gltf::skin_files(&json, &entry.file, &mut |p| reader.file(p)));
-        if let Err(e) = read {
+            .and_then(|json| gltf::skin_materials(&json, &entry.file, &mut |p| reader.file(p)));
+        let queued = read.and_then(|materials| {
+            for m in &materials {
+                for (path, srgb, cutoff, channels) in [
+                    (&m.base_color_image, true, m.alpha_cutoff, ALL),
+                    (&m.normal_image, false, None, RED_GREEN),
+                    (&m.metal_rough_image, false, None, ALL),
+                    (&m.occlusion_image, false, None, RED),
+                    (&m.emissive_image, false, None, ALL),
+                    (&m.height_image, false, None, RED),
+                ] {
+                    queue_picture(
+                        &mut reader,
+                        &mut pending,
+                        &mut by_path,
+                        path.as_deref(),
+                        (srgb, cutoff, false, channels),
+                    )?;
+                }
+            }
+            Ok(())
+        });
+        if let Err(e) = queued {
             problems.push(format!("body {:#010X}: {e}", entry.setup.0));
         }
     }
     // The pictures made (decoded, given their levels and compressed) on every thread at once; a
     // model whose picture will not make is left out.
     let keys: Vec<String> = pending.iter().map(PendingPicture::key).collect();
-    let decoded = images::par_map(pending, &|p| make(&p.path, &p.bytes, p.srgb, p.cutoff, p.views));
+    let decoded = images::par_map(pending, &|p| p.make(blocks));
     for (key, made) in keys.into_iter().zip(&decoded) {
         if let Ok(image) = made {
             recorded.insert(key, vec![image.clone()]);
@@ -480,6 +554,7 @@ pub fn open(
                     m.normal_image,
                     m.metal_rough_image,
                     m.occlusion_image,
+                    m.emissive_image,
                     m.height_image,
                 ]
             })
@@ -497,7 +572,7 @@ pub fn open(
         .collect();
     // Cards for the models with none of their own.
     let skip: HashSet<DataId> = manifest.ground_cover.iter().map(|c| c.id).collect();
-    for (of, made) in cards::add_cards(&models, &images, &skip) {
+    for (of, made) in cards::add_cards(&models, &images, &skip, blocks) {
         recorded.insert(packed::card_key(of), made.to_vec());
     }
     if models.is_empty() && !manifest.models.is_empty() {
@@ -521,14 +596,34 @@ pub fn open(
         Some(w.max(h))
     });
     let made = images::par_map(files, &|(entry, f)| {
-        (entry, f.and_then(|f| ground(entry, &f, side)))
+        (entry, f.and_then(|f| ground(entry, &f, side, blocks)))
     });
+    // The detail grains, one each however many grounds share it.
+    let mut detail_seen: HashSet<&str> = HashSet::new();
     for (entry, g) in made {
         match g {
             Ok(g) => {
                 recorded.insert(packed::ground_key(entry), g.to_vec());
             }
-            Err(e) => problems.push(format!("ground {:?}: {e}", entry.grounds)),
+            Err(e) => {
+                problems.push(format!("ground {:?}: {e}", entry.grounds));
+                continue;
+            }
+        }
+        let Some(path) = entry.detail.as_deref() else {
+            continue;
+        };
+        if !detail_seen.insert(path) {
+            continue;
+        }
+        let made = reader
+            .for_picture(path)
+            .and_then(|bytes| materials::detail(&bytes, path, blocks));
+        match made {
+            Ok(image) => {
+                recorded.insert(packed::detail_key(path), vec![image]);
+            }
+            Err(e) => problems.push(format!("detail {path}: {e}")),
         }
     }
     // The materials for retail pictures: the files read here, the pictures made on every thread
@@ -542,7 +637,7 @@ pub fn open(
         })
         .collect();
     let made = images::par_map(files, &|(entry, f)| {
-        (entry, f.and_then(|f| materials::material(entry, &f)))
+        (entry, f.and_then(|f| materials::material(entry, &f, blocks)))
     });
     let mut named = Vec::with_capacity(made.len());
     for (entry, m) in made {
@@ -576,7 +671,7 @@ pub fn open(
         }
         let made = reader
             .for_picture(path)
-            .and_then(|bytes| materials::metal(&bytes, path));
+            .and_then(|bytes| materials::metal(&bytes, path, blocks));
         match made {
             Ok(image) => {
                 recorded.insert(packed::metal_key(path), vec![image]);
@@ -591,12 +686,27 @@ pub fn open(
         };
         let made = reader
             .for_picture(path)
-            .and_then(|bytes| materials::clear(&bytes, path));
+            .and_then(|bytes| materials::clear(&bytes, path, blocks));
         match made {
             Ok(image) => {
                 recorded.insert(packed::clear_key(path), vec![image]);
             }
             Err(e) => problems.push(format!("clear map {path}: {e}")),
+        }
+    }
+    // The glow maps, read for each material that names one, as the client reads them.
+    for entry in &named {
+        let Some(path) = entry.glow_map.as_deref() else {
+            continue;
+        };
+        let made = reader
+            .for_picture(path)
+            .and_then(|bytes| materials::metal(&bytes, path, blocks));
+        match made {
+            Ok(image) => {
+                recorded.insert(packed::glow_key(path), vec![image]);
+            }
+            Err(e) => problems.push(format!("glow map {path}: {e}")),
         }
     }
     // The grit pictures, one each however many materials share it.
@@ -610,7 +720,7 @@ pub fn open(
         }
         let made = reader
             .for_picture(path)
-            .and_then(|bytes| materials::grit(&bytes, path));
+            .and_then(|bytes| materials::grit(&bytes, path, blocks));
         match made {
             Ok(image) => {
                 recorded.insert(packed::grit_key(path), vec![image]);
@@ -623,7 +733,17 @@ pub fn open(
         let mut made = |path: &str| -> Result<(), String> {
             let image = reader
                 .for_picture(path)
-                .and_then(|bytes| make(path, &bytes, true, None, false))?;
+                .and_then(|bytes| {
+                    PendingPicture {
+                        path: path.to_owned(),
+                        bytes,
+                        srgb: true,
+                        cutoff: None,
+                        views: false,
+                        channels: ALL,
+                    }
+                    .make(blocks)
+                })?;
             recorded.insert(packed::moon_key(path), vec![image]);
             Ok(())
         };

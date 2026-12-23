@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 # Packs pack/ into dist/enhanced-environment.dat with ee-pack (packer/), after checking that everything
 # in it says who made it, with what and under which license, and that none of it is the original game's art.
-#   python3 build.py [--check] [--provenance-only] [--layout N]
+#   python3 build.py [--check] [--provenance-only]
 # --check: say whether dist/enhanced-environment.dat is what pack/ packs into, and write nothing.
-# --layout: 1, each record stored as it is (the default), or 2, each compressed with zstd.
 import json, os, posixpath, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -171,7 +170,6 @@ def packer():
 
 
 def main(args):
-    layout = args[args.index('--layout') + 1] if '--layout' in args else '1'
     why = provenance()
     if why:
         print('The pack is not shipped as it stands:', *why, sep='\n  ', flush=True)
@@ -180,7 +178,7 @@ def main(args):
     if '--provenance-only' in args:
         return 0
     unsynced(os.path.dirname(OUT))
-    command = [packer(), PACK, '--out', OUT, '--layout', layout] + (['--check'] if '--check' in args else [])
+    command = [packer(), PACK, '--out', OUT] + (['--check'] if '--check' in args else [])
     return subprocess.run(command).returncode
 
 

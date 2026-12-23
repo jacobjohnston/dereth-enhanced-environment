@@ -1,9 +1,10 @@
 # Dereth Enhanced Environment Assets
 
-This repository holds the assets, tools and releases of the Enhanced Environment art pack for the
-[Dereth](https://github.com/dereth-network/dereth) client. The pack adds new models, ground,
-materials, moons and waterfalls. The client draws them in place of the game's own when Enhanced
-Graphics is on.
+This repository holds the assets, tools and releases of the Enhanced Environment art pack for
+[Pyreal](https://github.com/jacobjohnston/pyreal). The pack adds new models, ground, materials,
+moons and waterfalls. Pyreal draws them in place of the game's own, and carries the pack built in.
+
+Releases are made for Pyreal alone. The sources and tools here are open for any other client to use.
 
 ![Holtburg with the Enhanced Environment pack: EZ-Tree pines and spruces, ground cover and relief ground](docs/screenshot.webp)
 
@@ -284,19 +285,18 @@ It also refuses any file in `pack/` that no entry names.
 python3 build.py                     # checks the pack, then writes dist/enhanced-environment.dat
 python3 build.py --check             # says whether dist/enhanced-environment.dat is what pack/ packs into
 python3 build.py --provenance-only   # runs the checks alone
-python3 build.py --layout 2          # writes each record compressed with zstd
 ```
 
 Packing needs Python 3 and a Rust toolchain. `build.py` builds `ee-pack`, the packer in `packer/`,
 with `cargo build --release --locked`, then packs with it. `packer/rust-toolchain.toml` names the
 Rust version, and `packer/Cargo.lock` the version of every crate. The packer is Pyreal's own
 packing code, copied into this repository: it reads the pack as the client reads it, and writes
-the same file Pyreal's `pyreal-art pack` writes, byte for byte. It needs nothing else of Pyreal.
+the same file Pyreal's `pyreal-art pack --layout 2` writes, byte for byte. It needs nothing else of
+Pyreal.
 
-`--layout` picks how each record is stored. Layout 1, the default, stores it as it is. Layout 2
-stores it compressed with zstd where that is shorter, which is how Pyreal carries its base pack.
-The same `pack/` always packs into the same bytes. `--check` therefore shows that a release
-matches this repository exactly. Packing reads none of the player's game files.
+Each record is stored compressed with zstd where that is shorter, and the pictures' blocks are chosen
+to compress well. The same `pack/` always packs into the same bytes. `--check` therefore shows that
+a release matches this repository exactly. Packing reads none of the player's game files.
 
 The generators need Node 20 or newer, Python 3 with numpy and scipy, and ImageMagick (`magick`).
 Some generators read the player's own pictures or meshes of the original game, as `dereth-art`
@@ -350,9 +350,8 @@ each one in its
 GitHub builds and releases the pack on every push to `main` that changes it
 (`.github/workflows/release.yml`). The workflow packs `pack/` and checks the result with
 `build.py --check`. It publishes a release when the pack differs from the last release's file.
-Each release carries `enhanced-environment.dat`, its `.sha256` and `CHANGELOG.md`. It also carries
-`enhanced-environment.dat.xz`, the same file compressed with xz for a smaller download, and its
-`.sha256`. `xz -d enhanced-environment.dat.xz` or 7-Zip gives back the `.dat`.
+Each release carries `enhanced-environment.dat`, its `.sha256` and `CHANGELOG.md`. Releases up to
+0.6.3 hold each record uncompressed, as the Dereth client reads them.
 
 The version is the one written in `VERSION` (major.minor.patch), and `python3 release.py version`
 prints it. Raise it by hand in the commit that should become a release. A push whose version is
@@ -366,7 +365,7 @@ since the last release, the commits since then, and the `.dat` file's size and S
 Every pull request runs `build.py --provenance-only` (`.github/workflows/check.yml`). That check
 needs none of the LFS files.
 
-The client opens a release's `.dat` with `--art-pack` or from the launcher's Library.
+Pyreal carries the pack built in. `PYREAL_ART_PACK` names another `.dat` to draw over it for one run.
 
 ## License
 

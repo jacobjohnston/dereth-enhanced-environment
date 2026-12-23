@@ -1,7 +1,7 @@
 # Builds enhanced-environment.dat on every push to main that changes the pack, and publishes it as a
 # release tagged with its version (release.py version), with its changelog in the release's notes and
-# a CHANGELOG.md of every release beside the .dat, and the .dat compressed for a smaller download. A
-# push that packs into the same file as the last release publishes nothing.
+# a CHANGELOG.md of every release beside the .dat. A push that packs into the same file as the last
+# release publishes nothing.
 name: release
 
 on:
@@ -57,9 +57,7 @@ jobs:
         run: |
           python3 build.py
           python3 build.py --check
-          python3 release.py compress
-          (cd dist && sha256sum enhanced-environment.dat > enhanced-environment.dat.sha256 \
-            && sha256sum enhanced-environment.dat.xz > enhanced-environment.dat.xz.sha256)
+          (cd dist && sha256sum enhanced-environment.dat > enhanced-environment.dat.sha256)
 
       - name: Work out the version and the last release
         id: release
@@ -100,5 +98,5 @@ jobs:
         run: |
           gh release create "v$VERSION" \
             dist/enhanced-environment.dat dist/enhanced-environment.dat.sha256 \
-            dist/enhanced-environment.dat.xz dist/enhanced-environment.dat.xz.sha256 dist/CHANGELOG.md \
+            dist/CHANGELOG.md \
             --title "Enhanced Environment $VERSION" --notes-file dist/notes.md --target "$GITHUB_SHA"

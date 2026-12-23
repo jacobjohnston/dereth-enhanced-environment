@@ -7,7 +7,7 @@ use std::f32::consts::TAU;
 
 use crate::art_pack::{PackLod, PackModel};
 use crate::gltf::VERTEX_FLOATS;
-use crate::images::{self, Image};
+use crate::images::{self, Blocks, Image};
 use crate::manifest::{DataId, Views};
 use crate::math;
 
@@ -137,6 +137,7 @@ pub fn add_cards(
     models: &[PackModel],
     images: &[Image],
     skip: &HashSet<DataId>,
+    blocks: Blocks,
 ) -> Vec<(CardOf, [Image; 2])> {
     let wanted: Vec<usize> = (0..models.len())
         .filter(|k| !skip.contains(&models[*k].id) && source(&models[*k]).is_some())
@@ -157,7 +158,7 @@ pub fn add_cards(
         .zip(decoded)
         .filter_map(|(i, t)| t.map(|t| (i, t)))
         .collect();
-    let cards = images::par_map(wanted.clone(), &|k| bake(&models[k], &pictures));
+    let cards = images::par_map(wanted.clone(), &|k| bake(&models[k], &pictures, blocks));
     let of = cards_of(models);
     wanted
         .into_iter()
@@ -201,7 +202,7 @@ fn extent(parts: &[Part<'_>]) -> Option<(f32, f32, f32)> {
 }
 
 /// `v` rounded up to a whole block of four.
-fn blocks(v: f32) -> u32 {
+fn whole_blocks(v: f32) -> u32 {
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)] // a small positive size
     let n = v.ceil().max(4.0) as u32;
     n.next_multiple_of(4)
@@ -218,8 +219,8 @@ struct Drawn {
 
 /// `m`'s card, drawn from `pictures` (its base colour pictures, by index); `None` for a model too
 /// small or flat to draw.
-fn bake(m: &PackModel, pictures: &HashMap<u32, Texels>) -> Option<Card> {
-    bake_parts(&parts(m, pictures)?, m.foliage)
+fn bake(m: &PackModel, pictures: &HashMap<u32, Texels>, blocks: Blocks) -> Option<Card> {
+    bake_parts(&parts(m, pictures)?, m.foliage, blocks)
 }
 
 /// The parts `m`'s card is drawn from, their pictures from `pictures`.
@@ -242,13 +243,13 @@ fn parts<'a>(m: &'a PackModel, pictures: &'a HashMap<u32, Texels>) -> Option<Vec
 /// The card of a model drawn from `parts` (cut-out growth if `foliage`); `None` for one too small
 /// or flat to draw.
 #[allow(clippy::too_many_lines)] // one drawing of every view
-pub fn bake_parts(parts: &[Part<'_>], foliage: bool) -> Option<Card> {
+pub fn bake_parts(parts: &[Part<'_>], foliage: bool, blocks: Blocks) -> Option<Card> {
     let (half, foot, top) = extent(parts)?;
     let height = top - foot;
     #[allow(clippy::cast_precision_loss)] // tile sizes
-    let tile_h = blocks(height * TEXELS_A_METRE).clamp(LEAST_TILE, MOST_TILE);
+    let tile_h = whole_blocks(height * TEXELS_A_METRE).clamp(LEAST_TILE, MOST_TILE);
     #[allow(clippy::cast_precision_loss)]
-    let tile_w = blocks(tile_h as f32 * 2.0 * half / height).clamp(16, 2 * MOST_TILE);
+    let tile_w = whole_blocks(tile_h as f32 * 2.0 * half / height).clamp(16, 2 * MOST_TILE);
     let (count, columns) = (VIEWS.count, VIEWS.columns);
     let rows = count.div_ceil(columns);
     #[allow(clippy::cast_possible_truncation)] // a byte's 256 values
@@ -359,7 +360,9 @@ pub fn bake_parts(parts: &[Part<'_>], foliage: bool) -> Option<Card> {
         made.levels.remove(0);
         made.width = width / SUPERSAMPLE;
         made.height = height_px / SUPERSAMPLE;
-        images::compressed(made, images::BlockFormat::Bc7)
+        // A normal's three channels are a direction.
+        let blocks = if srgb { blocks } else { blocks.finer() };
+        images::compressed(made, images::BlockFormat::Bc7, blocks)
     };
     let colour = shrunk(colour, true);
     let normal = shrunk(normal, false);

@@ -56,6 +56,8 @@ pub struct Material {
     pub occlusion_image: Option<String>,
     /// The occlusion's strength.
     pub occlusion_strength: f32,
+    /// Where it glows.
+    pub emissive_image: Option<String>,
     /// The height picture its relief is drawn from, height in red (`extras.height`, a texture
     /// reference as glTF's own).
     pub height_image: Option<String>,
@@ -76,6 +78,7 @@ impl Default for Material {
             metallic: 1.0,
             roughness: 1.0,
             occlusion_image: None,
+            emissive_image: None,
             height_image: None,
             occlusion_strength: 1.0,
             alpha_cutoff: None,
@@ -364,6 +367,7 @@ fn material(doc: &Value, at: &str, i: Option<usize>) -> Result<Material, Refusal
         roughness: num(pbr_v, "roughnessFactor", 1.0),
         occlusion_image: picture(doc, at, occlusion)?,
         occlusion_strength: occlusion.map_or(1.0, |o| num(o, "strength", 1.0)),
+        emissive_image: picture(doc, at, m.get("emissiveTexture"))?,
         height_image: picture(doc, at, m.get("extras").and_then(|e| e.get("height")))?,
         alpha_cutoff: match m.get("alphaMode").and_then(Value::as_str) {
             Some("MASK") => Some(num(m, "alphaCutoff", 0.5)),
@@ -421,40 +425,42 @@ fn tangents(positions: &[Vec3], normals: &[Vec3], uvs: &[Vec2], indices: &[u32])
         .collect()
 }
 
-/// Reads a body's glTF buffers through `read`, in order, as the client's body reader does; a body
-/// whose materials name pictures is refused (the client makes those as models' pictures).
+/// Reads a body's glTF buffers through `read`, in order, as the client's body reader does; the
+/// materials of its skinned mesh's primitives, in their order.
 ///
 /// # Errors
-/// A glTF that will not parse, a buffer that will not read, or a picture.
-pub fn skin_files(
+/// A glTF that will not parse, a buffer that will not read, or no skinned mesh.
+pub fn skin_materials(
     json: &[u8],
     at: &str,
     read: &mut dyn FnMut(&str) -> Result<Vec<u8>, Refusal>,
-) -> Result<(), Refusal> {
+) -> Result<Vec<Material>, Refusal> {
     let doc: Value = serde_json::from_slice(json).map_err(|e| format!("{at}: {e}"))?;
-    if doc
-        .get("images")
-        .and_then(Value::as_array)
-        .is_some_and(|i| !i.is_empty())
-    {
-        return Err(format!(
-            "{at}: a body with pictures, which this packer does not pack"
-        ));
-    }
-    for (i, b) in doc
-        .get("buffers")
-        .and_then(Value::as_array)
-        .map_or(&[][..], Vec::as_slice)
-        .iter()
-        .enumerate()
-    {
+    let list = |of: &Value, key: &str| -> Vec<Value> {
+        of.get(key)
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default()
+    };
+    for (i, b) in list(&doc, "buffers").iter().enumerate() {
         let uri = b
             .get("uri")
             .and_then(Value::as_str)
             .ok_or_else(|| format!("{at}: buffer {i} is not a file beside the model"))?;
         read(&beside(at, uri)?)?;
     }
-    Ok(())
+    let mesh = list(&doc, "nodes")
+        .iter()
+        .find_map(|n| index(n, "skin").and(index(n, "mesh")))
+        .ok_or_else(|| format!("{at}: no node with a mesh and a skin"))?;
+    let mesh = doc
+        .get("meshes")
+        .and_then(|m| m.get(mesh))
+        .ok_or_else(|| format!("{at}: no mesh {mesh}"))?;
+    list(mesh, "primitives")
+        .iter()
+        .map(|p| material(&doc, at, index(p, "material")))
+        .collect()
 }
 
 /// The primitives of the model whose glTF text is `json`, at `at` in the pack, its buffers read

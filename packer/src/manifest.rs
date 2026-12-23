@@ -230,6 +230,10 @@ pub struct ManifestMaterial {
     /// A picture of where a clear material ([`Matter::clear`]) is clear, in its red: white as clear as
     /// it says, black not clear at all; and in its green, where what is not clear is a metal.
     pub clear_map: Option<String>,
+    /// A picture of how brightly it glows, in its red.
+    pub glow_map: Option<String>,
+    /// Whether it opens onto a void: its picture seen in layers below the surface (`void_depth`).
+    pub void: bool,
     /// Whether it is wet on floors too, not only on walls.
     pub damp_floors: bool,
     /// Whether a film of slime lies on it where it is damp.
@@ -336,6 +340,8 @@ pub struct ManifestGround {
     pub size: f32,
     /// How strongly the normal picture bends the normal.
     pub normal_scale: f32,
+    /// A fine grain multiplied over it near the eye.
+    pub detail: Option<String>,
     /// Laid on the steep slopes of its grounds rather than on their flat ground: a `[[steep]]`
     /// table's.
     pub steep: bool,
@@ -902,6 +908,7 @@ fn ground(t: &toml::Table) -> Result<ManifestGround, ManifestError> {
         occlusion: picture("occlusion")?,
         size,
         normal_scale,
+        detail: picture("detail")?,
         steep: false,
         fingerprint: fingerprints_of(t.get("fingerprint"), 1)?.remove(0),
         credit: Credit {
@@ -1137,6 +1144,8 @@ fn material_with(
         damp_map: picture("damp_map")?,
         metal_map: picture("metal_map")?,
         clear_map: picture("clear_map")?,
+        glow_map: picture("glow_map")?,
+        void: number("void_depth", 0.05, 50.0)?.is_some(),
         damp_floors: flag("damp_floors")?,
         slime: flag("slime")?,
         ice: flag("ice")?,

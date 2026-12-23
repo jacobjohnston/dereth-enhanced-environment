@@ -251,7 +251,7 @@ Rounds 9 and 10 (via the screenshot session): "Keep the yellow twin as it is, bu
 - Close up the needles read a little lighter and greener than retail's, and the teal firs bluer; the gain
   is the one knob.
 - ee-pack draws each card from the level it takes over from (cards' make 2), as Pyreal's art-pack does
-  since Pyreal 479b8aa5; the two packers write the same bytes in layouts 1 and 2.
+  since Pyreal 479b8aa5; the two packers write the same bytes, in layout 2, the only one ee-pack writes now.
 
 ### Kept deliberately
 
