@@ -2768,6 +2768,10 @@ file = "trees/0x02000BD1_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000BD1_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000BD1_lod3.gltf"
 
 [[variant.bare]]
@@ -2844,6 +2848,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000C67_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000C67_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000C67_lod3.gltf"
@@ -3363,6 +3371,10 @@ file = "trees/0x02000258_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000258_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000258_lod3.gltf"
 
 [[model]]
@@ -3387,6 +3399,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000257_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000257_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000257_lod3.gltf"
@@ -3415,6 +3431,10 @@ file = "trees/0x02000256_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000256_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000256_lod3.gltf"
 
 [[model]]
@@ -3439,6 +3459,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020002D3_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020002D3_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020002D3_lod3.gltf"
@@ -3467,6 +3491,10 @@ file = "trees/0x020002D9_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002D9_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002D9_lod3.gltf"
 
 [[model]]
@@ -3491,6 +3519,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020002DA_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020002DA_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020002DA_lod3.gltf"
@@ -3519,6 +3551,10 @@ file = "trees/0x020002DB_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002DB_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002DB_lod3.gltf"
 
 [[model]]
@@ -3543,6 +3579,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020002D8_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020002D8_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020002D8_lod3.gltf"
@@ -3571,6 +3611,10 @@ file = "trees/0x020003A2_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020003A2_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020003A2_lod3.gltf"
 
 [[model]]
@@ -3595,6 +3639,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020003A3_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020003A3_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020003A3_lod3.gltf"
@@ -3623,6 +3671,10 @@ file = "trees/0x020003A4_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020003A4_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020003A4_lod3.gltf"
 
 [[model]]
@@ -3647,6 +3699,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020003A7_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020003A7_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020003A7_lod3.gltf"
@@ -3675,6 +3731,10 @@ file = "trees/0x020012FB_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020012FB_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020012FB_lod3.gltf"
 
 [[model]]
@@ -3701,6 +3761,10 @@ file = "trees/0x0200129A_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x0200129A_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x0200129A_lod3.gltf"
 
 [[model]]
@@ -3725,6 +3789,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x0200129B_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x0200129B_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x0200129B_lod3.gltf"
@@ -3779,6 +3847,10 @@ file = "trees/0x02001C39_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02001C39_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02001C39_lod3.gltf"
 
 [[model]]
@@ -3803,6 +3875,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000246_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000246_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000246_lod3.gltf"
@@ -3831,6 +3907,10 @@ file = "trees/0x02000240_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000240_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000240_lod3.gltf"
 
 [[model]]
@@ -3855,6 +3935,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x0200062C_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x0200062C_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x0200062C_lod3.gltf"
@@ -3883,6 +3967,10 @@ file = "trees/0x0200062B_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x0200062B_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x0200062B_lod3.gltf"
 
 [[model]]
@@ -3906,6 +3994,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020002F6_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020002F6_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020002F6_lod3.gltf"
@@ -3934,6 +4026,10 @@ file = "trees/0x020004BE_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020004BE_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020004BE_lod3.gltf"
 
 [[model]]
@@ -3958,6 +4054,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020012FF_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020012FF_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020012FF_lod3.gltf"
@@ -3986,6 +4086,10 @@ file = "trees/0x02000322_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000322_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000322_lod3.gltf"
 
 [[model]]
@@ -4010,6 +4114,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020003EE_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020003EE_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020003EE_lod3.gltf"
@@ -4038,6 +4146,10 @@ file = "trees/0x020003EF_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020003EF_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020003EF_lod3.gltf"
 
 [[model]]
@@ -4062,6 +4174,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020003ED_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020003ED_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020003ED_lod3.gltf"
@@ -4090,6 +4206,10 @@ file = "trees/0x020007D4_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020007D4_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020007D4_lod3.gltf"
 
 [[model]]
@@ -4114,6 +4234,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020007D9_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020007D9_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020007D9_lod3.gltf"
@@ -4142,6 +4266,10 @@ file = "trees/0x020003EB_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020003EB_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020003EB_lod3.gltf"
 
 [[model]]
@@ -4166,6 +4294,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020003EA_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020003EA_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020003EA_lod3.gltf"
@@ -4194,6 +4326,10 @@ file = "trees/0x020002D7_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002D7_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002D7_lod3.gltf"
 
 [[model]]
@@ -4218,6 +4354,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000251_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000251_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000251_lod3.gltf"
@@ -4246,6 +4386,10 @@ file = "trees/0x020002DC_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002DC_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002DC_lod3.gltf"
 
 [[model]]
@@ -4270,6 +4414,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020012FC_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020012FC_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020012FC_lod3.gltf"
@@ -4298,6 +4446,10 @@ file = "trees/0x020012FD_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020012FD_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020012FD_lod3.gltf"
 
 [[model]]
@@ -4322,6 +4474,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x0200009D_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x0200009D_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x0200009D_lod3.gltf"
@@ -4349,6 +4505,10 @@ file = "trees/0x020002F2_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002F2_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002F2_lod3.gltf"
 
 [[model]]
@@ -4372,6 +4532,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020002F5_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020002F5_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020002F5_lod3.gltf"
@@ -4399,6 +4563,10 @@ file = "trees/0x020002F4_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002F4_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002F4_lod3.gltf"
 
 [[model]]
@@ -4422,6 +4590,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02001C36_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02001C36_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02001C36_lod3.gltf"
@@ -4449,6 +4621,10 @@ file = "trees/0x02001C34_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02001C34_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02001C34_lod3.gltf"
 
 [[model]]
@@ -4472,6 +4648,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02001C31_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02001C31_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02001C31_lod3.gltf"
@@ -4499,6 +4679,10 @@ file = "trees/0x020002F3_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002F3_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002F3_lod3.gltf"
 
 [[model]]
@@ -4523,6 +4707,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000A35_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000A35_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000A35_lod3.gltf"
@@ -4706,6 +4894,10 @@ file = "trees/0x02000A38_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000A38_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000A38_lod3.gltf"
 
 [[model]]
@@ -4730,6 +4922,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020010C7_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020010C7_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020010C7_lod3.gltf"
@@ -4758,6 +4954,10 @@ file = "trees/0x020010CD_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020010CD_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020010CD_lod3.gltf"
 
 [[model]]
@@ -4782,6 +4982,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x020010C5_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x020010C5_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x020010C5_lod3.gltf"
@@ -5237,6 +5441,10 @@ file = "trees/0x02000BAE_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000BAE_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000BAE_lod3.gltf"
 
 [[model]]
@@ -5260,6 +5468,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000325_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000325_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000325_lod3.gltf"
@@ -5287,6 +5499,10 @@ file = "trees/0x020003A1_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020003A1_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020003A1_lod3.gltf"
 
 [[model]]
@@ -5310,6 +5526,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000F06_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000F06_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000F06_lod3.gltf"
@@ -6509,6 +6729,10 @@ file = "trees/0x02000A67_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x02000A67_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x02000A67_lod3.gltf"
 
 [[model]]
@@ -6533,6 +6757,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02000F8E_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02000F8E_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02000F8E_lod3.gltf"
@@ -6637,6 +6865,10 @@ file = "trees/0x020002F6_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002F6_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002F6_lod3.gltf"
 
 [[model]]
@@ -6662,6 +6894,10 @@ file = "trees/0x020002F5_lod2.gltf"
 distance = 500.0
 
 [[model.lod]]
+file = "trees/0x020002F5_shadow.gltf"
+shadows_only = true
+
+[[model.lod]]
 file = "trees/0x020002F5_lod3.gltf"
 
 [[model]]
@@ -6685,6 +6921,10 @@ distance = 180.0
 [[model.lod]]
 file = "trees/0x02001C39_lod2.gltf"
 distance = 500.0
+
+[[model.lod]]
+file = "trees/0x02001C39_shadow.gltf"
+shadows_only = true
 
 [[model.lod]]
 file = "trees/0x02001C39_lod3.gltf"
@@ -81757,6 +81997,10 @@ file = "trees/0x02000325_eor_lod2.gltf"
 distance = 500.0
 
 [[variant.model.lod]]
+file = "trees/0x02000325_eor_shadow.gltf"
+shadows_only = true
+
+[[variant.model.lod]]
 file = "trees/0x02000325_eor_lod3.gltf"
 
 [[variant.model]]
@@ -81780,6 +82024,10 @@ distance = 180.0
 [[variant.model.lod]]
 file = "trees/0x020002D3_lod2.gltf"
 distance = 500.0
+
+[[variant.model.lod]]
+file = "trees/0x020002D3_shadow.gltf"
+shadows_only = true
 
 [[variant.model.lod]]
 file = "trees/0x020002D3_lod3.gltf"
@@ -81807,6 +82055,10 @@ file = "trees/0x020003A1_eor_lod2.gltf"
 distance = 500.0
 
 [[variant.model.lod]]
+file = "trees/0x020003A1_eor_shadow.gltf"
+shadows_only = true
+
+[[variant.model.lod]]
 file = "trees/0x020003A1_eor_lod3.gltf"
 
 [[variant.model]]
@@ -81830,6 +82082,10 @@ distance = 180.0
 [[variant.model.lod]]
 file = "trees/0x02001C34_lod2.gltf"
 distance = 500.0
+
+[[variant.model.lod]]
+file = "trees/0x02001C34_shadow.gltf"
+shadows_only = true
 
 [[variant.model.lod]]
 file = "trees/0x02001C34_lod3.gltf"

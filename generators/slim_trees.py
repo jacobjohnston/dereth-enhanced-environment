@@ -266,4 +266,5 @@ def main():
         print(f'{id_}: ' + (', '.join(f'{a} to {b}' for a, b in done) + ' triangles' if done else 'already slimmed'))
 
 
-main()
+if __name__ == '__main__':
+    main()

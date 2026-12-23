@@ -97,6 +97,9 @@ def main(pack):
         for h, lod in kept[k + 1:]:
             if h != '[[model.lod]]':
                 break
+            # shadow_trees.py adds the shadow levels after this script.
+            if field(lod, 'shadows_only') == 'true':
+                continue
             file = json.loads(field(lod, 'file'))
             if scale != 1 or tone:
                 name = f'{i}_eor_lod{n}'
