@@ -1421,6 +1421,20 @@ and at the report spot, retail beside pack main and the fix.
 |---|---|---|---|---|
 | Garbage barrel 0x020000A4 | passed: the aged cask open, as the Town Network's garbage barrel is, its staves' tops and inner faces and a floor inside | `aged_furniture.py` | 370 (40 two-sided, 400) | e9a54f79 |
 
+### Tuskers (2026-12-23)
+
+The developer asked for the armoured tusker's plate to be metal ("Can we make the armor shiny/metalic?"), then made a height and normal
+in Gemini for every tusker picture. Not judged in game yet.
+
+- All 53 pictures the tuskers draw (tuskers.py, `generators/tuskers/`, 41 sheets): the tusker's 0x05001A24-1A3C, 0x0500208B, 0x0500208C;
+  the Tusker King's 0x0500208D-2096 and 0x050019D7 (his hammer's stone, also the Renegade Chest's); the snow tuskers' 0x05002FEB-2FED;
+  and the 12 smaller copies 0x05001BA8-1BBE, which take the larger pictures' sheets.
+- Maps are four times the picture, 512 at most (the snow tuskers' 1024). 25 of the pictures had no material; the others had relief.py's or
+  armor.py's, which these replace (0x05001A33, 0x05001A36 and 0x05001A3C are also worn as masks). The 2005 pictures keep theirs.
+- Metal: 26 pictures. The palette's entries 384-639 are steel and 640-895 leather; the king's steel is told by its grey, and his green helm is metal.
+- The first sheets for the thumb claw 0x05001A30 and the plate boss 0x05001A37 did not follow their pictures; the developer made both again.
+- 0x05001BBC is a fur drawing of its own, under the sheet of 0x05001A38.
+
 ### Looked at and left alone
 
 - Props with no depth-mapped picture: 895 of the 3,666 placed props (2,771 have one). Only depth-mapped props were put on cards. 516 of the 2,193 prop pictures have no height map.

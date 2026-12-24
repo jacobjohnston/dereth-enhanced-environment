@@ -15412,10 +15412,10 @@ roughness = "materials/0x050019D7_roughness.png"
 occlusion = "materials/0x050019D7_occlusion.png"
 height = "materials/0x050019D7_height.png"
 damp = 0.0
-grit = "grit/rock.png"
+grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15894,8 +15894,8 @@ height = "materials/0x05001A24_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15910,8 +15910,8 @@ height = "materials/0x05001A25_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15926,8 +15926,8 @@ height = "materials/0x05001A29_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15935,6 +15935,8 @@ texture = "0x05001A2B"
 fingerprint = "picture 64x128 00de7ee4a0f6ec5c"
 base_color = "materials/0x05001A2B_fallback.png"
 keep_retail_picture = true
+metal_map = "materials/0x05001A2B_metal.png"
+brighten = 2
 normal = "materials/0x05001A2B_normal.png"
 roughness = "materials/0x05001A2B_roughness.png"
 occlusion = "materials/0x05001A2B_occlusion.png"
@@ -15942,8 +15944,8 @@ height = "materials/0x05001A2B_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15951,6 +15953,8 @@ texture = "0x05001A2E"
 fingerprint = "picture 64x128 00de3ec4a0f6ec5c"
 base_color = "materials/0x05001A2E_fallback.png"
 keep_retail_picture = true
+metal_map = "materials/0x05001A2E_metal.png"
+brighten = 2
 normal = "materials/0x05001A2E_normal.png"
 roughness = "materials/0x05001A2E_roughness.png"
 occlusion = "materials/0x05001A2E_occlusion.png"
@@ -15958,8 +15962,8 @@ height = "materials/0x05001A2E_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15974,8 +15978,8 @@ height = "materials/0x05001A30_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -15990,8 +15994,8 @@ height = "materials/0x05001A32_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16000,7 +16004,7 @@ fingerprint = "picture 128x128 81587c2400bdb9cb"
 base_color = "materials/0x05001A33_fallback.png"
 keep_retail_picture = true
 metal_map = "materials/0x05001A33_metal.png"
-brighten = 1
+brighten = 2
 normal = "materials/0x05001A33_normal.png"
 roughness = "materials/0x05001A33_roughness.png"
 occlusion = "materials/0x05001A33_occlusion.png"
@@ -16008,8 +16012,8 @@ height = "materials/0x05001A33_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture and its palette's parts by armor.py"
-tool = "armor.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16024,8 +16028,8 @@ height = "materials/0x05001A34_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16040,8 +16044,8 @@ height = "materials/0x05001A35_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16050,7 +16054,7 @@ fingerprint = "picture 64x128 07e1f0f081e3e7cf"
 base_color = "materials/0x05001A36_fallback.png"
 keep_retail_picture = true
 metal_map = "materials/0x05001A36_metal.png"
-brighten = 1
+brighten = 2
 normal = "materials/0x05001A36_normal.png"
 roughness = "materials/0x05001A36_roughness.png"
 occlusion = "materials/0x05001A36_occlusion.png"
@@ -16058,8 +16062,8 @@ height = "materials/0x05001A36_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture and its palette's parts by armor.py"
-tool = "armor.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16067,15 +16071,17 @@ texture = "0x05001A37"
 fingerprint = "picture 32x32 007c3c7e7e3e7c08"
 base_color = "materials/0x05001A37_fallback.png"
 keep_retail_picture = true
+metal_map = "materials/0x05001A37_metal.png"
+brighten = 2
 normal = "materials/0x05001A37_normal.png"
 roughness = "materials/0x05001A37_roughness.png"
 occlusion = "materials/0x05001A37_occlusion.png"
 height = "materials/0x05001A37_height.png"
 damp = 0.0
-grit = "grit/clay.png"
+grit = "grit/metal.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16090,8 +16096,8 @@ height = "materials/0x05001A38_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16099,15 +16105,17 @@ texture = "0x05001A3A"
 fingerprint = "picture 64x64 1818143c3e5e383c"
 base_color = "materials/0x05001A3A_fallback.png"
 keep_retail_picture = true
+metal_map = "materials/0x05001A3A_metal.png"
+brighten = 2
 normal = "materials/0x05001A3A_normal.png"
 roughness = "materials/0x05001A3A_roughness.png"
 occlusion = "materials/0x05001A3A_occlusion.png"
 height = "materials/0x05001A3A_height.png"
 damp = 0.0
-grit = "grit/clay.png"
+grit = "grit/metal.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16115,15 +16123,17 @@ texture = "0x05001A3B"
 fingerprint = "picture 32x64 fc7ffc000020f860"
 base_color = "materials/0x05001A3B_fallback.png"
 keep_retail_picture = true
+metal_map = "materials/0x05001A3B_metal.png"
+brighten = 2
 normal = "materials/0x05001A3B_normal.png"
 roughness = "materials/0x05001A3B_roughness.png"
 occlusion = "materials/0x05001A3B_occlusion.png"
 height = "materials/0x05001A3B_height.png"
 damp = 0.0
 grit = "grit/clay.png"
-grit_repeat = [1, 2]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -16131,8 +16141,6 @@ texture = "0x05001A3C"
 fingerprint = "picture 64x32 3018243a5fdfcf0f"
 base_color = "materials/0x05001A3C_fallback.png"
 keep_retail_picture = true
-metal_map = "materials/0x05001A3C_metal.png"
-brighten = 1
 normal = "materials/0x05001A3C_normal.png"
 roughness = "materials/0x05001A3C_roughness.png"
 occlusion = "materials/0x05001A3C_occlusion.png"
@@ -16140,8 +16148,8 @@ height = "materials/0x05001A3C_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture and its palette's parts by armor.py"
-tool = "armor.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -22414,8 +22422,8 @@ height = "materials/0x05002093_height.png"
 damp = 0.0
 grit = "grit/clay.png"
 grit_repeat = [1, 1]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -45928,9 +45936,9 @@ occlusion = "materials/0x05002FEB_occlusion.png"
 height = "materials/0x05002FEB_height.png"
 damp = 0.0
 grit = "grit/clay.png"
-grit_repeat = [3, 3]
-author = "Worked out from the player's own picture by relief.py"
-tool = "relief.py"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
 license = "CC0-1.0"
 
 [[material]]
@@ -80670,6 +80678,196 @@ tool = "relief.py"
 license = "CC0-1.0"
 
 [[material]]
+texture = "0x0500208B"
+fingerprint = "picture 64x128 0074fe7c7c780000"
+base_color = "materials/0x0500208B_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x0500208B_metal.png"
+brighten = 2
+normal = "materials/0x0500208B_normal.png"
+roughness = "materials/0x0500208B_roughness.png"
+occlusion = "materials/0x0500208B_occlusion.png"
+height = "materials/0x0500208B_height.png"
+damp = 0.0
+grit = "grit/metal.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x0500208C"
+fingerprint = "picture 64x128 000e3e6c6cccf0f8"
+base_color = "materials/0x0500208C_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x0500208C_metal.png"
+brighten = 2
+normal = "materials/0x0500208C_normal.png"
+roughness = "materials/0x0500208C_roughness.png"
+occlusion = "materials/0x0500208C_occlusion.png"
+height = "materials/0x0500208C_height.png"
+damp = 0.0
+grit = "grit/metal.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x0500208D"
+fingerprint = "picture 64x64 0020b0f4fc7cfcf4"
+base_color = "materials/0x0500208D_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x0500208D_normal.png"
+roughness = "materials/0x0500208D_roughness.png"
+occlusion = "materials/0x0500208D_occlusion.png"
+height = "materials/0x0500208D_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x0500208E"
+fingerprint = "picture 64x128 00200080f8f8fa8a"
+base_color = "materials/0x0500208E_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x0500208E_metal.png"
+brighten = 2
+normal = "materials/0x0500208E_normal.png"
+roughness = "materials/0x0500208E_roughness.png"
+occlusion = "materials/0x0500208E_occlusion.png"
+height = "materials/0x0500208E_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x0500208F"
+fingerprint = "picture 32x32 00005cdefeff5f1f"
+base_color = "materials/0x0500208F_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x0500208F_normal.png"
+roughness = "materials/0x0500208F_roughness.png"
+occlusion = "materials/0x0500208F_occlusion.png"
+height = "materials/0x0500208F_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002090"
+fingerprint = "picture 256x256 000000c3c3c3e7ff"
+base_color = "materials/0x05002090_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05002090_metal.png"
+brighten = 2
+normal = "materials/0x05002090_normal.png"
+roughness = "materials/0x05002090_roughness.png"
+occlusion = "materials/0x05002090_occlusion.png"
+height = "materials/0x05002090_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002091"
+fingerprint = "picture 32x32 00fffe6e46103838"
+base_color = "materials/0x05002091_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05002091_normal.png"
+roughness = "materials/0x05002091_roughness.png"
+occlusion = "materials/0x05002091_occlusion.png"
+height = "materials/0x05002091_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002092"
+fingerprint = "picture 64x128 081c1c1e1c3e1c3e"
+base_color = "materials/0x05002092_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05002092_metal.png"
+brighten = 2
+normal = "materials/0x05002092_normal.png"
+roughness = "materials/0x05002092_roughness.png"
+occlusion = "materials/0x05002092_occlusion.png"
+height = "materials/0x05002092_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002094"
+fingerprint = "picture 64x64 00181cbdbdddfbff"
+base_color = "materials/0x05002094_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05002094_metal.png"
+brighten = 2
+normal = "materials/0x05002094_normal.png"
+roughness = "materials/0x05002094_roughness.png"
+occlusion = "materials/0x05002094_occlusion.png"
+height = "materials/0x05002094_height.png"
+damp = 0.0
+grit = "grit/metal.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002095"
+fingerprint = "picture 64x128 003c7e7e7e307e70"
+base_color = "materials/0x05002095_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05002095_metal.png"
+brighten = 2
+normal = "materials/0x05002095_normal.png"
+roughness = "materials/0x05002095_roughness.png"
+occlusion = "materials/0x05002095_occlusion.png"
+height = "materials/0x05002095_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002096"
+fingerprint = "picture 64x32 30183c3f1fdfcf0f"
+base_color = "materials/0x05002096_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05002096_normal.png"
+roughness = "materials/0x05002096_roughness.png"
+occlusion = "materials/0x05002096_occlusion.png"
+height = "materials/0x05002096_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
 texture = "0x050020B2"
 fingerprint = "picture 64x128 023b22ff6ec24376"
 base_color = "materials/0x050020B2_fallback.png"
@@ -91571,6 +91769,38 @@ author = "Height and normal generated with Gemini from the wall's picture; tiled
 tool = "walls.py"
 license = "CC0-1.0"
 
+[[material]]
+texture = "0x05002FEC"
+fingerprint = "picture 1024x1024 08cad00fc4cee3c8"
+base_color = "materials/0x05002FEC_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05002FEC_normal.png"
+roughness = "materials/0x05002FEC_roughness.png"
+occlusion = "materials/0x05002FEC_occlusion.png"
+height = "materials/0x05002FEC_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05002FED"
+fingerprint = "picture 1024x1024 08dbd00fc5cee2c8"
+base_color = "materials/0x05002FED_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05002FED_normal.png"
+roughness = "materials/0x05002FED_roughness.png"
+occlusion = "materials/0x05002FED_occlusion.png"
+height = "materials/0x05002FED_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
 [[variant.cell]]
 cell = "0x01F501DF"
 environment = "0x0D000044"
@@ -91665,3 +91895,363 @@ damp = 0.0
 author = "Height and normal generated with Gemini from the vault's picture; tiled by walls.py"
 tool = "walls.py"
 license = "CC0-1.0"
+[[material]]
+texture = "0x05001A26"
+fingerprint = "picture 64x128 18183c3c3c3c287f"
+base_color = "materials/0x05001A26_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001A26_metal.png"
+brighten = 2
+normal = "materials/0x05001A26_normal.png"
+roughness = "materials/0x05001A26_roughness.png"
+occlusion = "materials/0x05001A26_occlusion.png"
+height = "materials/0x05001A26_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A27"
+fingerprint = "picture 64x128 183c3c3c1c3c3c3c"
+base_color = "materials/0x05001A27_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001A27_metal.png"
+brighten = 2
+normal = "materials/0x05001A27_normal.png"
+roughness = "materials/0x05001A27_roughness.png"
+occlusion = "materials/0x05001A27_occlusion.png"
+height = "materials/0x05001A27_height.png"
+damp = 0.0
+grit = "grit/metal.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A28"
+fingerprint = "picture 64x128 1d1b00001f3e3e3e"
+base_color = "materials/0x05001A28_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001A28_metal.png"
+brighten = 2
+normal = "materials/0x05001A28_normal.png"
+roughness = "materials/0x05001A28_roughness.png"
+occlusion = "materials/0x05001A28_occlusion.png"
+height = "materials/0x05001A28_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A2A"
+fingerprint = "picture 64x128 00000060fcfcf888"
+base_color = "materials/0x05001A2A_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001A2A_metal.png"
+brighten = 2
+normal = "materials/0x05001A2A_normal.png"
+roughness = "materials/0x05001A2A_roughness.png"
+occlusion = "materials/0x05001A2A_occlusion.png"
+height = "materials/0x05001A2A_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A2C"
+fingerprint = "picture 64x128 003c3e1ecee6f00e"
+base_color = "materials/0x05001A2C_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001A2C_normal.png"
+roughness = "materials/0x05001A2C_roughness.png"
+occlusion = "materials/0x05001A2C_occlusion.png"
+height = "materials/0x05001A2C_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A2D"
+fingerprint = "picture 64x128 00180040f8faf888"
+base_color = "materials/0x05001A2D_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001A2D_metal.png"
+brighten = 2
+normal = "materials/0x05001A2D_normal.png"
+roughness = "materials/0x05001A2D_roughness.png"
+occlusion = "materials/0x05001A2D_occlusion.png"
+height = "materials/0x05001A2D_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A2F"
+fingerprint = "picture 64x128 001cdeb4e0fe6e0e"
+base_color = "materials/0x05001A2F_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001A2F_normal.png"
+roughness = "materials/0x05001A2F_roughness.png"
+occlusion = "materials/0x05001A2F_occlusion.png"
+height = "materials/0x05001A2F_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A31"
+fingerprint = "picture 128x128 c3d9786699dd99c3"
+base_color = "materials/0x05001A31_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001A31_normal.png"
+roughness = "materials/0x05001A31_roughness.png"
+occlusion = "materials/0x05001A31_occlusion.png"
+height = "materials/0x05001A31_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001A39"
+fingerprint = "picture 64x64 18383c3dbd9bdbe3"
+base_color = "materials/0x05001A39_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001A39_metal.png"
+brighten = 2
+normal = "materials/0x05001A39_normal.png"
+roughness = "materials/0x05001A39_roughness.png"
+occlusion = "materials/0x05001A39_occlusion.png"
+height = "materials/0x05001A39_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BA8"
+fingerprint = "picture 32x32 0020f0f4fc7cfcf4"
+base_color = "materials/0x05001BA8_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001BA8_normal.png"
+roughness = "materials/0x05001BA8_roughness.png"
+occlusion = "materials/0x05001BA8_occlusion.png"
+height = "materials/0x05001BA8_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BAB"
+fingerprint = "picture 32x64 081c1c1e1c3e3c3e"
+base_color = "materials/0x05001BAB_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001BAB_metal.png"
+brighten = 2
+normal = "materials/0x05001BAB_normal.png"
+roughness = "materials/0x05001BAB_roughness.png"
+occlusion = "materials/0x05001BAB_occlusion.png"
+height = "materials/0x05001BAB_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BAC"
+fingerprint = "picture 32x64 1f3b1800173f3e3e"
+base_color = "materials/0x05001BAC_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001BAC_metal.png"
+brighten = 2
+normal = "materials/0x05001BAC_normal.png"
+roughness = "materials/0x05001BAC_roughness.png"
+occlusion = "materials/0x05001BAC_occlusion.png"
+height = "materials/0x05001BAC_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BAE"
+fingerprint = "picture 32x64 00303000f8fafa8a"
+base_color = "materials/0x05001BAE_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001BAE_metal.png"
+brighten = 2
+normal = "materials/0x05001BAE_normal.png"
+roughness = "materials/0x05001BAE_roughness.png"
+occlusion = "materials/0x05001BAE_occlusion.png"
+height = "materials/0x05001BAE_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BB1"
+fingerprint = "picture 32x64 00000000f8f8fa8a"
+base_color = "materials/0x05001BB1_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001BB1_metal.png"
+brighten = 2
+normal = "materials/0x05001BB1_normal.png"
+roughness = "materials/0x05001BB1_roughness.png"
+occlusion = "materials/0x05001BB1_occlusion.png"
+height = "materials/0x05001BB1_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BB4"
+fingerprint = "picture 16x16 00105cdefeff5f1f"
+base_color = "materials/0x05001BB4_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001BB4_normal.png"
+roughness = "materials/0x05001BB4_roughness.png"
+occlusion = "materials/0x05001BB4_occlusion.png"
+height = "materials/0x05001BB4_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BB5"
+fingerprint = "picture 64x64 c399786699bd99c3"
+base_color = "materials/0x05001BB5_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001BB5_normal.png"
+roughness = "materials/0x05001BB5_roughness.png"
+occlusion = "materials/0x05001BB5_occlusion.png"
+height = "materials/0x05001BB5_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BB8"
+fingerprint = "picture 16x16 00fffe6e66103030"
+base_color = "materials/0x05001BB8_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001BB8_normal.png"
+roughness = "materials/0x05001BB8_roughness.png"
+occlusion = "materials/0x05001BB8_occlusion.png"
+height = "materials/0x05001BB8_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BB9"
+fingerprint = "picture 32x64 07c1f0f0e1d3e71f"
+base_color = "materials/0x05001BB9_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001BB9_normal.png"
+roughness = "materials/0x05001BB9_roughness.png"
+occlusion = "materials/0x05001BB9_occlusion.png"
+height = "materials/0x05001BB9_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BBB"
+fingerprint = "picture 16x16 003c3c3e7e3e7c00"
+base_color = "materials/0x05001BBB_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001BBB_metal.png"
+brighten = 2
+normal = "materials/0x05001BBB_normal.png"
+roughness = "materials/0x05001BBB_roughness.png"
+occlusion = "materials/0x05001BBB_occlusion.png"
+height = "materials/0x05001BBB_height.png"
+damp = 0.0
+grit = "grit/metal.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BBC"
+fingerprint = "picture 32x32 01181e1c3d3f3f3f"
+base_color = "materials/0x05001BBC_fallback.png"
+keep_retail_picture = true
+normal = "materials/0x05001BBC_normal.png"
+roughness = "materials/0x05001BBC_roughness.png"
+occlusion = "materials/0x05001BBC_occlusion.png"
+height = "materials/0x05001BBC_height.png"
+damp = 0.0
+grit = "grit/clay.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
+[[material]]
+texture = "0x05001BBE"
+fingerprint = "picture 32x32 00181cbdbdd9fbff"
+base_color = "materials/0x05001BBE_fallback.png"
+keep_retail_picture = true
+metal_map = "materials/0x05001BBE_metal.png"
+brighten = 2
+normal = "materials/0x05001BBE_normal.png"
+roughness = "materials/0x05001BBE_roughness.png"
+occlusion = "materials/0x05001BBE_occlusion.png"
+height = "materials/0x05001BBE_height.png"
+damp = 0.0
+grit = "grit/metal.png"
+grit_repeat = [1, 1]
+author = "Height and normal generated with Gemini from the tusker's picture; metal and roughness worked out by tuskers.py"
+tool = "tuskers.py"
+license = "CC0-1.0"
+
