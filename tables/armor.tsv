@@ -499,7 +499,6 @@
 0x050002CA	jerkins	all=leather
 0x05000EFA	leggings	all=leather
 0x0500181E	boots	all=quilt bright=metal:all:0.97
-0x05001876	furs	all=fur
 0x05001878	trench-coat	all=leather
 0x0500187A	trench-coat	all=leather
 0x0500187B	trench-coat	all=leather
@@ -1067,7 +1066,6 @@
 0x05001E13	cloth-masks	all=cloth	unskin
 0x0500223C	cloth-masks	all=cloth	unskin
 0x05001DAB	cloth-masks	all=cloth	unskin
-0x05002B73	cloth-masks	all=cloth	unskin
 0x050019EA	cloth-masks	all=cloth	unskin
 0x050019EB	cloth-masks	all=cloth	unskin
 0x050019EF	cloth-masks	all=cloth	unskin
@@ -1150,7 +1148,6 @@
 0x05000C01	hide-masks	all=leather	unskin
 0x05000C04	hide-masks	all=leather	unskin
 0x05000C07	hide-masks	all=leather	unskin
-0x05001873	hide-masks	all=leather	unskin
 0x05001AA7	hide-masks	all=leather	unskin
 0x05001AAB	hide-masks	all=leather	unskin
 0x05001DCD	hide-masks	all=leather	unskin
@@ -1167,9 +1164,6 @@
 0x05001E06	hide-masks	all=leather	unskin
 0x05002C96	hide-masks	all=leather	unskin
 0x05001A67	hide-masks	all=leather	unskin
-0x050019F4	hide-masks	all=leather	unskin
-0x050019F5	hide-masks	all=leather	unskin
-0x050019F7	hide-masks	all=leather	unskin
 0x050025AD	hide-masks	all=leather	unskin
 0x05003305	hide-masks	all=leather	unskin
 0x05003307	hide-masks	all=leather	unskin

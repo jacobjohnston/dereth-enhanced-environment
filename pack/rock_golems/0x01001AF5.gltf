@@ -1,0 +1,129 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "rock_golems.py, quantised by quantise.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    0.1401500403881073,
+    -0.22947901114821434,
+    -0.005515821278095245
+   ],
+   "scale": [
+    0.10697830095887184,
+    0.10697830095887184,
+    0.10697830095887184
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "rock0",
+   "extras": {
+    "retail_part": 0,
+    "retail_surface": 0
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x01001AF5.bin",
+   "byteLength": 3076
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 1328,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1328,
+   "byteLength": 664,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1992,
+   "byteLength": 664,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2656,
+   "byteLength": 420,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 166,
+   "type": "VEC3",
+   "min": [
+    -19544,
+    -32767,
+    -31620
+   ],
+   "max": [
+    19544,
+    32767,
+    31620
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 166,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 166,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 210,
+   "type": "SCALAR"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}

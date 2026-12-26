@@ -28,3 +28,7 @@
 # These two took the end-of-retail recipe of a picture skeleton_vault.py now paints anew (0x05002355, 0x05002619): they keep it here.
 0x05000BBA	mixed	mixed	0.85	repeat=2.000	repeatv=3.000	0.000,0.000,1.000,0.242,rock	0.000,0.242,1.000,0.758,rock
 0x05002355	surface	surface	0	mm=9.5	repeat=0.800	repeatv=1.587
+# 2005's magma golem pictures are not molten: they leave out the end-of-retail pictures' lava tile.
+0x050018B4	surface	surface	0	repeat=0.990	repeatv=1.243
+0x050018B5	surface	surface	0	repeat=1.124	repeatv=1.301
+0x050018B6	surface	surface	0	repeat=0.649	repeatv=0.784

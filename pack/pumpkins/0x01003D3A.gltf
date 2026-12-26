@@ -1,0 +1,287 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "pumpkins.py, quantised by quantise.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    0.005012050271034241,
+    0.09232241660356522,
+    0.042621999979019165
+   ],
+   "scale": [
+    0.43243686854839325,
+    0.43243686854839325,
+    0.43243686854839325
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "face",
+   "extras": {
+    "retail_part": 0,
+    "retail_surface": 1
+   }
+  },
+  {
+   "name": "skin",
+   "extras": {
+    "retail_part": 0,
+    "retail_surface": 0
+   }
+  },
+  {
+   "name": "stem",
+   "extras": {
+    "retail_part": 0,
+    "retail_surface": 2
+   }
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x01003D3A.bin",
+   "byteLength": 19026
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 4664,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4664,
+   "byteLength": 2332,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 6996,
+   "byteLength": 2332,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9328,
+   "byteLength": 1794,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11124,
+   "byteLength": 2232,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 13356,
+   "byteLength": 1116,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 14472,
+   "byteLength": 1116,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 15588,
+   "byteLength": 1026,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 16616,
+   "byteLength": 1016,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 17632,
+   "byteLength": 508,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 18140,
+   "byteLength": 508,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 18648,
+   "byteLength": 378,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 583,
+   "type": "VEC3",
+   "min": [
+    -25475,
+    -24747,
+    90
+   ],
+   "max": [
+    25615,
+    10585,
+    31184
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 583,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 583,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 897,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5122,
+   "count": 279,
+   "type": "VEC3",
+   "min": [
+    -32767,
+    -24747,
+    -31184
+   ],
+   "max": [
+    32767,
+    10585,
+    15569
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5120,
+   "count": 279,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5123,
+   "count": 279,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 513,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5122,
+   "count": 127,
+   "type": "VEC3",
+   "min": [
+    -7134,
+    4771,
+    -23874
+   ],
+   "max": [
+    7643,
+    24747,
+    7381
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5120,
+   "count": 127,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5123,
+   "count": 127,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 189,
+   "type": "SCALAR"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}

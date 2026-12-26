@@ -1402,7 +1402,7 @@
 0x0500215D	wood	wood	0	mm=2.5	repeat=0.376	repeatv=0.082
 0x05002508	surface	surface	0	mm=5	glaze=0.3	repeat=0.336	repeatv=0.336
 0x05000B2E	surface	surface	0	mm=3.5	repeat=0.346	repeatv=0.183
-0x05002B72	surface	surface	0	mm=7	repeat=1.515	repeatv=0.539
+0x05002B72	cloth	cloth	0	mm=2.5	repeat=1.515	repeatv=0.539
 0x05002BD0	surface	surface	0	mm=6	repeat=0.509	repeatv=0.468
 0x05000134	surface	surface	0	mm=5	glaze=0.35	repeat=0.422	repeatv=0.360
 0x050029EC	wood	wood	0	mm=8	repeat=0.700	repeatv=0.650
@@ -1421,3 +1421,11 @@
 0x05000E2D	flat	none	0
 0x05000E31	flat	none	0
 0x05000E32	flat	none	0
+0x05001876	plaster	snow	0	mm=14	repeat=1.200	repeatv=1.200
+0x05002B73	cloth	cloth	0	mm=2.5	repeat=0.800	repeatv=0.800
+0x05001873	surface	surface	0	mm=1.5	glaze=0.45	repeat=0.240	repeatv=0.360
+0x05002C2F	wood	cutout	0	repeat=1.900	repeatv=0.900
+# The magma golems' pictures: molten cracks, which glow.
+0x050018B4	surface	surface	0	grit=lava	repeat=0.990	repeatv=1.243
+0x050018B5	surface	surface	0	grit=lava	repeat=1.124	repeatv=1.301
+0x050018B6	surface	surface	0	grit=lava	repeat=0.649	repeatv=0.784
