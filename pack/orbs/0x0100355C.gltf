@@ -64,21 +64,21 @@
    "name": "surface 0",
    "doubleSided": true,
    "extras": {
-    "retail_surface_id": "0x0800104F"
+    "retail_surface": 0
    }
   },
   {
    "name": "surface 1",
    "doubleSided": true,
    "extras": {
-    "retail_surface_id": "0x0800104C"
+    "retail_surface": 1
    }
   },
   {
    "name": "surface 2",
    "doubleSided": true,
    "extras": {
-    "retail_surface_id": "0x0800104D"
+    "retail_surface": 2
    }
   }
  ],

@@ -28,7 +28,7 @@ DAT = os.environ.get('DAT', '')
 MODELS = ['0x02000B61', '0x020014F3', '0x02001650', '0x02000ABC', '0x02000ABD', '0x02000ABE', '0x02000BE0', '0x02000BE1']
 # Retail's surfaces and the sheet drawn for each.
 SHEET = {0x08000755: 'platform', 0x08000499: 'green', 0x08000754: 'red', 0x08000497: 'blue'}
-KEEP = {0x08000764}  # the tall obelisks' pot, drawn with the game's own surface
+KEEP = {0x08000764: 0}  # the tall obelisks' pot, drawn with the game's own surface, by index
 SIDE = 1024
 BLEND = 48          # texels blended across an obelisk picture's left and right sides, which meet round it
 ROUGH = {'platform': 0.62, 'green': 0.42, 'red': 0.42, 'blue': 0.42}  # the obelisks somewhat glossy, the disc less
@@ -259,7 +259,7 @@ def write_gltf(path, parts):
             'TEXCOORD_0': add(uv2, componentType=5126, count=len(pos), type='VEC2')},
             'indices': add(f, componentType=5125, count=int(f.size), type='SCALAR'), 'material': len(mats)})
         if surface in KEEP:
-            mats.append({'name': f'0x{surface:08X}', 'extras': {'retail_surface_id': f'0x{surface:08X}'}})
+            mats.append({'name': f'0x{surface:08X}', 'extras': {'retail_surface': KEEP[surface]}})
             continue
         pic = SHEET[surface]
         mats.append({'name': pic, 'pbrMetallicRoughness': {

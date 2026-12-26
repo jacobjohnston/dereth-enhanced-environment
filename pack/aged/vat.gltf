@@ -101,7 +101,7 @@
   {
    "name": "water",
    "extras": {
-    "retail_surface_id": "0x08000262"
+    "retail_surface": 1
    }
   }
  ],

@@ -72,25 +72,25 @@
   {
    "name": "stone",
    "extras": {
-    "retail_surface_id": "0x080001F6"
+    "retail_surface": 0
    }
   },
   {
    "name": "moss",
    "extras": {
-    "retail_surface_id": "0x080001F7"
+    "retail_surface": 1
    }
   },
   {
    "name": "band",
    "extras": {
-    "retail_surface_id": "0x080001F8"
+    "retail_surface": 2
    }
   },
   {
    "name": "notch",
    "extras": {
-    "retail_surface_id": "0x080001F5"
+    "retail_surface": 3
    }
   }
  ],

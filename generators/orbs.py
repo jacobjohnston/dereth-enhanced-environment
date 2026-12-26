@@ -1,9 +1,10 @@
 # Orbs drawn round: each orb's graphics object from the player's files, every triangle cut into
 # smaller ones and the points of its ball laid on the ball it was cut from, with normals out from
 # its middle, so the 14-point orb and its kin read as spheres. Each triangle keeps its texture
-# coordinates and its own retail surface (glTF extras.retail_surface_id); spikes, rims and settings
-# off the ball, and panels through its middle (a swirl inside), keep their shape; a triangle between bends part way. No retail point or
-# pixel goes into the pack: the mesh is read from the player's files.
+# coordinates and its own retail surface by index (glTF extras.retail_surface), so it draws in every
+# era; spikes, rims and settings off the ball, and panels through its middle (a swirl inside), keep
+# their shape; a triangle between bends part way. No retail point or pixel goes into the pack: the mesh
+# is read from the player's files.
 # Needs Python with numpy, and pyreal-art (ART, else on the PATH) with End of Retail's files (DAT).
 # orbs.py <pack folder> [graphics object ids]
 import json, os, struct, subprocess, sys
@@ -261,7 +262,7 @@ def gltf(path, prims):
     up = lambda v: np.c_[v[:, 0], v[:, 2], -v[:, 1]]
     for k, p in enumerate(prims):
         mats.append({'name': f'surface {k}', 'doubleSided': bool(p['two']),
-                     'extras': {'retail_surface_id': f"0x{p['surface']:08X}"}})
+                     'extras': {'retail_surface': k}})
         ps.append({'attributes': {'POSITION': add(up(p['P']), 'VEC3', 5126, 34962), 'NORMAL': add(up(p['N']), 'VEC3', 5126, 34962),
                                   'TEXCOORD_0': add(p['U'], 'VEC2', 5126, 34962)},
                    'indices': add(p['I'], 'SCALAR', 5125, 34963), 'material': k})

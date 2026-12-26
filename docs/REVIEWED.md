@@ -1065,7 +1065,7 @@ Left as it is:
 - Open-licensed replacement doors were surveyed (Poly Haven's Large Castle Door, CC0; about twenty CC-BY doors on Sketchfab); most are arched where retail's leaf is a flat-topped slab. The developer kept retail's door.
 
 #### Orbs (12-11)
-- The caster orbs drawn rounder by `orbs.py`, at most 400 triangles each (the developer's limit): retail's own mesh read from the player's files, every triangle cut alike and the points of its ball laid on a true sphere with normals out from its middle; panels through an orb's middle and parts off its ball keep their shape. Each triangle keeps its texture coordinates and its retail surface (glTF `extras.retail_surface_id`).
+- The caster orbs drawn rounder by `orbs.py`, at most 400 triangles each (the developer's limit): retail's own mesh read from the player's files, every triangle cut alike and the points of its ball laid on a true sphere with normals out from its middle; panels through an orb's middle and parts off its ball keep their shape. Each triangle keeps its texture coordinates and its retail surface, by index since 2026-12-24 (glTF `extras.retail_surface`; see "Surfaces in the older worlds").
 - Round 1 passed: the plain Orb 0x0100066E (Orb, the crystal and recall orbs, Quiddity Orb; 18 polygons to 384 triangles), the Mukkir orbs 0x01003CF1 (380), Elysa's Wondrous Orbs 0x010031B8 and 0x010031B9 (282 each), the Asteliary orbs 0x010027A0 (256), the Winter Orb and Orb of Eternal Frost 0x01003D5F (256) and the Pursuit Orb 0x01003D8C (384).
 - Round 1 redo: the seven element orbs 0x0100355A-60 ("Fix swirls": Pyreal drew a remade model's both-sided glass one-sided, so the shell hid the swirl; fixed in Pyreal review/orb-surfaces) and the Orb of Black Fire 0x01002D8F ("an upper dome, a slightly wider center disc, and then a lower oblong/egg-shaped dome": now a smooth lathe through its rings). Round 2 passed all eight: the element orbs at 272 triangles each (their swirl panels kept flat inside) and the Orb of Black Fire at 360.
 - Left as retail draws them: the Blue Orb, Drudge Scrying Orb and Banished Orb (already 88 to 112 triangles), the Assault, Hieromancer's, Splendor and Ironsea orbs (more setting than ball) and the Rift Orb (a carved face).
@@ -1434,6 +1434,461 @@ in Gemini for every tusker picture. Not judged in game yet.
 - Metal: 26 pictures. The palette's entries 384-639 are steel and 640-895 leather; the king's steel is told by its grey, and his green helm is metal.
 - The first sheets for the thumb claw 0x05001A30 and the plate boss 0x05001A37 did not follow their pictures; the developer made both again.
 - 0x05001BBC is a fur drawing of its own, under the sheet of 0x05001A38.
+
+### Monster materials, round 1 (2026-12-24)
+
+The developer asked for material mapping "across the board" on the monsters: metal armour and weapons metal, clubs wood. Page "Monster Materials
+Review", 14 cards, each retail | the pack at 0.6.5 | the new material. All 14 passed ("I approve all of Round 1").
+
+- 124 pictures (monsters.py, `tables/monsters.tsv`, which says what each part of a picture is made of): drudges 0x050018E4-18EE, 0x050018F0,
+  0x050018F3-18F6; banderlings 0x0500202D-2031, 0x05002033-2038, 0x0500203A-203B; Lugians 0x05001BDC-1BE2, 0x05001BE4-1BFA, 0x05001C28-1C2A;
+  Tumeroks 0x05001307, 0x05002BC3-2BCA; skeletons 0x05002B9C-2BA3; liches 0x05000BFE-0C00, 0x05000C02-0C03, 0x05000C05-0C06, 0x05000C08-0C0A;
+  Revenants 0x05002258-2268; Monougas 0x05000F4D-0F51, 0x05000F53-0F54, 0x0500143A-143D; Mosswarts 0x05001E07-1E09, 0x05001E0F-1E12.
+- The client's own picture stays in the creature's palette; relief is the picture's own shading. 66 have metal. 45 replace relief.py's.
+- Corrected on 2026-12-26, when the developer asked to check the Skeletons' helmets: the horns and spikes of 0x05002B9E, 0x05002BA0, 0x05002BA2 and
+  0x05002BA3 were taken as cloth and are horn now, with a leather band at their foot. 0x05002BA1's are steel. The metal is as it was. Passed ("It passes").
+- The skeletons' 0x05002B9C passed with a material here, after every skeleton change was taken out in "Prop Review, Aerfalle Keep bones": retail's
+  mesh and picture, mild relief only. The bones and remains that draw it take it too. tables/recipes.tsv still lists it as none for relief.py.
+- The lich, Mosswart, Tumerok, Lugian and drudge pictures are also on corpses, remains and statues, which change with them.
+- 0x05001307 had only a 2005 material, in the main table; it is a `[[variant.material]]` now, beside End of Retail's.
+- Taken as leather: the drudges' bracers 0x050018E6 and 0x050018F4. The lich's speckled skirt and chest are mail.
+- Left to their own tools: the undead and Tumerok pieces armor.py covers. The 2005 and 1999 pictures keep what they had. Weapons are not in this round.
+
+### Monster materials, round 2 (2026-12-24)
+
+The weapons and shields monsters hold. Same page, 11 cards. All 11 passed ("This batch passes").
+
+- Blades, heads, guards and grips (arms.py, relief unchanged): steel 0x0500029D, 0x05000276, 0x05000278, 0x05000285, 0x05000C56, 0x05000C89,
+  0x05000CCC; gold 0x0500029A, 0x05000275; gilt over leather 0x0500029B, 0x05000291, 0x05000294; metal bands on wood 0x05000C58. 0x05000C54 is gilt again,
+  which a later relief run had taken away. relief.py run on any of these drops the metal, so run arms.py after it.
+- Shields and whole-weapon sheets (monsters.py): 0x05000FD4-0FD6, 0x05000FD8-0FD9, 0x05000FDC, 0x050022CA; 0x0500270C, 0x0500275A, 0x05002959,
+  0x05002E94, 0x05002AF2, 0x050026D3, 0x05002EBC, 0x05002D7B, 0x05002345-2348, 0x050021DA, 0x0500217A, 0x05002531-2533, 0x050020DF, 0x0500209A.
+- Players' weapons draw the same pictures, and so do the Hammer 0x010007A8 and the Shrine of the Blood Pearl 0x0200104F, passed on their own card.
+- The Guruk stone axe's blade is the steel axe heads' picture 0x05000285, so it is steel too. Shown and passed.
+- Not in this round: the skull on the Mhoire shield 0x05002DFA, the Sickle's red blade, and the Olthoi, T'thuun, shadow, ice and crystal weapons.
+
+### Monster materials, round 3 (2026-12-24)
+
+Virindi, Gear Knights, Burun and Aun Tumeroks. Same page, 11 cards. All 11 passed ("Round 3 passes").
+
+- 71 pictures (monsters.py): Virindi robes 0x05000086, 0x05000F6D-0F72, 0x05002B9B, masks 0x05000F69, 0x05000F6B-0F6C, 0x05001B3F-1B40, 0x05002282;
+  Consul and Paradox 0x05002134, 0x05002137-213A; Shadow-touched 0x05002DA2-2DA5; Gear Knights 0x05002EB3-2EB5, 0x05002EBA-2EBB, 0x05002ED0-2ED1,
+  0x05002ED3, 0x05002F81, tabard 0x0500312C; Burun 0x0500230B-230D, 0x0500230F-2311, 0x05002314, 0x05002316-2317, 0x05002319-231B, 0x0500241C,
+  0x0500241F, 0x05002421, 0x05002424-242A; Bosh Bosh 0x050024DE-24E5; Aun Tumeroks 0x05001D25-1D2A, 0x05001E0B-1E0C.
+- The Virindi's sickles (0x01002236) draw round 2's 0x05000C56 and 0x0500029B, shown and passed on their own card, mid-attack.
+- Passed as they are beside the new parts: the Consul's metal hood 0x05002136 and mask 0x05002135, the Burun heads and the Lothus mask 0x05002F8A, all armor.py's.
+- The Aun Tumeroks' tattoos are painted, so the skin under them is shaped as the skin around them.
+- No material: the Rynthid's red blades 0x05003308-3309, which the game draws as pure light.
+- The robes and masks are also on the Statue of a Virindi and on dungeon statics, and 0x05002EB3 on Gear Knights standing in dungeons.
+
+### Monster materials, round 4 (2026-12-24)
+
+Thirty monsters: the Olthoi, the animals, more of the undead, Mites, Marguls, Sclavus, Dolls and Gurogs. Same page, 30 cards. All 30 passed ("Round 4 passes").
+
+- 205 pictures (monsters.py): Olthoi Hive Piercer 0x0500218F-2190, 0x050021A8-21AD; Eviscerator 0x05001C44-1C45, 0x05001C47-1C48; Hive Warrior
+  0x050021ED-21F2; Grubs 0x05002120-2123; Altered Olthoi 0x05001DF7-1DFB; Grievver 0x050019AB-19AE; Reedshark 0x05000069-006B, 0x0500006D-0074; Shreth
+  0x050016EF, 0x050016F1-16F2, 0x050016F4; Phyntos Wasps 0x05002467-2469; Armoredillo 0x05000015-0018, 0x05000095-0097; Gromnie 0x05002B65-2B6C;
+  Mu-miyah 0x05001308-130A; Ursuin 0x050019C7-19C8, 0x050019CB-19CC, 0x050019CE-19CF, 0x050019D1; Rats 0x05000062-0068, 0x05001972-1973; Eaters
+  0x0500257C, 0x0500261F; Niffis 0x050019BF-19C3; Shallows Shark 0x05002C02; Zefirs 0x05000030-0032, 0x05000035-0036; Remoran 0x05002C03; Carenzi and
+  Ravagers 0x05001D15-1D16, 0x05002283-2284; Chickens 0x05000E56-0E57, 0x05000E59, 0x05002193-2194; Mites 0x050023C7-23CE, 0x050023D0-23D2,
+  0x050023D4-23D5; Doomed Spirits 0x0500245A-245D, 0x0500245F, 0x05002462-2463, 0x05002465-2466; Falatacot undead 0x050021BD-21C7, 0x050021CA-21CB;
+  Tormented undead 0x0500244E-2459; Marguls 0x05002285-2295; Scarecrows and the Harvest Reaper 0x050019F1, 0x05001A6F-1A76, 0x05002DB1; Sclavus
+  soldiers 0x05001403, 0x05002DFC, 0x05002DFE-2E01, 0x05002E09, 0x05002E0B-2E10; Dolls 0x05001C5D-1C5E, 0x0500227C-2281; Gurogs and Sodden Cadavers
+  0x05002C20, 0x05002FA9-2FAB.
+- Two new kinds in monsters.py, straw and feather. The Olthoi's black shell is duller than other shell, which turned grey in the sun.
+- Passed as cards ask: the Falatacot's bands on the arms and waist are metal, the Shreth's spines are wood.
+- Left out by the developer: the Shadows, which wear the players' bare skin (0x05000099-009A, 0x0500025C, 0x050003D3-03DE), so a material would change every player.
+- Kept as they were: armor.py's Eviscerator head 0x05001C46 and the Sclavus helms 0x05002DFD and 0x05002E0A.
+- The Niffis shell 0x050019C1 is also on about 2,100 shells outdoors, and many of these pictures are on player masks and dungeon statics.
+
+### Monster materials, round 5 (2026-12-24)
+
+Thirty more: the A'nekshay and A'nekshen, the Harbingers, named villains, Asheron, tentacles, the last Olthoi, coral and crystal golems and more clothes. Same page, 30 cards. All 30 passed ("Round 5 passes").
+
+- 238 pictures (monsters.py): A'nekshay 0x05003096, 0x0500309C-309F, 0x050030A1, 0x050030A9-30AA, 0x050030AC-30B3; A'nekshen 0x0500331F-3325,
+  0x05003327, 0x05003329-332F, 0x05003333-3334; Corrupted A'nekshen 0x0500334B, 0x0500334D-3353; Corrupted Maiden 0x05002CE4-2CEC; Spirit robes
+  0x0500312E-3137; Harbinger 0x05001FDB-1FDF, 0x05001FE1-1FE8; Dark Harbinger 0x05002D97-2D9F; Elemental tentacles, pools and shadow portals
+  0x0500200D-2013, 0x050021F3-21F6, 0x050025DE-25E3; Fiun 0x050025B1-25B2; Merwart 0x05000054-0055, 0x05000057; Moar 0x05002C0F; Bragara
+  0x05002D7D-2D82; Olthoi Queen 0x05001D4B; Olthoi Egg (also on 1,640 dungeon eggs) 0x05001DC2; Phyntos Hive (also on some trees and buildings)
+  0x05001C42-1C43, 0x05002496-2497; Iorik 0x0500216F; T'thuun 0x05002DF8; Nuvillus 0x0500226A-2271, 0x05002273-227B, 0x050022FB-22FC; Hard-Headed
+  Skeleton's bone 0x05002BAB; Aerfalle 0x05002489-2495; Bael'Zharon 0x05001AB1, 0x05001AB3, 0x05001AB6, 0x05001AB8, 0x05001ABB, 0x05001ABD,
+  0x05001ABF-1AC5; Aerbax 0x05002DAE; Coral and crystal golems 0x0500196E, 0x050022FD-22FE, 0x05002BB6-2BB7; Lugian Prisoner 0x050025D1-25DC; Jester
+  0x05002DE9-2DEC; Asheron 0x05002D4C-2D5E; Grael 0x05002C91, 0x05002C93, 0x05002C95; Dark garb 0x05002D60-2D73; Gatekeeper 0x050025CE-25D0; Boots,
+  sandals and shoes 0x05002CD2-2CD3, 0x050032D4-32D5, 0x050032E3-32E4.
+- One new kind in monsters.py, leaf. The Hard-Headed Skeleton's bone passed by name.
+- Drawn as pure light, so without a material: Spectral warriors, the A'nekshay and A'nekshen runes, the Void and Rynthid glows. Left out because player
+  characters wear them: the Mhoire undead skin and the Clay Olthoi.
+
+### Monster materials, round 6 (2026-12-24)
+
+Thirty more: statues, idols and holiday monsters, Martine, Gaerlan and Borelean, and most weapons and shields that monsters still held without a material. Same page, 30 cards. All 30 passed ("All approved").
+
+- 135 pictures (monsters.py): Auroch 0x0500024D, 0x05000252, 0x05000254; Black Ferah 0x050016FD, 0x0500182E-1830, 0x05001832; Loz 0x050016FE-1701,
+  0x05001706-170B, 0x0500174D-174E, 0x05001752, 0x05001844-1845; Judge of the Appeasement and bronze statues 0x05000CBF, 0x05001F33, 0x05002362;
+  Mosswart Enchantment Idol 0x050024AB-24AE; Crude Statue 0x050025C6-25CC; Ruschk Totem 0x05002B56-2B57; Moarself and Santa Sclavus 0x05002D2E,
+  0x05003155; Martine 0x05001F5C, 0x05001F5E-1F60, 0x05001F62-1F65, 0x05001FF8; Gaerlan 0x05001AF0, 0x05001F7C, 0x05001FB8, 0x05001FD7-1FDA; Jaleh
+  al-Thani 0x050020FD-210A; Tressar and the Mhoire undead 0x050030A7-30A8; Count Dardante and Ka'hiri 0x05002CCD, 0x05002D42; Pancake Golem, oven and
+  Thunder Poult 0x05000D32, 0x05002D75, 0x05003316; Borelean Strathelar 0x05002B15, 0x05002C1A, 0x05002EF8; Muck Ball 0x0500136B; Tumerok banner
+  spears 0x05001C51, 0x05001DDC, 0x05001DDE, 0x05001DE0, 0x05002868-2869; Hea weapons 0x05001CF1; Aun weapons 0x05001DBF-1DC0, 0x05001DCB-1DCC;
+  Serpent's Fang 0x05001E19-1E1B; Overlord's Sword and Fetid Dirk 0x050020AB-20AD; Crystal on weapons 0x05001EA7, 0x050020BA, 0x050020C5, 0x05002389,
+  0x0500252A, 0x0500252C-252E, 0x05002530; Ice Shard 0x05002611; Shadow Blade and Shield of Isin Dule 0x05002C87, 0x05002C8C; Blade of the Realm and
+  batons 0x05002BE9, 0x05002BF5; T'thuun weapons 0x05002E73-2E75; Lugian and samurai weapons 0x05002B02, 0x05002BD6-2BD7, 0x05002BF6, 0x05002BF9;
+  Other monsters' weapons 0x05000B2F, 0x05002BF3, 0x05002BF8, 0x05002D7A, 0x05002DAD, 0x05002DF5; Crystal shields 0x05002D5F, 0x05002D77, 0x05002EBD,
+  0x05002EF9, 0x05002F9E; Deru and A'nekshen weapons 0x05002B37, 0x050032EC, 0x05003347.
+- The Judge's stone face is also on 2,285 dungeon markers and altars, and the Ice Shard's ice on 1,891 ice shapes outdoors and 30 buildings.
+- The Royal Guard shield is hard paint: as bare metal it took blue patches from the sky. The T'thuun Claw has no relief, which smeared its stretched blade tips.
+- Left out: K'nath 0x050018B1, 0x05000AEF, 0x0500303E and Gumdrops 0x05003156-3159, which the pack's own models draw; the Statue of Judgment's stone
+  0x05001E62, kept flat with the red crystal obelisk; the Nanjou-tachi's blade edge 0x050032ED, drawn as pure light; and the Tumerok and Lugian
+  townspeople's skin, which player characters wear.
+
+### Monster materials, round 7 (2026-12-24)
+
+Townspeople and other human characters: the hats, robes and armor they wear, and the weapons and shields they hold. Same page, 30 cards. All 30 passed ("Round 7 passes").
+
+- 62 pictures (monsters.py): Kasa 0x0500188D-188E; Towel 0x05001C4E-1C4F; Thorsten Cragstone 0x05002DBD-2DBE; Siabot the Deranged 0x05002E17; Olthoi Fighter
+  clothes 0x05002126, 0x05002129-212B, 0x0500212D-212E; Eye Patch and K'nath Head 0x050021FC, 0x050021FE; Circle of Raven Might 0x05002BF1; Mitts of the Hunter
+  0x05002BF2; Cloaked Covenant Breastplate 0x05002EFA; Suikan Over-robe 0x0500310B, 0x0500310E-310F, 0x05003115-3117; Reinforced Jika-Tabi 0x050032D2; Geraine and
+  Elysa Strathelar 0x05002F83, 0x050010DE; Silifi of Crimson Stars 0x0500192B; Composite Crossbow with Handle 0x05001954; Mace of the Fallen 0x05001B27, 0x050022E8;
+  Shauraloi and Raudaloi 0x05001FFA, 0x05001FFE, 0x05002000; Spear of the Given Heart 0x05001FFC; Hammer of Discipline 0x050020C3; Crescent Moons 0x050020E0-20E1;
+  Weeping weapons 0x050020F6, 0x050021F7; Greater Olthoi Shield 0x05002221-2223; Half Moon Spear 0x050025BA; Insensate Axe 0x050025C1-25C2; Eldrytch Web Blade
+  0x05002BEA; Shields of Yanshi, Sanamar and Silyun 0x05002C2C-2C2D, 0x05002C52-2C53; Red Rune Silveran Spear 0x05002C86; society shields 0x05002E66-2E68;
+  Piercing Wand of T'thuun 0x05002E6F; Sword of the Unknown Warrior 0x05002E7E; Royal Bouquet 0x05002EEB, 0x05002EFB; Prismatic Diamond Shield 0x05003151;
+  wand and Shendolain Crystal Bow crystals 0x05000E0F, 0x050010D7.
+- The two crystals are also on 565 other things, mostly in dungeons.
+- Yanshi's rim is hard paint and the Half Moon Spear's head is not metal: as metal they took blue and grey from the sky.
+- Left out: the townspeople's faces and hair, which players choose from at character creation, and the flat 0x050001B7 the Shadows share.
+
+### Monster materials, round 8 (2026-12-24)
+
+The 2005 versions of the creatures' bodies and armor. Same page, 30 cards. All 30 passed ("Round 8 passes").
+
+- 191 pictures of the 2005 files (monsters.py --into 2005, tables/monsters-2005.tsv): Drudges 0x050018E4, 0x050018E6-18E9, 0x050018EB, 0x050018ED,
+  0x050018EF-18F1, 0x050018F3-18F6; Banderlings 0x0500202D-2031, 0x05002034-2038, 0x05002065; Mosswarts 0x05001E07-1E09, 0x05001E0F-1E10, 0x05001E12; Tumeroks
+  0x0500000D, 0x0500000F-0010, 0x05000012-0014; Monougas 0x05000F4D-0F4E, 0x05000F50-0F54, 0x0500143A-143D; Reedsharks 0x05000069-006B, 0x0500006D-0072,
+  0x05000074; Ursuins 0x050019C7, 0x050019C9, 0x050019CB-19CC, 0x050019CF-19D1; Gromnies 0x0500003F-0044, 0x0500040E-040F, 0x05000458; Armoredillos
+  0x05000015-0016, 0x05000018, 0x05000095-0097; Rats 0x05000066; Shreths 0x050016F1; Chickens 0x05000E56-0E57, 0x05000E59, 0x05002193; Carenzis 0x05001D16,
+  0x05002284; Lugians 0x05000E21, 0x05001BEF, 0x05001BF1-1BF5, 0x05001BF8, 0x05001C29-1C2A; Virindi 0x05000086, 0x05000F69, 0x05000F6B-0F6E, 0x05000F70,
+  0x05000F72, 0x05001B3F-1B40, 0x05002134, 0x05002137-213A; Skeletons in armor 0x0500226A, 0x0500226D-226E, 0x05002271, 0x05002273, 0x05002278,
+  0x0500227A-227B; Liches and Gelidites 0x05000BFF, 0x05000C08, 0x050022DD-22E0, 0x050022E2-22E5; Revenants 0x05002258, 0x0500225E, 0x05002260, 0x05002267;
+  Falatacot spirits 0x050021BE-21C0, 0x050021C4-21C9; Phantoms 0x0500245A-245C, 0x0500245F-2461, 0x05002463-2464, 0x05002466; Tuskers 0x05001A24-1A25,
+  0x05001A2A-1A2C, 0x05001A2E-1A2F, 0x05001A33, 0x05001A38, 0x05001A3B; Siraluuns 0x05001CDC-1CDD, 0x05001CE4-1CE6; Sclavuses 0x05001404, 0x05001406,
+  0x0500140B-140C; Young Olthoi 0x05001680; Hollow Minions 0x050019E5, 0x050019ED-19EE; The Harbinger 0x05001FDF, 0x05001FE1, 0x05001FE3, 0x05001FE5-1FE8,
+  0x050021F5; Dolls and scarecrows 0x050019F1, 0x05002281; Bael'Zharon 0x05001AB6, 0x05001ABB, 0x05001AC1-1AC3.
+- 48 End of Retail pictures (tables/monsters.tsv), 43 that 2005 draws too and End of Retail's own five beside 2005's: Banderlings 0x0500202C; Tumeroks 0x0500000C, 0x0500000E,
+  0x05000011, 0x05000136; Skeletons in armor 0x05002269, 0x05002272; Mattekars 0x050013F6-13F9, 0x050013FB-13FC, 0x050029FA; Sclavuses 0x05001404, 0x05001406,
+  0x05001409; Olthoi 0x05001C8E-1C92, 0x05001D23, 0x05001D48-1D4A, 0x05001D4C-1D4E; Young Olthoi 0x0500005C-0060, 0x05000155, 0x0500167E-1680; Hollow Minions
+  0x050019E2-19E7, 0x050019E9, 0x050019EC-19ED; Dolls and scarecrows 0x05001BD7.
+- 2005's Mattekars (0x02000486) are drawn from End of Retail's files, so End of Retail's pictures have the materials (tables/drawn-as-eor.tsv).
+- Left out: 97 pictures close enough to End of Retail's to take its materials already, the golems (golems.py, relief.py), and the skin and faces player
+  characters wear.
+- Judged in the studio from the 2005 files. Not tried in the running game.
+
+### Monster materials, round 9 (2026-12-24)
+
+The 2005 files' named people, and the armor and clothes 2005's characters wear, players included. Same page, 30 cards with the scarecrows' heads. Passed ("Looks good").
+
+- 191 pictures of the 2005 files (armor.py --into 2005 from tables/armor-2005.tsv, and monsters.py --into 2005): Gaerlan 0x05001AF2, 0x05001FB8; Slithis
+  0x05001A8B-1A90, 0x0500216F; Iorik 0x05002173; Asheron 0x05001AEC; Hevk Loz 0x050016FE-16FF, 0x05001706-1708, 0x0500170A-170B, 0x0500174D, 0x05001844-1845;
+  Black Ferah 0x0500182E-1830; Hats and masks 0x050002C3, 0x0500188D, 0x05001E18, 0x050020A1, 0x05002149, 0x050021FC, 0x0500223C; Towel and slippers
+  0x05001C4E-1C4F, 0x05001E5E; Martine 0x05001F5F, 0x05001F62, 0x05001F65, 0x05001FF8; Jaleh al-Thani 0x050020FD, 0x05002102-2104, 0x05002108-210A; Olthoi
+  Fighter 0x05002126-212B, 0x0500212D-2130; Bronze statues 0x05000CBF; Celdon 0x0500009D, 0x050000A7, 0x0500019B; Koujia 0x050001BB, 0x050001C1-01C2,
+  0x050001C7; Yoroi 0x05000E69; Amuli 0x05001892-1894, 0x05001897; Canescent Mattekar Robe 0x05001E4C, 0x05001E4F; Covenant 0x05001FA0, 0x05001FA2-1FA5,
+  0x05001FA8; Scale mail 0x05000263, 0x05000267, 0x050002D2, 0x050002D7, 0x050002E1, 0x050003D0, 0x05002040; Antius' Celdon 0x05002195-2198, 0x0500219A-219E,
+  0x050021A0, 0x050021A2-21A4; Kireth Gown 0x05001A08-1A0C, 0x05001A0F-1A10; Lorica 0x050023A6, 0x050023A8-23AA, 0x050023AF-23B3; Nariyid 0x050023B5-23B6,
+  0x050023B8, 0x050023BB; Auroric Exarch 0x050020CE, 0x050020D0-20D1, 0x050020D3-20DA; Shirts, trousers and aprons 0x050000A1, 0x0500025D-025F,
+  0x050002BD-02BE, 0x050003CF, 0x05000CEA, 0x05000F5A, 0x05000F5C, 0x0500140D, 0x0500187A-187B, 0x05001880, 0x0500188F; Chain mail 0x050000AA, 0x050002B6,
+  0x050002C1, 0x050002C8, 0x050002D1, 0x050003CC, 0x05000EC3, 0x0500203F; Studded leather 0x05000262, 0x05000266, 0x050002B5, 0x050002DA, 0x050002E2,
+  0x050002E4, 0x050003D1, 0x05000EF8, 0x0500181E, 0x0500203E; Plate mail 0x05000264-0265, 0x050002B8, 0x050002CD, 0x0500203D, 0x05002041; Robes
+  0x05001882-1883, 0x05001FC0-1FC1, 0x05001FC3-1FC6, 0x05001FC8; Olthoi and other helms 0x05001A47, 0x05001A4D, 0x05001B11; Jumpsuit 0x05001E4D-1E4E,
+  0x05001E51-1E52; Raiments 0x05002153-2155, 0x05002157-215A, 0x050023C2, 0x050023C6.
+- 23 End of Retail pictures that 2005 draws too (tables/monsters.tsv): Gaerlan 0x05001AE3-1AE7, 0x05001AE9-1AEA, 0x05001AF1-1AF2; Slithis 0x05001A8A-1A90;
+  Iorik 0x05002170-2175; Yalaini 0x05000127.
+- Plate mail's chest pictures 0x05000264-0265 and 0x050002B8 are also worn by leather coats, shirts and breastplates in both eras, so those shine like steel.
+  Shown on the page, no note on it.
+- The bronze statues wear ordinary armor tinted green, so only the armor's metal shines. Shown on the page, no note on it.
+- The Auroric shoulder spikes 0x050020D9 have no relief: it slid their straps off the stretched picture.
+- Judged in the studio from the 2005 files. Not tried in the running game.
+
+### Monster materials, round 10 (2026-12-24)
+
+The 2005 Mattekars, and the weapons and shields 2005 creatures hold. Same page, 30 cards. Passed ("Round 10 approved").
+
+- 44 pictures of the 2005 files (tables/monsters-2005.tsv): Aun weapons 0x05001BFC, 0x05001DB4-1DB5, 0x05001DB8-1DBD; Common weapons 0x05000275, 0x05000290,
+  0x05000294, 0x0500029A, 0x050002A7, 0x05000A74, 0x05000A8A, 0x05000B30, 0x05000C51, 0x05000C58, 0x05000C89, 0x05000E10; Renegade bows 0x05001A7E-1A7F;
+  Covenant Shield 0x05001F90; Olthoi axes 0x05001C08; Burun weapons 0x05001951, 0x05001D72, 0x05001E0D, 0x050021CE; Elari bow 0x05001DD3-1DD4; Kite Shield
+  0x05000FD4; Tower Shield 0x05000FD5; Weeping weapons 0x050020F5-20F6, 0x050021F7, 0x050021F9; Fetid Dirk 0x050020AD; Iasparailaun 0x05001FD7, 0x05001FDA;
+  Mattekars 0x050013F8-13F9, 0x050013FB-13FC.
+- 51 End of Retail pictures that 2005 draws too (tables/monsters.tsv): Buadren 0x05001DE4; Aun weapons 0x05001DA4-1DA6, 0x05001DAC-1DB3, 0x05001DB6-1DB7,
+  0x05001DBE, 0x05001DC3; Common weapons 0x05001953; Tumerok spears 0x05001C50, 0x05001C52, 0x05001DD5-1DDA, 0x05001DDD, 0x05001DDF, 0x05001DE1-1DE2; Pickaxe
+  0x05000DB5; Skull Wand 0x05001B9C, 0x05001E25-1E28, 0x05001E2D; Mug 0x05000D8D; Oswald's Dirk 0x0500211E-211F; Weeping weapons 0x050021F8; Fishing Pole
+  0x050017F8, 0x050018DF; Burun weapons 0x05000E93, 0x05001F8B; Elari bow 0x050018AD, 0x05001DCE; Superior Shield 0x05002178-2179; Quadruple-bladed Axe
+  0x0500215E-2160.
+- 2005's Mattekars (0x02000486) are drawn from their own files since Pyreal's faa4e0998, so tables/drawn-as-eor.tsv leaves out none of their pictures now.
+- Not on a card: the Mug's 0x05000D8D (the pack draws its own mug model) and the Coconut's 0x05000B30 (the 2005 files draw the pack's orb model white there).
+- Judged in the studio from the 2005 files. Not tried in the running game.
+
+### Monster materials, round 11 (2026-12-25)
+
+The End of Retail creatures and held weapons that still had relief alone. Same page, 37 cards. Passed ("Round 11 passes").
+
+- 108 pictures (tables/monsters.tsv): Banderlings 0x05002065; Drudge Balloon 0x05002394, 0x050025C0; Straw creatures 0x05000EE8, 0x050029FF; Jester
+  0x05002DEF-2DF0; Magma Golem 0x050018B4-18B6; Mukkir 0x05002C1F; Sleech 0x05002C10; Sclavus soldiers 0x05002E02, 0x05002E04-2E08; Siraluun 0x05001CDC-1CDD,
+  0x05001CE4-1CE6; Skeletal Swashbuckler 0x05000B3C; Thrungus 0x0500257E; Undead Ruschk 0x05002768; Common weapons 0x05000290, 0x05000A74, 0x05000A8A,
+  0x05000B30, 0x05000E10; Burun weapons 0x05001951, 0x05001E0D, 0x050021CE; Elari bow 0x05001DD3-1DD4; Weeping weapons 0x050020F5, 0x050021F9; Covenant Shield
+  0x05001F90; Aun weapons 0x05001DB4-1DB5, 0x05001DB8-1DBD; T'thuun weapons 0x05002E6B, 0x05002E6D-2E6E, 0x05002E70, 0x05002E72; Ensorcelled weapons
+  0x05002340-2344, 0x05002349-234D, 0x0500238A-238F, 0x05002AA6; Sword of Frozen Fury 0x050020DB-20DC; Lightning Mazule 0x0500295A; Dericost Blade 0x05002BF7;
+  Gear Knight weapons 0x05002EBF, 0x05002F99, 0x05002F9B-2F9C; Magari Yari 0x0500275B; Noble weapons 0x050020C8, 0x050024D6, 0x050024D8-24D9; Elemental staves
+  0x05001F8F; Kul'dir 0x05002AD5; Niffis Shell 0x05000FD7, 0x05003150; Royal Bouquet 0x05002EDF, 0x05002EE1; Celestial Hand Blade 0x05002D2D; Mana Phials
+  0x05000F7F; Raven Hand weapons 0x050026D2, 0x05002BF0; Strathelar shields 0x05002C31-2C32; Assassin's Edge 0x05002B54; Half Moon Spear 0x050002A4; Walking
+  Cane 0x0500218E; Black Spear 0x05002C7D; Ice weapons 0x050026EF, 0x05002AF3-2AF4; House Mhoire Shield 0x05002DFA; The Boar of Cinghalle 0x05002CF5-2CF8; Beret
+  0x05002A89-2A8A.
+- 0x050002A4, 18B4-18B6, 1F8F, 20DC and 218E have the same parts for the 2005 files (tables/monsters-2005.tsv).
+- 0x05000EE8 is the straw creatures' straw and also the hay on about 5,000 objects.
+- Judged in the studio. The 2005 Elemental staves and Walking Cane were not rendered. Not tried in the running game.
+
+### Monster materials, round 12 (2026-12-25)
+
+The statues and creature-like objects no earlier review had judged, the last group of the survey. Same page, 37 cards. Passed ("Round 12 passes").
+
+- 84 pictures (tables/monsters.tsv): Viridian statues 0x050024FB, 0x050024FE, 0x05002502; Dark Monolith 0x050023D9-23DA; Bones of the effigies and urns
+  0x05000E29-0E2A, 0x05000E2F-0E30, 0x05000E33-0E34, 0x05000E37, 0x05002411; Idols 0x05001AA6, 0x05001AA8-1AAA, 0x05001AAD; Arena statues 0x05002686; Judgment
+  Statue 0x05001829; Pedestals 0x05001800, 0x0500182B; Busts 0x0500251A, 0x0500251C-251D; Bronze Banderling 0x05000019-001A, 0x0500001C, 0x0500001E; Totems
+  0x05002C22; Puzzle Box 0x05002110-2113; Pancake Golem 0x05002D74; Candy Stick 0x05001E64-1E65; Exploration Marker 0x05001B3D-1B3E; Enchanted Mnemosyne
+  0x05001BD8; Verdigris 0x05001F55; Menhir 0x05001231; Blue Coral Reef 0x05002BEB; Aetherium core 0x05002EBE; Aetherium deposit 0x05001E39, 0x05001E3B-1E3C;
+  Surveying Device 0x050027F5; Nightmare Gate 0x050019AA; Ornate Pillar 0x05001FD6; Bells 0x05001DA7, 0x05001DA9-1DAA; Bier 0x05000E19; Book stands 0x05001418;
+  Book of Eibhil 0x05002BD0; Kegs 0x050029EC, 0x050029EE, 0x05002AE2-2AE3; Society banners 0x05002DDC-2DDE; Gravestone 0x05002D45; Presents 0x05002086; Holiday
+  Presents 0x0500020C, 0x05001B2C, 0x05002088; Keh Fire 0x05002B8D; Desert flowers 0x05003048; Bucket and Bookshelf 0x050026DF; Hatches 0x05001426,
+  0x05001E6F-1E70; Locks 0x0500329F; Cluttered Table 0x05001E41, 0x0500214B; Target 0x050026CD; Loom and Spinning Wheel 0x05001F54, 0x05001F56-1F59; Doors
+  0x05002640.
+- 17 of them have the same parts for the 2005 files (tables/monsters-2005.tsv): 0x05000E30, 0x05000E33, 0x05001231, 0x05001426, 0x05001829, 0x05001AA9,
+  0x05001B3D-1B3E, 0x05001BD8, 0x05001E3C, 0x05001E41, 0x05001E65, 0x05001F55, 0x05001F57, 0x05002112-2113, 0x0500214B.
+- The skeleton bones (0x05000E29-0E2A, 0E2F-0E30, 0E33-0E34, 0E37, 2411) passed with the round, after the card named that skeleton remains had once been kept
+  as retail. The 2005 Skeletons draw 0x05000E30 and 0x05000E33. The remains' other pictures stay as they were.
+- 0x050026DF, the stone of the bucket, is on about 840 placed objects and is milder on all of them.
+- Not on a card, as no render showed them: 0x05000E19, 0x05002B8D and 0x0500020C.
+- Judged in the studio. Eight objects were rendered from the 2005 files, not every one of the 2005 pictures. Not tried in the running game.
+
+### Snowmen (2026-12-24)
+
+The developer asked to rework the snowmen's model, then chose no new pictures ("lets just make sure we capture materials
+appropriately, and increase the poly count"). Every model draws the game's own surfaces, named by their place in the part's list,
+so 2005's pictures and dyed masks keep working. Judged in the studio, retail beside pack main and the fix. Not tried in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| The snowmen's 18 parts (0x010019D7-19DD, 0x0100282C, 0x0100286A, 0x01001A53, 0x01002D08, 0x01003D1D-3D20, 0x01003D5B, 0x01003D5E, 0x010040C6): the ordinary, scowling, two-headed, three-eyed, blind, noseless, headless, chef, fez and Abominable snowmen and the masks | passed ("They pass") | `snowmen.py` | 1,045 for the ordinary snowman (218, 1,090) | 00481960 |
+| The snowmen landblocks place, drawn whole (`[[variant.local]]`): 0x020006FD at 0x80E1, 0xC720 and 0xCA30, 0x020006FE at 0x87E0, 0x02000E8E at 0x5768, 0x02000BC5 at 0x5768 and 0x586F, 0x02000BC7 at 0x5768, the melted 0x02000FF7 at 0x5861 and 0x9F29 | passed with them | `snowmen.py` | at most 1,045 (1,090) | 00481960 |
+
+- Materials, all relief.py now: snow 0x05001876 was armor.py's fur and is packed snow; brim and coal 0x05002B73 was a woven mask cloth and
+  is felt; carrot 0x05001873 was leather and is smooth; the Abominable's branch 0x05002C2F had none. Hat and pipe 0x05002B72 is felt,
+  which replaces the relief passed in prop round 14. The hood that shares the snow picture (clothing 0x1000067D) looks the same.
+- Each flat arm is 34 triangles (retail 2), held to the whole snowman's limit.
+- Left the game's: the nine placed 0x020006FD in 0x5768, since a whole model there would also replace the eight Snowman Sentries and
+  stop their motions (Pyreal would have to draw part models on placed objects), and 2005's top hat, which has another shape.
+- Not snowmen, left out: the snowglobe 0x02000E75, the snowballs 0x020006FF and 0x02000701, the Snow Drift 0x0200176D and the painting 0x020019D5.
+
+### Rock golems (2026-12-24)
+
+One of five simple monsters the developer picked to remodel. Broken, weathered boulders in the game's outline, drawn with the game's own
+surfaces. Judged in the studio, retail beside the rework: Granite, Iron, Platinum and Coral, whole and close, walking and dead. Not tried in
+the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| The rock golems' ten parts (0x01001ADB, 1ADE, 1AE1, 1AE5, 1AE8, 1AEF, 1AF2, 1AF5, 1AF7, 1AFB), in setups 0x020007CA, 0x02001AA6 (Burning Sands) and 0x020016CA (Syrup Elemental) | passed ("They pass") | `rock_golems.py` | 2,750 for a golem (555, 2,775) | 0c4b307f |
+| The magma golems' ten parts (0x01001AB7, 1ABA, 1ABD, 1AC1, 1AC4, 1ACB, 1ACE, 1AD1, 1AD3, 1AD7), in setup 0x020007CB (Magma, Fire, Repair, Smithing) | passed ("Both pass") | `rock_golems.py`, the same ten shapes | 2,750 for a golem (555, 2,775) | bfc3b913 |
+
+- No material changed. The flat faces catch the metal golems' shine (golems.py) in larger patches, and the mud golems read as chipped wet clay.
+- The pictures lie as the game lays them, from the front, but turned onto the sides, tops and undersides, where the game's smear.
+- The 2005 shapes are the same and take these. The 1999 golem is one model of its own and is not touched.
+- The magma golems' pictures (0x050018B4, 18B5, 18B6) take the lava grit tile, by which Pyreal makes their cracks glow, as it does on the game's own
+  parts. 2005's pictures under those ids are not molten and keep the clay tile (tables/recipes-2005.tsv).
+- Pyreal draws the Syrup Elemental as a body of syrup and hides its boulders, so these shapes show on it only with that off, or in another client.
+- Not done: the Wood, Ice, Obsidian and Diamond golems, whose parts are mostly hollowed and unwrapped, so need shapes and picture layouts of
+  their own.
+
+### Penguins (2026-12-24)
+
+The parts were rebuilt from code and draw the game's own pictures, so the palettes and the Uber Penguin's armored picture keep working.
+Judged in the studio, retail beside the fix. Not tried in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| The penguins' seven parts (0x010035EF, 0x010035F0-35F3, 0x01003602, 0x01003603): every penguin creature, setup 0x02001252 | passed ("They pass") | `penguins.py` | 956 (192, 960) | 732afbfa |
+| Mr. P. Holiday Pack Doll 0x0200165C: its own head 0x01003F57 | passed with them | `penguins.py` | 1,148 for the doll (244, 1,220) | 732afbfa |
+| Penguin Mask 0x020014D7 (0x01003D2C) and Uber Penguin Mask 0x020014D8 (0x01003D2D) | passed with them | `penguins.py` | 120 each (26, 130) | 732afbfa |
+| Wing 0x02001261 (0x0100368A) and beak 0x0200127C (0x010036AA) | passed with them | `penguins.py` | 68 (16, 80) and 40 (8, 40) | 732afbfa |
+
+- No material changed: 0x0500257D and 0x05002AC6 keep armor.py's.
+- Left the game's: the egg 0x02001265, already round and shared with the nest 0x0200129C, and the flat framed paintings 0x020019BD and 0x02001B0D.
+- Pack Pumpkin P. 0x0200162E wears these body parts; its head 0x01003F2A belongs to the pumpkins.
+- 2005 and 1999 have no penguins.
+
+### Tentacles, tendrils and eye stalks (2026-12-24)
+
+Rebuilt round, part by part, so the game's motions still bend them, with a dome round each pivot. Every model draws the game's own
+surfaces, so the kinds' palettes and picture swaps keep working; no new pictures or materials. Judged in the studio, retail beside
+the fix, whole, close and bent in an attack. Not tried in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| The Slithis kind's 7 parts (0x010015A3-15A9, setup 0x020004D6): Slithis, Slithayr, Sulthis and Sishalti, the Irkith and Ithik Stalks, the Acidic, Electric, Fiery and Icy Tentacles, the Pumpkin Vine and the Living Tome's arms | passed ("They pass") | `tentacles.py` | 2,056 (412, 2,060) | 483f045c |
+| T'thuun's 7 parts (0x01004244-424A, setups 0x02001855 and 0x02001856), the painted amber eyes standing out | passed with them | `tentacles.py` | 2,024 (412, 2,060) | 483f045c |
+| The Iorik's 7 parts of bone (0x01002F0A-2F10, setup 0x02000F89), also the loose bones 0x02001621-1623 and the Bone Door 0x02000FDB; 0x02001621 whole where landblocks place it | passed with them | `tentacles.py` | 1,780 (370, 1,850) | 483f045c |
+| The Sath'tik's 7 parts (0x01003183-3189, setup 0x02001059), also the Acidic Tendril and the Odd Looking Vine; the still ones 0x02001061, and 0x02001059 at 0x016A, 0x01F2 and 0x02D9, drawn whole | passed with them | `tentacles.py` | 1,780 (370, 1,850) | 483f045c |
+
+- No eye stalk has an eyeball in the game: they are the tentacles' parts drawn larger, so none was added.
+- Left the game's: the three placed 0x02001059 in 0x444F, where a whole model would also replace the Odd Looking Vine and stop its
+  motions, the placed Living Tomes 0x02000FAB, and 1999's tentacle, which has another shape.
+
+### Olthoi grubs, larvae and eggs (2026-12-24)
+
+Rebuilt from code as one `[[model]]` per part, drawing the game's own surfaces, so every color keeps its palette and no picture is new.
+Judged in the studio on one board, retail beside the rework, whole, close, walking, attacking and dying, with the unmerged
+monster-materials branch's materials. Not tried in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Plated grub, 6 parts (0x01002E53-2E58): 0x02000F3D (Olthoi Grub, Larvae, Soldier, Noble, Nymph, Eviscerator), the Paradox-touched 0x020016FB, and the Grub Bite 0x02000F3C, which is its tail | passed ("They pass") | `olthoi_grubs.py` | 918 (185, 925) | 981ab8b5, e14472cf |
+| Older grub, 8 parts (0x01001575, 1577, 1579, 157B, 157D, 157F, 1581, 1583): 0x020004D4 and the Phyntos Larva 0x02001941 | passed with it | `olthoi_grubs.py` | 1,104 (232, 1,160) | 981ab8b5 |
+| Olthoi Egg 0x0100263F: 0x02000AE1 and the Paradox-touched 0x02001706, also keyed by setup for the eggs landblocks place | passed with it | `olthoi_grubs.py` | 760 (157, 785) | 981ab8b5 |
+
+- Shell plates have thick edges and flesh swells into each joint; at the widest bends the plates part as far as retail's.
+- After the verdict, e14472cf rounded the flat top of the tail tip and drew in flesh that showed through the last plate; checked in the studio, sent to the developer.
+- 2005 has all three shapes and takes the models; 1999 has the older grub alone, which takes them too.
+- Not these parts, left out: the legged nymphs 0x02000AAB, 0x02000AAD, 0x020016FA, 0x020016FC, 0x020016FD, 0x02001707, the Burun Egg 0x02001145 and the Glowing Pustule 0x02000F43.
+
+### Pumpkins (2026-12-24)
+
+The developer asked for the Pumpkin Lord, the Pumpkin Kin "and Pumpkin models in general". Judged in the studio, retail beside the fix,
+over three rounds. Not tried in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Pumpkin Lord and King 0x020014C9: parts 0x01003D32-3D3A, 0x01003D4B, 0x01003D4C, the head's face cut through | round 1 "The bump map is a bit too intense, the orange a bit light, and the sheen a bit lacking"; round 2 "still too splotchy", then "generate a better texture more accurate to real pumpkins"; round 3 "Approved" | `pumpkins.py` | 3,691 (802, 4,010) | 99bcf7f8 |
+| The shared pumpkin 0x01001E41, 0x010027B6, 0x01002E86, 0x01003D29, 0x01003D1C, 0x01003D21: Pumpkin Kin 0x020014E0, Majestic 0x020014E1, Great, Golden, Gigantic, Mangled and Backpack 0x02000949, Pumpkin Head 0x02000B71, Flaming Pumpkinhead 0x0200097A, the jack o' lanterns, the pumpkin the Harvest Reaper holds | approved with it | `pumpkins.py` | 329 (66, 330) | 99bcf7f8 |
+| The scarecrows' head 0x01001E1E, the shared pumpkin moved to their neck, in both eras | "Scarecrows need to use the new pumpkin models", then "Looks good" | `pumpkins.py` | 329 (66, 330) | a91ac835 |
+| Pack Pumpkin P.'s head 0x01003F2A (0x0200162E), Pumpkin Shield 0x01004087 (0x0200174B), marshmallow 0x01003D52 | approved with it (the board showed only the shield) | `pumpkins.py` | 343 (72, 360), 531 (281, 1,405), 82 (20, 100) | 99bcf7f8 |
+| The pumpkins landblocks place, drawn whole (`[[variant.local]]`): 0x02000949 at 0x2B11 and 0xB381, 0x0200094C at 0x5651, 0x6143, 0xA1A4 and 0xB687, 0x0200097A at 0x6143 and 0xB687, 0x02000F60 at 0x6345 and 0x88BF, 0x020014C7 at 0x005B, 0x020014CB at 0x00AF | approved with it; only 0x88BF was seen in place | `pumpkins.py` | 329 (66, 330) | 99bcf7f8 |
+
+- Pictures painted from code in the game's layout: rind 0x050019F4, faces 0x050019F5, 0x050019FE, 0x050019FF and 0x05002D09-2D0C, stem
+  0x050019F7. The first two and the stem were armor.py's leather (clothing round 3's hide masks); the other six had no material.
+- The shared pumpkin's faces stay painted, since clothing tables swap the picture on one model. Only the Lord's and the shield's are cut.
+- After the approval the dimples under the Lord's off-center stems were closed; the sky showed through one in his attack.
+- A jack o' lantern with another face dropped in one of the blocks above would be drawn with the model placed there.
+- The scarecrows lay one of four palettes (orange, golden, red, buff) over the pumpkin's pictures, and Pyreal draws a dyed picture from the
+  game's files, so their heads keep the game's colors on the new model.
+- 2005 has the shared pumpkin and wears the same model and rind; 1999 has no pumpkins.
+- Not pumpkins, left out: Pumpkin Follower 0x02000889 (a corpse), the cookie cutter 0x020014E3, the gingerbread 0x020014E4 (it wears the
+  new pictures), and the food models 0x02000600, 0x0200060A and 0x020000EC. The Pumpkin Vine 0x020004D6 goes with the tentacles.
+
+### Skeletons (2026-12-25)
+
+The End of Retail Skeleton's bones from danielmclogan's "Skeleton animated" (CC BY 4.0), chosen by the developer from open-licensed
+models after three earlier attempts had failed (sculpted from code, cut down from a CT scan, and painted maps on the game's mesh).
+Cut into the game's 17 parts and laid joint to joint on its bones, so every motion still moves them. They wear a bone picture
+generated with Gemini in the game's layout. Judged in the studio, retail beside the new. Not tried in the running game.
+
+| Model | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| The Skeleton's 17 parts (0x01003B40, 3B43, 3B46-3B4A, 3B4D, 3B50, 3B56, 3B58, 3B5A, 3B5D, 3B60, 3B63-3B65): setup 0x02000059 and about 25 armored setups that share them | redo (the lower teeth, first modeled: "just adjust the texture"; "something very off about the spine"), then "This looks decent" and "Use 4,118" | `skeletons.py` | 4,161 near, 2,917 past 20 m (426, over the 2,130 limit by the developer's choice) | 428b76c3 |
+| The Skeleton's skull 0x01003B65 alone, the other 16 parts the game's again, in the second Gemini bone picture (0x05002B9C and its tinted copies) | "They all pass" | `skeletons.py` | 1,206 near, 746 past 12 m (426, limit 2,130) | cb4547d3 |
+| The loose skulls, in every world | "They all pass" | `skeletons.py` | 300, 180 past 7 m, 90 past 18 m (60, limit 300) | 25798602 |
+
+- The source has no teeth. The game's painted face, lower teeth and vertebrae are laid on the skull, jaw and spine.
+- The neck's spikes are shortened and its curve straightened. The spine is cut at the joint the chest turns on, or a gap opens when it leans.
+- Sixty walking Skeletons at 2560x1440 took about 0.3 ms more of the graphics card and 0.3 ms more of the processor a frame than the game's.
+- The size picked had 4,118; the neck was then kept whole, which adds 43. Passed over: 7,390, 5,432, 2,891 and 2,079 near. At 2,891 the ribs turn to spikes up close, at 2,079 the arms break.
+- Armor pieces, and the skull inside the full helmet, stay the game's.
+- The bone picture 0x05002B9C, first the game's own with `monsters.py`'s relief: Gemini's color, height and normal beside it at full
+  and softer relief, "Soften the relief" (0.55). "We are missing the back jaw from being textured": the hinges now lie on the most
+  cracked of the plain bone.
+- Each palette the Skeletons' clothing lays (0x04001DEB to 0x04001DEE and 0x04001DF6) has a tinted copy, in what it makes of bone from
+  black to white. 0x04001DEF is bone's own colors. A Pyreal without `painted_for_palettes` draws the game's dyed picture under
+  Gemini's relief there.
+- The game's own parts on armored Skeletons share the picture, so they wear it too.
+- Later the same day the developer turned the new bones down but for the skull: "strictly new textures for the skeletons", then
+  "reconstruct the skull entirely from the open source library, but keep the rest of the skeleton model as-is". The other 16
+  parts and the bone piles 0x020003CC and 0x020003CD are the game's again, in the new picture.
+- The skull 0x01003B65 is fitted to the game's ("it looks a little enlarged"): crown and chin at its heights, as wide to 2 mm; then
+  "about 10% bigger", from its middle.
+  The source's neck gives way to a plain one, four flat sides with the vertebrae cut out, down to the game's chest. 870
+  triangles near ("down by about 300-400 more"; 1,410 with the source's neck), 410 past 12 m (90). A whole Skeleton is 1,206
+  near (426, limit 2,130). At 720 the brow creases.
+- The loose skulls (0x02000305, 0x0200035D, 0x02000E18, 0x02001743, 0x01000ABA without its jaw, 0x01000AC0, 0x01000AC2) are the
+  same skull without its neck, in every world: 300 triangles to 7 m, 180 to 18 m, 90 past it (60, limit 300). They wear the
+  model's own painting toned to the game's bone, with teeth painted on, as the model has none. Skulls that glow (0x02000B76, 0x020009BC) and 0x01000AC1 stay the game's.
+- Gemini's first color followed the game's picture down to its cracks, so for a while the player's own picture was drawn under its
+  relief ("the game's own color"). The developer then had a second sheet made, "regenerated in the same form", and it is the one
+  used. Scored whole, any correct painting in this layout looks alike: the bones' outline alone matches 0.87. The plain bone of
+  the arms and legs, where anatomy settles nothing, still had the game's cracks (0.80 in fine marks, unrelated bone 0.00 to 0.09),
+  so `skeletons.py` paints that square itself (0.03; "Repaint that square"), and `bones.jpeg` is kept with it blanked.
+- "Redo the forehead to be less cracked too": `skeletons.py` fills the sheet's cracks there from the bone round them, in color, height and
+  normal, and about half as much round the sides and back.
+- The tinted copies are back with Gemini's color, and need Pyreal's `painted_for_palettes`.
+- 2005 and 1999 have an older skeleton of other parts and keep it.
+
+### Surfaces in the older worlds (2026-12-24)
+
+2005 and 1999 number their surfaces differently from End of Retail, so a model that names one by id (glTF
+`extras.retail_surface_id`) draws white or in another object's picture there. A model drawn in the older worlds names
+its object's surfaces by index (`extras.retail_surface`), which keep their order in every era. Found as white Orbs,
+Pyreal Nuggets, Wax and Coconuts in 2005; "Fix and check". No shape or picture changed. Passed by the developer in
+studio renders of both worlds (12-25).
+
+| Models | Wrong before | Made by |
+|---|---|---|
+| The caster orbs, all fifteen now by index | the twelve 2005 has; the plain Orb 0x0100066E in 1999 too | `orbs.py` |
+| Sandstone spire 0x02000397, 0x01000F3C | white in 2005 and 1999 | `sandstone_spire.py` |
+| Aerfalle's fountains 0x02000116, 0x0200027F (the water) and shard 0x01000D86 | 2005 and 1999 | `aerfalle_stone.py`, `aerfalle_misc.py` |
+| Vat 0x0200016C (the water) | 2005 and 1999 | `aged_furniture.py` |
+| Giant head 0x020003B1, 0x0100286E (the ear and the strip) | 2005 and 1999 | `giant_head.py` |
+| Portal platform obelisks 0x02000ABC-ABE (the pot) | 2005 | `portal_platform.py` |
+
+- Checked in the studio, retail, before and after, in 2005 and 1999; four End of Retail renders match the old ones. Not tried
+  in the running game.
+- Left by id: the Facility Hub's cells, the red crystals 0x020017AF and 0x02001780 and Aerfalle's 0x020018C9, which only End of
+  Retail has, and the casino chests' diamond, another object's surface, which looks the same in 2005.
+- In 1999 the giant head's ear takes that era's brown sandstone beside the later face the pack draws there.
+
+### Trunk of Bones (2026-12-25)
+
+Built anew in the game's outline from work already in the pack, as the developer asked ("make it leverage that work"): the iron
+chest's pictures (`chest.py`), the Skeletons' bones (`skeletons.py`) and the treasure pile's stones, crown and scepter
+(`shapes.mjs`). Judged in the studio from every side and at its outdoor place in F222, retail beside the new.
+
+| Model | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Trunk of Bones 0x02000F03, two placed near MacNiall's Freehold | "It passes" | `trunk_of_bones.py` | 2,619 near, 895 past 16 m (383, over the 1,915 limit by the developer's choice) | trunk-of-bones |
+
+- From the front it is a skeleton sinking in the gold: a skull, two bent arms and a leg bone. The dark spiked things are crowns with four points.
+- The peaks, shoulders and feet of the heaps, the lid's lean and each piece's place are the game's, measured.
+- The coins are one picture with its own relief, so few loose coins are modeled. A first, warmer gold read orange outdoors.
+- After it passed, its bones changed from Gemini's bone picture, too close to the game's to keep, to the model's own painting, as the
+  loose skulls' (`skeletons.py`). That look passed too ("They all pass").
+- A third, farther shape was dropped: cut that far, the skull came apart.
+- 2005 has the same trunk and wears the new one. 1999 has none.
+
+### Exploration Markers (2026-12-26)
+
+Asked: "Let's rework the exploration markers - keep their theme, but let's make them more ornate and magical looking - emiting light".
+Rebuilt in the game's outline and size: a five-sided stand of mortared stone, sandstone, iron and green copper with glowing runes and
+gems, a dragon dish, the globe of Auberean in two gold rings, and a circle of floating runes. Judged in the studio and at Holtburg and
+Eastham by day and night, retail beside the new.
+
+| Model | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Exploration Marker 0x0200187F, weenies 39748 to 39847, End of Retail only | "Wow, nicely done", and "Looks right" on its waking | `exploration_marker.py` | 692 near, 256 past 25 m (142, limit 710) | 800a2b85 |
+
+- The globe's land and sea follow the game's globe, measured as outlines ("Make sure the land/sea mapping on the globe match"): 95% of
+  the front half and 97% of the back agree, away from the poles and the seam. The globe stands upright, only its rings lean.
+- The two moons are the game's own particles, their pictures 0x05001A6D and 0x05001A6C painted from the pack's Alb'arel and Rez'arel.
+  The sky's moons are drawn by their `[[moon]]` balls and did not change.
+- The developer asked for a dull state and a glowing one: a marker rests until the character finds it, then the globe floats up, the
+  lights come on and it starts moving. At rest the globe sits in the dish with the rings flat round its foot; it wakes over 3 seconds.
+  Passed from a preview clip that did not show the light on the ground.
+- The motion is the glTF animations `dull`, `waking` and `glowing` in the nearest level, for Pyreal's branch review/marker-wakes to play
+  with the dimmed paint and the light. A Pyreal without that draws the marker always glowing and still, with no light on the ground.
 
 ### Looked at and left alone
 

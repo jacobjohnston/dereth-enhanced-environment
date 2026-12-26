@@ -73,28 +73,28 @@
    "name": "surface 0",
    "doubleSided": true,
    "extras": {
-    "retail_surface_id": "0x08000995"
+    "retail_surface": 0
    }
   },
   {
    "name": "surface 1",
    "doubleSided": true,
    "extras": {
-    "retail_surface_id": "0x0800060F"
+    "retail_surface": 1
    }
   },
   {
    "name": "surface 2",
    "doubleSided": false,
    "extras": {
-    "retail_surface_id": "0x08000558"
+    "retail_surface": 2
    }
   },
   {
    "name": "surface 3",
    "doubleSided": true,
    "extras": {
-    "retail_surface_id": "0x08000816"
+    "retail_surface": 3
    }
   }
  ],

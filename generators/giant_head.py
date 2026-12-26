@@ -24,9 +24,9 @@ ART = os.environ.get('ART', 'pyreal-art')
 DAT = os.environ.get('DAT', '')
 # Metres the face's height map moves a point, a unit of its height.
 AMP = 0.7
-# Retail's surfaces by their index in the mesh, and the head's own surfaces kept for the ear and the strip.
+# Retail's surfaces by their index in the mesh, and the head's own surfaces kept for the ear and the strip, by index.
 SURF = {0x0800042D: 'face', 0x0800042E: 'rock', 0x0800042F: 'strip', 0x08000430: 'column', 0x08000431: 'ear'}
-RETAIL = {'strip': '0x0800042F', 'ear': '0x08000431'}
+RETAIL = {'strip': 2, 'ear': 4}
 # Gemini's sheet: its colour, height and occlusion panels (x, y), each 998 by 520.
 PANELS = {'alb': (0, 42), 'hgt': (1002, 42), 'ao': (1002, 605)}
 # Where each picture of the head lies in a panel (x, y, width, height), fitted once to the head's pictures.
@@ -266,7 +266,7 @@ if __name__ == '__main__':
         if m['name'] in RETAIL:
             n = m['name']
             m.clear()
-            m.update({'name': n, 'extras': {'retail_surface_id': RETAIL[n]}})
+            m.update({'name': n, 'extras': {'retail_surface': RETAIL[n]}})
     open(path, 'w').write(json.dumps(doc, indent=1))
     lean_pictures.lean(path)  # flat pictures as factors, occlusion in the metal-rough picture's red
     print('giant head', count, 'triangles', f'(at most {LIMIT})')

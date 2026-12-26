@@ -357,7 +357,8 @@ MATERIALS = {
 # than the blue crystals' picture, 0.55, so the game's red stays strong, and with a cut gem's sparkle), and the vat's
 # water as the game draws it.
 CRYSTAL = {'clear': 0.4, 'refraction': 1.6, 'sparkle': 1.0}
-SURFACES = {'crystal': ('0x08001454', CRYSTAL), 'crystaltip': ('0x08001456', CRYSTAL), 'water': ('0x08000262', {})}
+# By index where an older era has the object too (surface numbers differ between eras), else by id.
+SURFACES = {'crystal': ('0x08001454', CRYSTAL), 'crystaltip': ('0x08001456', CRYSTAL), 'water': (1, {})}
 # Materials drawn with pictures shapes.mjs paints: the pictures' name, their normal's scale and their folder beside
 # this script's (trees/, gen_pack.mjs's, or this script's own, where it has shapes.mjs paint them).
 SHAPED = {
@@ -817,7 +818,7 @@ def surfaced(path):
             sid, matter = SURFACES[m['name']]
             name = m['name']
             m.clear()
-            m.update({'name': name, 'extras': {'retail_surface_id': sid, **matter}})
+            m.update({'name': name, 'extras': {'retail_surface' if isinstance(sid, int) else 'retail_surface_id': sid, **matter}})
     open(path, 'w').write(json.dumps(doc, indent=1))
 
 

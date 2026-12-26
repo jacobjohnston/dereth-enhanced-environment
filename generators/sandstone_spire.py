@@ -20,6 +20,7 @@ DAT = os.environ.get('DAT', '')
 # Retail's surfaces: the grass-blade stone (inside the column's notch), the plain stone, the moss shelf and the moss
 # band under its rim.
 SURFACES = {0x080001F5: 'notch', 0x080001F6: 'stone', 0x080001F7: 'moss', 0x080001F8: 'band'}
+INDEX = {'stone': 0, 'moss': 1, 'band': 2, 'notch': 3}  # their places on the spire, the same in every era
 # Metres one repeat of the stone's picture covers on retail's pillar.
 REPEAT = 1.14
 
@@ -274,11 +275,10 @@ if __name__ == '__main__':
         sys.exit(f'spire: {count} triangles, over {LIMIT}')
     # Every part drawn with the game's own surface for it.
     doc = json.load(open(path))
-    ids = {v: f'0x{k:08X}' for k, v in SURFACES.items()}
     for m in doc['materials']:
         name = m['name']
         m.clear()
-        m.update({'name': name, 'extras': {'retail_surface_id': ids[name]}})
+        m.update({'name': name, 'extras': {'retail_surface': INDEX[name]}})
     doc['textures'], doc['images'] = [], []
     doc.pop('samplers', None)
     open(path, 'w').write(json.dumps(doc, indent=1))

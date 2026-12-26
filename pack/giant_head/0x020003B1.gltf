@@ -129,13 +129,13 @@
   {
    "name": "strip",
    "extras": {
-    "retail_surface_id": "0x0800042F"
+    "retail_surface": 2
    }
   },
   {
    "name": "ear",
    "extras": {
-    "retail_surface_id": "0x08000431"
+    "retail_surface": 4
    }
   }
  ],

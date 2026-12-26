@@ -27,6 +27,7 @@ MODELS = {'0x020005C3': ['0x020005C3', '0x020005C0'], '0x01000DED': ['0x01000DED
 # Retail's surfaces and the sheet drawn for each; the water keeps its own.
 SHEET = {0x08000102: 'block', 0x080001A2: 'roots', 0x08000070: 'rock', 0x080001A0: 'face'}
 WATER = 0x080001A1
+WATER_AT = 2  # its index on both fountains, the same in every era
 # Each sheet's three panels (colour, height, normal): left edges, top, width and height, inside Gemini's borders.
 PANELS = (2, 669, 1336)
 TOP, PW, PH = 1, 662, 664
@@ -120,7 +121,7 @@ def write_gltf(path, parts):
             'TEXCOORD_0': add(uv2, componentType=5126, count=len(pos), type='VEC2')},
             'indices': add(f, componentType=5125, count=int(f.size), type='SCALAR'), 'material': len(mats)})
         if surface == WATER:
-            mats.append({'name': 'water', 'extras': {'retail_surface_id': f'0x{WATER:08X}'}})
+            mats.append({'name': 'water', 'extras': {'retail_surface': WATER_AT}})
             continue
         if surface not in SHEET:
             sys.exit(f'{name}: surface 0x{surface:08X} has no sheet')

@@ -55,14 +55,14 @@
    "name": "surface 0",
    "doubleSided": false,
    "extras": {
-    "retail_surface_id": "0x08000455"
+    "retail_surface": 0
    }
   },
   {
    "name": "surface 1",
    "doubleSided": false,
    "extras": {
-    "retail_surface_id": "0x08000456"
+    "retail_surface": 1
    }
   }
  ],

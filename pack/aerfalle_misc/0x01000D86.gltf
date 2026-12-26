@@ -45,7 +45,7 @@
   {
    "name": "shard",
    "extras": {
-    "retail_surface_id": "0x080004D1",
+    "retail_surface": 0,
     "clear": 0.4,
     "refraction": 1.6,
     "sparkle": 1.0

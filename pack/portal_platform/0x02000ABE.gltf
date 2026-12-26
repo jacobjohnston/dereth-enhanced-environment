@@ -75,7 +75,7 @@
   {
    "name": "0x08000764",
    "extras": {
-    "retail_surface_id": "0x08000764"
+    "retail_surface": 0
    }
   }
  ],

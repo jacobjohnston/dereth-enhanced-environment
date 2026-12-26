@@ -388,7 +388,8 @@ MATERIALS = {
 CRYSTAL = {'clear': 0.4, 'refraction': 1.6, 'sparkle': 1.0}
 # The mana shard stands in a mana field's glow, which a clear crystal let wash it pale (clear 0.4 and 0.25 both): it
 # is a solid polished crystal in the game's blue instead.
-SURFACES = {'shard': ('0x080004D1', CRYSTAL), 'mana': ('0x08000B2E', {'solid': True, 'gloss': 0.9})}
+# By index where an older era has the object too (surface numbers differ between eras), else by id.
+SURFACES = {'shard': (0, CRYSTAL), 'mana': ('0x08000B2E', {'solid': True, 'gloss': 0.9})}
 
 
 # --- Shapes -----------------------------------------------------------------------------------
@@ -884,7 +885,7 @@ def tidy(path):
             sid, matter = SURFACES[m['name']]
             name = m['name']
             m.clear()
-            m.update({'name': name, 'extras': {'retail_surface_id': sid, **matter}})
+            m.update({'name': name, 'extras': {'retail_surface' if isinstance(sid, int) else 'retail_surface_id': sid, **matter}})
         else:
             walk(m)
     doc['images'] = [{'uri': u} for u in images]
