@@ -1,0 +1,370 @@
+# What the monsters of the 2005 files are made of, where 2005 draws another picture under the id: monsters.py --into 2005.
+# The columns are tables/monsters.tsv's; like=ID takes the parts of that picture's row there.
+0x050018E4	Drudge	like=0x050018E4
+0x050018E6	Drudge	like=0x050018E6
+0x050018E7	Drudge	like=0x050018E7
+0x050018E8	Drudge	hue:270-330:.3=paint hue:150-195:.25=paint
+0x050018E9	Drudge	like=0x050018E9
+0x050018EB	Drudge	like=0x050018EB
+0x050018ED	Drudge	like=0x050018ED
+0x050018EF	Drudge	all=hide oval:.285,.55,.1,.085=eye oval:.67,.55,.1,.085=eye .38,.8,.25,.14&light:.6&grey:.3=horn
+0x050018F0	Drudge	0,0,1,.4&hue:340-15:.6=paint hue:270-330:.35=paint oval:.285,.55,.1,.085=eye oval:.67,.55,.1,.085=eye
+0x050018F1	Drudge	all=hide
+0x050018F3	Drudge	like=0x050018F3
+0x050018F4	Drudge	like=0x050018F4
+0x050018F5	Drudge	like=0x050018F5
+0x050018F6	Drudge	like=0x050018F6
+0x0500202D	Banderling	like=0x0500202D
+0x0500202E	Banderling	0,0,1,.62=plate 0,.62,1,.38=fitting oval:0.065,0.78,0.025,0.055=stud oval:0.235,0.78,0.025,0.055=stud oval:0.41,0.78,0.025,0.055=stud oval:0.58,0.78,0.025,0.055=stud oval:0.755,0.78,0.025,0.055=stud oval:0.9,0.78,0.025,0.055=stud
+0x0500202F	Banderling	like=0x0500202F
+0x05002030	Banderling	like=0x05002030
+0x05002031	Banderling	like=0x05002031
+0x05002034	Banderling	!hue:60-170:.3~1=plate
+0x05002035	Banderling	.1,.12,.78,.87&grey:.16~2=plate hue:5-45:.14~2=leather
+0x05002036	Banderling	.1,.16,.78,.76&grey:.16~2=plate hue:5-45:.14~2=leather
+0x05002037	Banderling	like=0x05002037
+0x05002038	Banderling	like=0x05002038
+0x05002065	Banderling	all=hide
+0x05001E07	Mosswart	like=0x05001E07
+0x05001E08	Mosswart	all=slick hue:5-38:.5~3=fur light:.85&grey:.2=bone
+0x05001E09	Mosswart	like=0x05001E09
+0x05001E0F	Mosswart	like=0x05001E0F
+0x05001E10	Mosswart	like=0x05001E10
+0x05001E12	Mosswart	like=0x05001E12
+0x0500000D	Tumerok	all=silk 0,0,1,.3&grey:.35~2=chain 0,.05,1,.5&hue:20-55:.3~2=gilt
+0x0500000F	Tumerok	all=hide hue:325-10:.7=tattoo 0,.77,1,.14=gilt
+0x05000010	Tumerok	all=hide hue:325-10:.7=tattoo 0,0,1,.34=chain
+0x05000012	Tumerok	all=hide hue:325-10:.7=tattoo 0,.76,1,.13&hue:30-75:.15&light:.22=gilt
+0x05000013	Tumerok	all=cloth
+0x05000014	Tumerok	all=horn
+0x05000F4D	Monouga	like=0x05000F4D
+0x05000F4E	Monouga	like=0x05000F4E
+0x05000F50	Monouga	like=0x05000F50
+0x05000F51	Monouga	like=0x05000F51
+0x05000F52	Monouga	all=hide .13,.63,.2,.24&light:.6=horn .66,.63,.2,.24&light:.6=horn
+0x05000F53	Monouga	like=0x05000F53
+0x05000F54	Monouga	all=cloth
+0x0500143A	Monouga	like=0x0500143A
+0x0500143B	Monouga	like=0x0500143B
+0x0500143C	Monouga	poly:.4,.72/.62,.3/1,.12/1,.5/.6,.87&grey:.3~3=iron poly:.48,.95/.95,.5/1,.5/1,.66/.6,1=leather
+0x0500143D	Monouga	like=0x0500143D
+0x05000069	Reedshark	like=0x05000069
+0x0500006A	Reedshark	all=slick
+0x0500006B	Reedshark	all=slick
+0x0500006D	Reedshark	like=0x0500006D
+0x0500006E	Reedshark	all=slick
+0x0500006F	Reedshark	like=0x0500006F
+0x05000070	Reedshark	like=0x05000070
+0x05000071	Reedshark	all=slick
+0x05000072	Reedshark	like=0x05000072
+0x05000074	Reedshark	like=0x05000074
+0x050019C7	Ursuin	like=0x050019C7
+0x050019C9	Ursuin	depth=.45 all=fur
+0x050019CB	Ursuin	depth=.45 all=fur .5,.76,.5,.24&grey:.22=horn
+0x050019CC	Ursuin	like=0x050019CC
+0x050019CF	Ursuin	depth=.45 all=fur oval:.5,.38,.36,.32=leather poly:0,.52/.42,.68/.58,.68/1,.52/1,1/0,1=horn
+0x050019D0	Ursuin	depth=.45 all=fur
+0x050019D1	Ursuin	depth=.45 all=fur 0,0,1,.36&grey:.22~1=horn
+0x0500003F	Gromnie	rough=-.06 all=hide .2,0,.6,.27&hue:40-90:.25&light:.4=horn
+0x05000040	Gromnie	all=slick
+0x05000041	Gromnie	rough=-.06 all=hide
+0x05000042	Gromnie	rough=-.06 all=hide 0,.72,1,.28=leather
+0x05000043	Gromnie	all=slick
+0x05000044	Gromnie	rough=-.06 all=hide .74,.68,.26,.32&hue:15-55:.25=leather oval:.49,.32,.05,.06=eye
+0x0500040E	Gromnie	rough=-.06 all=hide poly:0,.35/.25,.52/.55,.82/1,.88/1,1/0,1=leather
+0x0500040F	Gromnie	rough=-.06 all=hide
+0x05000458	Gromnie	all=leather
+0x05000015	Armoredillo	like=0x05000015
+0x05000016	Armoredillo	like=0x05000016
+0x05000018	Armoredillo	all=hide 0,0,1,.16&light:.65~1=horn 0,.72,1,.28=horn
+0x05000095	Armoredillo	like=0x05000095
+0x05000096	Armoredillo	like=0x05000096
+0x05000097	Armoredillo	like=0x05000097
+0x05000066	Rat	like=0x05000066
+0x050016F1	Shreth	like=0x050016F1
+0x05000E56	Chicken	like=0x05000E56
+0x05000E57	Chicken	like=0x05000E57
+0x05000E59	Chicken	like=0x05000E59
+0x05002193	Chicken	like=0x05002193
+0x05001D16	Carenzi	like=0x05001D16
+0x05002284	Carenzi	like=0x05002284
+0x05000E21	Lugian	all=hide
+0x05001BEF	Lugian	like=0x05001BEF
+0x05001BF1	Lugian	like=0x05001BF1
+0x05001BF2	Lugian	like=0x05001BF2
+0x05001BF3	Lugian	like=0x05001BF3
+0x05001BF4	Lugian	like=0x05001BF4
+0x05001BF5	Lugian	like=0x05001BF5
+0x05001BF8	Lugian	like=0x05001BF8
+0x05001C29	Lugian	like=0x05001C29
+0x05001C2A	Lugian	all=plate oval:.5,.18,.055,.055=stud oval:.5,.36,.055,.055=stud oval:.5,.5,.055,.055=stud oval:.5,.7,.055,.055=stud oval:.5,.88,.055,.055=stud
+0x05000086	Virindi	like=0x05000086
+0x05000F69	Virindi	like=0x05000F69
+0x05000F6B	Virindi	like=0x05000F6B
+0x05000F6C	Virindi	like=0x05000F6C
+0x05000F6D	Virindi	all=cloth .3,0,.42,.26&hue:20-65:.25&light:.3=gilt .44,.22,.12,.13&hue:185-225:.35~1=eye
+0x05000F6E	Virindi	like=0x05000F6E
+0x05000F70	Virindi	like=0x05000F70
+0x05000F72	Virindi	like=0x05000F72
+0x05001B3F	Virindi	like=0x05001B3F
+0x05001B40	Virindi	like=0x05001B40
+0x05002134	Virindi	like=0x05002134
+0x05002137	Virindi	like=0x05002137
+0x05002138	Virindi	like=0x05002138
+0x05002139	Virindi	like=0x05002139
+0x0500213A	Virindi	like=0x0500213A
+0x0500226A	Armored Skeleton	like=0x0500226A
+0x0500226D	Armored Skeleton	like=0x0500226D
+0x0500226E	Armored Skeleton	like=0x0500226E
+0x05002271	Armored Skeleton	like=0x05002271
+0x05002273	Armored Skeleton	like=0x05002273
+0x05002278	Armored Skeleton	like=0x05002278
+0x0500227A	Armored Skeleton	like=0x0500227A
+0x0500227B	Armored Skeleton	like=0x0500227B
+0x05000BFF	Lich	like=0x05000BFF
+0x05000C08	Lich	like=0x05000C08
+0x05002258	Revenant	like=0x05002258
+0x0500225E	Revenant	like=0x0500225E
+0x05002260	Revenant	like=0x05002260
+0x05002267	Revenant	like=0x05002267
+0x050021BE	Falatacot	like=0x050021BE
+0x050021BF	Falatacot	like=0x050021BF
+0x050021C0	Falatacot	like=0x050021C0
+0x050021C4	Falatacot	like=0x050021C4
+0x050021C5	Falatacot	like=0x050021C5
+0x050021C6	Falatacot	like=0x050021C6
+0x050021C7	Falatacot	like=0x050021C7
+0x050021C8	Falatacot	all=cloth
+0x050021C9	Falatacot	all=hide
+0x0500245A	Phantom	all=cloth .2,.44,.8,.56&light:.55~1=bone poly:0,0/.55,0/.67,.25/.45,.4/.25,.57/.1,.4/0,.27=plate
+0x0500245B	Phantom	like=0x0500245B
+0x0500245C	Phantom	all=cloth 0,.66,.62,.34&light:.55~1=bone poly:0,0/1,0/1,.29/.67,.25/.45,.4/.25,.57/.1,.4/0,.27=plate
+0x0500245F	Phantom	like=0x0500245F
+0x05002460	Phantom	all=bone
+0x05002461	Phantom	all=bone
+0x05002463	Phantom	like=0x05002463
+0x05002464	Phantom	all=bone
+0x05002466	Phantom	like=0x05002466
+0x050022DD	Gelidite	all=cloth
+0x050022DE	Gelidite	all=cloth
+0x050022DF	Gelidite	all=cloth
+0x050022E0	Gelidite	all=cloth
+0x050022E2	Gelidite	all=cloth
+0x050022E3	Gelidite	all=cloth
+0x050022E4	Gelidite	all=cloth
+0x050022E5	Gelidite	all=cloth
+0x05001A24	Tusker	depth=.6 all=fur
+0x05001A25	Tusker	depth=.6 all=fur
+0x05001A2A	Tusker	depth=.6 all=fur poly:.18,0/1,0/1,.45/.75,.67/.4,.54/.25,.45&grey:.25~4=plate
+0x05001A2B	Tusker	depth=.6 all=fur poly:0,0/.12,0/.35,.16/1,.22/1,.33/.55,.31/.15,.18/0,.09=leather poly:.62,.54/1,.6/.6,.86/.2,.98/0,1/0,.87/.4,.75/.6,.62=leather oval:.98,.44,.4,.19&!oval:.98,.44,.22,.105=fitting poly:0,0/.12,0/.35,.16/1,.22/1,.33/.55,.31/.15,.18/0,.09&!oval:.98,.44,.42,.2&light:.6&grey:.27=stud poly:.62,.54/1,.6/.6,.86/.2,.98/0,1/0,.87/.4,.75/.6,.62&!oval:.98,.44,.42,.2&light:.6&grey:.27=stud
+0x05001A2C	Tusker	depth=.6 all=fur
+0x05001A2E	Tusker	depth=.6 all=fur poly:0,0/.12,0/.35,.12/1,.17/1,.3/.55,.28/.15,.15/0,.09=leather poly:.62,.54/1,.6/.6,.86/.2,.98/0,1/0,.87/.4,.75/.6,.62=leather oval:.98,.44,.4,.19&!oval:.98,.44,.22,.105=fitting poly:0,0/.12,0/.35,.12/1,.17/1,.3/.55,.28/.15,.15/0,.09&!oval:.98,.44,.42,.2&light:.6&grey:.27=stud poly:.62,.54/1,.6/.6,.86/.2,.98/0,1/0,.87/.4,.75/.6,.62&!oval:.98,.44,.42,.2&light:.6&grey:.27=stud
+0x05001A2F	Tusker	depth=.6 all=fur
+0x05001A33	Tusker	all=hide poly:.14,.41/.17,.25/.33,.08/.5,0/.67,.08/.83,.25/.86,.41&grey:.25~4=plate oval:.5,.325,.045,.045=stud oval:.35,.325,.04,.04=stud oval:.65,.325,.04,.04=stud oval:.21,.33,.035,.035=stud oval:.79,.33,.035,.035=stud oval:.5,.17,.03,.03=stud oval:.37,.5,.05,.03=eye oval:.63,.5,.05,.03=eye
+0x05001A38	Tusker	depth=.6 all=fur
+0x05001A3B	Tusker	depth=.6 all=fur 0,.68,1,.32=plate
+0x05001CDC	Siraluun	all=feather 0,0,.26,.76=scaly 0,.74,.86,.26=scaly .55,.44,.45,.32=scaly
+0x05001CDD	Siraluun	all=feather 0,0,.5,.38=horn oval:.655,.205,.03,.03=eye
+0x05001CE4	Siraluun	all=feather
+0x05001CE5	Siraluun	all=feather
+0x05001CE6	Siraluun	all=feather
+0x05001404	Sclavus	all=leather hue:60-140:.25~2=scaly .35,.6,.3,.4&hue:25-55:.4~3=horn
+0x05001406	Sclavus	all=leather
+0x0500140B	Sclavus	all=leather hue:60-140:.2~2=scaly
+0x0500140C	Sclavus	all=scaly oval:.4,.51,.13,.07=eye
+0x05001680	Olthoi Larvae	all=slick
+0x050019E5	Hollow Minion	all=cloth 0,0,1,.24=leather
+0x050019ED	Hollow Minion	all=cloth
+0x050019EE	Hollow Minion	all=glaze
+0x05001FDF	Harbinger	like=0x05001FDF
+0x05001FE1	Harbinger	like=0x05001FE1
+0x05001FE3	Harbinger	like=0x05001FE3
+0x05001FE5	Harbinger	like=0x05001FE5
+0x05001FE6	Harbinger	all=hide light:.72&hue:35-70:.12~1=horn
+0x05001FE7	Harbinger	like=0x05001FE7
+0x05001FE8	Harbinger	like=0x05001FE8
+0x050021F5	Harbinger	like=0x050021F5
+0x050019F1	Scarecrow and Dolls	like=0x050019F1
+0x05002281	Scarecrow and Dolls	like=0x05002281
+0x05001AB6	Bael'Zharon	like=0x05001AB6
+0x05001ABB	Bael'Zharon	all=scaly 0,.8,1,.2=silk .2,.22,.55,.36&light:.65&grey:.4=horn
+0x05001AC1	Bael'Zharon	like=0x05001AC1
+0x05001AC2	Bael'Zharon	like=0x05001AC2
+0x05001AC3	Bael'Zharon	rough=-.12 all=slick .12,.2,.76,.6&light:.6=horn
+0x05001AF2	Gaerlan	all=hide
+0x05001A8B	Slithis	all=hide
+0x05001A8C	Slithis	all=slick
+0x05001A8D	Slithis	all=slick
+0x05001A8E	Slithis	all=hide
+0x05001A8F	Slithis	all=slick
+0x05001A90	Slithis	all=slick
+0x05002173	Iorik	all=bone
+0x05001AEC	Asheron	all=feather 0,.77,1,.23=gilt
+0x050016FE	Loz	like=0x050016FE
+0x050016FF	Loz	like=0x050016FF
+0x05001706	Loz	like=0x05001706
+0x05001707	Loz	like=0x05001707
+0x05001708	Loz	like=0x05001708
+0x0500170A	Loz	like=0x0500170A
+0x0500170B	Loz	like=0x0500170B
+0x0500174D	Loz	like=0x0500174D
+0x05001844	Loz	like=0x05001844
+0x05001845	Loz	like=0x05001845
+0x0500182E	Black Ferah	like=0x0500182E
+0x0500182F	Black Ferah	like=0x0500182F
+0x05001830	Black Ferah	like=0x05001830
+0x0500188D	Kasa	like=0x0500188D
+0x05001C4E	Towel	like=0x05001C4E
+0x05001C4F	Towel	like=0x05001C4F
+0x05001F5F	Martine	like=0x05001F5F
+0x05001F62	Martine	like=0x05001F62
+0x05001F65	Martine	like=0x05001F65
+0x05001FF8	Martine	like=0x05001FF8
+0x05001FB8	Gaerlan	like=0x05001FB8
+0x050020FD	Jaleh al-Thani	like=0x050020FD
+0x05002102	Jaleh al-Thani	like=0x05002102
+0x05002103	Jaleh al-Thani	like=0x05002103
+0x05002104	Jaleh al-Thani	like=0x05002104
+0x05002108	Jaleh al-Thani	like=0x05002108
+0x05002109	Jaleh al-Thani	like=0x05002109
+0x0500210A	Jaleh al-Thani	like=0x0500210A
+0x05002126	Olthoi Fighter Shorts	like=0x05002126
+0x05002129	Olthoi Fighter Shirt	like=0x05002129
+0x0500212A	Olthoi Fighter Shirt	like=0x0500212A
+0x0500212B	Olthoi Fighter Shorts	like=0x0500212B
+0x0500212D	Olthoi Fighter Shorts	like=0x0500212D
+0x0500212E	Olthoi Fighter Shorts	like=0x0500212E
+0x0500216F	Slithis	like=0x0500216F
+0x050021FC	Eye Patch	like=0x050021FC
+0x05000CBF	Statue	like=0x05000CBF
+0x0500009D	Celdon	all=plate hue:0-35:.3~1=leather 0-23=skin
+0x050000A7	Celdon	all=plate hue:0-35:.3~1=leather
+0x0500019B	Celdon	all=plate hue:0-35:.3~1=leather
+0x050001BB	Koujia	all=scale 0,0,1,.16=chain 0,.82,1,.18=cloth
+0x050001C1	Koujia	all=cloth poly:0,.75/.25,.62/.5,.52/.75,.62/1,.75/1,1/0,1=plate hue:0-45:.4&0,.5,1,.5=stud
+0x050001C2	Koujia	all=chain 0,.25,1,.11=cord 0,.36,1,.29=plate 0,.64,.32,.36=leather .68,.64,.32,.36=leather .3,.36,.4,.64=plate oval:.5,.17,.14,.08=plate
+0x050001C7	Koujia	all=cloth 0,.08,.3,.54=chain .46,0,.54,.9=plate hue:0-35:.4~1=leather
+0x05000E69	Yoroi	all=cloth poly:0,.06/.66,.04/.66,.5/.5,.72/.3,.9/0,.92=plate
+0x05001892	Amuli	all=cloth poly:.2,.3/.85,.3/.96,1/.08,1=leather oval:0.43,0.37,0.03,0.03=stud oval:0.43,0.51,0.03,0.03=stud oval:0.43,0.69,0.03,0.03=stud oval:0.55,0.37,0.03,0.03=stud oval:0.55,0.51,0.03,0.03=stud oval:0.55,0.69,0.03,0.03=stud
+0x05001893	Amuli	all=chain 0,.65,1,.15=plate 0,.8,1,.2=leather oval:0.17,0.9,0.07,0.035=stud oval:0.5,0.9,0.07,0.035=stud oval:0.82,0.9,0.07,0.035=stud
+0x05001894	Amuli	all=chain poly:0,0/1,0/1,.45/0,.38=leather
+0x05001897	Amuli	all=plate hue:0-35:.3~1=leather
+0x05001E4C	Canescent Mattekar Robe	all=cloth 0,0,1,.41=leather oval:0.06,0.31,0.035,0.035=stud oval:0.25,0.31,0.035,0.035=stud oval:0.5,0.31,0.035,0.035=stud oval:0.7,0.31,0.035,0.035=stud oval:0.95,0.31,0.035,0.035=stud
+0x05001E4F	Canescent Mattekar Robe	all=cloth 80-91=leather oval:0.28,0.08,0.03,0.03=stud oval:0.36,0.15,0.03,0.03=stud oval:0.46,0.2,0.03,0.03=stud oval:0.57,0.2,0.03,0.03=stud oval:0.67,0.15,0.03,0.03=stud oval:0.74,0.08,0.03,0.03=stud
+0x05001FA0	Covenant	all=plate 0,.13,.14,.36=chain .62,0,.38,.11=chain
+0x05001FA2	Covenant	all=plate .68,0,.32,.05=chain
+0x05001FA3	Covenant	all=leather poly:.18,0/.55,0/.55,.24/.4,.38/.32,.38/.18,.24=plate
+0x05001FA4	Covenant	all=plate
+0x05001FA5	Covenant	all=plate
+0x05001FA8	Covenant	all=leather 0,0,.7,1=plate
+0x05002040	Scalemail	all=leather grey:.14~1=plate
+0x05002130	Olthoi Fighter	all=cloth 0,0,1,.52=chitin .58,.28,.42,.15=cord 0,.62,1,.15=cord
+0x05001E18	Energy Crown	all=plate hue:0-30:.3~1=cloth
+0x05002195	Antius' Celdon	all=plate
+0x05002196	Antius' Celdon	all=leather
+0x05002197	Antius' Celdon	all=plate hue:0-35:.3~1=leather
+0x05002198	Antius' Celdon	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x0500219A	Antius' Celdon	all=leather
+0x0500219B	Antius' Celdon	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x0500219C	Antius' Celdon	all=leather
+0x0500219D	Antius' Celdon	all=plate hue:0-35:.3~1=leather
+0x0500219E	Antius' Celdon	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x050021A0	Antius' Celdon	all=leather grey:.16~1=plate
+0x050021A2	Antius' Celdon	all=leather
+0x050021A3	Antius' Celdon	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x050021A4	Antius' Celdon	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x05001A0A	Kireth Gown	all=silk 0,.6,1,.4&hue:0-40:.3~1=leather 0-23=skin
+0x05001A0B	Kireth Gown	all=silk 0,.6,1,.4&hue:0-40:.3~1=leather 0-23=skin
+0x05001A0C	Kireth Gown	all=silk 0,.6,1,.4&hue:0-40:.3~1=leather 0-23=skin
+0x050023A8	Lorica	all=plate hue:0-30:.35~1=leather
+0x050023A9	Lorica	all=plate hue:0-30:.35~1=leather oval:0.12,0.81,0.07,0.07=stud oval:0.83,0.81,0.07,0.07=stud
+0x050023A6	Lorica	all=plate poly:0,.64/.2,.7/.38,.72/.5,.66/.62,.72/.8,.7/1,.64/1,.98/.85,.92/.62,.76/.5,.72/.38,.76/.15,.92/0,.98=scale hue:0-30:.35~2=leather
+0x050023B3	Lorica	all=plate poly:0,.7/.2,.6/.46,.56/.46,.68/.15,.96/0,.98=scale poly:1,.7/.8,.6/.54,.56/.54,.68/.85,.96/1,.98=scale hue:0-30:.35~2=leather .46,.55,.08,.45=leather
+0x050023AA	Lorica	all=scale 0,0,1,.23=leather poly:.5,.46/.15,1/.85,1=cloth
+0x050023AF	Lorica	all=cloth hue:0-35:.3~1=leather .48,0,.52,1=plate oval:0.38,0.16,0.03,0.03=stud oval:0.38,0.53,0.03,0.03=stud oval:0.38,0.86,0.03,0.03=stud
+0x050023B0	Lorica	all=plate poly:.28,0/.75,0/.5,.24=cloth poly:0,1/0,.9/.5,.72/1,.9/1,1=cloth
+0x050023B1	Lorica	all=cloth 0,0,1,.55=scale hue:0-35:.35&0,.5,1,.5~1=leather .55,.66,.45,.34=plate
+0x050023B2	Lorica	all=cloth poly:0,0/1,0/1,.25/.7,.32/.2,.48/0,.5=scale poly:0,.5/.2,.48/.7,.32/1,.25/1,.78/.5,.66/0,.78=plate
+0x050023B5	Nariyid	all=chain
+0x050023B8	Nariyid	all=chain
+0x050023B6	Nariyid	all=chain 0,0,1,.17=plate 0.04,.22,.16,.68=plate 0.28,.22,.16,.68=plate 0.53,.22,.16,.68=plate 0.77,.22,.16,.68=plate
+0x050023BB	Nariyid	all=leather .73,0,.27,1=chain
+0x050020CE	Auroric Exarch	all=plate hue:0-16:.2~2=leather poly:0,.65/.28,.68/.5,.8/.75,.68/1,.65/1,1/0,1=padding 0,0,.3,.1=padding .72,0,.28,.1=padding
+0x050020D0	Auroric Exarch	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding oval:.5,.28,.06,.07=glaze
+0x050020D1	Auroric Exarch	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x050020D3	Auroric Exarch	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x050020D4	Auroric Exarch	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x050020D9	Auroric Exarch	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding depth=0
+0x050020DA	Auroric Exarch	all=plate hue:0-35:.3~1=leather hue:0-60:.05&light:.72~2=padding
+0x050020D5	Auroric Exarch	all=plate hue:15-45:.45~1=leather
+0x050020D8	Auroric Exarch	all=leather
+0x050020D6	Auroric Exarch	all=plate 0,.93,1,.07=padding
+0x050020D7	Auroric Exarch	all=plate 0,.93,1,.07=padding
+0x05001DBD	Aun weapons	all=wood
+0x05001DBB	Aun weapons	all=bone 0,0,1,.2=stone
+0x05001DB4	Aun weapons	all=feather
+0x05001DB8	Aun weapons	all=feather
+0x05001DB9	Aun weapons	all=feather
+0x05001DBA	Aun weapons	all=feather
+0x05001DBC	Aun weapons	all=feather
+0x05001DB5	Aun weapons	all=straw
+0x05001BFC	Aun weapons	all=gilt
+0x05000C89	Common weapons	all=plate
+0x050002A7	Common weapons	all=plate
+0x05000C58	Common weapons	all=wood .78,0,.22,1=plate
+0x05000C51	Common weapons	all=wood 0,0,1,.24=fitting
+0x05000275	Common weapons	all=fitting
+0x05000E10	Common weapons	all=fitting
+0x0500029A	Common weapons	all=fitting
+0x05000290	Common weapons	all=cord
+0x05000294	Common weapons	all=wood
+0x05000A8A	Common weapons	all=wood
+0x05000B30	Common weapons	all=wood
+0x05000A74	Common weapons	all=wood
+0x05001A7F	Renegade bows	all=stone
+0x05001A7E	Renegade bows	all=stone
+0x05001F90	Covenant Shield	all=plate hue:20-60:.25~1=gilt
+0x05001C08	Olthoi axes	all=plate
+0x05001951	Burun weapons	all=bone 0,0,1,.2=leather
+0x05001E0D	Burun weapons	all=bone
+0x050021CE	Burun weapons	all=stone
+0x05001D72	Burun weapons	all=slick
+0x05001DD3	Elari bow	all=leaf
+0x05001DD4	Elari bow	all=wood
+0x05000FD4	Kite Shield	like=0x05000FD4
+0x05000FD5	Tower Shield	like=0x05000FD5
+0x050020F6	Weeping weapons	like=0x050020F6
+0x050021F7	Weeping weapons	like=0x050021F7
+0x050020AD	Fetid Dirk	like=0x050020AD
+0x05001FD7	Iasparailaun	like=0x05001FD7
+0x05001FDA	Iasparailaun	like=0x05001FDA
+0x050013F8	Mattekars	like=0x050013F8
+0x050013F9	Mattekars	like=0x050013F9
+0x050013FB	Mattekars	like=0x050013FB
+0x050013FC	Mattekars	like=0x050013FC
+0x050020F5	Weeping weapons	like=0x050020F6
+0x050021F9	Weeping weapons	like=0x050021F7
+0x050002A4	Half Moon Spear	like=0x050002A4
+0x050018B4	Magma Golem	like=0x050018B4
+0x050018B5	Magma Golem	like=0x050018B5
+0x050018B6	Magma Golem	like=0x050018B6
+0x05001F8F	Elemental staves	like=0x05001F8F
+0x050020DC	Sword of Frozen Fury	like=0x050020DC
+0x0500218E	Walking Cane	like=0x0500218E
+0x05000E30	Bones of the effigies and urns	like=0x05000E30
+0x05000E33	Bones of the effigies and urns	like=0x05000E33
+0x05001231	Menhir	like=0x05001231
+0x05001426	Hatches	like=0x05001426
+0x05001829	Judgment Statue	like=0x05001829
+0x05001AA9	Idols	like=0x05001AA9
+0x05001B3D	Exploration Marker	like=0x05001B3D
+0x05001B3E	Exploration Marker	like=0x05001B3E
+0x05001BD8	Enchanted Mnemosyne	like=0x05001BD8
+0x05001E3C	Aetherium deposit	like=0x05001E3C
+0x05001E41	Cluttered Table	like=0x05001E41
+0x05001E65	Candy Stick	like=0x05001E65
+0x05001F55	Verdigris	like=0x05001F55
+0x05001F57	Loom and Spinning Wheel	like=0x05001F57
+0x05002112	Puzzle Box	like=0x05002112
+0x05002113	Puzzle Box	like=0x05002113
+0x0500214B	Cluttered Table	like=0x0500214B

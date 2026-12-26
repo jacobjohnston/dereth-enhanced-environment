@@ -8,10 +8,11 @@
 # Each keeps the player's own picture (`keep_retail_picture`): nothing of any picture's pixels goes
 # into the pack, only its height, normal, roughness, occlusion and metal maps.
 # Needs Python with numpy and scipy, and ImageMagick (`magick`).
-# armor.py <pack folder> <the player's pictures> <their palette indices> [--only <id,id>] [--masks <folder>]
+# armor.py <pack folder> <the player's pictures> <their palette indices> [--only <id,id>] [--masks <folder>] [--into <era>]
 # The pictures are pyreal-art pictures' PNGs (with fingerprints.tsv); the indices are each picture's
 # <ID>.idx (Pyreal's armor_survey example): its width and height as u32, then a u16 a texel.
-import os, re, subprocess, sys
+# --into: an older era's pictures of the suits (tables/armor-<era>.tsv), for its materials in materials/<era>/.
+import concurrent.futures, os, re, subprocess, sys
 import numpy as np
 from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,13 +79,14 @@ def indices(path, w, h):
     return a[ys, xs]
 
 
-def table():
-    """tables/armor.tsv: each picture's suit, its parts by palette range, and its settings."""
-    out = {}
-    for line in open(os.path.join(TABLES, 'armor.tsv')):
+def table(era=None):
+    """tables/armor.tsv: each picture's suit, its parts by palette range, and its settings. An era's row
+    with no parts takes the ones the picture has there."""
+    out, main = {}, table() if era else {}
+    for line in open(os.path.join(TABLES, f'armor-{era}.tsv' if era else 'armor.tsv')):
         if line.strip() and not line.startswith('#'):
             id, suit, *rest = line.rstrip('\n').split('\t')
-            out[id] = suit, ' '.join(rest).split()
+            out[id] = suit, ' '.join(rest).split() or main[id][1]
     return out
 
 
@@ -283,9 +285,9 @@ def picture(pictures, id, most=2.0):
     return relief.read(path, w, h), w / sw
 
 
-def arm(pack, pictures, idx_dir, id, suit, spec, print_, masks):
-    """The picture's maps and its [[material]]."""
-    out = os.path.join(pack, 'materials')
+def arm(pack, pictures, idx_dir, id, suit, spec, print_, masks, sub='', step=1):
+    """The picture's maps and its [[material]]. `step`: how many of armor.tsv's palette entries one of its era's is."""
+    out = os.path.join(pack, 'materials', sub)
     path = os.path.join(pictures, id + '.png')
     # Hair's strands are finer than a retail texel: four times the picture.
     a, px = picture(pictures, id, 4.0 if any(s.endswith('=hair') for s in spec) else 2.0)
@@ -293,7 +295,7 @@ def arm(pack, pictures, idx_dir, id, suit, spec, print_, masks):
     L = (a[..., :3] * [0.3, 0.59, 0.11]).sum(-1) ** 0.8
     L = L / (blur(L, 24 * px) + 0.04)
     ip = os.path.join(idx_dir, id[2:] + '.idx')
-    idx = indices(ip, w, h) if os.path.exists(ip) else np.full((h, w), 1024, np.uint16)
+    idx = indices(ip, w, h) * step if os.path.exists(ip) else np.full((h, w), 1024, np.uint16)
     kind = parts_of(spec, idx, a, px, lambda ref: picture(pictures, ref))
     names = [n for n in KINDS if (kind == n).any()]
     depth = relief.setting(spec, 'depth=', 1.0)
@@ -363,14 +365,14 @@ def arm(pack, pictures, idx_dir, id, suit, spec, print_, masks):
     print(id, suit, f'{w}x{h}', ' '.join(f'{n} {(kind == n).mean():.2f}' for n in names))
     return f'''[[material]]
 texture = "{id}"
-{print_}base_color = "materials/{id}_fallback.png"
+{print_}base_color = "materials/{sub}{id}_fallback.png"
 keep_retail_picture = true
-metal_map = "materials/{id}_metal.png"
+metal_map = "materials/{sub}{id}_metal.png"
 brighten = {brighten:g}
-normal = "materials/{id}_normal.png"
-roughness = "materials/{id}_roughness.png"
-occlusion = "materials/{id}_occlusion.png"
-height = "materials/{id}_height.png"
+normal = "materials/{sub}{id}_normal.png"
+roughness = "materials/{sub}{id}_roughness.png"
+occlusion = "materials/{sub}{id}_occlusion.png"
+height = "materials/{sub}{id}_height.png"
 damp = 0.0
 grit = "grit/{grit}.png"
 grit_repeat = [1, 1]
@@ -380,16 +382,43 @@ license = "CC0-1.0"
 '''
 
 
+def older(pack, pictures, idx_dir, listed, only, masks, era, prints, path):
+    """An older era's suits: each keeps the place its picture's material had, or goes last among the variants."""
+    blocks = re.split(r'(?m)^(?=\[\[)', open(path).read())
+    field = lambda b, k: (re.search(rf'^{k} = "([^"]+)"', b, re.M) or [None, None])[1]
+    have = {field(b, 'texture'): i for i, b in enumerate(blocks) if b.startswith(('[[material]]', '[[variant.material]]'))
+            and re.match(rf'materials/{era}/[^/]+$', field(b, 'base_color') or '')}
+    # Its palettes hold 256 entries where End of Retail's hold 2,048.
+    jobs = [(pack, pictures, idx_dir, id, suit, spec, f'fingerprint = "{prints[id]}"\n', masks, f'{era}/', 8)
+            for id, (suit, spec) in listed.items() if not only or id in only]
+    fresh = []
+    with concurrent.futures.ProcessPoolExecutor(6) as pool:
+        for job, new in zip(jobs, pool.map(arm, *zip(*jobs))):
+            at = have.get(job[3])
+            if at is None:
+                fresh.append('[[variant.material]]\n' + new.split('\n', 1)[1] + '\n')
+            elif field(blocks[at], 'tool') in ('relief.py', TOOL):
+                blocks[at] = blocks[at].split('\n', 1)[0] + '\n' + new.split('\n', 1)[1] + '\n'
+            else:
+                print(job[3], 'already has a material of', field(blocks[at], 'tool') + '; left as it is')
+    last = max(i for i, b in enumerate(blocks) if b.startswith('[[variant.material]]')) + 1
+    open(path, 'w').write(''.join(blocks[:last] + fresh + blocks[last:]))
+    print(len(jobs), 'materials of armour')
+
+
 def main(args):
     pack, pictures, idx_dir = args[:3]
     only = set(option(args, '--only', '').split(',')) - {''}
     masks = option(args, '--masks', None)
     if masks:
         os.makedirs(masks, exist_ok=True)
-    listed = table()
+    era = option(args, '--into', None)
+    listed = table(era)
     prints_at = os.path.join(pictures, 'fingerprints.tsv')
     prints = dict(l.rstrip('\n').split('\t')[:2] for l in open(prints_at) if l.strip()) if os.path.exists(prints_at) else {}
     path = os.path.join(pack, 'manifest.toml')
+    if era:
+        return older(pack, pictures, idx_dir, listed, only, masks, era, prints, path)
     blocks = re.split(r'\n(?=\[\[)', variants.flat(open(path).read()))
     texture = lambda b: (re.search(r'^texture = "(0x[0-9A-Fa-f]{8})"$', b, re.M) or [None, None])[1]
     eor = lambda b: re.search(r'^base_color = "materials/[^/"]+"$', b, re.M)

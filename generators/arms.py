@@ -130,6 +130,20 @@ ARMS = {
     # Round 14: a ring of picks and a keg's hoop.
     '0x05000B2E': 'strict steel',
     '0x050029ED': 'strict steel',
+    # What monsters wield, and players with them: blades, axe, mace and hammer heads, gilt guards and banded grips.
+    '0x0500029D': 'steel',
+    '0x05000276': 'steel',
+    '0x05000278': 'steel',
+    '0x05000285': 'steel',
+    '0x05000C56': 'steel',
+    '0x05000C89': 'steel',
+    '0x05000CCC': 'steel',
+    '0x0500029A': 'gold',
+    '0x05000275': 'gold',
+    '0x0500029B': 'gilt',
+    '0x05000291': 'gilt',
+    '0x05000294': 'gilt',
+    '0x05000C58': 'faced',
 }
 WHOLE = ('steel', 'gold')
 # Steel's and gold's roughness where the picture is plain, how much smoother where painted worn
@@ -142,7 +156,7 @@ LIFT, LEAST, MOST = 0.6, 1.0, 2.0
 COLD, WARM = 0.18, 0.4
 LIGHT, HUE = (0.1, 0.2), (0.4, 0.5)
 # A grip's leather is lit as light as its gilt bands, so only the yellowest is gold there.
-HUES = {'0x05000C54': (0.75, 0.85)}
+HUES = {'0x05000C54': (0.75, 0.85), '0x05000291': (0.75, 0.85), '0x05000294': (0.75, 0.85)}
 
 
 def ramp(x, lo, hi):
