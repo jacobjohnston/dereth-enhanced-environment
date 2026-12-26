@@ -1,0 +1,1176 @@
+# What each part of a creature's picture is made of, for generators/monsters.py: picture, creature, parts.
+# WHERE=kind, laid in order over hide. WHERE is selectors joined by &, with ~N to drop specks and fill gaps of N texels.
+0x050018E5	Drudge	all=hide
+0x050018E7	Drudge	all=hide
+0x050018E9	Drudge	all=hide
+0x050018EB	Drudge	all=hide
+0x050018F3	Drudge	all=hide
+0x050018E4	Drudge	0,.29,1,.1=cord 0,.39,1,.61=fur
+0x050018F5	Drudge	0,0,1,.42=fur
+0x050018E6	Drudge	0,.34,1,.46=leather 0,.8,1,.16=fitting 0,.96,1,.04=leather oval:0.28,0.87,0.05,0.07=stud oval:0.75,0.87,0.05,0.07=stud oval:.52,.87,.065,.07=stud
+0x050018F4	Drudge	0,.22,1,.78=leather
+0x050018E8	Drudge	hue:270-330:.3=paint
+0x050018F0	Drudge	0,0,1,.4&hue:340-15:.6=paint hue:245-310:.35=paint oval:.32,.55,.09,.065=eye oval:.68,.55,.09,.065=eye
+0x050018EA	Drudge	0,0,1,.43&hue:330-30:.52~3=leather 0,.05,1,.3&hue:14-45:.5&light:.72=cord
+0x050018EC	Drudge	oval:.52,0,.56,.43=leather 0,.05,1,.3&hue:14-45:.5&light:.72=cord
+0x050018ED	Drudge	all=horn
+0x050018EE	Drudge	0,.7,1,.3&hue:15-45:.45&light:.5~3=horn
+0x050018F6	Drudge	0,.42,1,.58&hue:15-45:.45&light:.45~3=horn
+0x05002030	Banderling	all=hide
+0x05002033	Banderling	all=hide
+0x05002038	Banderling	all=hide
+0x05002031	Banderling	light:.72&grey:.12=horn
+0x0500202F	Banderling	0,.84,1,.16&light:.6&grey:.2=horn
+0x05002034	Banderling	!hue:60-170:.3~1=plate oval:0.42,0.16,0.05,0.025=stud oval:0.35,0.26,0.05,0.025=stud oval:0.4,0.53,0.05,0.025=stud oval:0.4,0.625,0.05,0.025=stud oval:0.4,0.75,0.05,0.025=stud oval:0.4,0.85,0.05,0.025=stud
+0x05002035	Banderling	.1,.12,.78,.87&grey:.16~2=plate hue:5-45:.26~2=leather
+0x05002036	Banderling	.1,.16,.78,.76&grey:.16~2=plate hue:5-45:.26~2=leather
+0x05002037	Banderling	hue:5-45:.12~1=leather .4,.16,.2,.14&grey:.12&light:.5=fitting oval:0.335,0.205,0.02,0.02=stud oval:0.62,0.2,0.02,0.02=stud oval:0.365,0.36,0.02,0.02=stud oval:0.45,0.385,0.02,0.02=stud oval:0.55,0.385,0.02,0.02=stud oval:0.645,0.36,0.02,0.02=stud
+0x0500202D	Banderling	!hue:60-170:.3~1=leather oval:0.52,0.19,0.04,0.02=stud oval:0.505,0.28,0.04,0.02=stud
+0x0500202E	Banderling	0,0,1,.6=plate 0,.6,1,.4=fitting oval:0.07,0.79,0.025,0.055=stud oval:0.235,0.79,0.025,0.055=stud oval:0.415,0.79,0.025,0.055=stud oval:0.585,0.79,0.025,0.055=stud oval:0.755,0.79,0.025,0.055=stud oval:0.925,0.79,0.025,0.055=stud
+0x0500203A	Banderling	all=leather
+0x0500203B	Banderling	all=leather poly:.16,.05/.84,.05/.82,.65/.7,.83/.3,.83/.18,.65&grey:.16~2=plate oval:0.305,0.18,0.02,0.02=stud oval:0.51,0.245,0.02,0.02=stud oval:0.71,0.185,0.02,0.02=stud oval:0.51,0.4,0.02,0.02=stud
+0x05001BE1	Lugian in gilt armour	0,.23,1,.12=plate 0,.35,1,.54=gilt hue:300-350:.4~2=plate oval:0.12,0.45,0.06,0.03=stud oval:0.41,0.455,0.06,0.03=stud oval:0.1,0.77,0.06,0.03=stud oval:0.33,0.77,0.06,0.03=stud oval:0.54,0.77,0.06,0.03=stud
+0x05001BE7	Lugian in gilt armour	all=plate hue:25-60:.18&light:.45=gilt oval:1,0,.42,.115=back
+0x05001BEE	Lugian in gilt armour	all=plate hue:25-60:.18&light:.45=gilt oval:1,0,.42,.115=back
+0x05001BDD	Lugian in gilt armour	all=plate hue:25-60:.18&light:.4=gilt
+0x05001BF7	Lugian in gilt armour	all=plate hue:25-60:.18&light:.4=gilt
+0x05001BE0	Lugian in steel	0,.22,1,.67=leather 0,.3,1,.53&grey:.27~3=plate oval:0.18,0.45,0.065,0.035=stud oval:0.18,0.665,0.065,0.035=stud oval:0.5,0.475,0.045,0.025=stud oval:0.7,0.475,0.045,0.025=stud oval:0.91,0.475,0.045,0.025=stud oval:0.5,0.63,0.045,0.025=stud oval:0.7,0.63,0.045,0.025=stud oval:0.91,0.63,0.045,0.025=stud
+0x05001BE6	Lugian in steel	all=plate .2,0,.8,.24&hue:8-45:.4~2=leather .4,.5,.6,.3&hue:8-45:.45~3=leather oval:1,0,.45,.12=back oval:0.11,0.05,0.075,0.04=stud oval:0.26,0.185,0.075,0.04=stud oval:0.5,0.57,0.035,0.018=stud oval:0.38,0.67,0.035,0.018=stud oval:0.33,0.775,0.035,0.018=stud
+0x05001BED	Lugian in steel	all=plate .2,0,.8,.25&hue:8-45:.4~2=leather .35,.6,.65,.32&hue:8-45:.45~3=leather oval:1,0,.42,.13=back oval:0.11,0.05,0.075,0.04=stud oval:0.27,0.185,0.075,0.04=stud oval:0.73,0.29,0.075,0.04=stud oval:0.5,0.57,0.035,0.018=stud oval:0.38,0.67,0.035,0.018=stud oval:0.33,0.77,0.035,0.018=stud
+0x05001BEA	Lugian in steel	all=leather poly:0,0/1,0/1,.56/.85,.52/.6,.4/0,.4=plate
+0x05001BDC	Lugian in steel	all=leather poly:0,0/1,0/1,.82/.61,.82/.65,.35/.6,.41/0,.41=plate
+0x05001BF6	Lugian in steel	all=plate hue:5-35:.32~2=iron oval:0.15,0.68,0.05,0.1=stud oval:0.32,0.5,0.05,0.1=stud oval:0.265,0.67,0.02,0.04=stud oval:0.375,0.63,0.02,0.04=stud oval:0.455,0.62,0.02,0.04=stud oval:0.67,0.61,0.02,0.04=stud oval:0.745,0.61,0.02,0.04=stud oval:0.925,0.66,0.02,0.04=stud
+0x05001C28	Lugian in steel	all=horn
+0x05001C29	Lugian in steel	all=plate poly:.23,.28/.36,.25/.47,.28/.58,.25/.74,.3/.85,.5/.82,.7/.72,.82/.32,.82/.18,.65/.17,.45=hide oval:.36,.425,.05,.045=eye oval:.63,.42,.05,.045=eye oval:.5,.17,.045,.045=stud oval:.5,.86,.045,.04=stud
+0x05001C2A	Lugian in steel	all=plate oval:0.5,0.1,0.055,0.055=stud oval:0.5,0.29,0.055,0.055=stud oval:0.5,0.49,0.055,0.055=stud oval:0.5,0.68,0.055,0.055=stud oval:0.5,0.85,0.055,0.055=stud
+0x05001BE4	Lugian in leather	0,.23,1,.66=leather
+0x05001BE2	Lugian in leather	0,.23,1,.66=leather oval:0.18,0.45,0.075,0.038=stud oval:0.18,0.67,0.075,0.038=stud oval:0.5,0.475,0.045,0.024=stud oval:0.7,0.475,0.045,0.024=stud oval:0.91,0.475,0.045,0.024=stud oval:0.5,0.63,0.045,0.024=stud oval:0.7,0.63,0.045,0.024=stud oval:0.91,0.63,0.045,0.024=stud
+0x05001BE9	Lugian in leather	all=leather oval:1,0,.5,.12=back
+0x05001BF0	Lugian in leather	all=leather oval:1,0,.5,.12=back oval:.4,.31,.12,.06=stud
+0x05001BEC	Lugian in leather	all=leather
+0x05001BDF	Lugian in leather	all=leather
+0x05001BEB	Lugian in leather	all=leather
+0x05001BE8	Lugian in leather	all=leather oval:1,0,.42,.1=back oval:0.11,0.06,0.09,0.047=stud oval:0.26,0.185,0.09,0.047=stud
+0x05001BEF	Lugian in leather	all=leather oval:1,0,.42,.13=back oval:0.12,0.07,0.1,0.05=stud oval:0.26,0.185,0.1,0.05=stud oval:0.84,0.29,0.04,0.02=stud oval:0.84,0.385,0.04,0.02=stud oval:0.55,0.555,0.04,0.02=stud oval:0.43,0.655,0.04,0.02=stud oval:0.33,0.775,0.04,0.02=stud
+0x05001BDE	Lugian in leather	all=leather oval:0.68,0.75,0.04,0.04=stud oval:0.81,0.75,0.04,0.04=stud oval:0.95,0.75,0.04,0.04=stud
+0x05001BF8	Lugian in leather	all=leather oval:0.15,0.67,0.05,0.1=stud oval:0.32,0.5,0.05,0.1=stud oval:0.265,0.67,0.02,0.04=stud oval:0.375,0.63,0.02,0.04=stud oval:0.455,0.62,0.02,0.04=stud oval:0.67,0.61,0.02,0.04=stud oval:0.745,0.61,0.02,0.04=stud oval:0.925,0.66,0.02,0.04=stud
+0x05001BE5	Lugian	all=hide
+0x05001BF2	Lugian	all=hide
+0x05001BF3	Lugian	all=hide
+0x05001BF4	Lugian	all=hide
+0x05001BF5	Lugian	all=hide
+0x05001BF1	Lugian	oval:.38,.43,.055,.04=eye oval:.64,.425,.055,.04=eye
+0x05001BF9	Lugian	oval:.67,.65,.17,.1=horn
+0x05001BFA	Lugian	oval:.5,.8,.2,.12=horn
+0x05002BC3	Tumerok in mail	1664-2048=chain 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting 1600-1664=gilt
+0x05002BC4	Tumerok in plate	1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05002BC5	Tumerok in plate	shading=0x05002BC4 1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05002BC6	Tumerok in plate	shading=0x05002BC4 1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05002BC7	Tumerok in plate	shading=0x05002BC4 1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05002BC8	Tumerok in plate	shading=0x05002BC4 1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05002BC9	Tumerok in plate	shading=0x05002BC4 1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05002BCA	Tumerok in plate	shading=0x05002BC4 1664-2048=plate 456-840=cloth .62,.06,.38,.14&456-840=fur 840-1600=leather 840-1600&hue:38-65:.3&light:.55=gilt 392-456=horn 0,.1,.25,.14&1664-2048=fitting .44,.34,.19,.2&1664-2048=fitting .62,0,.38,.07&1664-2048=chain oval:.2,.53,.1,.06&1664-2048=chain poly:0,.93/.1,.89/.21,.85/.3,.89/.42,.93/.6,.95/.78,.95/.78,1/0,1&1664-2048=chain
+0x05001307	Tumerok in mail	all=chain depth=.5
+0x05002B9D	Skeleton	all=cloth
+0x05002B9F	Skeleton	all=cloth
+0x05002B9E	Skeleton in armour	all=iron light:.52~2=plate 0,0,.4,.17=horn .35,0,.05,.17=leather
+0x05002BA0	Skeleton in armour	all=iron light:.45~2=plate 0,0,.4,.17=horn .35,0,.05,.17=leather
+0x05002BA1	Skeleton in armour	all=iron light:.55~2=plate 0,0,.36,.17=plate .36,0,.04,.17=leather
+0x05002BA2	Skeleton in armour	all=iron light:.5&grey:.25~2=plate 0,0,.4,.17=horn .35,0,.05,.17=leather hue:45-80:.35&light:.4=cloth
+0x05002BA3	Skeleton in armour	all=iron light:.45~2=plate hue:345-15:.6=paint 0,0,.4,.17=horn .35,0,.05,.17=leather
+0x05000BFE	Lich	0,0,1,.28=bone 0,.4,1,.57=leather 0,.28,1,.12=fitting 0,.97,1,.03=fitting
+0x05000BFF	Lich	all=bone 0,0,1,.36&grey:.25~2=chain
+0x05000C08	Lich	all=bone 0,0,1,.36&grey:.25~2=chain
+0x05000C00	Lich	grey:.22&light:.12~2=chain hue:25-60:.2&light:.25=bone hue:340-15:.45=skin
+0x05000C02	Lich	grey:.22&light:.12~2=chain hue:25-60:.2&light:.25=bone hue:340-15:.45=skin
+0x05000C03	Lich	all=bone
+0x05000C0A	Lich	all=bone
+0x05000C05	Lich	0,.23,1,.13=gilt 0,.36,1,.64=chain hue:340-10:.6&0,0,1,.23=skin
+0x05000C06	Lich	all=cloth light:.5=bone
+0x05000C09	Lich	all=cloth
+0x05002258	Revenant	all=bone 0,0,1,.45=cloth
+0x05002259	Revenant	all=bone
+0x0500225D	Revenant	all=bone
+0x05002262	Revenant	all=bone
+0x0500225A	Revenant	0,0,1,.27=bone 0,.36,1,.56=cloth 0,.27,1,.09=fitting 0,.92,1,.08=fitting .85,.07,.15,.2&grey:.2&light:.4=fitting
+0x0500225B	Revenant	all=cloth 0,0,1,.29=plate 0,.29,1,.71&grey:.25&light:.22~1=plate
+0x0500225C	Revenant	all=cloth 0,0,.83,.55&grey:.25~2=plate
+0x0500225E	Revenant	all=horn poly:.6,0/1,0/1,.47/.7,.47=plate
+0x0500225F	Revenant	all=bone oval:.28,.365,.04,.02=eye oval:.72,.365,.04,.02=eye 0,.78,1,.22=hide
+0x05002260	Revenant	all=plate
+0x05002261	Revenant	all=plate poly:.6,.4/1,.35/1,1/.68,1=back
+0x05002263	Revenant	all=cloth 0,0,.73,.36&grey:.3~2=plate oval:0.12,0.51,0.055,0.07=stud oval:0.3,0.53,0.055,0.07=stud oval:0.47,0.52,0.055,0.07=stud oval:0.64,0.51,0.055,0.07=stud oval:0.83,0.16,0.055,0.07=stud
+0x05002264	Revenant	all=cloth 0,.07,1,.47&grey:.25&light:.22~1=plate .25,0,.5,.07=bone
+0x05002265	Revenant	all=cloth 0,.07,1,.47&grey:.25&light:.22~1=plate .25,0,.5,.07=bone
+0x05002266	Revenant	all=bone 0,0,1,.4&grey:.25~2=chain
+0x05002267	Revenant	0,.22,1,.14=gilt 0,.36,1,.64=cloth hue:340-10:.6&0,0,1,.22=skin
+0x05002268	Revenant	all=cloth
+0x05000F4E	Monouga	all=hide
+0x05000F4D	Monouga	0,.08,1,.64=iron
+0x05000F4F	Monouga	oval:.5,0,.5,.34=leather 0,.08,1,.2&hue:25-55:.6&light:.6=gilt
+0x05000F50	Monouga	oval:.5,0,.5,.34=leather 0,.08,1,.2&hue:25-55:.6&light:.6=gilt
+0x0500143B	Monouga	oval:.5,0,.62,.36&grey:.3~4=iron oval:.5,.28,.05,.04=stud oval:.3,.25,.05,.035=stud oval:.74,.25,.05,.035=stud
+0x0500143D	Monouga	oval:.5,0,.62,.36&grey:.3~4=iron oval:.5,.28,.05,.04=stud oval:.3,.25,.05,.035=stud oval:.74,.25,.05,.035=stud
+0x0500143C	Monouga	poly:.4,.72/.62,.3/1,.12/1,.5/.6,.87&grey:.3~3=iron poly:.48,.95/.95,.5/1,.5/1,.66/.6,1=leather oval:.05,.17,.09,.05=eye oval:.05,.33,.09,.045=eye oval:.05,.465,.09,.04=eye
+0x05000F51	Monouga	all=leather 0,0,1,.16=gilt oval:.5,.15,.14,.18=gilt
+0x0500143A	Monouga	all=leather grey:.25~4=plate oval:.5,.6,.03,.05=stud
+0x05000F53	Monouga	all=leather
+0x05000F54	Monouga	all=leather
+0x05001E07	Mosswart	all=slick 0,.13,.8,.6&hue:345-32:.35~2=fur
+0x05001E08	Mosswart	all=slick hue:5-35:.62~3=fur light:.85&grey:.2=bone
+0x05001E09	Mosswart	all=fur
+0x05001E10	Mosswart	all=slick
+0x05001E11	Mosswart	all=slick .7,.49,.2,.1&grey:.25&light:.6=bone oval:.805,.635,.055,.035=eye oval:.81,.735,.055,.035=eye
+0x05001E0F	Mosswart	all=slick hue:5-30:.55=paint .62,.2,.18,.18&hue:5-30:.5~2=leather .7,.49,.2,.1&grey:.25&light:.6=bone oval:.805,.635,.055,.035=eye oval:.81,.735,.055,.035=eye
+0x05001E12	Mosswart	all=slick hue:5-30:.55=paint .3,.31,.2,.15&hue:5-30:.55~2=leather .8,0,.15,.2&hue:5-30:.55~2=leather .1,.58,.3,.22&light:.85&grey:.2=bone
+0x05000FD4	Shield	all=wood grey:.16~1=fitting
+0x05000FD6	Shield	all=plate hue:18-60:.24~2=wood poly:0,0/1,0/.4,.45/0,1&dark:.09~2=beyond
+0x05000FD8	Shield	all=plate poly:0,0/1,0/.4,.45/0,1&dark:.09~2=beyond
+0x05000FD9	Shield	all=plate hue:18-60:.24~2=leather poly:0,0/1,0/.4,.45/0,1&dark:.09~2=beyond
+0x05000FD5	Shield	all=wood 0,.17,1,.09=fitting 0,.73,1,.09=fitting
+0x05000FDC	Shield	all=plate hue:25-70:.2~8=leather poly:0,0/1,0/.4,.45/0,1&dark:.09~2=beyond
+0x050022CA	Shield	all=plate poly:0,0/1,0/.4,.45/0,1&dark:.09~2=beyond
+0x0500270C	Weapon	all=plate .16,.58,.54,.42=leather .16,.58,.54,.42&hue:25-62:.35&light:.3=gilt .8,0,.2,1&hue:25-62:.35&light:.3=gilt
+0x0500275A	Weapon	all=plate 0,.62,1,.38=leather hue:25-62:.35&light:.3~1=gilt .75,.65,.25,.35&grey:.2&light:.4=plate
+0x05002959	Weapon	all=plate 0,.62,1,.38=leather hue:25-62:.35&light:.3~1=gilt .75,.65,.25,.35&grey:.2&light:.4=plate
+0x05002E94	Weapon	all=plate .3,.5,.4,.42=leather 0,.9,1,.1=gilt .3,.4,.4,.14=plate
+0x05002AF2	Weapon	all=plate .4,0,.24,1=wood hue:25-62:.35&light:.3~1=gilt
+0x050026D3	Weapon	all=leather grey:.2&light:.3~1=plate hue:25-62:.35&light:.3~1=gilt
+0x05002EBC	Weapon	all=plate .68,.42,.32,.58=leather oval:.51,.66,.04,.04=eye
+0x05002D7B	Weapon	all=plate .3,.62,.3,.36&hue:340-20:.4~2=leather oval:.955,.4,.02,.035=eye
+0x05002345	Weapon	all=plate
+0x05002346	Weapon	all=plate
+0x05002347	Weapon	all=gilt 0,0,1,.12=plate
+0x05002348	Weapon	all=plate oval:.5,.41,.12,.12=eye
+0x050021DA	Weapon	all=plate oval:.49,.42,.105,.105=eye
+0x0500217A	Weapon	all=plate hue:180-230:.3=eye
+0x05002532	Weapon	all=iron
+0x05002531	Weapon	all=wood
+0x05002533	Weapon	all=cord
+0x050020DF	Club	all=wood
+0x0500209A	Club	all=wood
+0x05000086	Virindi	all=cloth
+0x05000F6E	Virindi	all=cloth
+0x05000F6F	Virindi	all=cloth
+0x05000F70	Virindi	all=cloth
+0x05000F71	Virindi	all=cloth
+0x05000F72	Virindi	all=cloth
+0x05002B9B	Virindi	all=cloth
+0x05000F6D	Virindi	all=cloth .34,0,.36,.3&hue:20-50:.45~1=gilt .47,.23,.1,.05&hue:20-50:.35=gilt .46,.27,.12,.12&hue:195-225:.6~1=eye
+0x05000F6C	Virindi mask	all=glaze dark:.09~3=back hue:340-35:.75&light:.3~1=eye
+0x05000F6B	Virindi mask	all=glaze dark:.09~3=back
+0x05000F69	Virindi mask	all=glaze dark:.09~3=back
+0x05001B3F	Virindi mask	all=glaze dark:.09~3=back
+0x05001B40	Virindi mask	all=glaze dark:.09~3=back
+0x05002282	Virindi mask	all=glaze dark:.09~3=back
+0x05002134	Virindi	all=leather
+0x05002138	Virindi	all=leather
+0x05002139	Virindi	all=leather
+0x0500213A	Virindi	all=leather
+0x05002137	Virindi	all=leather oval:.5,.77,.045,.08=eye
+0x05002DA2	Virindi	all=cloth
+0x05002DA3	Virindi	all=cloth
+0x05002DA4	Virindi	all=cloth
+0x05002DA5	Virindi	all=cloth
+0x0500230B	Burun	all=slick poly:0,0/.2,.07/.5,.12/.8,.07/1,0/1,.45/.78,.62/.76,1/.26,1/.24,.62/0,.4=cloth oval:0,.09,.09,.045=bone oval:1,.09,.09,.045=bone oval:0,.27,.06,.045=bone oval:1,.27,.06,.045=bone
+0x0500230C	Burun	all=slick poly:0,.1/.2,.16/.5,.21/.8,.16/1,.1/1,.45/.77,.64/.74,1/.28,1/.25,.64/0,.45=cloth oval:0,.18,.09,.045=bone oval:1,.18,.09,.045=bone oval:0,.34,.06,.045=bone oval:1,.34,.06,.045=bone
+0x0500230F	Burun	all=slick .05,.19,.45,.81=leather
+0x0500230D	Burun	all=slick
+0x05002310	Burun	all=slick
+0x05002317	Burun	all=slick
+0x0500231B	Burun	all=slick
+0x05002319	Burun	all=slick
+0x0500231A	Burun	all=slick
+0x05002311	Burun	all=slick hue:25-58:.6&light:.35~1=eye
+0x05002314	Burun	all=slick .2,.84,.24,.09&light:.45=horn
+0x05002316	Burun	all=slick .5,.18,.5,.2&light:.45=horn
+0x0500241C	Burun	all=slick light:.5~2=eye
+0x0500241F	Guruk	rough=.16 all=hide poly:0,0/1,0/1,.24/.82,.22/.5,.13/.18,.22/0,.24=scaly
+0x05002421	Guruk	rough=.16 all=hide poly:.75,0/1,0/1,1/.62,.85/.5,.72/.52,.6/.36,.72/.33,.6/.52,.45/.36,.4/.36,.2/.55,.2=scaly
+0x05002424	Guruk	rough=.16 all=scaly light:.5~4=hide
+0x05002425	Guruk	rough=.16 all=scaly
+0x05002426	Guruk	rough=.16 all=scaly
+0x05002427	Guruk	rough=.16 all=hide 0,0,1,.48=scaly
+0x05002428	Guruk	rough=.16 all=scaly poly:.78,.12/1,.05/1,1/.68,.85/.38,.55=hide
+0x05002429	Guruk	all=hide
+0x0500242A	Guruk	rough=.16 all=scaly 0,0,1,.55&hue:25-58:.6&light:.35~1=eye
+0x050024DE	Bosh Bosh	rough=.16 all=scaly poly:0,.62/.4,.5/.8,.62/1,.85/1,1/0,1=hide
+0x050024DF	Bosh Bosh	rough=.16 all=scaly poly:0,.87/.5,.65/1,.6/1,1/0,1=hide oval:.25,.32,.115,.1=eye oval:.51,.125,.12,.095=eye
+0x050024E0	Bosh Bosh	all=horn
+0x050024E1	Bosh Bosh	all=slick
+0x050024E2	Bosh Bosh	rough=.16 all=scaly .65,.68,.35,.32=hide .04,0,.61,1=leather
+0x050024E3	Bosh Bosh	rough=.16 all=hide poly:0,.05/.42,0/.42,.2/.2,.28/0,.28=scaly oval:.3,.21,.06,.05=eye 0,.34,.36,.045=horn .3,.33,.17,.12=scaly poly:.42,0/1,0/1,.3/.9,.7/.72,.9/.57,.9/.55,.62/.48,.45/.43,.2=fur
+0x050024E4	Bosh Bosh	rough=.16 all=hide poly:.7,0/1,0/1,1/.7,1/.5,.65/.35,.76/.32,.64/.5,.5/.35,.45/.33,.2/.6,.2=scaly
+0x050024E5	Bosh Bosh	rough=.16 all=hide 0,0,1,.55=scaly poly:.07,.15/.12,.15/.2,.18/.32,.17/.35,.05/.38,.12/.55,.12/.58,.05/.62,.13/.8,.16/.87,.14/1,.4/.95,.77/.85,.65/.7,.55/.55,.48/.42,.4/.35,.38/.25,.44/.2,.35/.1,.2=leather .05,.2,.2,.4&grey:.2&light:.2~2=fur
+0x05002EBA	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002EB3	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002EB4	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002EB5	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002EBB	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002F81	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002ED0	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002ED1	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x05002ED3	Gear Knight	all=plate poly:.402,.02/.44,.015/.465,.11/.5,.175/.47,.195/.43,.15=leather poly:.665,.02/.625,.03/.61,.12/.58,.175/.6,.195/.64,.14=leather poly:.062,.315/.103,.315/.12,.42/.15,.47/.12,.485/.075,.41=leather poly:.36,.315/.315,.325/.302,.42/.275,.465/.3,.485/.345,.42=leather oval:.355,.045,.043,.055=slick oval:.808,.255,.034,.033=slick oval:.795,.25,.01,.011=eye oval:.822,.243,.01,.011=eye oval:.087,.62,.021,.021=eye
+0x0500312C	Gear Knight	all=cloth
+0x05001D25	Aun Tumerok	all=hide .1,.04,.8,.76&dark:.17=tattoo
+0x05001E0B	Aun Tumerok	all=hide .1,.04,.8,.76&dark:.17=tattoo
+0x05001E0C	Aun Tumerok	all=hide dark:.14=tattoo
+0x05001D26	Aun Tumerok	all=hide .2,.2,.62,.34&dark:.17=tattoo 0,.66,.13,.25&light:.6~1=horn .6,.92,.4,.08&grey:.3&light:.4~1=horn oval:.385,.435,.035,.025=eye oval:.61,.435,.035,.025=eye
+0x05001D27	Aun Tumerok	all=hide hue:0-45:.2&light:.5~1=horn
+0x05001D28	Aun Tumerok	all=hide
+0x05001D29	Aun Tumerok	all=hide 0,.02,.68,.46&dark:.15=tattoo .69,0,.31,.29&hue:340-45:.1&light:.5=horn 0,.5,.46,.5=leather .47,.5,.22,.5=leather .69,.29,.31,.71=leather oval:.727,.65,.02,.4&light:.45=horn oval:.948,.65,.02,.4&light:.45=horn
+0x05001D2A	Aun Tumerok	all=hair .3,.74,.65,.22&light:.5&grey:.2=bone
+0x0500218F	Olthoi	rough=.21 all=chitin 0,.72,1,.28&hue:70-140:.3~1=hide .28,.37,.22,.13&hue:345-15:.7&light:.6=eye
+0x05002190	Olthoi	rough=.21 all=chitin
+0x050021A8	Olthoi	rough=.21 all=chitin
+0x050021A9	Olthoi	rough=.21 all=chitin
+0x050021AA	Olthoi	rough=.21 all=chitin
+0x050021AB	Olthoi	rough=.21 all=chitin
+0x050021AC	Olthoi	rough=.21 all=chitin
+0x050021AD	Olthoi	depth=.5 all=glaze hue:285-345:.45=hide
+0x05001C44	Olthoi	rough=.21 all=chitin
+0x05001C45	Olthoi	rough=.21 all=chitin
+0x05001C47	Olthoi	rough=.21 all=chitin 0,.36,.22,.2&hue:350-25:.7&light:.6~1=eye
+0x05001C48	Olthoi	rough=.21 all=chitin .08,.08,.3,.2&hue:350-30:.7&light:.6~1=eye .5,.18,.2,.18&hue:350-30:.7&light:.6~1=eye .73,.46,.18,.15&hue:350-30:.7&light:.6~1=eye
+0x050021ED	Olthoi	rough=.21 all=chitin
+0x050021EE	Olthoi	rough=.21 all=chitin .16,.52,.14,.13&hue:285-325:.6=eye
+0x050021EF	Olthoi	rough=.21 all=chitin
+0x050021F0	Olthoi	rough=.21 all=chitin
+0x050021F1	Olthoi	rough=.21 all=chitin
+0x050021F2	Olthoi	rough=.21 all=chitin
+0x05002120	Olthoi Larvae	rough=.14 all=hide 0,0,1,.24&light:.45~1=slick hue:65-140:.25&light:.3=slick 0,.86,1,.14=chitin
+0x05002121	Olthoi Larvae	rough=.14 all=chitin poly:.23,.75/.5,.7/.8,.42/1,.4/1,1/.25,1=hide
+0x05002122	Olthoi Larvae	rough=.14 all=chitin
+0x05002123	Olthoi Larvae	all=hide oval:.53,.52,.27,.27=slick
+0x05001DF7	Olthoi	rough=.21 all=chitin .15,.1,.16,.18&hue:95-165:.5&light:.2=eye
+0x05001DF8	Olthoi	rough=.21 all=chitin
+0x05001DF9	Olthoi	rough=.21 all=chitin .08,.59,.18,.1&hue:110-165:.6&light:.3=eye
+0x05001DFA	Olthoi	rough=.21 all=chitin
+0x05001DFB	Olthoi	rough=.21 all=chitin
+0x050019AB	Grievver	rough=.1 all=chitin
+0x050019AC	Grievver	rough=.1 all=horn
+0x050019AD	Grievver	rough=.1 all=chitin
+0x050019AE	Grievver	rough=.1 all=chitin hue:135-185:.4&light:.3=eye
+0x05000069	Reedshark	all=slick
+0x0500006A	Reedshark	all=slick oval:.5,.47,.17,.35=chitin
+0x0500006B	Reedshark	all=slick oval:.76,.3,.24,.31=chitin oval:0,.42,.22,.32=chitin
+0x0500006D	Reedshark	all=slick
+0x0500006E	Reedshark	all=slick oval:.19,.97,.17,.34=eye
+0x0500006F	Reedshark	all=slick
+0x05000070	Reedshark	all=slick oval:.265,.52,.045,.025=eye
+0x05000071	Reedshark	all=chitin
+0x05000072	Reedshark	all=slick .3,.6,.4,.3&light:.55&hue:20-60:.1=horn
+0x05000073	Reedshark	all=slick
+0x05000074	Reedshark	all=slick
+0x050016EF	Shreth	all=hide 0,0,1,.2=fur
+0x050016F1	Shreth	all=hide 0,0,.26,.36=slick .08,.42,.24,.2&light:.5~.5=horn 0,.72,.62,.22&light:.5~.5=horn .38,.58,.18,.1&light:.5=horn oval:.45,.42,.04,.028=eye
+0x050016F2	Shreth	all=hide poly:0,0/1,0/1,.6/.5,.4/0,.25=fur
+0x050016F4	Shreth	all=fur poly:0,0/.46,0/.33,.13/.45,.25/.42,.45/0,.48=wood poly:0,.75/.45,.75/.3,.9/.45,1/0,1=wood
+0x05002467	Phyntos Wasp	rough=.18 all=chitin
+0x05002468	Phyntos Wasp	rough=.18 all=chitin poly:.4,.23/.52,.22/.62,.3/.72,.5/.55,.49/.42,.38=eye
+0x05002469	Phyntos Wasp	rough=.35 depth=.6 all=chitin
+0x05000015	Armoredillo	all=horn
+0x05000016	Armoredillo	all=hide poly:0,.53/.1,.53/.33,.9/.33,1/0,1=horn
+0x05000017	Armoredillo	all=hide poly:0,.7/.06,.73/.18,.95/.15,1/0,1=horn oval:.6,.42,.035,.045=eye
+0x05000018	Armoredillo	all=hide oval:.2,0,.17,.1=horn oval:.8,0,.17,.1=horn 0,.76,1,.24=horn
+0x05000095	Armoredillo	all=hide
+0x05000096	Armoredillo	all=hide 0,0,1,.36&light:.45~.5=horn poly:0,.22/.22,.5/.2,.72/0,.62=horn
+0x05000097	Armoredillo	all=slick
+0x05002B65	Gromnie	rough=.12 all=horn
+0x05002B66	Gromnie	rough=-.06 all=hide poly:0,.43/.2,.45/.6,.44/.8,.55/1,.65/1,1/0,1=leather
+0x05002B67	Gromnie	rough=-.06 all=hide
+0x05002B68	Gromnie	rough=-.06 all=hide oval:.42,-.05,.38,.4=slick .18,.14,.52,.22&light:.62=horn
+0x05002B69	Gromnie	all=slick
+0x05002B6A	Gromnie	rough=-.06 all=hide oval:.45,.41,.035,.025=eye
+0x05002B6B	Gromnie	rough=-.06 all=hide poly:0,.2/.2,.4/.45,.7/.65,.75/.85,.65/1,.55/1,.85/.7,1/.3,.75/.3,.6/0,.4=leather
+0x05002B6C	Gromnie	rough=-.06 all=hide poly:0,.38/.2,.42/.6,.44/.8,.52/1,.65/1,1/0,1=leather
+0x05001308	Mu-miyah	all=cloth poly:.15,.3/.5,.25/.85,.3/.85,.62/.65,.74/.35,.74/.15,.62=hide .3,.55,.4,.12&light:.55=horn oval:.26,.355,.03,.012=eye oval:.71,.355,.03,.012=eye
+0x05001309	Mu-miyah	all=cloth
+0x0500130A	Mu-miyah	all=cloth
+0x050019C7	Ursuin	depth=.45 all=fur
+0x050019C8	Ursuin	depth=.45 all=fur 0,.6,1,.4=leather 0,.62,1,.25&light:.17~1=horn
+0x050019CB	Ursuin	depth=.45 all=fur
+0x050019CC	Ursuin	depth=.45 all=fur
+0x050019CE	Ursuin	depth=.45 all=fur
+0x050019CF	Ursuin	depth=.45 all=fur poly:.5,.22/.7,.34/1,.57/1,1/0,1/0,.57/.3,.36=leather
+0x050019D1	Ursuin	depth=.45 all=fur poly:0,0/1,0/1,.55/.7,.62/.3,.62/0,.55=leather
+0x05000062	Rat	all=hide
+0x05000063	Rat	all=hide
+0x05000064	Rat	all=fur poly:0,0/.34,0/.44,.8/.44,1/0,1=hide
+0x05000065	Rat	all=fur .33,.62,.35,.15&hue:330-35:.25&light:.3=hide .43,.77,.14,.07&light:.55=horn
+0x05000066	Rat	all=fur
+0x05000067	Rat	all=hide
+0x05000068	Rat	all=fur
+0x05001972	Rat	all=fur .33,.62,.35,.15&hue:330-35:.25&light:.3=hide .43,.77,.14,.07&light:.55=horn 0,.05,1,.36&hue:335-20:.4~1=slick
+0x05001973	Rat	all=fur hue:335-20:.4~1=slick
+0x0500257C	Eater	all=hide 0,.53,.18,.06&light:.45=horn .02,.7,.23,.08&light:.5=horn .77,.83,.14,.12&light:.5~1=horn .66,.58,.08,.13&hue:35-60:.2&light:.45=horn oval:.135,.19,.018,.018=eye oval:.155,.245,.02,.018=eye
+0x0500261F	Eater	all=horn 0,0,1,.12=hide
+0x050019BF	Niffis	all=bone
+0x050019C0	Niffis	all=hide
+0x050019C1	Niffis	all=bone
+0x050019C2	Niffis	all=bone
+0x050019C3	Niffis	all=bone
+0x05002C02	Shallows Shark	all=slick oval:.19,.65,.06,.16=chitin oval:.375,.76,.045,.17=chitin .1,.22,.07,.07&hue:40-62:.6=eye
+0x05000030	Zefir	all=hide
+0x05000031	Zefir	all=hide
+0x05000032	Zefir	all=hide oval:.4,.56,.03,.09=eye oval:.58,.56,.03,.09=eye oval:.49,.88,.08,.07=slick
+0x05000035	Zefir	all=hide
+0x05000036	Zefir	all=hair poly:0,0/1,0/1,.1/.8,.2/.3,.23/0,.05=hide
+0x05002C03	Remoran	rough=-.1 all=slick oval:.13,.2,.025,.025=eye
+0x05001D15	Carenzi	depth=.7 all=fur .63,0,.12,.16=slick .35,.76,.11,.12=slick .945,0,.055,.23&light:.35=horn .07,.2,.13,.06&light:.6=horn .33,.95,.16,.05&light:.45=horn
+0x05001D16	Carenzi	depth=.7 all=fur
+0x05002283	Carenzi	depth=.7 all=fur hue:338-13:.45~4=slick .63,0,.12,.16=slick .35,.76,.11,.12=slick .945,0,.055,.23&light:.35=horn .07,.2,.13,.06&light:.6=horn .33,.95,.16,.05&light:.45=horn
+0x05002284	Carenzi	depth=.7 all=fur
+0x05000E56	Chicken	all=scaly
+0x05000E57	Chicken	all=feather
+0x05000E59	Chicken	all=feather
+0x05002193	Chicken	all=feather poly:0,.33/.14,.21/.25,.28/.38,.36/.25,.41/0,.4=horn
+0x05002194	Chicken	all=slick
+0x050023C7	Mite	depth=.32 all=fur
+0x050023C8	Mite	depth=.32 all=fur
+0x050023C9	Mite	depth=.32 all=fur
+0x050023CA	Mite	depth=.32 all=fur
+0x050023CB	Mite	depth=.32 all=fur .3,0,.45,.5&hue:35-65:.28&light:.35~1=gilt
+0x050023CC	Mite	depth=.32 all=hide
+0x050023CD	Mite	depth=.32 all=hide light:.62~1=horn
+0x050023CE	Mite	depth=.32 all=fur
+0x050023D0	Mite	depth=.32 all=fur
+0x050023D1	Mite	depth=.32 all=fur poly:0,.6/.3,.54/.5,.52/.7,.54/1,.6/1,.92/.7,.97/.5,1/.3,.97/0,.92=fitting hue:160-215:.35&light:.35~1=glaze
+0x050023D2	Mite	depth=.32 all=fur
+0x050023D4	Mite	depth=.32 all=fur
+0x050023D5	Mite	depth=.32 all=fur
+0x0500245A	Doomed Spirit	all=cloth poly:.2,.55/1,.44/1,1/.2,1&light:.3&hue:15-55:.2~1.5=bone poly:0,0/.55,0/.67,.25/.45,.4/.25,.57/.1,.4/0,.27=plate 0,.66,.25,.34=back
+0x0500245B	Doomed Spirit	all=iron
+0x0500245C	Doomed Spirit	all=cloth 0,.66,.62,.34&light:.33~1.5=bone poly:0,0/1,0/1,.29/.67,.25/.45,.4/.25,.57/.1,.4/0,.27=plate 0,.67,.25,.33=back
+0x0500245D	Doomed Spirit	all=bone
+0x0500245F	Doomed Spirit	all=leather 0,0,1,.3&grey:.35&light:.55=fitting poly:.76,.25/.8,.28/.225,1/.18,.965=fitting 0,.97,.22,.03=fitting poly:.8,.28/1,.28/1,1/.225,1=cloth
+0x05002462	Doomed Spirit	all=chain
+0x05002463	Doomed Spirit	all=cloth
+0x05002465	Doomed Spirit	all=chain poly:.2,0/1,0/1,.4/.8,.55/.1,.65/.08,.4/.2,.3=plate
+0x05002466	Doomed Spirit	all=cloth
+0x050021BD	Falatacot	all=cloth poly:0,.44/.5,.4/1,.31/1,.4/.6,.5/0,.55=silk poly:0,.56/.6,.51/1,.42/1,1/0,1=plate
+0x050021BE	Falatacot	all=cloth 0,0,1,.28=hide 0,.28,1,.1=leather
+0x050021BF	Falatacot	all=cloth 0,0,1,.225=plate
+0x050021C0	Falatacot	all=cloth 0,0,1,.225=plate
+0x050021C1	Falatacot	all=cloth poly:0,.3/.3,.43/.5,.445/.7,.43/1,.3/.8,.5/.5,.555/.2,.5=silk 0,.815,1,.185=plate poly:.33,.55/.47,.55/.48,.815/.39,.815=silk poly:.59,.55/.7,.55/.67,.815/.56,.815=silk
+0x050021C2	Falatacot	all=cloth poly:0,.3/.3,.43/.5,.445/.7,.43/1,.3/.8,.5/.5,.555/.2,.5=silk 0,.815,1,.185=plate
+0x050021C3	Falatacot	all=hide
+0x050021C4	Falatacot	all=hide
+0x050021C5	Falatacot	all=hide
+0x050021C6	Falatacot	all=hide
+0x050021C7	Falatacot	all=hide
+0x050021CA	Falatacot	all=cloth
+0x050021CB	Falatacot	all=cloth 0,0,1,.19=plate
+0x0500244E	Tormented	all=leather
+0x0500244F	Tormented	all=leather
+0x05002450	Tormented	all=leather
+0x05002451	Tormented	all=hide
+0x05002452	Tormented	all=leather
+0x05002453	Tormented	all=hide poly:0,.5/.2,.57/.45,.68/1,.82/1,1/0,1=leather
+0x05002454	Tormented	all=hide 0,.34,1,.14=leather 0,.57,1,.12=leather 0,0,1,.2=hair
+0x05002455	Tormented	all=hide 0,0,1,.18=hair 0,.57,1,.12=leather poly:.1,.32/.45,.38/.75,.18/.9,.24/.6,.42/1,.4/1,.48/.7,.47/.35,.58/.15,.58/.35,.42/.1,.4=leather
+0x05002456	Tormented	all=leather
+0x05002457	Tormented	all=hide 0,0,1,.16=hair 0,.57,1,.12=leather poly:.1,.32/.45,.38/.75,.18/.9,.24/.6,.42/1,.4/1,.48/.7,.47/.35,.58/.15,.58/.35,.42/.1,.4=leather
+0x05002458	Tormented	all=hide .2,0,.09,.08=leather .73,0,.09,.08=leather .19,.33,.12,.45=leather .62,.45,.1,.32=leather poly:.35,.78/.5,.59/.63,.78=leather 0,.77,1,.23=leather .2,.07,.1,.09&grey:.3&light:.3=fitting .72,.07,.1,.09&grey:.3&light:.3=fitting
+0x05002459	Tormented	all=hide poly:.13,0/.24,0/.35,.8/.25,.8=leather poly:.76,0/.87,0/.68,.8/.57,.8=leather 0,.8,1,.2=leather
+0x05002285	Margul	all=horn
+0x05002286	Margul	all=fur light:.38~2=horn
+0x05002287	Margul	all=hide poly:0,.62/.07,.4/.16,.36/.15,.55=horn oval:.395,.35,.012,.03=eye
+0x05002288	Margul	all=hide poly:.4,.58/.85,.58/.95,.95/.6,1/.25,.95=horn
+0x05002289	Margul	all=fur poly:.1,.55/.2,.5/.35,.8/.42,.48/.5,.47/.62,.5/.65,.85/.85,.5/1,.5/1,1/0,1/0,.55=horn
+0x0500228A	Margul	all=fur
+0x0500228B	Margul	all=fur light:.38~2=horn
+0x0500228C	Margul	all=leather
+0x0500228D	Margul	all=leather
+0x0500228E	Margul	all=hide light:.62=horn
+0x0500228F	Margul	all=fur light:.4~2=horn
+0x05002290	Margul	all=leather
+0x05002291	Margul	all=fur
+0x05002292	Margul	all=slick
+0x05002293	Margul	all=fur light:.38~2=horn
+0x05002294	Margul	all=fur
+0x05002295	Margul	all=horn
+0x050019F1	Scarecrow	all=cloth .3,0,.3,.09=cord .2,.72,.65,.16&hue:20-55:.3~1=cord
+0x05001A6F	Scarecrow	all=leather hue:18-45:.5~1=straw 0,.5,1,.5=straw
+0x05001A70	Scarecrow	all=straw 0,0,1,.55&hue:190-260:.08=cloth
+0x05001A71	Scarecrow	all=cloth 0,0,1,.22=leather 0,.22,1,.18=cord
+0x05001A72	Scarecrow	all=cloth hue:250-310:.3~1=leather hue:18-45:.6~1=straw poly:0,.1/.5,.2/1,.55/1,1/.7,1/.7,.5/.4,.35&light:.8&grey:.25=stud
+0x05001A73	Scarecrow	all=leather
+0x05001A74	Scarecrow	all=leather .25,.34,.6,.55&light:.8&grey:.3=stud
+0x05001A75	Scarecrow	all=cloth
+0x05001A76	Scarecrow	all=cloth
+0x05002DB1	Harvest Reaper	rough=-.1 all=slick
+0x05001403	Sclavus	all=scaly hue:335-14:.35~2=hide .33,0,.34,.1=horn
+0x05002DFC	Sclavus	all=leather
+0x05002DFE	Sclavus	all=leather 0,0,1,.065=fitting 0,.67,1,.065=fitting 0,.735,1,.265=scaly
+0x05002DFF	Sclavus	all=leather
+0x05002E00	Sclavus	all=leather 0,.17,1,.83&grey:.45&light:.27=fitting 0,.13,1,.04=fitting
+0x05002E01	Sclavus	all=leather 0,.05,1,.95&grey:.45&light:.27=fitting 0,0,1,.042=fitting
+0x05002E09	Sclavus	all=cloth
+0x05002E0B	Sclavus	all=cloth
+0x05002E0C	Sclavus	all=leather 0,.77,1,.07=gilt 0,.84,1,.16=cloth
+0x05002E0D	Sclavus	all=leather
+0x05002E0E	Sclavus	all=cloth
+0x05002E0F	Sclavus	all=plate 0,0,1,.32=cloth 0,.32,1,.03=gilt 0,.59,1,.03=gilt 0,.755,1,.03=gilt 0,.885,1,.03=gilt
+0x05002E10	Sclavus	all=plate 0,0,1,.215=cloth 0,.215,1,.03=gilt 0,.52,1,.03=gilt 0,.72,1,.03=gilt 0,.88,1,.03=gilt oval:.38,.475,.07,.045=eye oval:.64,.475,.07,.045=eye
+0x05001C5D	Doll	all=glaze
+0x05001C5E	Doll	all=glaze
+0x0500227C	Doll	all=glaze
+0x0500227D	Doll	all=glaze
+0x0500227E	Doll	all=glaze
+0x0500227F	Doll	all=glaze
+0x05002280	Doll	all=glaze
+0x05002281	Doll	all=glaze
+0x05002C20	Sodden Cadaver	rough=-.08 all=hide poly:0,.9/.2,.77/.35,.8/.5,.88/.5,1/0,1=cloth oval:.145,.175,.035,.012=eye oval:.36,.175,.035,.012=eye .17,.28,.18,.03&light:.35=horn
+0x05002FA9	Gurog	all=fur poly:.28,.64/.45,.6/.65,.52/.93,.51/1,.74/.85,.72/.6,.77/.5,.77/.36,.86=leather poly:.22,.52/.4,.42/.49,.33/.52,.45/.62,.46/.4,.55=leather .5,.33,.18,.12=hide poly:.43,.2/.51,.24/.49,.35/.42,.5/.38,.56/.23,.6/.21,.54/.34,.49/.4,.42/.42,.3=leather poly:.25,.6/.38,.56/.5,.51/.62,.465/.93,.465/.93,.51/.65,.52/.5,.58/.4,.625/.28,.645=leather poly:.24,.36/.28,.345/.4,.43/.37,.46=leather poly:.64,.24/.69,.22/.83,.35/.9,.24/.94,.27/.87,.38/.94,.39/.93,.47/.84,.47=leather poly:.31,.2/.32,.1/.36,.04/.42,0/.58,0/.6,.1/.55,.2/.47,.2/.43,.2/.4,.26/.32,.22=iron oval:.135,.43,.045,.1=iron poly:.125,.58/.19,.52/.23,.54/.25,.62/.24,.72/.18,.75/.12,.74=iron poly:.42,.53/.49,.515/.505,.59/.445,.605=iron poly:.605,.77/.7,.77/.82,.745/.82,1/.605,1=iron oval:.16,.56,.037,.037=horn poly:.06,.34/.09,.4/.095,.5/.12,.6/.11,.75/0,.75/0,.42=horn 0,.935,.13,.065=horn .245,.94,.14,.06=horn poly:1,.27/.96,.36/.93,.41/.93,.5/.96,.58/1,.7=horn .58,0,.18,.085&light:.45=horn 0,.15,.055,.15=slick .1,.78,.18,.1=hide oval:.465,.27,.018,.018=eye 0,.76,.03,.08=eye
+0x05002FAA	Gurog	all=fur poly:.28,.64/.45,.6/.65,.52/.93,.51/1,.74/.85,.72/.6,.77/.5,.77/.36,.86=leather poly:.22,.52/.4,.42/.49,.33/.52,.45/.62,.46/.4,.55=leather .5,.33,.18,.12=hide poly:.43,.2/.51,.24/.49,.35/.42,.5/.38,.56/.23,.6/.21,.54/.34,.49/.4,.42/.42,.3=leather poly:.25,.6/.38,.56/.5,.51/.62,.465/.93,.465/.93,.51/.65,.52/.5,.58/.4,.625/.28,.645=leather poly:.24,.36/.28,.345/.4,.43/.37,.46=leather poly:.64,.24/.69,.22/.83,.35/.9,.24/.94,.27/.87,.38/.94,.39/.93,.47/.84,.47=leather poly:.31,.2/.32,.1/.36,.04/.42,0/.58,0/.6,.1/.55,.2/.47,.2/.43,.2/.4,.26/.32,.22=iron oval:.135,.43,.045,.1=iron poly:.125,.58/.19,.52/.23,.54/.25,.62/.24,.72/.18,.75/.12,.74=iron poly:.42,.53/.49,.515/.505,.59/.445,.605=iron poly:.605,.77/.7,.77/.82,.745/.82,1/.605,1=iron oval:.16,.56,.037,.037=horn poly:.06,.34/.09,.4/.095,.5/.12,.6/.11,.75/0,.75/0,.42=horn 0,.935,.13,.065=horn .245,.94,.14,.06=horn poly:1,.27/.96,.36/.93,.41/.93,.5/.96,.58/1,.7=horn .58,0,.18,.085&light:.45=horn 0,.15,.055,.15=slick .1,.78,.18,.1=hide oval:.465,.27,.018,.018=eye 0,.76,.03,.08=eye
+0x05002FAB	Gurog	all=fur poly:.28,.64/.45,.6/.65,.52/.93,.51/1,.74/.85,.72/.6,.77/.5,.77/.36,.86=leather poly:.22,.52/.4,.42/.49,.33/.52,.45/.62,.46/.4,.55=leather .5,.33,.18,.12=hide poly:.43,.2/.51,.24/.49,.35/.42,.5/.38,.56/.23,.6/.21,.54/.34,.49/.4,.42/.42,.3=leather poly:.25,.6/.38,.56/.5,.51/.62,.465/.93,.465/.93,.51/.65,.52/.5,.58/.4,.625/.28,.645=leather poly:.24,.36/.28,.345/.4,.43/.37,.46=leather poly:.64,.24/.69,.22/.83,.35/.9,.24/.94,.27/.87,.38/.94,.39/.93,.47/.84,.47=leather poly:.31,.2/.32,.1/.36,.04/.42,0/.58,0/.6,.1/.55,.2/.47,.2/.43,.2/.4,.26/.32,.22=iron oval:.135,.43,.045,.1=iron poly:.125,.58/.19,.52/.23,.54/.25,.62/.24,.72/.18,.75/.12,.74=iron poly:.42,.53/.49,.515/.505,.59/.445,.605=iron poly:.605,.77/.7,.77/.82,.745/.82,1/.605,1=iron oval:.16,.56,.037,.037=horn poly:.06,.34/.09,.4/.095,.5/.12,.6/.11,.75/0,.75/0,.42=horn 0,.935,.13,.065=horn .245,.94,.14,.06=horn poly:1,.27/.96,.36/.93,.41/.93,.5/.96,.58/1,.7=horn .58,0,.18,.085&light:.45=horn 0,.15,.055,.15=slick .1,.78,.18,.1=hide oval:.465,.27,.018,.018=eye 0,.76,.03,.08=eye
+0x05003096	A'nekshay	all=stone
+0x0500309C	A'nekshay	all=stone
+0x0500309D	A'nekshay	all=stone
+0x0500309E	A'nekshay	all=stone poly:.33,.85/.42,.795/.6,.795/.7,.85/.6,.905/.42,.905=eye
+0x0500309F	A'nekshay	all=stone
+0x050030A1	A'nekshay	all=stone
+0x050030A9	A'nekshay	all=stone
+0x050030AA	A'nekshay	all=stone
+0x050030AC	A'nekshay	all=stone
+0x050030AD	A'nekshay	all=stone
+0x050030AE	A'nekshay	all=stone
+0x050030AF	A'nekshay	all=stone
+0x050030B0	A'nekshay	all=stone
+0x050030B1	A'nekshay	all=stone
+0x050030B2	A'nekshay	all=cloth poly:.4,.2/.6,.2/.645,.86/.5,.94/.355,.86=quilt .08,0,.82,.205=silk
+0x050030B3	A'nekshay	all=cloth poly:.33,0/.68,0/.5,.82=quilt
+0x0500331F	A'nekshen	all=wood
+0x05003320	A'nekshen	all=wood
+0x05003321	A'nekshen	all=wood
+0x05003322	A'nekshen	all=wood
+0x05003323	A'nekshen	all=wood
+0x05003324	A'nekshen	all=wood
+0x05003325	A'nekshen	all=wood
+0x05003327	A'nekshen	all=wood
+0x05003329	A'nekshen	all=wood
+0x0500332A	A'nekshen	all=wood
+0x0500332B	A'nekshen	all=wood
+0x0500332C	A'nekshen	all=wood
+0x0500332D	A'nekshen	all=wood 0,.6,1,.36&hue:35-68:.55~1=gilt poly:.33,.845/.45,.785/.57,.785/.725,.85/.6,.91/.45,.91=eye
+0x0500332E	A'nekshen	all=wood
+0x0500332F	A'nekshen	all=wood
+0x05003333	A'nekshen	all=cloth 0,.24,1,.48&hue:70-135:.45~1.5=leaf poly:.4,.2/.6,.2/.645,.86/.5,.94/.355,.86=quilt .08,0,.82,.205=silk
+0x05003334	A'nekshen	all=cloth hue:70-135:.45~1.5=leaf poly:.35,0/.66,0/.5,.78=quilt
+0x0500334B	A'nekshen	all=wood 0,.6,1,.36&hue:35-68:.55~1=gilt poly:.33,.845/.45,.785/.57,.785/.725,.85/.6,.91/.45,.91=eye
+0x0500334D	A'nekshen	all=cloth 0,.24,1,.48&hue:335-15:.45~1.5=leaf poly:.4,.2/.6,.2/.645,.86/.5,.94/.355,.86=quilt .08,0,.82,.205=silk
+0x0500334E	A'nekshen	all=wood
+0x0500334F	A'nekshen	all=wood
+0x05003350	A'nekshen	all=wood
+0x05003351	A'nekshen	all=wood
+0x05003352	A'nekshen	all=wood
+0x05003353	A'nekshen	all=cloth hue:335-15:.45~1.5=leaf poly:.35,0/.66,0/.5,.78=quilt
+0x05002CE4	Maiden	all=cloth 0,.05,1,.26=leather 0,.05,1,.26&light:.7=fitting poly:.37,.3/.43,.3/.08,1/0,1=fitting poly:.57,.3/.63,.3/1,1/.92,1=fitting
+0x05002CE5	Maiden	all=cloth poly:0,.05/.28,.02/.7,.02/1,.05/1,.33/.93,.55/.7,.3/.3,.3/.07,.55/0,.33=plate 0,.7,1,.3=bone poly:.1,.5/.9,.5/.8,.85/.2,.85=cloth
+0x05002CE6	Maiden	all=bone poly:0,.05/.28,.02/.7,.02/1,.05/1,.33/.93,.55/.7,.3/.3,.3/.07,.55/0,.33=plate
+0x05002CE7	Maiden	all=chain
+0x05002CE8	Maiden	all=chain poly:0,0/.85,0/.85,.27/.97,.3/.95,.66/.6,.55/0,.38=plate
+0x05002CE9	Maiden	all=cloth
+0x05002CEA	Maiden	all=cloth
+0x05002CEB	Maiden	all=cloth
+0x05002CEC	Maiden	all=bone
+0x0500312E	Shade	all=cloth poly:0,.27/.3,.42/.5,.435/.7,.42/1,.27/1,.35/.8,.5/.5,.55/.2,.5/0,.37=silk 0,.82,1,.18=silk poly:.33,.55/.47,.55/.48,.815/.39,.815=silk poly:.55,.55/.68,.55/.64,.815/.55,.815=silk
+0x0500312F	Shade	all=cloth poly:0,.27/.3,.42/.5,.435/.7,.42/1,.27/1,.35/.8,.5/.5,.55/.2,.5/0,.37=silk 0,.82,1,.18=silk
+0x05003130	Shade	all=cloth 0,0,1,.185=silk
+0x05003131	Shade	all=cloth
+0x05003132	Shade	all=cloth 0,.815,1,.185=silk
+0x05003133	Shade	all=cloth
+0x05003134	Shade	all=cloth poly:0,.44/.5,.4/1,.29/1,.38/.6,.5/0,.55=silk
+0x05003135	Shade	all=cloth 0,.815,1,.185=silk
+0x05003136	Shade	all=cloth 0,.815,1,.185=silk
+0x05003137	Shade	all=cloth
+0x05001FDB	Harbinger	all=hide
+0x05001FDC	Harbinger	all=hide hue:25-60:.4&light:.75~1=gilt poly:.5,.14/.66,.2/.84,.44/.84,.52/.7,.74/.5,.88/.3,.74/.16,.52/.16,.44/.34,.2=eye
+0x05001FDD	Harbinger	all=hide oval:.3,.3,.1,.025=eye oval:.71,.3,.1,.025=eye
+0x05001FDE	Harbinger	all=hide
+0x05001FDF	Harbinger	all=hide
+0x05001FE1	Harbinger	all=hide poly:.55,0/.75,0/1,.1/1,.17/.85,.17=horn
+0x05001FE2	Harbinger	all=hide poly:.4,.72/.62,.72/.7,.86/.55,1/.45,1/.32,.86=horn
+0x05001FE3	Harbinger	all=hide hue:25-60:.4&light:.75~1=gilt poly:.5,.14/.66,.2/.84,.44/.84,.52/.7,.74/.5,.88/.3,.74/.16,.52/.16,.44/.34,.2=eye
+0x05001FE4	Harbinger	all=hide hue:25-60:.4&light:.75~1=gilt poly:.5,.14/.66,.2/.84,.44/.84,.52/.7,.74/.5,.88/.3,.74/.16,.52/.16,.44/.34,.2=eye
+0x05001FE5	Harbinger	all=hide
+0x05001FE6	Harbinger	all=hide poly:.75,.36/.88,.34/.9,.23/1,.32/1,.7/.92,.52=horn
+0x05001FE7	Harbinger	all=hide .15,.83,.2,.17=horn .65,.83,.2,.17=horn
+0x05001FE8	Harbinger	all=hide hue:25-60:.4&light:.75~1=gilt poly:.5,.14/.66,.2/.84,.44/.84,.52/.7,.74/.5,.88/.3,.74/.16,.52/.16,.44/.34,.2=eye
+0x05002D97	Harbinger	all=hide
+0x05002D98	Harbinger	all=hide
+0x05002D99	Harbinger	all=hide oval:.3,.3,.1,.025=eye oval:.71,.3,.1,.025=eye
+0x05002D9A	Harbinger	all=hide
+0x05002D9B	Harbinger	all=hide poly:.4,.72/.62,.72/.7,.86/.55,1/.45,1/.32,.86=horn
+0x05002D9C	Harbinger	all=hide .16,.82,.2,.18=horn .64,.82,.2,.18=horn
+0x05002D9D	Harbinger	all=hide
+0x05002D9E	Harbinger	all=hide poly:.75,.36/.88,.34/.9,.23/1,.32/1,.7/.92,.52=horn
+0x05002D9F	Harbinger	all=hide poly:.55,0/.75,0/1,.1/1,.18/.85,.18=horn
+0x0500200D	Elemental	all=slick
+0x0500200E	Elemental	all=slick
+0x0500200F	Elemental	all=slick
+0x05002010	Elemental	all=slick
+0x05002011	Elemental	all=slick
+0x05002012	Elemental	all=slick
+0x05002013	Elemental	all=slick
+0x050021F3	Elemental	all=stone
+0x050021F4	Elemental	all=stone
+0x050021F5	Elemental	all=slick
+0x050021F6	Elemental	all=slick
+0x050025DE	Elemental	all=slick
+0x050025DF	Elemental	all=slick
+0x050025E0	Elemental	all=slick
+0x050025E1	Elemental	all=slick
+0x050025E2	Elemental	all=slick
+0x050025E3	Elemental	all=slick
+0x050025B1	Fiun	all=cloth .29,0,.71,1&grey:.2&light:.33~.6=fitting 0,0,.22,.29=hide poly:.51,0/.7,0/.52,.13=hide poly:.12,.55/.3,.55/.36,.7/.34,1/.1,1=hide poly:0,.56/.22,.52/.31,.57/.2,.62/.17,.75/.1,.88/.1,1/0,1=hair oval:.265,.725,.028,.022=eye
+0x050025B2	Fiun	all=cloth .29,0,.71,1&hue:48-75:.45&light:.3~.6=fitting 0,0,.22,.29=hide poly:.51,0/.7,0/.52,.13=hide poly:.12,.55/.3,.55/.36,.7/.34,1/.1,1=hide poly:0,.56/.22,.52/.31,.57/.2,.62/.17,.75/.1,.88/.1,1/0,1=hair oval:.265,.725,.028,.022=eye
+0x05000054	Merwart	all=hair
+0x05000055	Merwart	all=slick
+0x05000057	Merwart	all=slick poly:.15,0/.28,0/.35,.3/.55,.5/.75,.7/1,.82/1,1/0,1/0,.88/.17,.7/.2,.45=hair .18,.15,.62,.3&light:.6&grey:.28~.6=horn
+0x05002C0F	Moar	all=hide .05,0,.87,.18&light:.6~1=horn .05,.54,.2,.1&light:.6~1=horn .23,.68,.22,.1&light:.6~1=horn 0,.87,.19,.06&light:.55=horn poly:.5,1/.62,.84/.85,.75/.88,.82/.98,1=leather oval:.09,.79,.03,.025=eye
+0x05002D7D	Mosswart	all=cloth
+0x05002D7E	Mosswart	all=cloth .22,0,.6,.27&hue:30-65:.2&light:.35~.6=gilt oval:.535,.31,.045,.06=eye
+0x05002D7F	Mosswart	all=cloth 0,0,1,.155=plate
+0x05002D80	Mosswart	all=hide hue:340-15:.3=tattoo poly:.81,.02/.93,.06/.93,.16/.81,.18=cord .3,.31,.18,.13=cord .11,.57,.24,.2&light:.65~.6=bone oval:.23,.745,.04,.035=bone .57,.85,.24,.15&hue:12-40:.4=cord
+0x05002D81	Mosswart	all=hide hue:340-15:.3=tattoo .63,.2,.17,.16&hue:12-40:.45~1=cord .71,.48,.17,.11&light:.8=horn oval:.81,.64,.06,.035=eye oval:.81,.735,.06,.035=eye .95,.78,.05,.22=horn
+0x05002D82	Mosswart	all=hide 0,.13,.79,.53=cloth
+0x05001D4B	Olthoi	rough=.12 all=chitin
+0x05001DC2	Olthoi	rough=-.12 all=slick
+0x05001C42	Phyntos Hive	all=wood
+0x05001C43	Phyntos Hive	all=leaf
+0x05002496	Phyntos Hive	all=wood
+0x05002497	Phyntos Hive	rough=.08 all=wood
+0x0500216F	Slithis	all=bone
+0x05002DF8	Slithis	all=slick hue:18-52:.4&light:.18~4=chitin .62,0,.38,.7=hide
+0x0500226A	Baron Nuvillus	all=bone
+0x0500226B	Baron Nuvillus	all=bone
+0x0500226C	Baron Nuvillus	all=bone
+0x0500226D	Baron Nuvillus	all=plate hue:35-60:.3~2.5=bone grey:.18&light:.4=fitting
+0x0500226E	Baron Nuvillus	all=plate hue:35-60:.3~2.5=bone grey:.18&light:.4=fitting 0,.92,1,.08=leather
+0x0500226F	Baron Nuvillus	all=leather 0,0,1,.56&grey:.3&light:.08~2=iron
+0x05002270	Baron Nuvillus	all=plate
+0x05002271	Baron Nuvillus	all=bone
+0x05002273	Baron Nuvillus	all=plate hue:40-75:.2&light:.3=fitting
+0x05002274	Baron Nuvillus	all=bone
+0x05002275	Baron Nuvillus	all=bone
+0x05002276	Baron Nuvillus	all=bone
+0x05002277	Baron Nuvillus	all=bone
+0x05002278	Baron Nuvillus	all=bone
+0x05002279	Baron Nuvillus	all=chain 0,0,1,.28=bone 0,.28,1,.11=fitting 0,.95,1,.05=fitting
+0x0500227A	Baron Nuvillus	all=bone
+0x0500227B	Baron Nuvillus	all=bone
+0x050022FB	Baron Nuvillus	all=cloth
+0x050022FC	Baron Nuvillus	all=gilt oval:.505,.6,.06,.24=eye
+0x05002BAB	Skeleton	all=bone
+0x05002489	Lady Aerfalle	all=cloth 0,0,1,.22=cord
+0x0500248A	Lady Aerfalle	all=cloth 0,0,1,.22=cord .36,.22,.26,.6&hue:40-65:.6~1=silk
+0x0500248B	Lady Aerfalle	all=cloth 0,.79,1,.21=silk
+0x0500248C	Lady Aerfalle	all=cloth
+0x0500248D	Lady Aerfalle	all=cloth 0,.78,1,.22=cord
+0x0500248E	Lady Aerfalle	all=cloth .34,.54,.32,.3&hue:40-65:.6~1=silk 0,.835,1,.165=cord
+0x0500248F	Lady Aerfalle	all=hide
+0x05002490	Lady Aerfalle	all=hide 0,0,1,.22&hue:345-15:.6~1=hair oval:.25,.31,.09,.025=eye oval:.74,.31,.09,.025=eye
+0x05002491	Lady Aerfalle	all=hide hue:340-15:.6~1.5=hair
+0x05002492	Lady Aerfalle	all=hair
+0x05002493	Lady Aerfalle	all=hide
+0x05002494	Lady Aerfalle	all=cloth poly:0,.73/1,.84/1,.95/0,.85=silk
+0x05002495	Lady Aerfalle	all=cloth
+0x05001AB1	Bael'Zharon	all=cloth 0,0,1,.195=silk
+0x05001AB3	Bael'Zharon	all=scaly 0,.505,1,.495=plate
+0x05001AB6	Bael'Zharon	all=scaly
+0x05001AB8	Bael'Zharon	all=scaly 0,.82,1,.18=silk
+0x05001ABB	Bael'Zharon	all=scaly 0,.8,1,.2=silk poly:.35,.13/.42,.13/.35,.34/.3,.32=horn poly:.465,.19/.53,.19/.5,.4/.47,.38=horn poly:.59,.16/.65,.16/.71,.36/.67,.36=horn
+0x05001ABD	Bael'Zharon	all=scaly
+0x05001ABF	Bael'Zharon	all=scaly
+0x05001AC0	Bael'Zharon	all=horn
+0x05001AC1	Bael'Zharon	all=cloth
+0x05001AC2	Bael'Zharon	depth=.05 all=cloth
+0x05001AC3	Bael'Zharon	rough=-.12 all=slick .12,.2,.76,.6&light:.75&hue:35-75:.12=horn
+0x05001AC4	Bael'Zharon	all=horn
+0x05001AC5	Bael'Zharon	all=leather
+0x05002DAE	Aerbax	all=cloth oval:.225,.2,.175,.175=glaze oval:.15,.215,.02,.012=eye oval:.29,.215,.02,.012=eye
+0x0500196E	Golem	all=stone oval:.46,.42,.04,.03=eye oval:.65,.42,.04,.03=eye
+0x050022FD	Golem	rough=-.14 all=glaze
+0x050022FE	Golem	rough=-.14 all=glaze
+0x05002BB6	Golem	rough=-.14 all=glaze
+0x05002BB7	Golem	rough=-.14 all=glaze
+0x050025D1	Lugian	all=plate hue:30-58:.3&light:.42~.5=fitting
+0x050025D2	Lugian	all=plate 0,.34,1,.545=gilt 0,0,1,.235=hide 0,.885,1,.115=hide poly:.55,.34/1,.34/1,.62/.8,.44=plate
+0x050025D3	Lugian	all=hide
+0x050025D4	Lugian	all=plate hue:30-58:.3&light:.42~.5=fitting oval:.85,0,.4,.12=hide
+0x050025D5	Lugian	all=plate hue:30-58:.3&light:.42~.5=fitting oval:.85,0,.4,.12=hide
+0x050025D6	Lugian	all=hide oval:.38,.42,.07,.04=eye oval:.64,.42,.07,.04=eye
+0x050025D7	Lugian	all=hide
+0x050025D8	Lugian	all=hide
+0x050025D9	Lugian	all=hide
+0x050025DA	Lugian	all=plate hue:30-58:.3&light:.42~.5=fitting
+0x050025DB	Lugian	all=hide
+0x050025DC	Lugian	all=hide
+0x05002DE9	Jester	all=cloth
+0x05002DEA	Jester	all=cloth 0,0,1,.2=silk
+0x05002DEB	Jester	all=cloth
+0x05002DEC	Jester	all=cloth
+0x05002D4C	Asheron	all=silk
+0x05002D4D	Asheron	all=gilt poly:.35,.35/.63,.35/.6,.48/.54,.54/.46,.54/.39,.48=glaze
+0x05002D4E	Asheron	all=silk hue:18-58:.55~2=gilt
+0x05002D4F	Asheron	all=cloth poly:.2,.2/.5,.25/1,.35/.85,.86/.15,.88/.1,.6=glaze hue:18-58:.55~2=gilt 0,.86,1,.14=hide
+0x05002D50	Asheron	all=cloth hue:18-58:.55~2=gilt poly:.4,.12/.55,0/1,0/1,.66/.55,.64&hue:15-62:.3~2=gilt
+0x05002D51	Asheron	all=silk
+0x05002D52	Asheron	all=cloth hue:195-230:.12~2=silk hue:18-58:.55~2=gilt
+0x05002D53	Asheron	all=cloth hue:18-58:.55~2=gilt
+0x05002D54	Asheron	all=cloth hue:195-230:.12~2=silk hue:18-58:.55~2=gilt
+0x05002D55	Asheron	all=hide
+0x05002D56	Asheron	all=cloth
+0x05002D57	Asheron	all=feather
+0x05002D58	Asheron	all=cloth hue:18-58:.55~2=gilt 0,.13,1,.87&hue:15-62:.3~2=gilt
+0x05002D59	Asheron	all=cloth hue:18-58:.55~2=gilt
+0x05002D5A	Asheron	all=cloth
+0x05002D5B	Asheron	all=cloth hue:18-58:.55~2=gilt
+0x05002D5C	Asheron	all=cloth hue:195-230:.1~2=silk
+0x05002D5D	Asheron	all=cloth hue:195-230:.1~2=silk hue:18-58:.55~2=gilt
+0x05002D5E	Asheron	all=cloth hue:195-230:.3~2=silk
+0x05002C91	Grael	all=fur .15,.24,.14,.09=hide oval:.215,.305,.022,.013=eye .5,.38,.5,.08=cloth 0,.52,.46,.48=hide .455,.5,.13,.18=hide .56,.47,.33,.22=cloth .455,.69,.16,.31=leather .455,.69,.16,.31&hue:345-15:.5=cord oval:.945,.53,.055,.05=eye
+0x05002C93	Grael	all=leather
+0x05002C95	Grael	all=fur .15,.24,.14,.09=hide oval:.215,.305,.022,.013=eye .5,.38,.5,.08=cloth 0,.52,.46,.48=hide .455,.5,.13,.18=hide .56,.47,.33,.22=cloth .455,.69,.16,.31=leather .455,.69,.16,.31&hue:345-15:.5=cord oval:.945,.53,.055,.05=eye
+0x05002D60	Simulacrum	all=cloth 0,0,1,.13=fitting
+0x05002D61	Simulacrum	all=cloth 0,0,1,.13=fitting
+0x05002D62	Simulacrum	all=cloth
+0x05002D63	Simulacrum	all=leather 0,0,1,.08=fitting 0,.86,1,.14=fitting
+0x05002D64	Simulacrum	all=leather
+0x05002D65	Simulacrum	all=leather
+0x05002D66	Simulacrum	all=cloth
+0x05002D67	Simulacrum	all=cloth
+0x05002D68	Simulacrum	all=cloth
+0x05002D69	Simulacrum	all=cloth 0,.17,1,.16=leather poly:.02,.17/.45,.17/.45,.325/0,.325=plate .635,.17,.09,.16=plate .86,.17,.14,.16=plate
+0x05002D6A	Simulacrum	all=cloth 0,0,1,.13=fitting
+0x05002D6B	Simulacrum	all=cloth 0,0,1,.13=fitting
+0x05002D6C	Simulacrum	all=cloth
+0x05002D6D	Simulacrum	all=leather 0,0,1,.08=fitting 0,.86,1,.14=fitting
+0x05002D6E	Simulacrum	all=leather
+0x05002D6F	Simulacrum	all=leather
+0x05002D70	Simulacrum	all=cloth
+0x05002D71	Simulacrum	all=cloth
+0x05002D72	Simulacrum	all=cloth
+0x05002D73	Simulacrum	all=cloth 0,.17,1,.16=leather poly:.02,.17/.45,.17/.45,.325/0,.325=plate .635,.17,.09,.16=plate .86,.17,.14,.16=plate
+0x050025CE	Gatekeeper	all=leather
+0x050025CF	Gatekeeper	all=cloth
+0x050025D0	Gatekeeper	all=hide
+0x050032E3	Samurai	all=leather poly:.44,.2/.55,0/1,0/1,1/.7,1/.6,.6=cloth
+0x050032E4	Samurai	all=leather poly:.44,.2/.55,0/1,0/1,1/.7,1/.6,.6=cloth
+0x050032D4	Samurai	all=cord poly:.13,.02/.7,.02/.63,.25/.58,.62/.36,.88/.32,.97/.1,.62/.05,.4=cloth poly:.72,.03/.93,.03/.97,.75/.85,.97/.65,.8=straw
+0x050032D5	Samurai	all=leather
+0x05002CD2	Samurai	all=leather
+0x05002CD3	Samurai	all=leather
+0x0500024D	Auroch	all=fur
+0x05000252	Auroch	all=fur
+0x05000254	Auroch	all=fur 0,.6,1,.4=horn
+0x050016FD	Black Ferah	depth=.3 all=cloth
+0x05001832	Black Ferah	all=cloth poly:0,.48/.14,.48/.3,.7/.36,.66/.7,.66/.55,1/.2,.85/.07,.62/0,.62=leather
+0x0500182E	Black Ferah	all=cloth
+0x0500182F	Black Ferah	all=cloth oval:.5,.1,.5,.43=silk
+0x05001830	Black Ferah	all=cloth oval:.5,.1,.5,.43=silk
+0x050016FE	Loz	all=cloth 0,.78,1,.22=silk
+0x050016FF	Loz	all=cloth
+0x05001700	Loz	all=cloth poly:.78,0/1,0/1,.15/.4,.82/0,.82/0,.75=silk 0,.82,1,.18=cord
+0x05001701	Loz	all=cloth 0,0,1,.23=cord
+0x05001706	Loz	all=cloth poly:.78,0/1,0/1,.15/.4,.82/0,.82/0,.75=silk 0,.82,1,.18=cord
+0x05001707	Loz	all=cloth poly:.5,0/1,0/1,1/.4,1=silk
+0x05001708	Loz	all=cloth 0,.71,.5,.29=silk
+0x05001709	Loz	depth=.3 all=cloth
+0x0500170A	Loz	all=cloth 0,0,1,.23=silk
+0x0500170B	Loz	all=cloth .27,0,.47,1=silk
+0x0500174D	Loz	all=hide 0,0,1,.17=silk 0,0,.08,1=silk .93,0,.07,1=silk oval:.25,.37,.05,.025=eye oval:.71,.37,.05,.025=eye
+0x0500174E	Loz	all=cloth 0,.78,1,.22=silk
+0x05001752	Loz	all=cloth
+0x05001844	Loz	all=cloth
+0x05001845	Loz	all=hide
+0x05002362	Statue	all=stone hue:85-150:.3=cord oval:.27,.43,.07,.025=eye oval:.73,.43,.07,.025=eye
+0x05001F33	Statue	all=cloth
+0x05000CBF	Statue	all=cloth
+0x050024AB	Mosswart Enchantment Idol	depth=.7 all=stone
+0x050024AC	Mosswart Enchantment Idol	depth=.7 all=stone
+0x050024AD	Mosswart Enchantment Idol	depth=.7 all=stone
+0x050024AE	Mosswart Enchantment Idol	depth=.7 all=stone
+0x050025C6	Crude Statue	depth=.7 all=stone
+0x050025C7	Crude Statue	depth=.7 all=stone
+0x050025C8	Crude Statue	depth=.7 all=stone
+0x050025C9	Crude Statue	depth=.7 all=stone
+0x050025CA	Crude Statue	depth=.7 all=stone
+0x050025CB	Crude Statue	depth=.7 all=stone
+0x050025CC	Crude Statue	depth=.7 all=stone
+0x05002B56	Ruschk Totem	rough=-.1 all=glaze
+0x05002B57	Ruschk Totem	rough=-.14 all=glaze
+0x05003155	Gumdrop	all=silk poly:0,.55/.12,.55/.66,.8/.6,.96/.4,.92/.1,.68&hue:140-175:.5=glaze poly:0,.55/.12,.55/.66,.8/.6,.96/.4,.92/.1,.68&hue:45-65:.5=gilt .4,.15,.24,.2&hue:45-65:.5=cord
+0x05002D2E	Gumdrop	all=cloth grey:.15&light:.75~1=fur .74,.15,.26,.28&hue:45-65:.6~1=gilt
+0x05001F5C	Martine	depth=.7 all=cloth
+0x05001F5E	Martine	depth=.7 all=cloth 0,0,1,.16=cord
+0x05001F5F	Martine	depth=.7 all=cloth
+0x05001F60	Martine	depth=.7 all=cloth
+0x05001F62	Martine	depth=.7 all=cloth
+0x05001F63	Martine	depth=.7 all=cloth
+0x05001F64	Martine	depth=.7 all=cloth .2,0,.62,.28&hue:25-60:.25&light:.35=gilt oval:.53,.32,.04,.06=eye
+0x05001F65	Martine	depth=.7 all=hide
+0x05001FF8	Martine	depth=.7 all=cloth 0,0,1,.16=cord
+0x05001AF0	Gaerlan	depth=.05 all=cloth
+0x05001F7C	Gaerlan	depth=.6 all=hide 0,0,1,.17=silk 0,0,.05,1=silk .95,0,.05,1=silk poly:.05,.7/.2,.72/.3,.64/.7,.64/.8,.72/.95,.7/.95,1/.05,1=hair oval:.5,.77,.17,.05=hide oval:.265,.4,.055,.03=eye oval:.715,.4,.055,.03=eye
+0x05001FB8	Gaerlan	all=hide 0,0,1,.17=silk 0,0,.05,1=silk .95,0,.05,1=silk poly:.05,.7/.2,.72/.3,.64/.7,.64/.8,.72/.95,.7/.95,1/.05,1=hair oval:.5,.77,.17,.05=hide oval:.265,.4,.055,.03=eye oval:.715,.4,.055,.03=eye
+0x05001FD7	Gaerlan	all=leather
+0x05001FD8	Gaerlan	all=leather .35,0,.32,.34=glaze .3,.56,.4,.14=iron 0,0,.2,1=chitin .8,0,.2,1=chitin .12,.6,.2,.1=chitin .68,.6,.2,.1=chitin oval:.5,.45,.12,.13=bone .42,.53,.18,.1=bone
+0x05001FD9	Gaerlan	all=chitin oval:.53,.465,.17,.11=eye oval:.93,.6,.14,.12=eye oval:.05,.72,.13,.1=eye oval:.42,.9,.24,.09=eye oval:.03,.48,.08,.05=eye
+0x05001FDA	Gaerlan	all=glaze .3,.94,.45,.06=bone
+0x050020FD	Jaleh al-Thani	depth=.5 all=hide poly:0,0/1,0/1,.18/.75,.09/.5,.06/.25,.09/0,.18=hair
+0x050020FE	Jaleh al-Thani	depth=.5 all=cloth 0,0,1,.14=leather
+0x050020FF	Jaleh al-Thani	depth=.5 all=cloth 0,0,1,.14=leather
+0x05002100	Jaleh al-Thani	depth=.5 all=hide
+0x05002101	Jaleh al-Thani	depth=.5 all=hide
+0x05002102	Jaleh al-Thani	depth=.5 all=hide
+0x05002103	Jaleh al-Thani	depth=.5 all=hide
+0x05002104	Jaleh al-Thani	depth=.5 all=hide
+0x05002105	Jaleh al-Thani	depth=.5 all=cloth
+0x05002106	Jaleh al-Thani	depth=.5 all=cloth
+0x05002107	Jaleh al-Thani	depth=.5 all=hide poly:0,0/1,0/1,.78/.8,.75/.6,.4/.35,.5/0,.32=hair
+0x05002108	Jaleh al-Thani	depth=.5 all=hide
+0x05002109	Jaleh al-Thani	depth=.5 all=hide
+0x0500210A	Jaleh al-Thani	depth=.5 all=hide
+0x050030A7	Mhoire undead	all=cloth
+0x050030A8	Mhoire undead	all=cloth
+0x05002CCD	Crown and headband	all=gilt oval:.5,.5,.03,.1=eye
+0x05002D42	Crown and headband	all=leather oval:.5,.5,.46,.46=eye
+0x05002D75	Pancake Golem and kin	depth=.6 all=stone
+0x05000D32	Pancake Golem and kin	all=stone
+0x05003316	Pancake Golem and kin	all=feather .57,0,.43,.73=hide oval:.825,.155,.02,.02=eye
+0x05002B15	Borelean Strathelar	all=plate .7,.13,.26,.48=leather .7,.13,.26,.48&light:.45=fitting .69,.6,.28,.3=fitting oval:.82,.72,.055,.065=eye
+0x05002C1A	Borelean Strathelar	all=fitting
+0x05002EF8	Borelean Strathelar	all=cloth
+0x0500136B	Muck Ball	rough=-.15 all=slick
+0x05001C51	Tumerok banner spear	all=feather
+0x05001DDC	Tumerok banner spear	all=wood 0,.45,1,.14=cord .15,.73,.7,.27=horn
+0x05001DDE	Tumerok banner spear	all=wood .3,.4,.4,.1=cord 0,.75,.32,.2=horn .7,.75,.3,.2=horn .35,.93,.3,.07=horn
+0x05001DE0	Tumerok banner spear	all=wood .25,.55,.5,.1=cord
+0x05002868	Tumerok banner spear	all=feather
+0x05002869	Tumerok banner spear	all=feather
+0x05001CF1	Quiddity weapon	all=glaze
+0x05001DBF	Palenqual weapon	all=cord
+0x05001DC0	Palenqual weapon	depth=.5 all=glaze
+0x05001DCB	Palenqual weapon	depth=.5 all=glaze
+0x05001DCC	Palenqual weapon	all=feather
+0x05001E19	Serpent's Fang	all=scaly
+0x05001E1A	Serpent's Fang	all=scaly oval:.68,.36,.17,.08=eye
+0x05001E1B	Serpent's Fang	all=scaly
+0x050020AB	Overlord's Sword	all=plate 0,.55,1,.45=fitting
+0x050020AC	Overlord's Sword	all=fitting
+0x050020AD	Overlord's Sword	all=iron
+0x050020BA	Crystal on weapons	rough=-.14 depth=.4 all=glaze
+0x05001EA7	Crystal on weapons	rough=-.14 depth=.4 all=glaze
+0x05002389	Crystal on weapons	rough=-.06 depth=.4 all=glaze
+0x050020C5	Crystal on weapons	rough=-.14 depth=.4 all=glaze
+0x0500252A	Crystal on weapons	rough=-.12 depth=.5 all=glaze
+0x0500252C	Crystal on weapons	rough=-.12 depth=.5 all=glaze
+0x0500252D	Crystal on weapons	rough=-.12 depth=.5 all=glaze
+0x0500252E	Crystal on weapons	rough=-.12 depth=.5 all=glaze
+0x05002530	Crystal on weapons	rough=-.12 depth=.5 all=glaze
+0x05002611	Ice Shard	rough=-.1 depth=.6 all=glaze
+0x05002C87	Shadow weapon	all=plate hue:340-20:.6&light:.3~1=paint .25,.87,.55,.1=leather
+0x05002C8C	Shadow weapon	all=plate hue:340-20:.6&light:.3~1=paint
+0x05002BE9	Shadow weapon	all=plate .4,0,.42,.68=gilt .82,0,.18,.19=plate .66,.19,.32,.55=leather .66,.74,.33,.2=gilt oval:.82,.77,.035,.03=eye oval:.25,.92,.05,.035=gilt
+0x05002BF5	Shadow weapon	rough=-.12 all=glaze 0,.16,.49,.14=gilt 0,.63,.49,.035=gilt 0,.85,.49,.035=gilt .5,.48,.5,.52=plate .5,.48,.5,.05=gilt .5,.84,.5,.16=gilt
+0x05002E73	T'thuun weapon	depth=0 all=chitin hue:16-48:.45&light:.22~3=glaze poly:.46,.55/.52,.5/.64,.44/1,.94/1,1/.95,1=plate
+0x05002E74	T'thuun weapon	all=chitin oval:.45,.445,.03,.04=eye oval:.54,.445,.03,.04=eye
+0x05002E75	T'thuun weapon	all=chitin hue:16-48:.45&light:.22~3=glaze
+0x05002B02	Lugian and samurai weapon	all=plate poly:.43,.15/.7,0/1,.14/.98,.36/.84,.4/.88,.52/.6,.62/.45,.53=bone 0,0,.43,.2=fitting 0,.61,.42,.14=fitting .7,.53,.3,.47=fitting .48,.62,.24,.32=leather
+0x05002BD6	Lugian and samurai weapon	all=plate .3,.33,.42,.36=fitting 0,.71,1,.29=gilt 0,.71,.26,.29=cloth
+0x05002BF9	Lugian and samurai weapon	all=wood 0,0,.28,1=cord 0,0,.28,.2=fitting 0,.82,.28,.18=fitting .28,0,.26,.5=fur .28,.5,.26,.5=cord .8,0,.2,1=bone
+0x05002BD7	Lugian and samurai weapon	all=plate .3,.33,.42,.36=fitting 0,.71,1,.29=gilt 0,.71,.26,.29=cloth
+0x05002BF6	Lugian and samurai weapon	all=wood 0,.66,1,.34=cord 0,.655,1,.045=fitting 0,.95,1,.05=fitting
+0x05002BF3	Monster weapon	all=wood 0,0,.5,1=leather
+0x05002D7A	Monster weapon	all=iron hue:340-25:.4&light:.4~1=paint .25,.62,.35,.37=leather oval:.945,.4,.02,.035=eye
+0x05002DAD	Monster weapon	all=wood oval:.61,.3,.04,.045=eye
+0x05002DF5	Monster weapon	all=wood hue:70-130:.3~1=slick
+0x05002BF8	Monster weapon	all=iron 0,0,.5,1=wood
+0x05000B2F	Monster weapon	depth=.3 all=wood
+0x05002D5F	Crystal shield	rough=-.12 all=glaze .3,.2,.4,.34&hue:25-50:.5~.5=gilt .48,.57,.24,.22&hue:25-50:.5~.5=gilt
+0x05002D77	Crystal shield	rough=-.12 all=glaze .54,.44,.44,.22&hue:25-48:.5~.5=gilt .78,0,.22,.32=cord
+0x05002EBD	Crystal shield	rough=-.12 all=glaze
+0x05002F9E	Crystal shield	all=gilt
+0x05002EF9	Crystal shield	rough=.06 depth=.8 all=beyond poly:.5,0/.66,.16/.86,.22/.78,.66/.65,.88/.5,1/.35,.88/.22,.66/.14,.22/.34,.16=glaze
+0x05002B37	Deru and A'nekshen weapon	rough=-.1 all=wood oval:.225,.12,.06,.07=eye
+0x05003347	Deru and A'nekshen weapon	all=wood
+0x050032EC	Deru and A'nekshen weapon	all=gilt .14,0,.86,.34=cord oval:.65,.65,.345,.34=iron .3,.33,.7,.65&hue:38-62:.3&light:.35=gilt
+0x0500188D	Kasa	all=cloth
+0x0500188E	Kasa	all=cloth
+0x05001C4E	Towel	all=cloth
+0x05001C4F	Towel	all=cloth
+0x05002DBD	Thorsten Cragstone	all=plate hue:25-60:.35=gilt .5,.51,.5,.16=leather .44,.02,.06,.1=leather
+0x05002DBE	Thorsten Cragstone	all=plate .32,.12,.37,.5=cloth hue:25-60:.35=gilt 0,.625,1,.1=leather 0,.95,1,.05=leather
+0x05002E17	Siabot the Deranged	all=leather light:.28~1=chitin hue:20-45:.5&0,.74,1,.26=leather .1,.84,.18,.09=fitting
+0x05002126	Olthoi Fighter Shorts	all=hide 0,0,1,.15=leather
+0x0500212E	Olthoi Fighter Shorts	all=hide 0,0,1,.15=leather
+0x0500212D	Olthoi Fighter Shorts	all=skin grey:.12&0,0,1,.64=cloth
+0x0500212B	Olthoi Fighter Shorts	all=skin grey:.12&0,0,1,.66=cloth grey:.12&poly:0,0/.58,0/.45,.62/0,.7=chitin
+0x05002129	Olthoi Fighter Shirt	all=skin grey:.14~1=cord
+0x0500212A	Olthoi Fighter Shirt	all=skin grey:.14~1=cord grey:.14&0,.15,1,.23~1=horn
+0x050021FC	Eye Patch	all=leather
+0x050021FE	Knath Head	depth=0 all=glaze
+0x05002BF1	Circle of Raven Might	all=plate hue:20-45:.4~1=gilt hue:345-15:.6~2=glaze
+0x05002BF2	Mitts of the Hunter	all=leather dark:.35&.3,.2,.35,.3=paint 0,.35,.28,.25=fur .3,.66,.7,.25=fur
+0x05002EFA	Cloaked Covenant Breastplate	all=cloth
+0x0500310B	Suikan Over-robe	all=cloth 0,0,1,.24=cord
+0x0500310E	Suikan Over-robe	all=cloth
+0x0500310F	Suikan Over-robe	all=cloth
+0x05003115	Suikan Over-robe	all=cloth 0,.84,1,.16=cord
+0x05003116	Suikan Over-robe	all=cloth 0,.8,1,.2=cord
+0x05003117	Suikan Over-robe	all=cloth 0,0,1,.25=cord
+0x050032D2	Reinforced Jika-Tabi	all=cloth light:.5~1=cord
+0x05002F83	Geraine	depth=0 all=cloth
+0x050010DE	Elysa Strathelar	all=skin
+0x0500192B	Silifi of Crimson Stars	rough=.08 all=plate hue:45-65:.5=paint
+0x05001954	Composite Crossbow with Handle	all=wood
+0x05001B27	Mace of the Fallen	all=plate
+0x050022E8	Mace of the Fallen	all=wood 0,0,1,.22=gilt 0,.56,1,.38=leather 0,.945,1,.055=glaze
+0x05001FFA	Shauraloi	all=glaze poly:.35,.27/.55,.27/.55,.78/.4,.78=gilt
+0x05001FFE	Raudaloi	all=glaze poly:.55,.91/1,.91/1,1/.65,1=gilt
+0x05002000	Shauraloi	all=wood 0,.19,1,.55=cord
+0x05001FFC	Spear of the Given Heart	all=iron .2,0,.55,.28=plate
+0x050020C3	Hammer of Discipline	all=glaze
+0x050020E0	Crescent Moons	all=glaze grey:.22&light:.55~1=plate oval:.33,.46,.2,.055=gilt
+0x050020E1	Crescent Moons	all=glaze grey:.22&light:.55~1=plate oval:.67,.46,.2,.055=gilt
+0x050020F6	Weeping Bow	all=glaze
+0x050021F7	Acidic Weeping Dagger	all=glaze
+0x05002221	Greater Olthoi Shield	all=chitin
+0x05002222	Greater Olthoi Shield	all=chitin grey:.2&light:.5&.05,.1,.2,.75=stud grey:.2&light:.5&.75,.1,.2,.75=stud
+0x05002223	Greater Olthoi Shield	all=chitin
+0x050025BA	Half Moon Spear	depth=0 rough=.2 all=glaze
+0x050025C1	Insensate Axe	all=iron
+0x050025C2	Insensate Axe	all=iron
+0x05002BEA	Eldrytch Web Blade	all=bone .7,0,.3,1=plate .1,.5,.23,.35=leather .13,.85,.17,.14=fitting
+0x05002C2C	Shield of Yanshi	all=back poly:.5,.015/.66,.18/.845,.24/.815,.5/.76,.75/.5,.985/.24,.75/.185,.5/.155,.24/.34,.18=glaze poly:.5,.09/.65,.24/.8,.28/.77,.5/.72,.72/.5,.93/.28,.72/.23,.5/.2,.28/.35,.24=paint
+0x05002C2D	Shield of Yanshi	all=back poly:.5,.015/.66,.18/.845,.24/.815,.5/.76,.75/.5,.985/.24,.75/.185,.5/.155,.24/.34,.18=iron
+0x05002C52	Shield of Sanamar	depth=0 all=back 0,0,.475,1=glaze hue:22-58:.45&.05,.38,.4,.3~2=gilt poly:.24,.03/.33,.18/.24,.4/.15,.18=gilt poly:.24,.68/.36,.83/.24,.98/.1,.84=gilt
+0x05002C53	Shield of Silyun	depth=0 all=back 0,0,.475,1=glaze grey:.25&0,0,.475,1~1=plate
+0x05002C86	Red Rune Silveran Spear	all=plate .74,0,.26,.35=wood .7,.35,.27,.48=cord .69,.83,.28,.17=bone
+0x05002E66	Celestial Hand Shield	depth=0 all=glaze
+0x05002E67	Eldrytch Web Shield	depth=0 all=glaze
+0x05002E68	Radiant Blood Shield	depth=0 all=glaze
+0x05002E6F	Piercing Wand of T'thuun	all=chitin poly:.455,.02/.36,.1/.26,.25/.21,.45/.24,.62/.3,.73/.31,.6/.28,.45/.32,.28/.42,.12=plate poly:.745,.02/.84,.1/.94,.25/.99,.45/.96,.62/.9,.73/.89,.6/.92,.45/.88,.28/.78,.12=plate poly:.57,.27/.58,.34/.5,.5/.42,.59/.4,.52/.5,.35=plate poly:.63,.27/.62,.34/.7,.5/.78,.59/.8,.52/.7,.35=plate hue:25-45:.5&light:.2=glaze
+0x05002E7E	Sword of the Unknown Warrior	all=plate .5,.46,.5,.14=leather hue:45-65:.3~1=gilt
+0x05002EEB	Royal Bouquet	all=leaf
+0x05002EFB	Royal Bouquet	all=cloth
+0x05003151	Prismatic Diamond Shield	depth=.6 all=glaze
+0x05000E0F	Wand	all=glaze
+0x050010D7	Shendolain Crystal Bow	all=glaze
+0x050013F6	Mattekar	depth=.45 all=fur 0,0,1,1&dark:.14~2=hide
+0x050013F7	Mattekar	depth=.45 all=fur
+0x050013F8	Mattekar	depth=.45 all=fur poly:0,.2/.35,.15/.6,.05/.66,.1/.55,.3/.55,.62/.42,.85/.2,.92/0,.85=hide oval:.24,.41,.09,.045=eye
+0x050013F9	Mattekar	all=hide
+0x050013FB	Mattekar	depth=.45 all=fur
+0x050013FC	Mattekar	all=slick light:.5&hue:0-40:.05&grey:.45~1=horn
+0x050029FA	Mattekar	depth=.45 all=fur
+0x0500202C	Banderling	all=hide
+0x0500000C	Tumerok	all=chain hue:270-330:.3~2=hide hue:20-55:.3~2=gilt
+0x0500000E	Tumerok	all=hide hue:325-10:.7=tattoo 0,0,1,.56=chain
+0x05000011	Tumerok	all=hide 0,0,1,.52&grey:.35&light:.22~1=plate .42,.75,.18,.25&grey:.35&light:.5=horn
+0x05000136	Tumerok	all=leather
+0x05002269	Armored Skeleton	all=plate
+0x05002272	Armored Skeleton	all=bone 0,0,1,.2=leather
+0x05001404	Sclavus	all=leather hue:60-140:.25~2=scaly .35,.6,.3,.4&hue:25-55:.4~3=horn
+0x05001406	Sclavus	all=leather
+0x05001409	Sclavus	all=leather hue:60-140:.25~2=scaly .35,.6,.3,.4&hue:25-55:.4~3=horn
+0x05001C8E	Olthoi	rough=.21 all=chitin
+0x05001C8F	Olthoi	rough=.21 all=chitin
+0x05001C90	Olthoi	rough=.21 all=chitin oval:.15,.65,.07,.045=eye
+0x05001C91	Olthoi	rough=.21 all=chitin
+0x05001C92	Olthoi	rough=.21 all=chitin
+0x05001D23	Olthoi	rough=.21 all=chitin hue:225-300:.3~4=hide
+0x05001D48	Olthoi	rough=.21 all=chitin
+0x05001D49	Olthoi	rough=.21 all=chitin
+0x05001D4A	Olthoi	rough=.21 all=chitin hue:225-300:.3~4=hide
+0x05001D4C	Olthoi	rough=.21 all=chitin
+0x05001D4D	Olthoi	rough=.21 all=chitin hue:225-300:.3~4=hide
+0x05001D4E	Olthoi	rough=.21 all=chitin hue:225-300:.3~4=hide
+0x0500005C	Olthoi Larvae	rough=.14 all=chitin
+0x0500005D	Olthoi Larvae	rough=.14 all=chitin
+0x0500005E	Olthoi Larvae	rough=.14 all=chitin
+0x0500005F	Olthoi Larvae	rough=.14 all=chitin
+0x05000060	Olthoi Larvae	rough=.14 all=chitin oval:.42,.42,.07,.1=eye oval:.58,.42,.07,.1=eye
+0x05000155	Olthoi Larvae	rough=.14 all=chitin
+0x0500167E	Olthoi Larvae	all=slick
+0x0500167F	Olthoi Larvae	all=slick oval:.53,.63,.09,.11=eye
+0x05001680	Olthoi Larvae	all=slick
+0x050019E2	Hollow Minion	all=leather 0,.4,1,.6&grey:.42~2=cloth
+0x050019E3	Hollow Minion	all=leather 0,.35,1,.65&grey:.42~2=cloth
+0x050019E4	Hollow Minion	all=cloth
+0x050019E5	Hollow Minion	all=cloth 0,0,1,.24=leather
+0x050019E6	Hollow Minion	all=leather .65,.42,.35,.3&grey:.5&light:.6=gilt
+0x050019E7	Hollow Minion	all=leather .65,.42,.35,.3&grey:.5&light:.6=gilt oval:.77,.25,.05,.03=stud
+0x050019E9	Hollow Minion	all=leather light:.6&grey:.35=stud
+0x050019EC	Hollow Minion	all=leather light:.6&grey:.35=stud 0,0,1,.24=cloth
+0x050019ED	Hollow Minion	all=cloth
+0x05001BD7	Scarecrow and Dolls	all=glaze
+0x05001AE3	Gaerlan	all=cloth 0,0,1,.19=plate
+0x05001AE4	Gaerlan	all=cloth 0,.815,1,.185=gilt
+0x05001AE5	Gaerlan	all=cloth 0,.82,1,.18=gilt
+0x05001AE6	Gaerlan	all=cloth hue:8-52:.28~1=gilt
+0x05001AE7	Gaerlan	all=cloth hue:8-52:.28&0,.28,1,.3~1=gilt
+0x05001AE9	Gaerlan	all=cloth hue:8-52:.28&0,.24,1,.34~1=gilt 0,.81,1,.19=plate
+0x05001AEA	Gaerlan	all=cloth hue:8-52:.28&0,.24,1,.58~1=gilt poly:.47,.56/.58,.56/.55,.81/.48,.81=cloth 0,.81,1,.19=plate
+0x05001AF1	Gaerlan	all=cloth 0,.81,1,.19=gilt
+0x05001A8A	Slithis	all=slick
+0x05002170	Iorik	all=bone
+0x05002171	Iorik	all=bone
+0x05002172	Iorik	all=bone
+0x05002174	Iorik	all=bone
+0x05002175	Iorik	all=bone
+0x05000127	Yalaini	all=hide
+0x05001AF2	Gaerlan	all=hide
+0x05001A8B	Slithis	all=hide
+0x05001A8C	Slithis	all=slick
+0x05001A8D	Slithis	all=slick
+0x05001A8E	Slithis	all=hide
+0x05001A8F	Slithis	all=slick
+0x05001A90	Slithis	all=slick
+0x05002173	Iorik	all=bone
+0x05001DE4	Buadren	all=wood 0,0,1,.3=leather 0,.3,1,.14&light:.5=leather
+0x05001DA4	Aun weapons	all=stone
+0x05001DA5	Aun weapons	all=stone
+0x05001DAF	Aun weapons	all=stone
+0x05001DB7	Aun weapons	all=stone
+0x05001DBE	Aun weapons	all=stone
+0x05001DC3	Aun weapons	all=stone
+0x05001DA6	Aun weapons	all=wood
+0x05001DB3	Aun weapons	all=wood
+0x05001DB6	Aun weapons	all=wood
+0x05001DAD	Aun weapons	all=cord
+0x05001DB1	Aun weapons	all=cord
+0x05001DAC	Aun weapons	all=bone 0,0,1,.2=stone
+0x05001DAE	Aun weapons	all=wood 0,0,1,.16=cord 0,.36,1,.28&light:.6=bone
+0x05001DB0	Aun weapons	all=wood light:.62~2=bone
+0x05001DB2	Aun weapons	all=bone
+0x05001953	Common weapons	all=wood
+0x05001DD5	Tumerok spears	all=wood .18,.13,.64,.76=leather
+0x05001DD8	Tumerok spears	all=wood .18,.13,.64,.76=leather
+0x05001DD9	Tumerok spears	all=wood .18,.13,.64,.76=leather
+0x05001DD6	Tumerok spears	all=wood .18,.13,.64,.76=leather
+0x05001DD7	Tumerok spears	all=wood .18,.13,.64,.76=leather
+0x05001DDA	Tumerok spears	all=wood .18,.13,.64,.76=leather
+0x05001DDD	Tumerok spears	all=wood 0,.72,1,.28&light:.4=bone
+0x05001DDF	Tumerok spears	all=wood 0,.8,1,.2&light:.45=bone
+0x05001DE1	Tumerok spears	all=wood 0,.55,1,.12=cord
+0x05001DE2	Tumerok spears	all=bone
+0x05001C50	Tumerok spears	all=feather
+0x05001C52	Tumerok spears	all=feather
+0x05000DB5	Pickaxe	all=plate
+0x05001B9C	Skull Wand	all=glaze
+0x05001E2D	Skull Wand	all=glaze
+0x05001E25	Skull Wand	all=bone
+0x05001E26	Skull Wand	all=bone
+0x05001E27	Skull Wand	all=bone
+0x05001E28	Skull Wand	all=bone
+0x05000D8D	Mug	all=plate .4,0,.2,1=wood
+0x0500211E	Oswald's Dirk	all=glaze
+0x0500211F	Oswald's Dirk	all=leather 0,0,1,.28=gilt 0,.32,.31,.66=gilt .33,.14,.36,.62=wood .34,.76,.33,.24=glaze oval:.5,.12,.08,.08=glaze
+0x050021F8	Weeping weapons	all=plate
+0x050017F8	Fishing Pole	all=wood
+0x050018DF	Fishing Pole	all=leaf
+0x05001F8B	Burun weapons	all=wood
+0x05000E93	Burun weapons	all=wood
+0x050018AD	Elari bow	all=leaf
+0x05001DCE	Elari bow	all=wood
+0x05002178	Superior Shield	all=plate poly:.235,0/.765,0/.765,.25/.925,.28/.87,.68/.5,.955/.13,.68/.075,.28/.235,.25=paint
+0x05002179	Superior Shield	all=plate
+0x0500215E	Quadruple-bladed Axe	all=plate hue:15-50:.18~1=gilt
+0x0500215F	Quadruple-bladed Axe	all=wood
+0x05002160	Quadruple-bladed Axe	all=wood
+0x05002065	Banderlings	all=hide
+0x05002394	Drudge Balloon	all=cloth
+0x050025C0	Drudge Balloon	all=straw 0,0,1,.1=wood 0,.93,1,.07=wood 0,0,.04,1=wood .96,0,.04,1=wood
+0x05000EE8	Straw creatures	all=straw
+0x050029FF	Straw creatures	all=straw
+0x05002DEF	Jester	all=skin
+0x05002DF0	Jester	all=cloth 0,.89,1,.11=leather
+0x050018B4	Magma Golem	all=stone
+0x050018B5	Magma Golem	all=stone
+0x050018B6	Magma Golem	all=stone
+0x05002C1F	Mukkir	all=hide .42,.04,.42,.21=slick 0,0,.4,.2&hue:100-170:.25=eye
+0x05002C10	Sleech	all=slick .4,.58,.45,.24&hue:90-170:.3=eye
+0x05002E02	Sclavus soldiers	all=scaly
+0x05002E04	Sclavus soldiers	all=scaly
+0x05002E07	Sclavus soldiers	all=scaly
+0x05002E05	Sclavus soldiers	all=scaly light:.3~1=fitting
+0x05002E06	Sclavus soldiers	all=scaly light:.3~1=fitting
+0x05002E08	Sclavus soldiers	all=scaly light:.3~1=fitting
+0x05001CDC	Siraluun	all=feather 0,0,.26,.76=scaly 0,.74,.86,.26=scaly .55,.44,.45,.32=scaly
+0x05001CDD	Siraluun	all=feather 0,0,.5,.38=horn oval:.655,.205,.03,.03=eye
+0x05001CE4	Siraluun	all=feather
+0x05001CE5	Siraluun	all=feather
+0x05001CE6	Siraluun	all=feather
+0x05000B3C	Skeletal Swashbuckler	all=gilt oval:.5,.54,.06,.35=glaze
+0x0500257E	Thrungus	all=wood poly:.47,.02/.6,.02/.72,.2/.73,.55/.68,.8/.5,.93/.44,.75/.43,.2=hide
+0x05002768	Undead Ruschk	all=hide .6,.7,.4,.3=fur
+0x05000E10	Common weapons	all=fitting
+0x05000A8A	Common weapons	all=wood
+0x05000B30	Common weapons	all=wood
+0x05000A74	Common weapons	all=wood
+0x05001951	Burun weapons	all=bone 0,0,1,.2=leather
+0x05001E0D	Burun weapons	all=bone
+0x050021CE	Burun weapons	all=stone
+0x05001DD3	Elari bow	all=leaf
+0x05001DD4	Elari bow	all=wood
+0x050020F5	Weeping weapons	all=glaze
+0x050021F9	Weeping weapons	all=glaze
+0x05001F90	Covenant Shield	all=plate hue:20-60:.25~1=gilt
+0x05001DB4	Aun weapons	all=feather
+0x05001DB5	Aun weapons	all=straw
+0x05001DB8	Aun weapons	all=feather
+0x05001DB9	Aun weapons	all=feather
+0x05001DBA	Aun weapons	all=feather
+0x05001DBC	Aun weapons	all=feather
+0x05001DBB	Aun weapons	all=bone 0,0,1,.2=stone
+0x05001DBD	Aun weapons	all=wood
+0x05000290	Common weapons	all=cord
+0x05002E6B	T'thuun weapons	depth=.5 all=plate hue:22-50:.5~1=glaze
+0x05002E6D	T'thuun weapons	depth=.5 all=plate hue:22-50:.5~1=glaze
+0x05002E6E	T'thuun weapons	depth=.5 all=plate hue:22-50:.5~1=glaze
+0x05002E70	T'thuun weapons	depth=.5 all=plate hue:22-50:.5~1=glaze
+0x05002E72	T'thuun weapons	depth=.5 all=plate hue:22-50:.5~1=glaze
+0x05002342	Ensorcelled weapons	depth=0 all=plate .38,.88,.09,.12&hue:40-80:.3~1=gilt
+0x05002343	Ensorcelled weapons	depth=0 all=plate hue:345-15:.55~1=glaze
+0x0500238F	Ensorcelled weapons	depth=0 all=plate hue:345-15:.55~1=glaze
+0x0500238D	Ensorcelled weapons	all=plate hue:180-215:.35~2=paint hue:35-65:.4~1=gilt hue:340-15:.45~1=glaze
+0x05002344	Ensorcelled weapons	depth=0 all=plate
+0x0500238E	Ensorcelled weapons	depth=0 all=plate hue:340-35:.55~2=glaze
+0x05002349	Ensorcelled weapons	all=glaze
+0x05002340	Ensorcelled weapons	all=cord
+0x05002341	Ensorcelled weapons	all=cord
+0x0500238A	Ensorcelled weapons	all=gilt
+0x0500238B	Ensorcelled weapons	all=leather
+0x0500238C	Ensorcelled weapons	all=wood
+0x05002AA6	Ensorcelled weapons	all=wood
+0x0500234A	Ensorcelled weapons	all=iron oval:.5,.5,.45,.45=eye
+0x0500234B	Ensorcelled weapons	all=iron oval:.5,.5,.45,.45=eye
+0x0500234D	Ensorcelled weapons	all=glaze
+0x0500234C	Ensorcelled weapons	all=glaze .475,0,.05,.72=fitting 0,0,.025,1=fitting .975,0,.025,1=fitting poly:0,.61/.5,.7/1,.61/1,.655/.5,.745/0,.655=fitting
+0x050020DB	Sword of Frozen Fury	all=gilt hue:215-265:.25~1=cord
+0x050020DC	Sword of Frozen Fury	depth=0 all=plate
+0x0500295A	Lightning Mazule	all=leather 0,0,1,.52&grey:.25&light:.3~1=plate hue:38-65:.35~1=gilt 0,.9,1,.1=gilt
+0x05002BF7	Dericost Blade	all=plate .03,.66,.34,.34=gilt .15,.79,.1,.15=cord .38,.69,.49,.31=glaze
+0x05002EBF	Gear Knight weapons	all=plate
+0x05002F99	Gear Knight weapons	all=gilt oval:.5,.51,.16,.08=glaze
+0x05002F9B	Gear Knight weapons	all=plate oval:.5,.51,.16,.08=glaze
+0x05002F9C	Gear Knight weapons	all=plate
+0x0500275B	Magari Yari	depth=0 all=plate .17,.66,.52,.34=leather
+0x050020C8	Noble weapons	all=fitting
+0x050024D6	Noble weapons	all=leather
+0x050024D8	Noble weapons	all=plate oval:.5,.53,.41,.41=gilt
+0x050024D9	Noble weapons	all=wood
+0x05001F8F	Elemental staves	all=glaze 0,.31,1,.045=cord 0,.775,1,.045=cord
+0x05002AD5	Kul'dir	all=wood poly:.24,.38/.285,.5/.24,.63/.195,.5=gilt .48,0,.52,1&hue:36-56:.45&light:.38~1=gilt .6,.31,.07,.32=leather .8,.31,.07,.32=leather
+0x05000FD7	Niffis Shell	all=plate
+0x05003150	Niffis Shell	all=glaze
+0x05002EDF	Royal Bouquet	all=leaf
+0x05002EE1	Royal Bouquet	all=leaf
+0x05002D2D	Celestial Hand Blade	depth=0 all=plate .5,0,.5,.5=leather .5,.5,.5,.5=glaze
+0x05000F7F	Mana Phials	all=plate hue:70-130:.2~1=paint
+0x05002BF0	Raven Hand weapons	all=iron oval:.5,.5,.37,.37=glaze
+0x050026D2	Raven Hand weapons	depth=0 all=leather grey:.2&light:.35~1=plate hue:30-62:.35~1=gilt
+0x05002C31	Strathelar shields	all=leather poly:.5,.07/.64,.2/.795,.245/.755,.62/.6,.865/.5,.925/.4,.865/.245,.62/.205,.245/.36,.2=paint
+0x05002C32	Strathelar shields	all=leather poly:.5,.07/.64,.2/.795,.245/.755,.62/.6,.865/.5,.925/.4,.865/.245,.62/.205,.245/.36,.2=wood
+0x05002B54	Assassin's Edge	depth=0 all=plate 0,0,1,.41=cord 0,0,1,.59&hue:32-62:.3~1=gilt
+0x050002A4	Half Moon Spear	all=cord
+0x0500218E	Walking Cane	all=iron poly:0,.23/1,.23/1,.79/.6,.67/0,.67=leather
+0x05002C7D	Black Spear	all=glaze .65,0,.35,.75=leather 0,.745,.65,.255=plate .65,.745,.35,.255=leather
+0x050026EF	Ice weapons	all=glaze .3,.735,.4,.265=wood
+0x05002AF3	Ice weapons	all=glaze .1,.05,.28,.24=wood .6,.09,.28,.28=wood
+0x05002AF4	Ice weapons	all=stone 0,0,1,.36=glaze hue:195-220:.4~2=glaze
+0x05002DFA	House Mhoire Shield	all=paint .22,.1,.56,.8&grey:.3&light:.25~3=plate
+0x05002CF5	The Boar of Cinghalle	all=paint hue:35-55:.55~1=gilt
+0x05002CF6	The Boar of Cinghalle	all=paint hue:35-55:.55~1=gilt
+0x05002CF8	The Boar of Cinghalle	all=paint hue:35-55:.55~1=gilt
+0x05002CF7	The Boar of Cinghalle	all=bone
+0x05002A89	Beret	all=fur
+0x05002A8A	Beret	all=fur
+0x050024FB	Viridian statues	all=stone
+0x05002502	Viridian statues	all=stone
+0x050024FE	Viridian statues	all=stone oval:.26,.42,.05,.035=eye oval:.75,.42,.05,.035=eye
+0x050023D9	Dark Monolith	all=stone
+0x050023DA	Dark Monolith	all=stone oval:.51,.205,.115,.115=eye
+0x05000E29	Bones of the effigies and urns	all=bone
+0x05000E2A	Bones of the effigies and urns	all=bone
+0x05000E2F	Bones of the effigies and urns	all=bone
+0x05000E30	Bones of the effigies and urns	all=bone
+0x05000E33	Bones of the effigies and urns	all=bone
+0x05000E34	Bones of the effigies and urns	all=bone
+0x05000E37	Bones of the effigies and urns	all=bone
+0x05002411	Bones of the effigies and urns	all=bone
+0x05001AA6	Idols	all=stone
+0x05001AA8	Idols	all=stone
+0x05001AA9	Idols	all=stone
+0x05001AAA	Idols	all=stone
+0x05001AAD	Idols	all=stone
+0x05002686	Arena statues	all=stone 0,.6,1,.4&hue:60-130:.35~2=leaf
+0x05001829	Judgment Statue	all=stone
+0x05001800	Pedestals	all=stone
+0x0500182B	Pedestals	all=stone
+0x0500251A	Busts	rough=-.3 depth=.6 all=stone
+0x0500251C	Busts	rough=-.3 depth=.6 all=stone
+0x0500251D	Busts	rough=-.3 depth=.6 all=stone
+0x05000019	Bronze Banderling	rough=.12 all=gilt
+0x0500001A	Bronze Banderling	rough=.12 all=gilt
+0x0500001C	Bronze Banderling	rough=.12 all=gilt
+0x0500001E	Bronze Banderling	rough=.12 all=gilt
+0x05002C22	Totems	all=iron 0,0,1,.325=glaze 0,.325,1,.375=stone
+0x05002110	Puzzle Box	rough=-.3 all=stone
+0x05002111	Puzzle Box	rough=-.3 all=stone
+0x05002112	Puzzle Box	rough=-.3 all=stone
+0x05002113	Puzzle Box	rough=-.3 all=stone
+0x05002D74	Pancake Golem	all=hide
+0x05001E64	Candy Stick	depth=.5 all=glaze
+0x05001E65	Candy Stick	all=silk
+0x05001B3D	Exploration Marker	depth=.4 all=glaze
+0x05001B3E	Exploration Marker	depth=.4 all=glaze
+0x05001BD8	Enchanted Mnemosyne	all=glaze
+0x05001F55	Verdigris	all=iron hue:130-200:.25~2=stone
+0x05001231	Menhir	all=stone
+0x05002BEB	Blue Coral Reef	all=bone
+0x05002EBE	Aetherium core	all=plate hue:18-45:.55~2=iron oval:.5,.5,.17,.18=iron
+0x05001E39	Aetherium deposit	all=stone
+0x05001E3B	Aetherium deposit	all=stone
+0x05001E3C	Aetherium deposit	all=stone
+0x050027F5	Surveying Device	all=plate oval:.5,.5,.2,.2&hue:5-50:.35~2=gilt
+0x050019AA	Nightmare Gate	all=stone
+0x05001FD6	Ornate Pillar	all=stone
+0x05001DA7	Bells	all=gilt
+0x05001DA9	Bells	all=gilt
+0x05001DAA	Bells	all=gilt
+0x05000E19	Bier	all=stone
+0x05001418	Book stands	all=iron
+0x05002BD0	Book of Eibhil	all=leather 0,.79,.75,.21=padding .63,0,.12,.12=fitting .63,.66,.12,.13=fitting .57,.3,.15,.16&hue:340-20:.5~1=fitting
+0x050029EC	Kegs	all=wood oval:.5,.5,.435,.455&!oval:.5,.5,.35,.375=iron
+0x050029EE	Kegs	all=wood 0,0,1,.145=iron 0,.86,1,.14=iron
+0x05002AE2	Kegs	all=wood 0,0,.145,1=iron .855,0,.145,1=iron
+0x05002AE3	Kegs	all=wood 0,.87,1,.13=iron
+0x05002DDC	Society banners	all=silk
+0x05002DDD	Society banners	all=silk
+0x05002DDE	Society banners	all=silk
+0x05002D45	Gravestone	all=stone
+0x05002086	Presents	all=cloth .37,0,.25,1=silk 0,.36,1,.28=silk
+0x0500020C	Holiday Presents	all=wood 0,.24,.345,.065&dark:.13~1=iron 0,.72,.345,.065&dark:.13~1=iron
+0x05001B2C	Holiday Presents	all=paint
+0x05002088	Holiday Presents	all=glaze
+0x05002B8D	Keh Fire	all=wood
+0x05003048	Desert flowers	all=leaf 0,0,1,.18=wood
+0x050026DF	Bucket and Bookshelf	all=stone
+0x05001426	Hatches	all=wood
+0x05001E6F	Hatches	all=iron
+0x05001E70	Hatches	all=iron
+0x0500329F	Locks	all=iron
+0x05001E41	Cluttered Table	all=paint
+0x0500214B	Cluttered Table	all=paint
+0x050026CD	Target	all=stone 0,0,1,.3=iron 0,.7,1,.3=iron
+0x05001F54	Loom and Spinning Wheel	all=cloth
+0x05001F56	Loom and Spinning Wheel	all=iron
+0x05001F58	Loom and Spinning Wheel	all=iron
+0x05001F57	Loom and Spinning Wheel	all=wood 0,0,1,.125=iron 0,.875,1,.125=iron
+0x05001F59	Loom and Spinning Wheel	all=wood 0,0,1,.125=iron 0,.875,1,.125=iron .165,0,.685,1=cord
+0x05002640	Doors	all=wood 0,.185,1,.06=iron 0,.795,1,.06=iron
