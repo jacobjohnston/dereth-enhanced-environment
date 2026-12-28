@@ -15,7 +15,7 @@
   {
    "mesh": 0,
    "translation": [
-    0.5536966323852539,
+    0.11996173858642578,
     15.336961269378662,
     -0.20339679718017578
    ],
@@ -117,60 +117,60 @@
  "buffers": [
   {
    "uri": "0x020007D4_lod3.bin",
-   "byteLength": 23668
+   "byteLength": 24356
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 1688,
+   "byteLength": 1656,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 1688,
-   "byteLength": 844,
+   "byteOffset": 1656,
+   "byteLength": 828,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 2532,
-   "byteLength": 1688,
+   "byteOffset": 2484,
+   "byteLength": 1656,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 4220,
-   "byteLength": 1512,
+   "byteOffset": 4140,
+   "byteLength": 1368,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 5732,
-   "byteLength": 7552,
+   "byteOffset": 5508,
+   "byteLength": 7936,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 13284,
-   "byteLength": 3776,
+   "byteOffset": 13444,
+   "byteLength": 3968,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 17060,
-   "byteLength": 3776,
+   "byteOffset": 17412,
+   "byteLength": 3968,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 20836,
-   "byteLength": 2832,
+   "byteOffset": 21380,
+   "byteLength": 2976,
    "target": 34963
   }
  ],
@@ -178,51 +178,51 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 211,
+   "count": 207,
    "type": "VEC3",
    "min": [
-    -25927,
+    -25374,
     -21160,
-    -19485
+    -19458
    ],
    "max": [
-    20404,
-    10947,
-    19694
+    20917,
+    10881,
+    19648
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 211,
+   "count": 207,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 211,
+   "count": 207,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 756,
+   "count": 684,
    "type": "SCALAR"
   },
   {
    "bufferView": 4,
    "componentType": 5122,
-   "count": 944,
+   "count": 992,
    "type": "VEC3",
    "min": [
-    -31567,
+    -32114,
     -1026,
     -32767
    ],
    "max": [
-    31567,
+    32114,
     21160,
     32767
    ],
@@ -231,21 +231,21 @@
   {
    "bufferView": 5,
    "componentType": 5120,
-   "count": 944,
+   "count": 992,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 6,
    "componentType": 5123,
-   "count": 944,
+   "count": 992,
    "type": "VEC2",
    "normalized": true
   },
   {
    "bufferView": 7,
    "componentType": 5123,
-   "count": 1416,
+   "count": 1488,
    "type": "SCALAR"
   }
  ],

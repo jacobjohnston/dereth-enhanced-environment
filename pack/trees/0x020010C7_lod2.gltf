@@ -17,7 +17,7 @@
    "translation": [
     0.0,
     2.3099998831748962,
-    -0.0012706518173217773
+    0.0
    ],
    "scale": [
     3.409999907016754,
@@ -117,59 +117,59 @@
  "buffers": [
   {
    "uri": "0x020010C7_lod2.bin",
-   "byteLength": 6960
+   "byteLength": 6828
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 1248,
+   "byteLength": 1240,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 1248,
-   "byteLength": 624,
+   "byteOffset": 1240,
+   "byteLength": 620,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 1872,
-   "byteLength": 1248,
+   "byteOffset": 1860,
+   "byteLength": 1240,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 3120,
-   "byteLength": 1200,
+   "byteOffset": 3100,
+   "byteLength": 1086,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 4320,
+   "byteOffset": 4188,
    "byteLength": 768,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 5088,
+   "byteOffset": 4956,
    "byteLength": 384,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 5472,
+   "byteOffset": 5340,
    "byteLength": 768,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 6240,
+   "byteOffset": 6108,
    "byteLength": 720,
    "target": 34963
   }
@@ -178,37 +178,37 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 156,
+   "count": 155,
    "type": "VEC3",
    "min": [
-    -29182,
+    -28557,
     -32767,
-    -29194
+    -28557
    ],
    "max": [
-    29182,
+    28557,
     32767,
-    29194
+    28557
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 156,
+   "count": 155,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 156,
+   "count": 155,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 600,
+   "count": 543,
    "type": "SCALAR"
   },
   {
@@ -219,12 +219,12 @@
    "min": [
     -28557,
     5175,
-    -28545
+    -28557
    ],
    "max": [
     28557,
     26203,
-    28569
+    28557
    ],
    "normalized": true
   },

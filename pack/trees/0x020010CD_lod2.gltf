@@ -117,59 +117,59 @@
  "buffers": [
   {
    "uri": "0x020010CD_lod2.bin",
-   "byteLength": 6908
+   "byteLength": 6684
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 1232,
+   "byteLength": 1192,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 1232,
-   "byteLength": 616,
+   "byteOffset": 1192,
+   "byteLength": 596,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 1848,
-   "byteLength": 1232,
+   "byteOffset": 1788,
+   "byteLength": 1192,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 3080,
-   "byteLength": 1188,
+   "byteOffset": 2980,
+   "byteLength": 1062,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 4268,
+   "byteOffset": 4044,
    "byteLength": 768,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 5036,
+   "byteOffset": 4812,
    "byteLength": 384,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 5420,
+   "byteOffset": 5196,
    "byteLength": 768,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 6188,
+   "byteOffset": 5964,
    "byteLength": 720,
    "target": 34963
   }
@@ -178,37 +178,37 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 154,
+   "count": 149,
    "type": "VEC3",
    "min": [
-    -20065,
+    -19534,
     -32767,
-    -20065
+    -19534
    ],
    "max": [
-    20065,
+    19534,
     32767,
-    20065
+    19534
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 154,
+   "count": 149,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 154,
+   "count": 149,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 594,
+   "count": 531,
    "type": "SCALAR"
   },
   {
