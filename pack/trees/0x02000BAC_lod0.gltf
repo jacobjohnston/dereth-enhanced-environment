@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py, thinned by thin_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -16,13 +16,13 @@
    "mesh": 0,
    "translation": [
     -0.11615878343582153,
-    1.2485376298427582,
+    1.2486517131328583,
     -0.026820778846740723
    ],
    "scale": [
-    2.059438854455948,
-    2.059438854455948,
-    2.059438854455948
+    2.059324771165848,
+    2.059324771165848,
+    2.059324771165848
    ]
   }
  ],
@@ -83,34 +83,34 @@
  "buffers": [
   {
    "uri": "0x02000BAC_lod0.bin",
-   "byteLength": 181160
+   "byteLength": 131160
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 54944,
+   "byteLength": 41088,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 54944,
-   "byteLength": 27472,
+   "byteOffset": 41088,
+   "byteLength": 20544,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 82416,
-   "byteLength": 54944,
+   "byteOffset": 61632,
+   "byteLength": 41088,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 137360,
-   "byteLength": 43800,
+   "byteOffset": 102720,
+   "byteLength": 28440,
    "target": 34963
   }
  ],
@@ -118,37 +118,37 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 6868,
+   "count": 5136,
    "type": "VEC3",
    "min": [
-    -23540,
+    -23541,
     -32767,
-    -23173
+    -23174
    ],
    "max": [
-    23540,
+    23541,
     32767,
-    23173
+    23174
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 6868,
+   "count": 5136,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 6868,
+   "count": 5136,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 21900,
+   "count": 14220,
    "type": "SCALAR"
   }
  ],

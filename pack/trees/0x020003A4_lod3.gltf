@@ -1,1 +1,347 @@
-{"asset": {"version": "2.0", "generator": "gen_pack.mjs, quantised by quantise.py"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0, "translation": [-1.412154197692871, 11.989233905076981, 1.0265833139419556], "scale": [13.100772351026535, 13.100772351026535, 13.100772351026535]}], "meshes": [{"primitives": [{"material": 0, "attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2}, "indices": 3}, {"material": 1, "attributes": {"POSITION": 4, "NORMAL": 5, "TEXCOORD_0": 6, "COLOR_0": 7}, "indices": 8}, {"material": 2, "attributes": {"POSITION": 9, "NORMAL": 10, "TEXCOORD_0": 11}, "indices": 12}]}], "materials": [{"name": "Bark", "doubleSided": true, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "baseColorFactor": [0.52, 0.36, 0.24, 1], "metallicFactor": 0, "roughnessFactor": 1}, "normalTexture": {"index": 1, "scale": 1.3}}, {"name": "Leaves", "doubleSided": true, "alphaMode": "MASK", "alphaCutoff": 0.3, "pbrMetallicRoughness": {"baseColorTexture": {"index": 2}, "baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0, "roughnessFactor": 1}}, {"name": "Bark", "doubleSided": true, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "baseColorFactor": [0.52, 0.36, 0.24, 1], "metallicFactor": 0, "roughnessFactor": 1}, "normalTexture": {"index": 1, "scale": 1.3}}], "images": [{"uri": "Conifer_Bark.png"}, {"uri": "Conifer_Bark_Normal.png"}, {"uri": "Conifer_Needles_Snow.png"}], "textures": [{"source": 0}, {"source": 1}, {"source": 2}], "buffers": [{"uri": "0x020003A4_lod3.bin", "byteLength": 27164}], "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 4672, "target": 34962, "byteStride": 8}, {"buffer": 0, "byteOffset": 4672, "byteLength": 2336, "target": 34962, "byteStride": 4}, {"buffer": 0, "byteOffset": 7008, "byteLength": 4672, "target": 34962}, {"buffer": 0, "byteOffset": 11680, "byteLength": 2628, "target": 34963}, {"buffer": 0, "byteOffset": 14308, "byteLength": 3328, "target": 34962, "byteStride": 8}, {"buffer": 0, "byteOffset": 17636, "byteLength": 1664, "target": 34962, "byteStride": 4}, {"buffer": 0, "byteOffset": 19300, "byteLength": 1664, "target": 34962}, {"buffer": 0, "byteOffset": 20964, "byteLength": 3328, "target": 34962}, {"buffer": 0, "byteOffset": 24292, "byteLength": 1248, "target": 34963}, {"buffer": 0, "byteOffset": 25540, "byteLength": 448, "target": 34962, "byteStride": 8}, {"buffer": 0, "byteOffset": 25988, "byteLength": 224, "target": 34962, "byteStride": 4}, {"buffer": 0, "byteOffset": 26212, "byteLength": 448, "target": 34962}, {"buffer": 0, "byteOffset": 26660, "byteLength": 504, "target": 34963}], "accessors": [{"bufferView": 0, "componentType": 5122, "count": 584, "type": "VEC3", "min": [-13602, -31262, -17550], "max": [19542, 19630, 13366], "normalized": true}, {"bufferView": 1, "componentType": 5120, "count": 584, "type": "VEC3", "normalized": true}, {"bufferView": 2, "componentType": 5126, "count": 584, "type": "VEC2"}, {"bufferView": 3, "componentType": 5123, "count": 1314, "type": "SCALAR"}, {"bufferView": 4, "componentType": 5122, "count": 416, "type": "VEC3", "min": [-27228, -22819, -26853], "max": [27228, 32767, 26853], "normalized": true}, {"bufferView": 5, "componentType": 5120, "count": 416, "type": "VEC3", "normalized": true}, {"bufferView": 6, "componentType": 5123, "count": 416, "type": "VEC2", "normalized": true}, {"bufferView": 7, "componentType": 5123, "count": 416, "type": "VEC4", "normalized": true}, {"bufferView": 8, "componentType": 5123, "count": 624, "type": "SCALAR"}, {"bufferView": 9, "componentType": 5122, "count": 56, "type": "VEC3", "min": [1028, -32767, -4731], "max": [5770, -26062, -278], "normalized": true}, {"bufferView": 10, "componentType": 5120, "count": 56, "type": "VEC3", "normalized": true}, {"bufferView": 11, "componentType": 5126, "count": 56, "type": "VEC2"}, {"bufferView": 12, "componentType": 5123, "count": 252, "type": "SCALAR"}], "extensionsUsed": ["KHR_mesh_quantization"]}
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "gen_pack.mjs, quantised by quantise.py, thinned by thin_trees.py"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "translation": [
+    -1.4331707954406738,
+    12.110213994979858,
+    1.0060558319091797
+   ],
+   "scale": [
+    13.221752405166626,
+    13.221752405166626,
+    13.221752405166626
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "material": 0,
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3
+    },
+    {
+     "material": 1,
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7
+    },
+    {
+     "material": 2,
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Bark",
+   "doubleSided": true,
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "baseColorFactor": [
+     0.52,
+     0.36,
+     0.24,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 1
+   },
+   "normalTexture": {
+    "index": 1,
+    "scale": 1.3
+   }
+  },
+  {
+   "name": "Leaves",
+   "doubleSided": true,
+   "alphaMode": "MASK",
+   "alphaCutoff": 0.3,
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 2
+    },
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "name": "Bark",
+   "doubleSided": true,
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "baseColorFactor": [
+     0.52,
+     0.36,
+     0.24,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 1
+   },
+   "normalTexture": {
+    "index": 1,
+    "scale": 1.3
+   }
+  }
+ ],
+ "images": [
+  {
+   "uri": "Conifer_Bark.png"
+  },
+  {
+   "uri": "Conifer_Bark_Normal.png"
+  },
+  {
+   "uri": "Conifer_Needles_Snow.png"
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x020003A4_lod3.bin",
+   "byteLength": 15640
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 3072,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3072,
+   "byteLength": 1536,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4608,
+   "byteLength": 3072,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7680,
+   "byteLength": 1728,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9408,
+   "byteLength": 2208,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11616,
+   "byteLength": 1104,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 12720,
+   "byteLength": 1104,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 13824,
+   "byteLength": 828,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 14652,
+   "byteLength": 280,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 14932,
+   "byteLength": 140,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 15072,
+   "byteLength": 280,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 15352,
+   "byteLength": 288,
+   "target": 34963
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 384,
+   "type": "VEC3",
+   "min": [
+    -13425,
+    -31276,
+    -17339
+   ],
+   "max": [
+    19415,
+    19151,
+    13295
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 384,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 384,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 864,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5122,
+   "count": 276,
+   "type": "VEC3",
+   "min": [
+    -27762,
+    -23611,
+    -27444
+   ],
+   "max": [
+    27762,
+    32767,
+    27444
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5120,
+   "count": 276,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5123,
+   "count": 276,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 414,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5122,
+   "count": 35,
+   "type": "VEC3",
+   "min": [
+    1071,
+    -32767,
+    -4637
+   ],
+   "max": [
+    5769,
+    -26123,
+    -225
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5120,
+   "count": 35,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 35,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 144,
+   "type": "SCALAR"
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}

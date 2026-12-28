@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py, thinned by thin_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -83,34 +83,34 @@
  "buffers": [
   {
    "uri": "0x020004C7_lod2.bin",
-   "byteLength": 17012
+   "byteLength": 12452
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 5168,
+   "byteLength": 3920,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 5168,
-   "byteLength": 2584,
+   "byteOffset": 3920,
+   "byteLength": 1960,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 7752,
-   "byteLength": 5168,
+   "byteOffset": 5880,
+   "byteLength": 3920,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 12920,
-   "byteLength": 4092,
+   "byteOffset": 9800,
+   "byteLength": 2652,
    "target": 34963
   }
  ],
@@ -118,7 +118,7 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 646,
+   "count": 490,
    "type": "VEC3",
    "min": [
     -17093,
@@ -135,20 +135,20 @@
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 646,
+   "count": 490,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 646,
+   "count": 490,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 2046,
+   "count": 1326,
    "type": "SCALAR"
   }
  ],

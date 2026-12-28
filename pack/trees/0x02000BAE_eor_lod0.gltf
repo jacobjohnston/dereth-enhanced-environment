@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py, thinned by thin_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -16,13 +16,13 @@
    "mesh": 0,
    "translation": [
     -0.5965559482574463,
-    2.568781077861786,
-    -0.11238491535186768
+    2.568822920322418,
+    -0.11144673824310303
    ],
    "scale": [
-    3.401703655719757,
-    3.401703655719757,
-    3.401703655719757
+    3.4016618132591248,
+    3.4016618132591248,
+    3.4016618132591248
    ]
   }
  ],
@@ -83,34 +83,34 @@
  "buffers": [
   {
    "uri": "0x02000BAE_eor_lod0.bin",
-   "byteLength": 194804
+   "byteLength": 141108
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 59168,
+   "byteLength": 44256,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 59168,
-   "byteLength": 29584,
+   "byteOffset": 44256,
+   "byteLength": 22128,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 88752,
-   "byteLength": 59168,
+   "byteOffset": 66384,
+   "byteLength": 44256,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 147920,
-   "byteLength": 46884,
+   "byteOffset": 110640,
+   "byteLength": 30468,
    "target": 34963
   }
  ],
@@ -118,37 +118,37 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 7396,
+   "count": 5532,
    "type": "VEC3",
    "min": [
     -30347,
     -32767,
-    -27055
+    -27064
    ],
    "max": [
     30347,
     32767,
-    27055
+    27064
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 7396,
+   "count": 5532,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 7396,
+   "count": 5532,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 23442,
+   "count": 15234,
    "type": "SCALAR"
   }
  ],

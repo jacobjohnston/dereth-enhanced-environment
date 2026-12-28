@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py, thinned by thin_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -15,14 +15,14 @@
   {
    "mesh": 0,
    "translation": [
-    1.171825647354126,
-    11.07458758354187,
-    0.2777221202850342
+    1.171130657196045,
+    11.074824094772339,
+    0.27800869941711426
    ],
    "scale": [
-    13.981587648391724,
-    13.981587648391724,
-    13.981587648391724
+    13.981824159622192,
+    13.981824159622192,
+    13.981824159622192
    ]
   }
  ],
@@ -73,34 +73,34 @@
  "buffers": [
   {
    "uri": "0x02000AB6_lod1.bin",
-   "byteLength": 8244
+   "byteLength": 5792
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 2400,
+   "byteLength": 1736,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 2400,
-   "byteLength": 1200,
+   "byteOffset": 1736,
+   "byteLength": 868,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 3600,
-   "byteLength": 2400,
+   "byteOffset": 2604,
+   "byteLength": 1736,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 6000,
-   "byteLength": 2244,
+   "byteOffset": 4340,
+   "byteLength": 1452,
    "target": 34963
   }
  ],
@@ -108,15 +108,15 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 300,
+   "count": 217,
    "type": "VEC3",
    "min": [
-    -13708,
+    -13709,
     -32767,
     -11940
    ],
    "max": [
-    13708,
+    13709,
     32767,
     11940
    ],
@@ -125,20 +125,20 @@
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 300,
+   "count": 217,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 300,
+   "count": 217,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 1122,
+   "count": 726,
    "type": "SCALAR"
   }
  ],

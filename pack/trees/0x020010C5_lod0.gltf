@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, thinned by thin_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -15,14 +15,14 @@
   {
    "mesh": 0,
    "translation": [
-    -0.5237011909484863,
-    8.625460028648376,
-    0.20442795753479004
+    -0.5153040885925293,
+    8.65543019771576,
+    0.18172883987426758
    ],
    "scale": [
-    11.047959923744202,
-    11.047959923744202,
-    11.047959923744202
+    11.077930092811584,
+    11.077930092811584,
+    11.077930092811584
    ]
   }
  ],
@@ -34,19 +34,18 @@
      "attributes": {
       "POSITION": 0,
       "NORMAL": 1,
-      "TEXCOORD_0": 2,
-      "COLOR_0": 3
+      "TEXCOORD_0": 2
      },
-     "indices": 4
+     "indices": 3
     },
     {
      "material": 1,
      "attributes": {
-      "POSITION": 5,
-      "NORMAL": 6,
-      "TEXCOORD_0": 7
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
      },
-     "indices": 8
+     "indices": 7
     }
    ]
   }
@@ -118,66 +117,60 @@
  "buffers": [
   {
    "uri": "0x020010C5_lod0.bin",
-   "byteLength": 25232
+   "byteLength": 14912
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 2840,
+   "byteLength": 1992,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 2840,
-   "byteLength": 1420,
+   "byteOffset": 1992,
+   "byteLength": 996,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 4260,
-   "byteLength": 2840,
+   "byteOffset": 2988,
+   "byteLength": 1992,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 7100,
-   "byteLength": 2840,
-   "target": 34962
-  },
-  {
-   "buffer": 0,
-   "byteOffset": 9940,
-   "byteLength": 3132,
+   "byteOffset": 4980,
+   "byteLength": 2028,
    "target": 34963
   },
   {
    "buffer": 0,
-   "byteOffset": 13072,
-   "byteLength": 5120,
+   "byteOffset": 7008,
+   "byteLength": 3328,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 18192,
-   "byteLength": 2560,
+   "byteOffset": 10336,
+   "byteLength": 1664,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 20752,
-   "byteLength": 2560,
+   "byteOffset": 12000,
+   "byteLength": 1664,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 23312,
-   "byteLength": 1920,
+   "byteOffset": 13664,
+   "byteLength": 1248,
    "target": 34963
   }
  ],
@@ -185,81 +178,74 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 355,
+   "count": 249,
    "type": "VEC3",
    "min": [
-    -12545,
+    -12536,
     -32767,
-    -11874
+    -11775
    ],
    "max": [
-    11484,
-    27241,
-    12298
+    11428,
+    27079,
+    12332
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 355,
+   "count": 249,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 355,
+   "count": 249,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 355,
-   "type": "VEC4",
-   "normalized": true
-  },
-  {
-   "bufferView": 4,
-   "componentType": 5123,
-   "count": 1566,
+   "count": 1014,
    "type": "SCALAR"
   },
   {
-   "bufferView": 5,
+   "bufferView": 4,
    "componentType": 5122,
-   "count": 640,
+   "count": 416,
    "type": "VEC3",
    "min": [
-    -18136,
-    2763,
-    -18278
+    -18380,
+    3234,
+    -18522
    ],
    "max": [
-    18136,
+    18380,
     32767,
-    18278
+    18522
    ],
+   "normalized": true
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5120,
+   "count": 416,
+   "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 6,
-   "componentType": 5120,
-   "count": 640,
-   "type": "VEC3",
+   "componentType": 5123,
+   "count": 416,
+   "type": "VEC2",
    "normalized": true
   },
   {
    "bufferView": 7,
    "componentType": 5123,
-   "count": 640,
-   "type": "VEC2",
-   "normalized": true
-  },
-  {
-   "bufferView": 8,
-   "componentType": 5123,
-   "count": 960,
+   "count": 624,
    "type": "SCALAR"
   }
  ],

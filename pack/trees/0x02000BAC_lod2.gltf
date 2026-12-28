@@ -1,7 +1,7 @@
 {
  "asset": {
   "version": "2.0",
-  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py"
+  "generator": "gen_pack.mjs, quantised by quantise.py, slimmed by slim_trees.py, thinned by thin_trees.py"
  },
  "scene": 0,
  "scenes": [
@@ -16,13 +16,13 @@
    "mesh": 0,
    "translation": [
     0.02176952362060547,
-    1.1213476359844208,
+    1.1211435794830322,
     0.05584162473678589
    ],
    "scale": [
-    1.931794673204422,
-    1.931794673204422,
-    1.931794673204422
+    1.9319987297058105,
+    1.9319987297058105,
+    1.9319987297058105
    ]
   }
  ],
@@ -83,34 +83,34 @@
  "buffers": [
   {
    "uri": "0x02000BAC_lod2.bin",
-   "byteLength": 18764
+   "byteLength": 13740
   }
  ],
  "bufferViews": [
   {
    "buffer": 0,
    "byteOffset": 0,
-   "byteLength": 5696,
+   "byteLength": 4320,
    "target": 34962,
    "byteStride": 8
   },
   {
    "buffer": 0,
-   "byteOffset": 5696,
-   "byteLength": 2848,
+   "byteOffset": 4320,
+   "byteLength": 2160,
    "target": 34962,
    "byteStride": 4
   },
   {
    "buffer": 0,
-   "byteOffset": 8544,
-   "byteLength": 5696,
+   "byteOffset": 6480,
+   "byteLength": 4320,
    "target": 34962
   },
   {
    "buffer": 0,
-   "byteOffset": 14240,
-   "byteLength": 4524,
+   "byteOffset": 10800,
+   "byteLength": 2940,
    "target": 34963
   }
  ],
@@ -118,37 +118,37 @@
   {
    "bufferView": 0,
    "componentType": 5122,
-   "count": 712,
+   "count": 540,
    "type": "VEC3",
    "min": [
-    -19306,
+    -19304,
     -32767,
-    -19339
+    -19337
    ],
    "max": [
-    19306,
+    19304,
     32767,
-    19339
+    19337
    ],
    "normalized": true
   },
   {
    "bufferView": 1,
    "componentType": 5120,
-   "count": 712,
+   "count": 540,
    "type": "VEC3",
    "normalized": true
   },
   {
    "bufferView": 2,
    "componentType": 5126,
-   "count": 712,
+   "count": 540,
    "type": "VEC2"
   },
   {
    "bufferView": 3,
    "componentType": 5123,
-   "count": 2262,
+   "count": 1470,
    "type": "SCALAR"
   }
  ],
