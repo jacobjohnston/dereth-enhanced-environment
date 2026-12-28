@@ -18,7 +18,11 @@ LISTED = 25
 KINDS = {'model': ('model', 'models'), 'material': ('material', 'materials'),
          'ground_cover': ('ground cover', 'ground covers'), 'light': ('light', 'lights'),
          'moon': ('moon', 'moons'), 'terrain': ('ground material', 'ground materials'),
-         'steep': ('slope material', 'slope materials'), 'fall': ('waterfall model', 'waterfall models')}
+         'steep': ('slope material', 'slope materials'), 'fall': ('waterfall model', 'waterfall models'),
+         'solid': ('plain surface', 'plain surfaces'), 'dated': ('seasonal model', 'seasonal models'),
+         'look': ('extra look', 'extra looks'), 'local': ('model for one place', 'models for one place'),
+         'cell': ('dungeon cell', 'dungeon cells'), 'skin': ('creature model', 'creature models'),
+         'bare': ('model without snow', 'models without snow')}
 
 
 def git(*args):
@@ -36,13 +40,14 @@ def entries(text):
     """Each manifest entry by what it stands for (kind, id and which of the id's entries, its variants
     after the main tables'), with its text and the files it names."""
     out, seen = {}, {}
-    for block in re.split(r'\n(?=\[(?:\[(?!model\.lod)[a-z_]+\]|pack)\])', variants.flat(text)):
-        head = block.lstrip().split('\n', 1)[0].strip('[]')
+    for block in re.split(r'\n(?=\[(?:\[(?![a-z_.]+\.lod\]|variant\.dated\.light\])[a-z_.]+\]|pack)\])', variants.flat(text)):
+        head = block.lstrip().split('\n', 1)[0].strip('[]').replace('variant.', '')
         if head == 'pack':
             continue
-        name = re.search(r'^(?:id|texture|object|ground|surface|file) = (.+)$', block, re.M)
+        name = re.search(r'^(?:id|texture|object|ground|surface|setup|cell|file) = (.+)$', block, re.M)
         lod = re.search(r'^file = "([^"]+)"', block, re.M)
-        key = (head, (name[1] if head != 'ground_cover' else os.path.basename(lod[1]).split('_lod')[0] if lod else '?').strip('"'))
+        called = (name[1] if name else '?') if head != 'ground_cover' else os.path.basename(lod[1]).split('_lod')[0] if lod else '?'
+        key = (head, called.strip('[]').replace('"', ''))
         seen[key] = n = seen.get(key, -1) + 1
         out[key + (n,)] = (block.strip(), set(re.findall(r'= "([^"]+\.(?:png|gltf|bin|fall))"', block)))
     return out

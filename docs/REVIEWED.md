@@ -52,7 +52,7 @@ shapes.mjs and cactus.py. Review page "Pack Trees Review", with a separate keep 
 | Halaetan Isles mounds | 11-30 | 3 | From a report on Corcosi Island above Sanamar (0x33DD): the flowering mounds 1293 (violet) and 1294 (gold) and the blade tuft 1292, retail's models until now, made anew in shapes.mjs (`mound`, `sprout`) with newly painted flower and blade pictures, at retail's spread and height. About 30,000 grow on the Isles, so their levels step down at 15, 35 and 80 m (tuft 12, 30, 60). Slimmed as the other plants: crossed twig pairs near, one card grown 1.25 for each farther off, fewer blade rows; mounds 616, 246, 132, 84 triangles, tuft 208, 120, 72, 64. End of Retail only: older files have no such ids. Not yet shown to the developer | (trees-33dd) |
 | Boulder with bushes | 11-30 | 1 | 35F, the bush beside the boulder at the centre of the same report: End of Retail's record (a 9.7 m rock and two bushes, 6.2 m and 2.9 m tall) drawn anew as one model, since a static's parts can't be swapped alone. The rock is boulders.py's from retail's rock part (`generators/rocks`) in rockgen.py's new granite 0x050025F6_stone; the bushes are `upright` flames of leafy twigs over a dark heart, leafy to the ground, where retail's stand, slimmed as the mounds (3200, 972, 402 triangles; the rock on boulders.py's slimmed levels). About 26,000 across the world. 1999 and 2005 keep their own 35F (another model). The rock's small loose stones are lost to boulders.py's grid. Not yet shown to the developer | (trees-33dd) |
 | Swamp cattails and dry tufts | 12-19 | 2 | From a report in the End of Retail swamp at 0x0EB9: the cattail clump 3D3 (about 18,000, most in standing water) and the dry reed tuft 3F7 (about 6,700), retail's flat cards until now, made anew in shapes.mjs (`cattails`, `dryTuft`) with newly painted blade and cattail pictures. Cattails: blade strips fanning out from three clumps along retail's length from under the water, and hotdog heads with the stalk running on as a spike (the developer: the first heads "look like cones"), 364 triangles (retail 73), wind 1.5. Tuft: bent straw strips, 32 triangles (retail 8), wind 1. No trunk on either. Both sway outdoors only, as all pack models. The developer: both pass | 83fc92fd, bb270f07 (swamp-plants) |
-| Tree triangles, second pass | 12-27 | 57 | The developer asked for about 35% off every tree. `thin_trees.py`: at each level the leaf cards that show least from all round go, every height of the crown losing about its share and the tip less, the cards kept grow by up to 1.16 until the crown covers what it did, and branches and fronds are redrawn from fewer sides and rows. 35% fewer at all four levels of every tree, the giant holiday tree included (84,525 to 54,941 near). The shadow shapes are as they were. Not yet judged by the developer | (tree-triangles-2) |
+| Tree triangles, second pass | 12-27 | 57 | The developer asked for about 35% off every tree. `thin_trees.py`: at each level the leaf cards that show least from all round go, every height of the crown losing about its share and the tip less, the cards kept grow by up to 1.16 until the crown covers what it did, and branches and fronds are redrawn from fewer sides and rows. 35% fewer at all four levels of every tree, the giant holiday tree included (84,525 to 54,941 near). The shadow shapes are as they were. Passed by the developer on a before and after page ("Merge and build"), not yet judged moving in the game | (tree-triangles-2) |
 
 ### Per tree
 
@@ -1890,6 +1890,17 @@ Eastham by day and night, retail beside the new.
   Passed from a preview clip that did not show the light on the ground.
 - The motion is the glTF animations `dull`, `waking` and `glowing` in the nearest level, for Pyreal's branch review/marker-wakes to play
   with the dimmed paint and the light. A Pyreal without that draws the marker always glowing and still, with no light on the ground.
+
+### Frozen Gearknight's ice (2026-12-27)
+
+The Frozen Gearknight of the Frozen Cave (weenie 87261, setup 0x02001960, drawn at 1.8), after the developer's "that looks SO BAD". Branch
+frozen-gear-knight, judged on renders in the cave (retail beside the pack and the fix). Passed: "Take the clear ice".
+
+- Its ice is a part of its own, 0x01001B26, with no picture: the solid surfaces 0x08001582 (75% see-through) and 0x08001583 (25%), both 0xFF3366E5,
+  which the pack had never covered. Both are now clear ice (clear 0.95, refraction 1.31) in a paler blue, a `[[solid]]` entry by `solids.py`. No
+  other gfxobj, setup or clothing table in End of Retail names either surface.
+- The inner shards no longer show through the outer ice. The knight's own metal 0x05002ED3 (shared with Ordas Myr) is unchanged.
+- Offered and not taken: a new ice model with cracks, frost and bubbles.
 
 ### Looked at and left alone
 
