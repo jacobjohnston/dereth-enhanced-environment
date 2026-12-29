@@ -4,7 +4,8 @@
 # where that moves them least, leaves out the leaf cards that show least and hide no wood, and grows the
 # cards kept until the crown covers what it did. Leaf strips and fronds are redrawn from fewer rows. A
 # branch that ended in an open cut is drawn in to a point, and a round tree's leaf card that cut through a
-# limb, which then seemed sawn off along a straight line, is moved to its side.
+# limb, which then seemed sawn off along a straight line, is moved to its side. The cards that show least are
+# set as sprigs on its limbs where, from under the tree, they go in behind the leaves.
 # Run after slim_trees.py and before twins.py and shadow_trees.py. Needs Python and ImageMagick (`magick`).
 # A second run changes nothing.
 #
@@ -43,6 +44,10 @@ LEAN = {'0x020012FC': 0.175}
 # The wood a card may not cut through, as shares of the card's half height and of the tree's height, and the
 # farthest it moves, in half heights.
 LIMB, STOUT, ASIDE = 0.03, 0.003, 1.0
+# Where a player stands under a crown to find where its limbs go in behind the leaves: (share of the crown's
+# reach, bearing); the share of the cards set there as sprigs, and how far apart those stand, in half heights.
+UNDER = [(r, a + 15 * n) for n, r in enumerate((0.2, 0.45, 0.8)) for a in range(0, 360, 45)]
+EYE, SPRIGS, APART = 1.7, 0.12, 0.6
 # The fewest sides and rings by part: the trunk, the fruit and the crown's dark middle keep more.
 LEAST = {'trunk': (9, 5), 'Fruit': (5, 4), 'Mass': (8, 5), 'Glass': (8, 5), 'Caps': (5, 2), 'Bulb': (5, 3)}
 
@@ -160,6 +165,41 @@ class View:
                             deep[base + px], under[base + px] = near[base + px], who[base + px]
                         near[base + px], who[base + px] = z, key
         return who
+
+
+class Eye(View):
+    """The crown as a player under it sees it, looking up past the trunk."""
+
+    def __init__(self, spot, lo, hi):
+        out, b = spot[0] * max(hi[0], -lo[0], hi[2], -lo[2]), math.radians(spot[1])
+        self.at = (out * math.sin(b), lo[1] + EYE, out * math.cos(b))
+        way = [-self.at[0], 0.45 * (hi[1] - lo[1]), -self.at[2]]
+        size = math.hypot(*way)
+        f = [x / size for x in way]
+        side = math.hypot(f[0], f[2])
+        self.right = (-f[2] / side, 0.0, f[0] / side)
+        r = self.right
+        self.top = (r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0])
+        self.ahead, self.u, self.w, self.n = f, (1, 0, 0), (0, 1, 0), (0, 0, 1)
+        self.u0 = self.w0 = -1.5
+        self.nu = self.nw = 2 * CELLS
+        self.cell = 3 / self.nu
+
+    def seen(self, p):
+        d = [p[k] - self.at[k] for k in range(3)]
+        z = self.dot(d, self.ahead)
+        return (self.dot(d, self.right) / z, self.dot(d, self.top) / z, -1 / z) if z > 0.3 else None
+
+    def draw(self, sheets, under=None):
+        flat, moved = {}, []
+        for key, pos, uv, tris, alpha, lim in sheets:
+            to = flat.setdefault(id(pos), {})
+            for t in tris:
+                for v in t:
+                    if v not in to:
+                        to[v] = self.seen(pos[v])
+            moved.append((key, to, uv, [t for t in tris if all(to[v] for v in t)], alpha, lim))
+        return super().draw(moved, under)
 
 
 class Tube:
@@ -470,6 +510,81 @@ def clear(parts, prims):
     return cut, stuck
 
 
+def sprigs(kept, tubes, parts, prims, views, sheets):
+    """Sets the cards that show least on the limbs as sprigs where, from under the tree, a limb goes in behind
+    the leaves, so it doesn't stop short at their edge; how many."""
+    # The card's picture stands on its twig: its foot goes on the limb.
+    def frame(q):
+        p, vs = prims[q['prim']], sorted({v for t in q['tris'] for v in t})
+        P, U = p['position'], p['uv']
+        us, ts = [U[v][0] for v in vs], [U[v][1] for v in vs]
+        if len(vs) != 4 or max(us) - min(us) < 0.5 or max(ts) - min(ts) < 0.5:
+            return None
+        return p, vs, max(math.dist(P[a], P[b]) for a in vs for b in vs) / 2 / math.sqrt(2), min(us), max(us), min(ts), max(ts)
+
+    leaf = [q for q in kept if q['name'] == 'Leaves' and frame(q)]
+    if not leaf:
+        return 0
+    half = sorted(frame(q)[2] for q in leaf)[len(leaf) // 2]
+    middle = lambda q: [sum(prims[q['prim']]['position'][v][k] for v in {v for t in q['tris'] for v in t}) / 4 for k in range(3)]
+    floor = sorted(middle(q)[1] for q in leaf)[len(leaf) // 20]
+    ids = {id(q) for q in kept}
+    now = [x for x in sheets(parts) if parts[x[0]]['alpha'] is None or len(parts[x[0]]['tris']) != 2 or id(parts[x[0]]) in ids]
+    at, spots = {id(q): i for i, q in enumerate(parts)}, []
+    wood = {i for i, q in enumerate(parts) if q['alpha'] is None}
+    whos = [(v, v.draw(now)) for v in views]
+    for n, q in enumerate(tubes):
+        t, found = q['tube'], []
+        if q['alpha'] is not None or q['name'] != 'Bark' or not t.closed or t.long < half or math.hypot(
+                *(t.mid[-1][k] - t.mid[0][k] for k in (0, 2))) < 0.3 * t.long:
+            continue
+        line, step = [], half / 8
+        for i, (a, b) in enumerate(zip(t.mid, t.mid[1:])):
+            many = max(1, int(math.dist(a, b) / step))
+            line += [([a[k] + (b[k] - a[k]) * j / many for k in range(3)], t.wide[i] + (t.wide[i + 1] - t.wide[i]) * j / many,
+                      [(b[k] - a[k]) / (math.dist(a, b) or 1e-9) for k in range(3)]) for j in range(many)]
+        for v, who in whos:
+            see = []
+            for pt, _, _ in line:
+                x, y, _ = v.seen(pt) or (9, 9, 0)
+                x, y = int((x - v.u0) / v.cell), int((y - v.w0) / v.cell)
+                see.append(who[y * v.nu + x] in wood if 0 <= x < v.nu and 0 <= y < v.nw else None)
+            # A limb is bare near its foot and below the crown.
+            for j in range(max(4, int(0.4 * len(see))), len(see) - 4):
+                if line[j][0][1] < floor:
+                    continue
+                if None not in see[j - 4:j + 4] and sum(see[j - 4:j]) >= 3 and sum(see[j:j + 4]) <= 1 and see[j - 1] and not see[j]:
+                    found.append(j)
+        spots += [(sum(abs(j - o) <= 2 for o in found), n, j, line[j]) for j in set(found)]
+    chosen = []
+    for s in sorted(spots, key=lambda s: (-s[0] * s[3][1], s[1], s[2])):
+        if all(math.dist(s[3][0], c[3][0]) > APART * half for c in chosen):
+            chosen.append(s)
+    spare = sorted((q for q in leaf if q.get('band', 0) >= len(RINGS)), key=lambda q: (q['worth'], at[id(q)]))
+    chosen = chosen[:min(int(SPRIGS * len(kept)), len(spare))]
+    givers = spare[:len(chosen)]
+    rest = [(middle(q), q) for q in leaf if not any(q is g for g in givers)]
+    unit = lambda a: [x / (math.hypot(*a) or 1e-9) for x in a]
+    for n, ((_, _, _, (pt, w, on)), q) in enumerate(zip(chosen, givers)):
+        p, vs, h, u0, u1, t0, t1 = frame(q)
+        side = unit([on[2], 0, -on[0]])
+        # Along the limb, a little down and to either side by turns, and facing the ground.
+        up = unit([on[k] + (0.45 if n % 2 else -0.45) * side[k] - (0.35 if k == 1 else 0) for k in range(3)])
+        face = unit([-up[1] * up[k] + (1 if k == 1 else 0) + 0.25 * side[k] * (-1) ** (n // 2) for k in range(3)])
+        face = unit([face[k] - sum(a * b for a, b in zip(face, up)) * up[k] for k in range(3)])
+        right = [up[1] * face[2] - up[2] * face[1], up[2] * face[0] - up[0] * face[2], up[0] * face[1] - up[1] * face[0]]
+        foot = [pt[k] - on[k] * 0.6 * h - (1.1 * w if k == 1 else 0) for k in range(3)]
+        like = min(rest, key=lambda r: math.dist(r[0], foot))[1]
+        shade = [0, 0, 0]
+        for v in {v for t in like['tris'] for v in t}:
+            shade = [a + b for a, b in zip(shade, prims[like['prim']]['normal'][v])]
+        for v in vs:
+            a, b = (p['uv'][v][0] - u0) / (u1 - u0) - 0.5, (t1 - p['uv'][v][1]) / (t1 - t0)
+            p['position'][v] = [foot[k] + 2 * h * (a * right[k] + b * up[k]) for k in range(3)]
+            p['normal'][v] = unit(shade)
+    return len(chosen)
+
+
 def lean(prims, bark, by):
     """Leans the branches of a tree standing at the origin down into their leaves; the trunk stays."""
     for p in prims:
@@ -605,6 +720,8 @@ def thin(path, cut):
                 a = grow
             else:
                 b = grow
+    if ended and not any('Conifer' in image for image in pics):
+        sprigs(kept, [q for q in tubes if id(q) not in gone], parts, prims, [Eye(v, lo, hi) for v in UNDER], sheets)
     kept = {id(q) for q in kept}
     out = []
     for pi, p in enumerate(prims):
