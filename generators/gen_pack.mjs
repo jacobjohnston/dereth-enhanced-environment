@@ -160,6 +160,9 @@ const mush = (across, tall, stem, depth, cap) => ({ across, tall, stem, depth, c
 // The Halaetan Isles' flowering mounds: leafy twigs in retail's green over a darker heart.
 const MOUND = { color: 'Leaves_oak.png', tint: [0.4, 0.54, 0.27, 1], cutoff: 0.3 };
 const MOUND_HEART = [0.08, 0.16, 0.05, 1];
+// The meadows' flowering bush: holly over a darker heart.
+const HOLLY = { color: 'Gen_Bower.png', normal: 'Gen_Bower_Normal.png', tint: [1, 1, 1, 1], cutoff: 0.35, rough: 0.42 };
+const HOLLY_HEART = [0.1, 0.19, 0.07, 1];
 // Clipped box: small dark leaves cut close over a darker heart.
 const TOPIARY = { color: 'Leaves_oak.png', tint: [0.25, 0.44, 0.2, 1], cutoff: 0.3 };
 const TOPIARY_HEART = [0.18, 0.34, 0.13, 1];
@@ -210,6 +213,21 @@ const RESIZED = [
   ['0x02000C65', '0x02000257', 2.4, 2.8],
   ['0x02000C67', '0x02000257', 2.4, 4.32],
 ];
+
+// End of Retail's ferns, leaf by leaf: [foot (east, north, up), degrees from east toward north, how far it reaches,
+// how high it rises and where, how high its tip ends, its width], in metres.
+const frond = (x, y, z, az, reach, peak, at, tip, wide) => [[x, y, z], az, { reach, peak, at, tip }, wide];
+const FERN_SMALL = [frond(0, 0, 0, -90, 0.77, 0.49, 0.45, 0.42, 0.55), frond(0, 0, 0, -12, 0.9, 0.26, 0.42, 0.09, 0.55), frond(0, 0, 0, 102, 0.68, 0.64, 0.95, 0.6, 0.55)];
+const FERN_LARGE = [frond(-0.03, -0.01, 0, -137, 2.27, 0.57, 0.99, 0.12, 1.37), frond(-0.04, -0.06, 0, 80, 2.18, 0.87, 1.43, 0.62, 1.37), frond(-0.05, 0, 0, -31, 2.21, 0.8, 1.47, 0.51, 1.37),
+  frond(0.12, -0.02, 0, 49, 1.61, 1.68, 2.2, 1.6, 1.37), frond(-0.06, -0.01, 0, -69, 1.71, 1.56, 2.3, 1.5, 1.37), frond(-0.01, -0.03, 0, 143, 1.68, 1.6, 2.3, 1.5, 1.37)];
+const FERN_LONE = [frond(0, 0, -0.2, -88, 0.42, 2.62, 0.75, 2.2, 1.27)];
+const FERN_CLUMP = [frond(0, 0.03, 0, -90, 1.93, 1.23, 1.13, 1.15, 1.37), frond(0.1, 0.12, 0, 54, 2.22, 0.77, 1.49, 0.49, 1.31), frond(-0.1, 0.02, -0.05, -161, 2.22, 0.78, 1.48, 0.48, 1.36), frond(-0.07, 0.14, 0, 132, 1.37, 0.87, 0.8, 0.82, 0.97)];
+// Nine about the foot of the rock, five the clump's size and four two thirds again as large.
+const FERN_ROCK = [[0, -2.33, -102, 1], [-1.4, -1.65, -148, 1.65], [-1.44, 0.78, 139, 1], [-0.69, 1.97, 93, 1.65], [0.62, 1.93, 72, 1], [2.25, 1.06, -5, 1.65], [2.11, 1.8, 43, 1], [2.51, -0.05, -53, 1.65], [-1.78, -0.19, -172, 1]]
+  .map(([x, y, az, k]) => frond(x, y, 0, az, 1.93 * k, 1.23 * k, 1.13 * k, 1.1 * k, 1.37 * k));
+// The ivy bank's ten clumps: east, north, up, and how far each is turned from the clump above.
+const BANK_FERNS = [[1, 0.05, 0.57, 0], [2.83, -1.35, -0.04, 169], [1.78, 4.92, -0.04, 246], [0.27, 3.02, 0.75, 246], [0.27, -3.43, 0.75, -68], [1.55, -5.4, 0.75, -7], [2.8, -7, 0.42, 167], [-1.6, -6.9, 0.42, 65], [-0.2, 7.64, -0.04, -32], [-1.9, 1.48, -0.04, 48]]
+  .flatMap(([x, y, z, turn]) => FERN_CLUMP.map(([, az, way, wide]) => [[x, y, z], az + turn, way, wide]));
 
 const SHAPED = [
   ['0x0100069A', 'haystack', { across: 1.7, tall: 0.4 }],
@@ -408,6 +426,54 @@ const SHAPED = [
   // End of Retail's swamp cattails and dry reed tufts (some 18,000 and 6,700), at retail's middles.
   ['0x020003D3', 'cattails', { across: 5, long: 8, tall: 5.6, at: [-1, 0] }, { distances: [20, 50, 110] }],
   ['0x020003F7', 'dryTuft', { across: 2.9, tall: 2.25, at: [0.4, 0] }, { distances: [12, 30, 70] }],
+  // End of Retail's meadow flowers, some 618,000 of them: the pink umbels, the tall bush in violet and in
+  // gold, and the orange and yellow flowers low in the grass. The first three share ids with older plants.
+  ['0x020007A2', 'umbels', { across: 0.89, tall: 0.72 }, { ...EOR, distances: [8, 22, 50] }],
+  ['0x020007A3', 'bower', { across: 0.6, tall: 0.99, leaves: HOLLY, heart: HOLLY_HEART, bloom: 'Gen_Bloom_Violet.png' }, { ...EOR, distances: [10, 25, 55] }],
+  ['0x020007A4', 'bower', { across: 0.6, tall: 0.93, leaves: HOLLY, heart: HOLLY_HEART, bloom: 'Gen_Bloom_Gold.png' }, { ...EOR, distances: [10, 25, 55], seed: 47351 }],
+  ['0x020007A5', 'freckle', { across: 0.46, tall: 0.14, petal: 'Gen_Petal_Tiger.png', heart: [0.5, 0.74, 0.14, 1] }, { distances: [8, 20, 45] }],
+  ['0x020007A6', 'freckle', { across: 0.46, tall: 0.14, petal: 'Gen_Petal_Lemon.png', heart: [0.86, 0.32, 0.08, 1] }, { distances: [8, 20, 45] }],
+  // End of Retail's other plants, each leaf and stem where retail's is: [foot (east, north, up), degrees from
+  // east toward north, its rise and reach, its width]. The small fern and the large one, some 500,000 of them.
+  ['0x02001063', 'bracken', { tall: 0.6, leaves: FERN_SMALL, more: 3, rows: 5 }, { distances: [8, 20, 45] }],
+  ['0x02001064', 'bracken', { tall: 1.6, leaves: FERN_LARGE, more: 6, stalks: 0.02 }, { distances: [14, 35, 80] }],
+  ['0x02001067', 'bracken', { tall: 1.6, leaves: FERN_LARGE, more: 6, stalks: 0.02 }, { distances: [14, 35, 80], seed: 24197 }],
+  // End of Retail's ferns under the ids of 1999's and 2005's: one great upright leaf, and a spreading clump.
+  ['0x02000253', 'bracken', { tall: 2.2, leaves: FERN_LONE, more: 2, stalks: 0.02, rows: 7 }, { ...EOR, distances: [14, 35, 80] }],
+  ['0x01000B74', 'bracken', { tall: 2.2, leaves: FERN_LONE, more: 2, stalks: 0.02, rows: 7 }, { ...EOR, distances: [14, 35, 80], seed: 24459 }],
+  ['0x02000254', 'bracken', { tall: 1.25, leaves: FERN_CLUMP, more: 7, stalks: 0.02 }, { ...EOR, distances: [14, 35, 80] }],
+  ['0x01000B78', 'bracken', { tall: 1.25, leaves: FERN_CLUMP, more: 7, stalks: 0.02 }, { ...EOR, distances: [14, 35, 80], seed: 24721 }],
+  ['0x02001C37', 'fernBank', { tall: 2, mounds: [[0.38, -4.02, 3.6, 4.9, -0.64, 0.6], [0.58, 3.42, 2.55, 5.75, -0.44, 0.8]], picture: 'Gen_Ivy.png', heart: [0.6, 0.62, 0.6, 1], twigs: 0, ferns: BANK_FERNS, rows: 4 }, { distances: [30, 80, 160] }],
+  // The lily pads: at 4 triangles in retail, 18 near and then 8.
+  ['0x020003D1', 'lilyPad', { across: 2, tall: 0.07 }, { distances: [12, 30, 70] }],
+  ['0x020003D2', 'lilyPad', { across: 2, tall: 0.07, petals: 'Gen_Petal_Ivory.png' }, { distances: [12, 30, 70] }],
+  ['0x02001964', 'lotus', { across: 0.24, tall: 0.036, petal: 'Gen_Petal_Lilac.png', stamen: [1, 1, 1, 1], royal: true, stem: 0.1 }, { distances: [4, 10, 25] }],
+  ['0x020003F8', 'posy', { across: 1, tall: 1.3 }, { distances: [12, 30, 70] }],
+  ['0x010032CD', 'reedClump', { across: 1, deep: 0.8, tall: 2, picture: 'Gen_Red_Reeds.png', strips: 11, cross: 4, lean: 0.12, wide: 0.6 }, { distances: [14, 35, 80] }],
+  ['0x010032C9', 'reedClump', { across: 1, deep: 0.8, tall: 1.95, picture: 'Gen_Brown_Reeds.png', strips: 5, cross: 1, lean: 0.16, wide: 0.6, open: 0.3, heads: 4, tail: [0.35, 0.3, 0.3, 1] }, { distances: [14, 35, 80] }],
+  ['0x020010CA', 'reedClump', { across: 0.8, deep: 0.7, tall: 0.36, picture: 'Gen_Brush.png', strips: 18, cross: 10, lean: 0.3, wide: 0.46, open: 0.75, sink: 0.03 }, { distances: [8, 20, 45] }],
+  // The marsh grass Holtburg's edge grows in, three tufts and a long bed with cattails.
+  ['0x01003888', 'marsh', { tall: 5, spots: [[-3.1, 0.9, 3.2], [-1.6, 2.3, 4.7], [-0.9, 0.1, 5.2], [1.2, -0.6, 5.1]], strips: 6, spread: 0.62, sink: 0.6 }, { distances: [20, 50, 110] }],
+  ['0x01003889', 'marsh', { tall: 3.4, spots: [[-2.3, -4, 3.2], [-1.3, -1.9, 3.3], [-2.1, 0, 2.7], [0.8, -0.3, 3.3], [-1.2, 1.9, 3.3], [0, 3.9, 3.2]], strips: 4, spread: 0.95, sink: 0.15, heads: 5 }, { distances: [20, 50, 110] }],
+  ['0x0200009E', 'broadleaf', { tall: 1.53, leaves: [28, 90, 152, 208, 270, 332].map((az) => [[0, 0, 0], az, { reach: 1.46, peak: 1.06, at: 0.86, tip: 0.84 }, 0.44]).concat([0, 62, 118, 180, 242, 298].map((az) => [[0, 0, 0], az, { reach: 1.2, peak: 1.5, at: 0.66, tip: 1.3 }, 0.42])) }, { distances: [14, 35, 80] }],
+  ['0x020001DF', 'broadleaf', { tall: 0.14, leaves: [90, 210, 330].map((az) => [[0, 0, 0.012], az, { reach: 0.56, peak: 0.13, at: 0.3, tip: 0.05 }, 0.52]), rows: 2, fold: 0.01 }, { distances: [10, 25, 55] }],
+  ['0x020007BF', 'broadleaf', { tall: 6.1, picture: 'Gen_Banded.png', rows: 7, fold: 0.12, trunk: [[-0.3, 0.44], [0, 0.42], [0.9, 0.52], [1.8, 0.6], [2.8, 0.52], [3.7, 0.4], [4.5, 0.24], [4.75, 0.02]], bark: [0.3, 0.32, 0.13, 1],
+    leaves: [[150, 4.25, -4.1], [270, 4.5, -3.9], [210, 4.05, -3.8], [30, 4.8, -3.4], [330, 5.4, -2.8], [90, 3.8, -2]].map(([az, reach, tip]) => [[0, 0, 4.5], az, { reach, peak: 1.5, at: 1.7, tip }, 1.9]).concat([60, 180, 300].map((az) => [[0, 0, 4.5], az, { reach: 3, peak: 1.65, at: 1.4, tip: -0.6 }, 1.4])) }, { distances: [25, 60, 150] }],
+  ['0x01000A6F', 'broadleaf', { tall: 1.86, picture: 'Gen_Climber.png', normal: null, rough: 0.55, rows: 3, fold: 0.1, leaves: [[90, 0.92, 1.8], [270, 0.92, 1.84], [0, 0.6, 1.5], [180, 0.6, 1.62], [45, 0.42, 1.76]].map(([az, reach, peak]) => [[0, 0, -0.03], az, { reach, peak, at: reach, tip: peak }, 0.86]) }, { distances: [12, 30, 70] }],
+  ['0x020003F9', 'standing', { across: 0.98, tall: 2.09, picture: 'Gen_Vinestalk.png' }, { distances: [14, 35, 80] }],
+  ['0x02001135', 'parasolTree', { across: 5.5, tall: 6.67, trunk: [[-0.04, 0, -0.35], [0.02, 0, 0.44], [0.08, -0.14, 2.14], [-0.1, -0.24, 3.6], [0.2, 0.2, 5.2], [0.64, 0.71, 6.67]], girth: [0.38, 0.23, 0.07], ribs: [[1.94, 2.38, 4.69], [-0.65, 2.38, 4.69], [3.19, 0.17, 4.97], [-1.9, 0.17, 4.97], [1.89, -2.05, 5.23], [-0.6, -2.05, 5.23]], bark: [1, 1, 1, 1], skin: [1, 1, 1, 1] }, { distances: [20, 50, 120] }],
+  // The sunflower, and the frost flower of the same build.
+  ['0x02000C85', 'bigFlower', { tall: 1.13, head: [-0.155, 1.13], petal: 'Gen_Petal_Sun.png', rings: [{ n: 17, long: 0.165, wide: 0.042, cup: 0.12 }, { n: 15, long: 0.148, wide: 0.042, cup: 0.3, turn: 0.5 }], disc: [0.098, 0.034, { color: 'Gen_SunDisc.png' }], leaf: 'Gen_Canna.png', leafTint: [1.4, 1, 0.45, 1],
+    leaves: [[[0, 0, 0.55], 20, { reach: 0.24, peak: 0.3, at: 0.17, tip: 0.24 }, 0.14], [[0, 0, 0.6], 165, { reach: 0.23, peak: 0.26, at: 0.16, tip: 0.18 }, 0.13]], stem: 0.026, stemLook: { color: 'Gen_Stem.png', normal: 'Gen_Grit_Normal.png', tint: [0.09, 0.3, 0.06, 1] }, mound: 0.13, moundLook: { color: 'Gen_Hay.png', tint: [0.5, 0.36, 0.2, 1] } }, { distances: [8, 20, 45] }],
+  ['0x02000E8F', 'bigFlower', { tall: 1.14, head: [-0.17, 1.14], petal: 'Gen_Petal_Frost.png', rings: [{ n: 8, long: 0.19, wide: 0.08, cup: 0.14 }, { n: 8, long: 0.12, wide: 0.06, cup: 0.4, turn: 0.5 }], disc: [0.05, 0.022, { color: 'Gen_FrostDisc.png', rough: 0.4 }], leaf: 'Gen_Frostleaf.png', leafTint: [0.85, 1, 1, 1],
+    leaves: [[[0, 0, 0.53], 45, { reach: 0.26, peak: 0.32, at: 0.26, tip: 0.32 }, 0.13], [[0, 0, 0.56], 165, { reach: 0.2, peak: 0.29, at: 0.2, tip: 0.29 }, 0.12], [[0, 0, 0.4], 262, { reach: 0.25, peak: 0.1, at: 0.14, tip: 0.05 }, 0.11], [[0, 0, 0.09], -4, { reach: 0.35, peak: 0.17, at: 0.2, tip: 0.02 }, 0.12], [[0, 0, 0.1], 182, { reach: 0.33, peak: 0.23, at: 0.22, tip: 0.12 }, 0.12]], stem: 0.024, stemLook: { color: 'Gen_Ice.png', tint: [0.62, 1, 1, 1], rough: 0.35 }, mound: 0.13, moundLook: { color: 'Gen_Ice.png', tint: [0.34, 0.8, 1, 1], rough: 0.4 } }, { distances: [8, 20, 45] }],
+  ['0x02000C6E', 'freckle', { across: 0.45, tall: 0.12, petal: 'Gen_Petal_Fuchsia.png', heart: [0.86, 0.3, 0.05, 1] }, { distances: [8, 20, 45] }],
+  // Two bouquets standing to face south, as retail stands them.
+  ['0x02000C72', 'bouquet', { across: 1, tall: 0.96, size: 0.5, flowers: [[-0.22, -0.09, 0.24, 'Tiger'], [-0.03, -0.08, -0.05, 'Tiger'], [0.21, -0.08, 0.27, 'Tiger'], [0.21, -0.1, 0.05, 'Lemon'], [-0.02, -0.08, 0.36, 'Lemon'], [-0.18, -0.1, 0.05, 'Lemon'], [-0.01, -0.18, 0.14, 'Fuchsia']], wrap: [[-0.3, 0.03, 0.15, 172, 0.42, 0.42], [0.01, 0.05, 0.43, 88, 0.42, 0.42], [0.3, 0.04, 0.12, 8, 0.42, 0.42], [0, 0.06, -0.13, 270, 0.42, 0.42]] }, { distances: [8, 20, 45] }],
+  ['0x02000C73', 'bouquet', { across: 1, tall: 0.96, size: 0.46, flowers: [[-0.17, 0.02, 0.02, 'Tiger'], [0.22, 0.03, 0.26, 'Tiger'], [0.19, 0.01, 0.01, 'Lemon'], [-0.13, 0.03, 0.31, 'Lemon'], [0, -0.09, 0.14, 'Fuchsia']], wrap: [[-0.28, 0.12, 0.15, 172, 0.42, 0.42], [0.02, 0.14, 0.43, 88, 0.42, 0.42], [0.32, 0.13, 0.12, 8, 0.42, 0.42], [0.02, 0.15, -0.13, 270, 0.42, 0.42]] }, { distances: [8, 20, 45] }],
+  // The watching plant, which retail stands four metres west of its own origin.
+  ['0x020004B0', 'watcher', { across: 0.5, reach: 0.34, tall: 0.09, at: [-4, 0, 0] }, { distances: [6, 15, 35] }],
+  ['0x01000DF0', 'fallen', { across: 0.42, tall: 0.03, picture: 'Gen_Fallen.png' }, { distances: [8, 20, 45] }],
 ];
 // Each level: the share of its sides and rows kept, of its leaves kept, and how much those grow.
 const SHAPE_LEVELS = [
@@ -454,6 +520,8 @@ const CREDITS = {
   dressed: 'author = "EZ-Tree by Daniel Greenheck; bark by ambientCG; decorations generated by holiday.mjs"\ntool = "EZ-Tree, fitted to the retail sizes by gen_pack.mjs; holiday.mjs"\nlicense = "MIT; bark CC0-1.0"\n',
   // The holiday decorations, drawn only with pictures made in holiday.mjs.
   // A rock drawn by boulders.py and rockgen.py with bushes of EZ-Tree's leaves.
+  // The same rock with ferns drawn in shapes.mjs.
+  rockFern: 'author = "Generated by boulders.py, rockgen.py and shapes.mjs"\ntool = "boulders.py, rockgen.py, gen_pack.mjs"\nlicense = "CC0-1.0"\n',
   rockBush: 'author = "Generated by boulders.py, rockgen.py and shapes.mjs; leaves from EZ-Tree by Daniel Greenheck"\ntool = "boulders.py, rockgen.py, gen_pack.mjs"\nlicense = "MIT; rock CC0-1.0"\n',
   // A shape drawn with EZ-Tree's leaves and pictures made in shapes.mjs.
   mound: 'author = "Generated by shapes.mjs; leaves from EZ-Tree by Daniel Greenheck"\ntool = "shapes.mjs"\nlicense = "MIT"\n',
@@ -1414,10 +1482,12 @@ let manifest = '[pack]\nname = "Enhanced Environment Models"\nformat = 2\n';
 const LEAST = { hoard: 0.8 };
 // The makers that grow a trunk or stem a character walks into: trees, dead trees, mushrooms, cacti
 // and the like. Bushes, mounds and low plants have none, nor anything that does not grow.
-const GROWTH = new Set(['tiers', 'bonsai', 'elm', 'crowned', 'clumpTree', 'deadwood', 'snag', 'palm', 'jungle', 'stalk', 'wingTree', 'puffTree', 'mushroom', 'cactus', 'flower', 'cycad', 'weeper', 'fruitTree', 'fittedTree', 'xmasTree', 'topiary']);
+const GROWTH = new Set(['tiers', 'bonsai', 'elm', 'crowned', 'clumpTree', 'deadwood', 'snag', 'palm', 'jungle', 'stalk', 'wingTree', 'puffTree', 'mushroom', 'cactus', 'flower', 'cycad', 'weeper', 'fruitTree', 'fittedTree', 'xmasTree', 'topiary', 'parasolTree']);
+// Rows of a maker that grows none but for these: the banded palm.
+const TRUNKS = new Set(['0x020007BF']);
 // Rows of a growth maker that make a bush: the spreading bush.
 const BUSHES = new Set(['0x020002F6']);
-const WIND = { logDeck: 0, logBridge: 0, fittedTree: 0, topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2, cattails: 1.5 };
+const WIND = { bracken: 0.7, fernBank: 0, lilyPad: 0, lotus: 0, posy: 0.8, broadleaf: 0.6, standing: 0.4, parasolTree: 0.3, bigFlower: 0.5, bouquet: 0, fallen: 0, watcher: 0, bower: 0.5, freckle: 0.6, logDeck: 0, logBridge: 0, fittedTree: 0, topiary: 0, mound: 0.4, giantFir: 0.3, xmasTree: 0, presents: 0, orb: 0, strand: 0, wreath: 0, haystack: 0, emberBed: 0, hoard: 0, bedMat: 0, bedRoll: 0, mushroom: 0, cactus: 0, pod: 0, crystal: 0, snag: 0, deadwood: 0, coral: 0.2, anemone: 0.15, gnarl: 0.3, vine: 0.2, cattails: 1.5 };
 // Models kept as 0.4.4's gen_pack.mjs (141f440b) grew them, with today's foot (the developer's reviews, 2026-11-21);
 // their rows here would grow them differently, so they are grown only when named in `--only`.
 // Retail's bushes there: mid green with yellowed tips, over a darker heart.
@@ -1434,6 +1504,9 @@ const ROCK_BUSHES = [
     { at: [-2.05, 2.82], across: 4.4, tall: 6.2, sink: 0.5, leaves: BUSH, heart: BUSH_HEART },
     { at: [-0.7, -2.86], across: 3.8, tall: 2.9, sink: 0.5, leaves: BUSH, heart: BUSH_HEART },
   ]],
+  // The rock with nine ferns about its foot (0x010031AF's rock part, grown at 0.29, 0.19 and 0.13 of
+  // boulders.py's finest grid), some 27,000 of them.
+  ['0x02001065', '0x02001065_rock', [{ at: [0, 0], maker: 'bracken', leaves: FERN_ROCK, more: 5, stalks: 0.022, rows: 4 }]],
 ];
 const ROCK_LEVELS = [{ shape: 0, distance: 60 }, { shape: 1, distance: 200 }, { shape: 3 }];
 
@@ -1455,8 +1528,8 @@ function buildRockBush(id, rock, bushes, seed) {
         index: p.index,
       };
     });
-    bushes.forEach(({ at, ...size }, k) => {
-      for (const b of shapes.upright(size, SHAPE_LEVELS[level.shape], shapes.seeded(seed + 31 * k))) {
+    bushes.forEach(({ at, maker = 'upright', ...size }, k) => {
+      for (const b of shapes[maker](size, SHAPE_LEVELS[level.shape], shapes.seeded(seed + 31 * k))) {
         if (b.mesh.index.length === 0) continue;
         const position = Float32Array.from(b.mesh.position);
         for (let v = 0; v < position.length; v += 3) {
@@ -1529,12 +1602,12 @@ SHAPED.forEach(([id, maker, size, how = {}], i) => {
   if (maker === 'retail' || !wanted(name)) return;
   // Plants small enough to skip the sun lit through them and the distant trees' farther blocks.
   const small = ['blossom', 'bladed', 'star', 'anemone', 'budStalk', 'webbed', 'tuft', 'frond', 'fern', 'ferns', 'lilies', 'spike', 'haystack', 'emberBed', 'hoard', 'presents', 'orb', 'strand', 'wreath', 'bedMat', 'bedRoll'].includes(maker) || size.tall < 3;
-  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout', 'cattails', 'dryTuft'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, GROWTH.has(maker) && !BUSHES.has(id));
+  treeEntry(id, buildShaped(name, maker, size, how.seed ?? 9001 + 131 * i), holiday[maker] ? CREDITS.holiday : maker === 'mound' ? CREDITS.mound : maker === 'topiary' ? CREDITS.leafy : ['logDeck', 'logBridge'].includes(maker) ? CREDITS.logs : ['hoard', 'bedMat', 'bedRoll', 'sprout', 'cattails', 'dryTuft', 'bower', 'umbels', 'bracken', 'fernBank', 'lilyPad', 'lotus', 'posy', 'reedClump', 'marsh', 'standing', 'parasolTree', 'bigFlower', 'bouquet', 'fallen', 'watcher', 'broadleaf'].includes(maker) ? CREDITS.made : CREDITS.shape, !small, WIND[maker] ?? 1, how.older || how.eor, !!how.look && !how.dated, LEAST[maker] ?? 0, how.dated, false, how.distances, how.local, (GROWTH.has(maker) || TRUNKS.has(id)) && !BUSHES.has(id));
 });
 ROCK_BUSHES.forEach(([id, rock, bushes], i) => {
   if (!wanted(id)) return;
   const files = buildRockBush(id, rock, bushes, 6007 + 97 * i);
-  treeEntry(id, files, CREDITS.rockBush, true, 0, true, false, 0, null, false, ROCK_LEVELS.map((l) => l.distance), null, false);
+  treeEntry(id, files, bushes[0].maker === 'bracken' ? CREDITS.rockFern : CREDITS.rockBush, bushes[0].maker !== 'bracken', 0, true, false, 0, null, false, bushes[0].maker === 'bracken' ? [22, 60] : ROCK_LEVELS.map((l) => l.distance), null, false);
 });
 RESIZED.forEach(([id, from, across, tall, bare]) => {
   if (!wanted(id)) return;

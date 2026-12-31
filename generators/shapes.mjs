@@ -183,6 +183,9 @@ const FERN = atlas(30, 930, 561, 1091);
 const LONG = atlas(107, 95, 268, 785);
 const WHOLE = { x0: 0, y0: 0, x1: 1, y1: 1 };
 
+// How rough each kind of plant's skin is: wax on lily pads and holly, a satin on petals, dry reeds
+// near dull. None below 0.42, under which Pyreal mirrors a room in it as in ice.
+const GLOSS = { wax: 0.45, broad: 0.48, satin: 0.58, fern: 0.74, stem: 0.55, grass: 0.66, dry: 0.82 };
 const leaves = (tint) => ({ color: 'Plant_Leaves.png', tint, cutoff: 0.25 });
 const generated = (color, tint, extra = {}) => ({ color, tint, normal: 'Gen_Grit_Normal.png', ...extra });
 const BARK = { color: 'Conifer_Bark.png', normal: 'Conifer_Bark_Normal.png', tint: [0.3, 0.25, 0.2, 1] };
@@ -4797,3 +4800,1301 @@ PICTURES['Gen_Rope_Normal.png'] = () => {
 const ropeLook = (tint) => generated('Gen_Rope.png', tint, { normal: 'Gen_Rope_Normal.png', rough: 0.92 });
 // Along a rope 0.12 m across, the picture's two turns span about 0.84 m.
 const LAY = 1.2;
+
+// The meadow plants of End of Retail: a flowering bush, a spray of pink umbels and a spotted flower.
+
+// Leaves on a twig running up the picture: each leaf's foot, way, length and half width, seeded.
+function twigLeaves(seed, { pairs, long, wide, top = 0.1 }) {
+  const random = seeded(seed);
+  const out = [];
+  for (let i = 0; i < pairs; i++) {
+    const t = i / (pairs - 1);
+    for (const s of [-1, 1]) {
+      out.push({ x: 0.5 + 0.03 * Math.sin(t * 5), y: 0.94 - (0.94 - top - long * 0.5) * t - 0.03 * random(), a: s * (1.35 - 0.7 * t) * (0.75 + 0.5 * random()), long: long * (0.8 + 0.3 * random()) * (1 - 0.25 * t), wide, shade: 0.72 + 0.5 * random() });
+    }
+  }
+  out.push({ x: 0.5, y: top + long * 0.75, a: 0.05, long: long * 0.8, wide, shade: 1.1 });
+  return out;
+}
+
+// A holly twig: toothed, glossy leaves with a pale midrib. Clear texels keep the leaf's green, so no
+// dark edge comes in at a distance.
+const HOLLY = twigLeaves(307, { pairs: 7, long: 0.25, wide: 0.058 });
+// The topmost leaf at a point: `t` along it, `off` its middle in half widths, `edge` its half width there.
+function hollyAt(u, v) {
+  for (let i = HOLLY.length - 1; i >= 0; i--) {
+    const l = HOLLY[i];
+    const [dx, dy] = [u - l.x, l.y - v];
+    const t = (dx * Math.sin(l.a) + dy * Math.cos(l.a)) / l.long;
+    if (t < 0 || t > 1) continue;
+    const off = (dx * Math.cos(l.a) - dy * Math.sin(l.a)) / l.wide;
+    const teeth = 1 - 0.3 * Math.abs(((t * 4.5) % 1) - 0.25);
+    const edge = Math.sin(Math.PI * t ** 0.8) ** 0.75 * teeth;
+    if (Math.abs(off) <= edge) return { l, t, off, edge };
+  }
+  return null;
+}
+PICTURES['Gen_Bower.png'] = () => {
+  const noise = noiseOf(293);
+  return png((u, v) => {
+    const p = hollyAt(u, v);
+    if (p) {
+      const { l, t, off, edge } = p;
+      const rib = Math.abs(off) < 0.07 ? 1.45 : 1;
+      const vein = 0.93 + 0.1 * Math.cos((t * 7 - Math.abs(off) * 1.6) * TAU);
+      const gloss = 1 + 0.4 * Math.exp(-(((off - 0.4) / 0.22) ** 2)) * Math.sin(Math.PI * t);
+      const k = l.shade * rib * vein * gloss * (Math.abs(off) > edge * 0.86 ? 0.75 : 1) * (0.86 + noise(u * 2, v * 2) * 0.28);
+      return [0.19 * k, 0.34 * k, 0.14 * k, 1];
+    }
+    if (v > 0.2 && Math.abs(u - 0.5 - 0.03 * Math.sin((0.94 - v) * 6)) < 0.008) return [0.26, 0.18, 0.1, 1];
+    return [0.15, 0.27, 0.11, 0];
+  }, 0.4);
+};
+// Each leaf folded up a little about its sunk rib and rolled down at its rim.
+PICTURES['Gen_Bower_Normal.png'] = () => png((u, v) => {
+  const p = hollyAt(u, v);
+  if (!p) return facet(0, 0);
+  const roll = p.off < 0 ? -1 : 1;
+  const x = roll * (0.75 * (Math.abs(p.off) / p.edge) ** 2 - 0.3) + 0.12 * Math.sin((p.t * 7 - Math.abs(p.off) * 1.6) * TAU);
+  return facet(x * Math.cos(p.l.a), -x * Math.sin(p.l.a));
+}, 0, 256, 256);
+
+// One flat head of tiny five-petalled florets, seen from above.
+function floret(x, y, r) {
+  const d = Math.hypot(x, y) / r;
+  if (d > 1) return null;
+  const lobe = Math.abs(Math.cos(Math.atan2(y, x) * 2.5));
+  if (d > 0.55 + 0.45 * lobe ** 0.6) return null;
+  return d < 0.24 ? [0.96, 0.86, 0.6, 1] : mixed([0.5, 0.14, 0.42], [0.88, 0.54, 0.74], Math.min(1, d * 1.15) * (0.7 + 0.3 * lobe));
+}
+PICTURES['Gen_Umbel.png'] = () => {
+  const random = seeded(311);
+  const all = Array.from({ length: 30 }, (_, i) => {
+    const r = 0.42 * Math.sqrt((i + 0.5) / 30) * (0.85 + 0.2 * random());
+    return { x: 0.5 + r * Math.cos(i * 2.4), y: 0.5 + r * Math.sin(i * 2.4), r: 0.062 + 0.026 * random(), shade: 0.6 + 0.5 * random(), turn: random() * TAU };
+  });
+  return png((u, v) => {
+    for (const f of all) {
+      const [dx, dy] = [u - f.x, v - f.y];
+      const c = floret(dx * Math.cos(f.turn) - dy * Math.sin(f.turn), dx * Math.sin(f.turn) + dy * Math.cos(f.turn), f.r);
+      if (c) return [c[0] * f.shade, c[1] * f.shade, c[2] * f.shade, 1];
+    }
+    const [x, y] = [u - 0.5, v - 0.5];
+    const ray = Math.abs(Math.sin(Math.atan2(y, x) * 5)) * Math.hypot(x, y);
+    return ray < 0.012 && Math.hypot(x, y) < 0.36 ? [0.4, 0.42, 0.3, 1] : [0.62, 0.34, 0.52, 0];
+  }, 0.3, 256, 256);
+};
+
+// A spray: silvery stems fanning from its foot, each to one of these tips, with small dark leaves low
+// on them and a head of pink florets seen from the side at each end.
+const SPRAY = [[0.1, 0.3], [0.27, 0.13], [0.42, 0.24], [0.56, 0.09], [0.72, 0.2], [0.9, 0.33]];
+const sprayAt = (tip, t) => [0.5 + (tip[0] - 0.5) * t ** 1.35, 1 - (1 - tip[1]) * t];
+PICTURES['Gen_Spray.png'] = () => {
+  const random = seeded(313);
+  const heads = SPRAY.flatMap(([x, y]) => Array.from({ length: 16 }, () => ({ x: x + (random() - 0.5) * 0.14, y: y + (random() - 0.6) * 0.045, r: 0.018 + 0.01 * random(), shade: 0.75 + 0.4 * random() })));
+  const blades = SPRAY.flatMap((tip) => Array.from({ length: 6 }, (_, i) => {
+    const [x, y] = sprayAt(tip, 0.1 + 0.13 * i + 0.05 * random());
+    return { x, y, a: (i % 2 ? -1 : 1) * (0.6 + 0.6 * random()), long: 0.12 + 0.05 * random(), shade: 0.7 + 0.5 * random() };
+  }));
+  return png((u, v) => {
+    for (const h of heads) {
+      const c = floret(u - h.x, (v - h.y) * 1.5, h.r);
+      if (c) return [c[0] * h.shade, c[1] * h.shade, c[2] * h.shade, 1];
+    }
+    for (const b of blades) {
+      const [dx, dy] = [u - b.x, b.y - v];
+      const t = (dx * Math.sin(b.a) + dy * Math.cos(b.a)) / b.long;
+      const off = (dx * Math.cos(b.a) - dy * Math.sin(b.a)) / 0.026;
+      if (t > 0 && t < 1 && Math.abs(off) < Math.sin(Math.PI * t ** 0.8)) {
+        const k = b.shade * (Math.abs(off) < 0.12 ? 1.35 : 1);
+        return [0.16 * k, 0.31 * k, 0.14 * k, 1];
+      }
+    }
+    for (const tip of SPRAY) {
+      const t = (1 - v) / (1 - tip[1]);
+      if (t > 1) continue;
+      const off = Math.abs(u - sprayAt(tip, t)[0]);
+      if (off < 0.0085 - 0.003 * t) return [0.5 + 0.1 * t, 0.5 + 0.02 * t, 0.42 + 0.12 * t, 1];
+    }
+    return v < 0.4 ? [0.6, 0.4, 0.52, 0] : [0.3, 0.34, 0.24, 0];
+  }, 0.3);
+};
+
+// A long pointed petal, its foot at the bottom: `deep` at the foot and rim, `pale` down its flanks,
+// `spot` freckles running up the middle.
+function freckled(deep, pale, rim, spot, seed) {
+  const noise = noiseOf(seed);
+  const random = seeded(seed + 1);
+  const spots = Array.from({ length: 15 }, (_, i) => ({ x: 0.5 + (random() - 0.5) * 0.3 * (1 - i / 22), y: 0.88 - 0.045 * i, r: 0.02 + 0.014 * random() }));
+  return () => png((u, v) => {
+    const t = 1 - v;
+    const edge = 0.47 * Math.sin(Math.PI * Math.min(1, 0.12 + 0.88 * t ** 0.8)) ** 0.95;
+    const off = Math.abs(u - 0.5) / Math.max(edge, 1e-4);
+    if (off > 1) return [...rim, 0];
+    if (spots.some((s) => Math.hypot(u - s.x, (v - s.y) * 1.6) < s.r)) return [...spot, 1];
+    const c = mixed(mixed(deep, pale, Math.min(1, t * 1.7)), rim, Math.max(0, (off - 0.76) / 0.24) ** 1.8 * 0.7);
+    const k = (off < 0.05 ? 0.8 : 1) * (0.93 + 0.07 * Math.cos(off * 26 + noise(u, v) * 2)) * (0.9 + noise(u * 2, v) * 0.2);
+    return [c[0] * k, c[1] * k, c[2] * k, 1];
+  }, 0.3, 256, 256);
+}
+PICTURES['Gen_Petal_Tiger.png'] = freckled([0.42, 0.16, 0.02], [1, 0.47, 0.05], [0.78, 0.13, 0.02], [0.78, 0.86, 0.3], 317);
+PICTURES['Gen_Petal_Lemon.png'] = freckled([0.4, 0.42, 0.02], [0.98, 0.94, 0.12], [0.88, 0.62, 0.04], [0.72, 0.2, 0.04], 331);
+
+// A twig card growing from `at` along `way`, turned about it by `turn` from lying across `out`.
+function twig(mesh, at, way, out, size, turn) {
+  const h = unit(way);
+  const e = unit(cross(h, out));
+  const f = cross(e, h);
+  const w = add(e.map((x) => x * Math.cos(turn)), f, Math.sin(turn));
+  let n = cross(w, h);
+  if (dot(n, add(out, [0, 1, 0], 0.6)) < 0) n = n.map((x) => -x);
+  n = unit(add(add(n, out, 0.35), [0, 1, 0], 0.8));
+  const base = mesh.position.length / 3;
+  for (const [u, v] of [[0, 1], [1, 1], [1, 0], [0, 0]]) {
+    mesh.position.push(...add(add(at, w, (u - 0.5) * size * 0.9), h, (1 - v) * size));
+    mesh.normal.push(...n);
+    mesh.uv.push(u, v);
+  }
+  mesh.index.push(base, base + 1, base + 2, base, base + 2, base + 3);
+}
+
+// A narrow bush leafy to the ground, a skirt of twigs at its foot and a loose tuft at its top, set
+// all over with small `bloom` flowers. Its dark heart lets no light through.
+const BOWER = [[0, 0.78], [0.12, 0.66], [0.26, 0.46], [0.6, 0.56], [0.84, 0.5], [1, 0.14]];
+const bowerWide = (t) => {
+  const i = Math.max(1, BOWER.findIndex(([at]) => at >= t));
+  const [[t0, r0], [t1, r1]] = [BOWER[i - 1], BOWER[i]];
+  return mix(r0, r1, (t - t0) / (t1 - t0));
+};
+export function bower({ across, tall, sink = 0.1, leaves: look, heart, bloom, twigs = 160, flowers = 36 }, lod, random) {
+  const core = newMesh();
+  const crown = newMesh();
+  const blooms = newMesh();
+  const R = across / 2;
+  const lean = [(random() - 0.5) * across * 0.2, (random() - 0.5) * across * 0.2];
+  const at = (t, a, r) => [Math.cos(a) * r + lean[0] * t * t, tall * 0.76 * t, Math.sin(a) * r + lean[1] * t * t];
+  const rows = lod.seg > 0.6 ? 4 : 2;
+  const sides = lod.seg > 0.6 ? 6 : 4;
+  const rings = Array.from({ length: rows + 1 }, (_, i) => [R * 0.44 * bowerWide(i / rows), i === 0 ? -sink : tall * 0.72 * (i / rows)]);
+  lathe(core, rings, sides, () => 1, (r, a, y) => [(a / TAU) * 2, y * 2]);
+  const kept = Math.round(twigs * lod.keep);
+  for (let i = 0; i < kept; i++) {
+    const t = ((i + random()) / kept) ** 1.05;
+    const a = i * 2.4 + random() * 0.7;
+    const out = [Math.cos(a), 0, Math.sin(a)];
+    // Most hang out and down over one another as shingles; the rest, and all at the top, reach up.
+    const up = t > 0.82 ? 1.2 + random() * 1.6 : random() < 0.62 ? -0.5 - random() * 0.9 : 0.5 + random() * 0.9;
+    const size = across * 0.37 * lod.grow ** 0.25 * (0.75 + random() * 0.45);
+    const from = at(t, a, R * bowerWide(t) * 0.42);
+    if (up < 0) from[1] = Math.max(from[1], size * 0.55);
+    // Two in five stand edge on to the bush, so its outline is as leafy as its face.
+    twig(crown, from, [out[0], up, out[2]], out, size, (i % 5 < 2 ? 1.2 : 0) + (random() - 0.5));
+  }
+  const count = Math.round(flowers * lod.keep);
+  for (let i = 0; i < count; i++) {
+    const t = 0.05 + 0.88 * ((i + random()) / count);
+    const a = i * 2.4 + random() * 1.2;
+    const out = [Math.cos(a), 0.35, Math.sin(a)];
+    facing(blooms, at(t, a, R * (bowerWide(t) * 0.92 + 0.12)), out, across * 0.075 * lod.grow ** 0.5 * (0.8 + random() * 0.4), random);
+  }
+  return [
+    { name: 'Heart', look: { color: 'Gen_LeafMass.png', tint: heart }, opaque: true, mesh: core },
+    { name: 'Leaves', look, mesh: crown },
+    { name: 'Blooms', look: { color: bloom, tint: [1, 1, 1, 1], cutoff: 0.45, rough: GLOSS.satin }, mesh: blooms },
+  ];
+}
+
+// A wiry clump of silvery stems bending out from one foot, each spray's stems topped by flat heads of
+// pink florets.
+export function umbels({ across, tall, sprays = 15 }, lod, random) {
+  const stems = newMesh();
+  const heads = newMesh();
+  const count = Math.max(5, Math.round(sprays * (0.3 + 0.7 * lod.keep)));
+  const rows = lod.seg > 0.6 ? 2 : 1;
+  const a0 = random() * TAU;
+  for (let i = 0; i < count; i++) {
+    const a = a0 + i * 2.4 + random() * 0.4;
+    const share = Math.sqrt((i + 0.4) / count);
+    const reach = across * 0.3 * share;
+    const high = tall * (1.06 - 0.38 * share ** 2) * (0.92 + random() * 0.14);
+    const foot = [Math.cos(a) * across * 0.16 * share, -0.04, Math.sin(a) * across * 0.16 * share];
+    const point = (t) => [foot[0] + Math.cos(a) * reach * t ** 1.5, foot[1] + (high + 0.04) * Math.sin(t * Math.PI * 0.5) ** 0.92, foot[2] + Math.sin(a) * reach * t ** 1.5];
+    const side = [-Math.sin(a), 0, Math.cos(a)];
+    const wide = across * 0.52 * lod.grow ** 0.25;
+    strip(stems, Array.from({ length: rows + 1 }, (_, k) => point(k / rows)), () => wide, WHOLE, [Math.cos(a), 0, Math.sin(a)]);
+    if (lod.seg < 0.3) continue;
+    for (const [k, tip] of SPRAY.entries()) {
+      if (lod.seg < 1 && k % 2) continue;
+      const p = add(point(1 - tip[1]), side, (tip[0] - 0.5) * wide);
+      const out = [Math.cos(a) * share * 0.8 + (random() - 0.5) * 0.5, 1, Math.sin(a) * share * 0.8 + (random() - 0.5) * 0.5];
+      facing(heads, p, out, across * 0.085 * lod.grow ** 0.5 * (0.65 + random() * 0.6), random);
+    }
+  }
+  return [
+    { name: 'Stems', look: { color: 'Gen_Spray.png', tint: [1, 1, 1, 1], cutoff: 0.35, rough: GLOSS.grass }, mesh: stems },
+    { name: 'Heads', look: { color: 'Gen_Umbel.png', tint: [1, 1, 1, 1], cutoff: 0.4, rough: 0.75 }, mesh: heads },
+  ];
+}
+
+// One low flower open on the ground: four long freckled petals cupped about a round heart, their
+// points turned down, and four sepals between them.
+export function freckle({ across, tall, petal: picture, heart, sepal = [0.3, 0.5, 0.16, 1] }, lod, random) {
+  const petals = newMesh();
+  const eye = newMesh();
+  const green = newMesh();
+  const long = across / 2;
+  const rows = lod.seg > 0.6 ? 3 : 2;
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * TAU + (random() - 0.5) * 0.24;
+    const high = tall * (0.92 + random() * 0.2);
+    const spine = Array.from({ length: rows + 1 }, (_, k) => {
+      const t = k / rows;
+      return [Math.cos(a) * long * (0.04 + 0.96 * t), 0.012 + high * Math.sin(Math.PI * 0.74 * t ** 0.8), Math.sin(a) * long * (0.04 + 0.96 * t)];
+    });
+    const wide = long * 0.62 * (0.92 + random() * 0.16);
+    if (lod.seg > 0.6) ribbon(petals, spine, () => wide, WHOLE, [0, 1, 0], 0.14);
+    else strip(petals, spine, () => wide, WHOLE, [0, 1, 0]);
+    if (lod.seg < 1) continue;
+    const b = a + TAU / 8;
+    strip(green, [[0, 0.01, 0], [Math.cos(b) * long * 0.62, 0.035, Math.sin(b) * long * 0.62]], (t) => long * 0.24 * (1 - t * 0.9), LONG, [0, 1, 0]);
+  }
+  if (lod.seg > 0.6) {
+    const r = across * 0.075;
+    lathe(eye, [[r * 0.8, tall * 0.1], [r, tall * 0.42], [0.002, tall * 0.68]], 5, () => 1, (_, a, y) => [a / TAU, y * 4]);
+  }
+  return [
+    { name: 'Petals', look: { color: picture, tint: [1, 1, 1, 1], cutoff: 0.4, rough: GLOSS.satin }, mesh: petals },
+    { name: 'Heart', look: generated('Gen_Stem.png', heart, { rough: GLOSS.stem }), opaque: true, mesh: eye },
+    { name: 'Sepals', look: { ...leaves(sepal), rough: GLOSS.broad }, mesh: green },
+  ];
+}
+
+// End of Retail's ferns, water lilies, reeds and other plants. Places are given as the game has them:
+// east, north and up in metres, and `az` degrees from east toward north.
+const gameAt = (x, y, z) => [x, z, -y];
+
+// A leaf's spine from its foot: up to `peak` above it at `at` metres out, then down to `tip` at `reach`.
+function leafSpine([x, y, z], az, { reach, peak, at, tip }, rows, from = 0) {
+  const a = (az * Math.PI) / 180;
+  return Array.from({ length: rows + 1 }, (_, k) => {
+    const r = reach * (from + (1 - from) * (k / rows)) ** 1.15;
+    const high = r <= at ? peak * Math.sin((r / at) * (Math.PI / 2)) ** 0.9 : mix(peak, tip, ((r - at) / (reach - at)) ** 1.7);
+    return gameAt(x + Math.cos(a) * r, y + Math.sin(a) * r, z + high);
+  });
+}
+
+// Fern leaves, each [foot, az, { reach, peak, at, tip }, width], and `more` small ones among them.
+export function bracken({ leaves: all, more = 0, stalks = 0, rows: finest = 6, tint = [1, 1, 1, 1] }, lod, random) {
+  const crown = newMesh();
+  const stems = newMesh();
+  const near = lod.seg > 0.6;
+  const rows = lod.seg === 1 ? finest : near ? 4 : 2;
+  const one = (foot, az, way, wide, n) => {
+    const spine = leafSpine(foot, az, way, n);
+    // One seen from above turns its face up; one standing near upright turns it to its back.
+    const up = way.peak > way.reach * 2 ? [-Math.cos((az * Math.PI) / 180), 0.3, Math.sin((az * Math.PI) / 180)] : [0, 1, 0];
+    if (lod.seg === 1) ribbon(crown, spine, () => wide, WHOLE, up, 0.13);
+    else strip(crown, spine, () => wide, WHOLE, up);
+    if (lod.seg === 1 && stalks) {
+      const low = leafSpine(foot, az, way, 12).slice(0, 4).map((p) => add(p, [0, 1, 0], -stalks * 0.4));
+      sweep(stems, [low[0], low[2], low[3]], (t) => stalks * (1 - 0.5 * t), 3, { wraps: 1, perMeter: 1 });
+    }
+  };
+  for (const [foot, az, way, wide] of all) one(foot, az, way, wide * (0.96 + 0.08 * random()), rows);
+  const small = Math.round(more * (lod.seg === 1 ? 1 : near ? 1 : lod.seg > 0.3 ? 0.4 : 0));
+  for (let i = 0; i < small; i++) {
+    const [foot, az, way, wide] = all[i % all.length];
+    const k = 0.42 + 0.26 * random();
+    const turn = az + 40 + 35 * random() + 90 * Math.floor(i / all.length);
+    const rise = 1 + 0.45 * random();
+    one(foot, turn, { reach: way.reach * k, peak: way.peak * k * rise, at: Math.min(way.at, way.reach * 0.75) * k, tip: way.peak * k * rise * 0.7 }, wide * k, Math.max(1, Math.round(rows * 0.6)));
+  }
+  return [
+    { name: 'Fronds', look: { color: 'Gen_Fern.png', normal: 'Gen_Fern_Normal.png', tint, cutoff: 0.35, rough: GLOSS.fern }, mesh: crown },
+    { name: 'Stalks', look: generated('Gen_Stem.png', [0.2, 0.26, 0.07, 1], { rough: GLOSS.stem }), opaque: true, mesh: stems },
+  ];
+}
+
+// A bank of ivy under ferns: long low mounds [east, north, half width, half length, foot, top], with
+// leafy twigs over them, and `clumps` of ferns.
+export function fernBank({ mounds, picture = 'Gen_LeafMass.png', leaves: look, heart = [1, 1, 1, 1], twigs = 60, ferns: all, ...fern }, lod, random) {
+  const core = newMesh();
+  const ivy = newMesh();
+  for (const [x, y, w, l, foot, top] of mounds) {
+    const sides = Math.max(8, Math.round(16 * lod.seg));
+    const lumps = [random() * TAU, random() * TAU];
+    const wobble = (a) => 1 + 0.07 * Math.sin(3 * a + lumps[0]) + 0.05 * Math.sin(5 * a + lumps[1]);
+    const profile = lod.seg > 0.6 ? [[1, 0], [0.94, 0.55], [0.62, 0.92], [0, 1]] : [[1, 0], [0.8, 0.8], [0, 1]];
+    const base = core.position.length;
+    lathe(core, profile.map(([r, h]) => [r, foot + (top - foot) * h]), sides, wobble, () => [0, 0]);
+    for (let i = base; i < core.position.length; i += 3) {
+      core.uv[(i / 3) * 2] = core.position[i] * w * 0.42;
+      core.uv[(i / 3) * 2 + 1] = core.position[i + 2] * l * 0.42;
+      core.position[i] = x + core.position[i] * w;
+      core.position[i + 2] = -y + core.position[i + 2] * l;
+    }
+    const count = Math.round(twigs * lod.keep);
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.4 + random();
+      const r = Math.sqrt((i + 0.5) / count) * 0.97;
+      const high = foot + (top - foot) * Math.sqrt(Math.max(0, 1 - r ** 2.6));
+      const at = [x + Math.cos(a) * r * w * wobble(a), high + 0.03, -y + Math.sin(a) * r * l * wobble(a)];
+      tilted(ivy, at, 0.8 * lod.grow ** 0.4 * (0.8 + 0.4 * random()), random, 0.2, 0.95, true);
+    }
+  }
+  return [
+    { name: 'Heart', look: { color: picture, tint: heart, ...(picture === 'Gen_Ivy.png' && { normal: 'Gen_Ivy_Normal.png', rough: GLOSS.broad }) }, opaque: true, mesh: core },
+    { name: 'Ivy', look, mesh: ivy },
+    ...bracken({ ...fern, leaves: all }, lod, random),
+  ];
+}
+
+// Broad leaves, each [foot, az, { reach, peak, at, tip }, width], drawn with `picture`, over a trunk
+// where one is given: its [height, radius] rings.
+export function broadleaf({ leaves: all, picture = 'Gen_Canna.png', tint = [1, 1, 1, 1], rows: finest = 5, fold = 0.16, trunk, bark, normal = 'Gen_Blade_Normal.png', rough = GLOSS.broad }, lod, random) {
+  const crown = newMesh();
+  const stem = newMesh();
+  const rows = lod.seg === 1 ? finest : lod.seg > 0.6 ? Math.ceil(finest * 0.6) : 2;
+  for (const [foot, az, way, wide] of all) {
+    const spine = leafSpine(foot, az, way, rows);
+    if (lod.seg > 0.6) ribbon(crown, spine, () => wide, WHOLE, [0, 1, 0], fold);
+    else strip(crown, spine, () => wide, WHOLE, [0, 1, 0]);
+  }
+  if (trunk) lathe(stem, trunk.map(([h, r]) => [r, h]), lod.seg === 1 ? 9 : lod.seg > 0.4 ? 6 : 4, (a) => 1 + 0.05 * Math.sin(a * 3), (_, a, y) => [(a / TAU) * 3, y * 0.6]);
+  return [
+    { name: 'Leaves', look: { color: picture, normal, tint, cutoff: 0.4, rough }, mesh: crown },
+    { name: 'Trunk', look: generated('Gen_PalmBark.png', bark ?? [1, 1, 1, 1]), opaque: true, mesh: stem },
+  ];
+}
+
+// How much of its picture the pad fills, so the corners past its round stay on the picture.
+const PAD_SHARE = 0.86;
+// A floating leaf, dished up to its middle, its notch to the south, and its flower where `petals` names a picture.
+export function lilyPad({ across, tall, float = 0.012, petals: picture, bloom: size = 0.62, stamen = [0.95, 0.72, 0.2, 1] }, lod, random) {
+  const pad = newMesh();
+  const R = across / 2;
+  const rings = lod.seg > 0.6 ? [[0.52, tall * 0.62, 6], [1, 0, 6]] : [[1, 0, lod.seg > 0.4 ? 8 : 6]];
+  const put = (r, a, y) => {
+    const [x, z] = [Math.cos(a) * r, Math.sin(a) * r];
+    pad.position.push(x * R, y + float, z * R);
+    pad.normal.push(...unit([x * 0.12, 1, z * 0.12]));
+    pad.uv.push(0.5 + (x / 2) * PAD_SHARE, 0.5 + (z / 2) * PAD_SHARE);
+  };
+  put(0, 0, tall);
+  let start = 1;
+  rings.forEach(([r, y, n], k) => {
+    // The outer corners stand past the round, which the picture cuts.
+    for (let i = 0; i <= n; i++) put(r / Math.cos(Math.PI / n), (i / n) * TAU, y);
+    if (k === 0) for (let i = 0; i < n; i++) pad.index.push(0, start + i + 1, start + i);
+    else for (let i = 0; i < n; i++) {
+      const [p, q] = [start - (n + 1) + i, start + i];
+      pad.index.push(p, p + 1, q, p + 1, q + 1, q);
+    }
+    start += n + 1;
+  });
+  const parts = [{ name: 'Pad', look: { color: 'Gen_LilyPad.png', normal: 'Gen_LilyPad_Normal.png', tint: [1, 1, 1, 1], cutoff: 0.5, rough: GLOSS.wax }, mesh: pad }];
+  if (picture) parts.push(...lotus({ across: size, tall: size * 0.3, petal: picture, stamen, at: [0, tall + float, 0] }, lod, random));
+  return parts;
+}
+
+// An open water lily: two rings of pointed petals cupped about a tuft of stamens, on a stem where `stem` is given.
+export function lotus({ across, tall, petal: picture, stamen, royal, at = [0, 0, 0], stem = 0, girth = 0.012 }, lod, random) {
+  const petals = newMesh();
+  const heart = newMesh();
+  const stalk = newMesh();
+  const near = lod.seg > 0.6;
+  const head = add(at, [0, 1, 0], stem);
+  const rings = lod.seg > 0.4 ? [[8, 0.5, 0.36, 0], [5, 0.36, 0.85, 0.5]] : [[6, 0.5, 0.5, 0]];
+  for (const [n, long, lift, turn] of rings) {
+    for (let i = 0; i < n; i++) {
+      const a = ((i + turn) / n) * TAU + (random() - 0.5) * 0.12;
+      const reach = across * long * (0.94 + random() * 0.1);
+      const wide = reach * (n > 6 ? 0.62 : 0.72);
+      const spine = [0.08, 0.6, 1].slice(near ? 0 : 1).map((t) => add(head, [Math.cos(a) * reach * t, tall * lift * t ** 1.5 + 0.004, Math.sin(a) * reach * t]));
+      if (!near) spine.unshift(add(head, [0, 0.004, 0]));
+      strip(petals, near ? spine : [spine[0], spine[2]], () => wide, WHOLE, [0, 1, 0]);
+    }
+  }
+  if (near) {
+    const r = across * 0.13;
+    const base = heart.position.length;
+    lathe(heart, [[r * 0.75, 0], [r, tall * 0.42], [0.001, tall * 0.66]], 5, () => 1, (q, a, y) => [(a / TAU) * 4, 1 - y / (tall * 0.66)]);
+    for (let i = base; i < heart.position.length; i += 3) for (const c of [0, 1, 2]) heart.position[i + c] += head[c] + (c === 1 ? 0.006 : 0);
+  }
+  if (stem) sweep(stalk, [at, add(at, [girth * 0.3, stem * 0.5, 0]), head], () => girth, near ? 6 : 3, { wraps: 1, perMeter: 8 });
+  return [
+    { name: 'Petals', look: { color: picture, tint: [1, 1, 1, 1], cutoff: 0.4, rough: GLOSS.satin }, mesh: petals },
+    { name: 'Stamens', look: { color: royal ? 'Gen_Stamens_Royal.png' : 'Gen_Stamens.png', tint: stamen }, opaque: true, mesh: heart },
+    { name: 'Stem', look: generated('Gen_Stem.png', [0.24, 0.72, 0.06, 1], { rough: GLOSS.stem }), opaque: true, mesh: stalk },
+  ];
+}
+
+// Painted strips standing about one foot: `strips` leaning out by `lean` of their height, `cross` more
+// across the middle, and `heads` cattails above them.
+export function reedClump({ across, deep = across, tall, picture, strips = 12, cross: inner = 4, lean = 0.35, wide = 0.34, open = 0.5, heads = 0, tail = [1, 1, 1, 1], sink = 0.08, rough = GLOSS.dry }, lod, random) {
+  const blades = newMesh();
+  const tails = newMesh();
+  const rows = lod.seg > 0.6 ? 2 : 1;
+  const a0 = random() * TAU;
+  const outer = Math.max(3, Math.round(strips * lod.keep ** 0.8));
+  const middle = Math.max(1, Math.round(inner * lod.keep));
+  for (let i = 0; i < outer + middle; i++) {
+    const a = a0 + i * 2.4 + (random() - 0.5) * 0.5;
+    const out = i < outer;
+    const r = out ? open * (0.7 + 0.3 * random()) : 0.12 * random();
+    const from = [Math.cos(a) * across * 0.5 * r, -sink, Math.sin(a) * deep * 0.5 * r];
+    const high = tall * (0.74 + 0.26 * random());
+    const bend = high * lean * (out ? 0.6 + 0.5 * random() : 0.2);
+    const spine = Array.from({ length: rows + 1 }, (_, k) => {
+      const t = k / rows;
+      return [from[0] + Math.cos(a) * bend * t ** 1.4, from[1] + (high + sink) * t, from[2] + Math.sin(a) * bend * t ** 1.4];
+    });
+    const w = across * wide * (0.85 + 0.3 * random()) * lod.grow ** 0.3;
+    const half = i % 2 ? 0 : 0.5;
+    // Two in three face out; the rest stand edge on, so it is as thick from every side.
+    const face = i % 3 === 2 ? [-Math.sin(a), 0, Math.cos(a)] : [Math.cos(a), 0, Math.sin(a)];
+    strip(blades, spine, () => w, { x0: half, y0: 0, x1: half + 0.5, y1: 1 }, face);
+  }
+  const count = Math.round(heads * lod.keep ** 0.6);
+  for (let i = 0; i < count; i++) {
+    const a = a0 + i * 2.4;
+    const from = [Math.cos(a) * across * 0.1, -sink, Math.sin(a) * deep * 0.1];
+    const top = [Math.cos(a) * across * (0.12 + 0.1 * random()), tall * (0.62 + 0.36 * random()), Math.sin(a) * deep * 0.2];
+    const way = unit(add(top, from, -1));
+    const long = tall * 0.1;
+    strip(tails, [from, add(top, way, tall * 0.03)], () => tall * 0.007 * lod.grow ** 0.5, { x0: 0.2, y0: 0.55, x1: 0.8, y1: 0.98 }, [-Math.sin(a), 0, Math.cos(a)]);
+    sweep(tails, [add(top, way, -long), top], () => tall * 0.011 * lod.grow ** 0.3, 3, { perMeter: 0.44 / long, v0: 0.02 });
+  }
+  return [
+    { name: 'Blades', look: { color: picture, tint: [1, 1, 1, 1], cutoff: 0.35, rough }, mesh: blades },
+    { name: 'Tails', look: { color: 'Gen_Cattail.png', tint: tail }, opaque: true, mesh: tails },
+  ];
+}
+
+// Tall marsh grass in tufts at `spots` [east, north, how tall], with `heads` cattails among them.
+export function marsh({ spots, strips, spread, sink, heads = 0 }, lod, random) {
+  const out = [];
+  const share = heads / spots.length;
+  spots.forEach(([x, y, high], i) => {
+    const one = reedClump({ across: spread * 2.4, tall: high, picture: 'Gen_Marsh_Grass.png', strips, cross: 2, lean: 0.24, wide: 0.52, open: 0.5, heads: Math.round(share * (i + 1)) - Math.round(share * i), sink, rough: GLOSS.grass }, lod, random);
+    gather(out, one, gameAt(x, y, 0), 1);
+  });
+  return out;
+}
+
+// A bunch of buttercups: leafy stems bending out from one foot, open flowers at their tips and up them.
+export function posy({ across, tall, stems = 4, flowers = 10, blades = 2 }, lod, random) {
+  const green = newMesh();
+  const blooms = newMesh();
+  const count = Math.max(3, Math.round(stems * (0.4 + 0.6 * lod.keep)));
+  const each = Math.max(1, Math.round((flowers * lod.keep) / count));
+  const a0 = random() * TAU;
+  for (let i = 0; i < count; i++) {
+    const a = a0 + (i / count) * TAU + (random() - 0.5) * 0.5;
+    const high = tall * (i ? 0.62 + 0.3 * random() : 0.93);
+    const lean = (across / 2) * (i ? 0.45 + 0.35 * random() : 0.15);
+    const foot = [Math.cos(a) * 0.02, -0.04, Math.sin(a) * 0.02];
+    const top = [Math.cos(a) * lean, high, Math.sin(a) * lean];
+    const wide = across * 0.62 * lod.grow ** 0.2;
+    strip(green, [foot, top], () => wide, { x0: 0, y0: 0, x1: 0.5, y1: 1 }, i % 2 ? [Math.cos(a), 0, Math.sin(a)] : [-Math.sin(a), 0, Math.cos(a)]);
+    for (let k = 0; k < each; k++) {
+      const b = a + (random() - 0.5) * 2.4;
+      const p = k ? add(add(foot, add(top, foot, -1), 0.92 - 0.24 * k), [Math.cos(b), 0, Math.sin(b)], across * 0.12) : top;
+      facing(blooms, p, [Math.cos(b), 0.75, Math.sin(b)], across * 0.23 * lod.grow ** 0.35 * (0.85 + 0.25 * random()), random);
+    }
+  }
+  if (lod.seg > 0.4) {
+    for (let i = 0; i < blades; i++) {
+      const a = a0 + 0.5 + (i / blades) * TAU;
+      const long = across * 0.46;
+      strip(green, [[0, 0.01, 0], [Math.cos(a) * long * 0.6, long * 0.42, Math.sin(a) * long * 0.6], [Math.cos(a) * long, long * 0.24, Math.sin(a) * long]], () => across * 0.24, { x0: 0.5, y0: 0, x1: 1, y1: 1 }, [0, 1, 0]);
+    }
+  }
+  return [
+    { name: 'Stems', look: { color: 'Gen_Posy.png', tint: [1, 1, 1, 1], cutoff: 0.35, rough: GLOSS.stem }, mesh: green },
+    { name: 'Blooms', look: { color: 'Gen_Buttercup.png', tint: [1, 1, 1, 1], cutoff: 0.45, rough: GLOSS.wax }, mesh: blooms },
+  ];
+}
+
+// One tall picture on a snaking line across the north, and the same through it over its upper part, so
+// it has a side to every view.
+export function standing({ across, tall, picture, sway = 0.13 }, lod) {
+  const mesh = newMesh();
+  const rows = lod.seg > 0.6 ? 3 : 2;
+  const line = Array.from({ length: rows + 1 }, (_, k) => {
+    const t = k / rows;
+    return [across * sway * [0.4, -1, 1, -0.5][lod.seg > 0.6 ? k : [0, 2, 3][k]], tall * t, across * 0.06 * Math.sin(t * Math.PI)];
+  });
+  strip(mesh, line, () => across, WHOLE, [0, 0, 1]);
+  const v = 1 - 1 / rows;
+  strip(mesh, line.slice(1), () => across, { x0: 0, y0: 0, x1: 1, y1: v }, [1, 0, 0.2]);
+  return [{ name: 'Stalk', look: { color: picture, tint: [1, 1, 1, 1], cutoff: 0.4, rough: GLOSS.stem }, mesh }];
+}
+
+// Petals about `out` at `at`: each `long` from the middle, `wide` across, lifting `cup` of its length.
+function petalRing(mesh, at, out, { n, long, wide, cup, turn = 0, start = 0.1, bow = 0 }, rows, random, fold = 0) {
+  const w = unit(out);
+  const e = unit(cross(w, Math.abs(w[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]));
+  const f = cross(w, e);
+  for (let i = 0; i < n; i++) {
+    const a = ((i + turn) / n) * TAU + (random() - 0.5) * 0.16;
+    const reach = long * (0.94 + 0.1 * random());
+    const way = add([0, 1, 2].map((c) => e[c] * Math.cos(a)), f, Math.sin(a));
+    const spine = Array.from({ length: rows + 1 }, (_, k) => {
+      const t = start + (1 - start) * (k / rows);
+      return add(add(at, way, reach * t), w, reach * (cup * t + bow * Math.sin(Math.PI * t)));
+    });
+    if (fold) ribbon(mesh, spine, () => wide, WHOLE, w, fold);
+    else strip(mesh, spine, () => wide, WHOLE, w);
+  }
+}
+
+// A low dome of `radius` facing `out`, its picture seen flat on.
+function button(mesh, at, out, radius, rise, sides, rings) {
+  const w = unit(out);
+  const e = unit(cross(w, Math.abs(w[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]));
+  const f = cross(w, e);
+  const base = mesh.position.length / 3;
+  const put = (r, a) => {
+    const d = add([0, 1, 2].map((c) => e[c] * Math.cos(a)), f, Math.sin(a));
+    mesh.position.push(...add(add(at, d, radius * r), w, rise * Math.sqrt(Math.max(0, 1 - r * r))));
+    mesh.normal.push(...unit(add(w, d, r * 0.9)));
+    mesh.uv.push(0.5 + Math.cos(a) * r * 0.49, 0.5 + Math.sin(a) * r * 0.49);
+  };
+  put(0, 0);
+  for (let k = 1; k <= rings; k++) for (let i = 0; i <= sides; i++) put(k / rings, (i / sides) * TAU);
+  for (let i = 0; i < sides; i++) mesh.index.push(base, base + 1 + i, base + 2 + i);
+  for (let k = 1; k < rings; k++) {
+    for (let i = 0; i < sides; i++) {
+      const p = base + 1 + (k - 1) * (sides + 1) + i;
+      mesh.index.push(p, p + sides + 1, p + 1, p + 1, p + sides + 1, p + sides + 2);
+    }
+  }
+}
+
+// One great flower on a stalk, facing south: `rings` of petals about its disc, `leaves` up the stalk
+// and a little mound at its foot.
+export function bigFlower({ tall, head, petal: picture, disc, discTint = [1, 1, 1, 1], leaf, leafTint = [1, 1, 1, 1], leaves: all, stem, stemLook, mound, moundLook, rings }, lod, random) {
+  const petals = newMesh();
+  const middle = newMesh();
+  const green = newMesh();
+  const stalk = newMesh();
+  const earth = newMesh();
+  const near = lod.seg > 0.6;
+  const at = gameAt(0, head[0], head[1]);
+  const out = unit([0, 0.12, 1]);
+  const path = [[0, -0.02, 0], [0.006, tall * 0.3, 0], [-0.008, tall * 0.62, 0.004], [0, head[1] - 0.05, at[2] * 0.42], add(at, out, -0.012)];
+  sweep(stalk, near ? path : [path[0], path[2], path[4]], (t) => stem * (1.15 - 0.4 * t), lod.seg === 1 ? 7 : near ? 5 : 3, { wraps: 1, perMeter: 3 });
+  rings.forEach((r, k) => {
+    if (!near && k > 1) return;
+    const n = lod.seg > 0.4 ? r.n : Math.ceil(r.n * 0.6);
+    petalRing(petals, add(at, out, 0.004 * (k + 1)), out, { ...r, n, wide: r.wide * (r.n / n) }, lod.seg === 1 ? 2 : 1, random);
+  });
+  button(middle, add(at, out, 0.01), out, disc[0], disc[1], lod.seg === 1 ? 12 : near ? 8 : 5, lod.seg === 1 ? 3 : 1);
+  for (const [foot, az, way, wide] of all) {
+    const spine = leafSpine(foot, az, way, lod.seg === 1 ? 4 : 2);
+    if (lod.seg === 1) ribbon(green, spine, () => wide, WHOLE, [0, 1, 0], 0.16);
+    else strip(green, spine, () => wide, WHOLE, [0, 1, 0]);
+  }
+  if (mound) lathe(earth, [[mound, 0], [mound * 0.72, mound * 0.24], [0.002, mound * 0.34]], lod.seg === 1 ? 10 : 6, (a) => 1 + 0.08 * Math.sin(a * 3 + 1), (r, a, y) => [0.5 + Math.cos(a) * r * 3, 0.5 + Math.sin(a) * r * 3]);
+  return [
+    { name: 'Petals', look: { color: picture, tint: [1, 1, 1, 1], cutoff: 0.4, rough: GLOSS.satin }, mesh: petals },
+    { name: 'Disc', look: { ...disc[2], tint: discTint }, opaque: true, mesh: middle },
+    { name: 'Leaves', look: { color: leaf, normal: 'Gen_Blade_Normal.png', tint: leafTint, cutoff: 0.4, rough: GLOSS.broad }, mesh: green },
+    { name: 'Stalk', look: stemLook, opaque: true, mesh: stalk },
+    { name: 'Mound', look: moundLook ?? {}, opaque: true, mesh: earth },
+  ].filter((p) => p.mesh.index.length);
+}
+
+// A bouquet standing to face south: open flowers [east, north, up, look] of `size` over broad leaves
+// [east, north, up, degrees the leaf points round the face].
+export function bouquet({ size, flowers, wrap }, lod, random) {
+  const petals = {};
+  const hearts = newMesh();
+  const green = newMesh();
+  const near = lod.seg > 0.6;
+  for (const [x, y, z, colour] of flowers) {
+    const at = gameAt(x, y, z);
+    const out = unit([x * 0.9 + (random() - 0.5) * 0.2, 0.15 + (z - 0.15) * 0.7, 1]);
+    petals[colour] ??= newMesh();
+    petalRing(petals[colour], at, out, { n: 4, long: size / 2, wide: size * 0.31, cup: 0.05, bow: 0.22, turn: 0.5 * random(), start: 0.02 }, near ? 3 : 1, random, lod.seg === 1 ? 0.14 : 0);
+    if (near) button(hearts, add(at, out, 0.008), out, size * 0.085, size * 0.09, 6, 1);
+  }
+  for (const [x, y, z, way, long, wide] of wrap) {
+    const a = (way * Math.PI) / 180;
+    const d = [Math.cos(a), Math.sin(a), 0];
+    const from = add(gameAt(x, y, z), d, -long * 0.5);
+    const rows = lod.seg === 1 ? 3 : near ? 2 : 1;
+    const spine = Array.from({ length: rows + 1 }, (_, k) => add(add(from, d, (long * k) / rows), [0, 0, 1], -0.05 * Math.sin((k / rows) * Math.PI * 0.7)));
+    if (near) ribbon(green, spine, () => wide, WHOLE, [0, 0, 1], 0.12);
+    else strip(green, spine, () => wide, WHOLE, [0, 0, 1]);
+  }
+  return [
+    ...Object.entries(petals).map(([colour, mesh]) => ({ name: colour, look: { color: `Gen_Petal_${colour}.png`, tint: [1, 1, 1, 1], cutoff: 0.4, rough: GLOSS.satin }, mesh })),
+    { name: 'Hearts', look: generated('Gen_Stem.png', [0.86, 0.3, 0.05, 1], { rough: GLOSS.stem }), opaque: true, mesh: hearts },
+    { name: 'Leaves', look: { color: 'Gen_Canna.png', normal: 'Gen_Blade_Normal.png', tint: [0.75, 0.9, 0.8, 1], cutoff: 0.4, rough: GLOSS.broad }, mesh: green },
+  ].filter((p) => p.mesh.index.length);
+}
+
+// A ball on its own middle: a pod, squashed by `flat`.
+function orb(mesh, at, radius, sides, rows, flat = 1) {
+  const base = mesh.position.length;
+  lathe(mesh, Array.from({ length: rows + 1 }, (_, k) => {
+    const a = -Math.PI / 2 + (k / rows) * Math.PI;
+    return [Math.max(0.002, Math.cos(a) * radius), Math.sin(a) * radius * flat];
+  }), sides, () => 1, (_, a, y) => [(a / TAU) * 2, y / radius]);
+  for (let i = base; i < mesh.position.length; i += 3) for (const c of [0, 1, 2]) mesh.position[i + c] += at[c];
+}
+
+// A bent trunk under one webbed parasol: `ribs` run from its top to their ends, a skin sagging between
+// each two and scalloped at its hem, and a warty pod hangs from every end.
+export function parasolTree({ trunk, girth, ribs, pod = 0.27, bark, skin }, lod, random) {
+  const stem = newMesh();
+  const web = newMesh();
+  const bones = newMesh();
+  const pods = newMesh();
+  const near = lod.seg > 0.6;
+  const line = trunk.map(([x, y, z]) => gameAt(x, y, z));
+  const top = line[line.length - 1];
+  // The trunk's bends, rounded: points between each two along a smooth line.
+  const smooth = [];
+  const steps = lod.seg === 1 ? 2 : 1;
+  for (let k = 0; k + 1 < line.length; k++) {
+    const [a, b, c, d] = [line[Math.max(k - 1, 0)], line[k], line[k + 1], line[Math.min(k + 2, line.length - 1)]];
+    for (let j = 0; j < steps; j++) {
+      const t = j / steps;
+      smooth.push([0, 1, 2].map((i) => 0.5 * (2 * b[i] + (c[i] - a[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t * t + (3 * b[i] - a[i] - 3 * c[i] + d[i]) * t ** 3)));
+    }
+  }
+  smooth.push(top);
+  sweep(stem, smooth, (t) => mix(girth[1], girth[2], t) + (girth[0] - girth[1]) * (1 - t) ** 9, lod.seg === 1 ? 7 : near ? 6 : 4, { wraps: 2, perMeter: 0.5, rib: 0.07, ribs: 4 });
+  const ends = ribs.map(([x, y, z]) => gameAt(x, y, z)).sort((a, b) => Math.atan2(a[2] - top[2], a[0] - top[0]) - Math.atan2(b[2] - top[2], b[0] - top[0]));
+  const rows = lod.seg === 1 ? 5 : near ? 3 : 2;
+  const cols = lod.seg === 1 ? 4 : 2;
+  const along = (end, t) => add([0, 1, 2].map((i) => mix(top[i], end[i], t)), [0, 1, 0], 0.3 * Math.sin(Math.PI * t));
+  ends.forEach((end, i) => {
+    const next = ends[(i + 1) % ends.length];
+    const base = web.position.length / 3;
+    const at = (s, t) => {
+      const u = t * (1 - 0.26 * Math.sin(Math.PI * s) * t);
+      const p = [0, 1, 2].map((c) => mix(along(end, u)[c], along(next, u)[c], s));
+      return add(p, [0, 1, 0], -0.16 * Math.sin(Math.PI * s) * u);
+    };
+    for (let k = 0; k <= rows; k++) {
+      for (let j = 0; j <= cols; j++) {
+        const [s, t] = [j / cols, 0.03 + (0.97 * k) / rows];
+        const n = unit(cross(add(at(s, t + 0.02), at(s, t - 0.02), -1), add(at(s + 0.02, t), at(s - 0.02, t), -1)));
+        web.position.push(...at(s, t));
+        web.normal.push(...(n[1] < 0 ? n.map((c) => -c) : n));
+        web.uv.push(s, t);
+      }
+    }
+    for (let k = 0; k < rows; k++) {
+      for (let j = 0; j < cols; j++) {
+        const p = base + k * (cols + 1) + j;
+        web.index.push(p, p + 1, p + cols + 1, p + 1, p + cols + 2, p + cols + 1);
+      }
+    }
+    if (lod.seg > 0.4) {
+      const n = near ? 4 : 2;
+      sweep(bones, Array.from({ length: n + 1 }, (_, k) => along(end, k / n)), (t) => girth[2] * (0.75 - 0.4 * t), 3, { wraps: 1, perMeter: 0.6 });
+    }
+    orb(pods, add(end, [0, 1, 0], -pod * 0.45), pod * (0.92 + 0.16 * random()), lod.seg === 1 ? 6 : 4, near ? 3 : 2, 0.85);
+  });
+  return [
+    { name: 'Trunk', look: generated('Gen_Wart_Bark.png', bark, { rough: 0.85 }), opaque: true, mesh: stem },
+    { name: 'Skin', look: { color: 'Gen_Parasol.png', tint: skin, cutoff: 0.1, rough: GLOSS.satin }, mesh: web },
+    { name: 'Ribs', look: generated('Gen_Stem.png', [0.42, 0.24, 0.3, 1], { rough: GLOSS.stem }), opaque: true, mesh: bones },
+    { name: 'Pods', look: generated('Gen_Warty.png', [1, 1, 1, 1], { rough: GLOSS.broad }), opaque: true, mesh: pods },
+  ];
+}
+
+// The plant that watches: a scaly bulb with an open eye, and four jointed arms ending in small jaws.
+export function watcher({ reach, tall, at = [0, 0, 0] }, lod, random) {
+  const skin = newMesh();
+  const eye = newMesh();
+  const jaws = newMesh();
+  const near = lod.seg > 0.6;
+  const R = reach * 0.3;
+  const base = skin.position.length;
+  lathe(skin, [[R * 0.8, 0.002], [R, tall * 0.28], [R * 0.72, tall * 0.62], [0.002, tall * 0.72]], lod.seg === 1 ? 10 : 6, () => 1, (r, a, y) => [(a / TAU) * 3, y * 8]);
+  button(eye, [0, tall * 0.7 + 0.003, 0.004], [0, 1, 0.12], R * 0.62, tall * 0.14, lod.seg === 1 ? 10 : 6, 1);
+  for (let i = 0; i < 4; i++) {
+    const a = Math.PI / 4 + (i / 4) * TAU + (random() - 0.5) * 0.12;
+    const d = [Math.cos(a), 0, Math.sin(a)];
+    const p = (r, y) => [d[0] * r, y, d[2] * r];
+    const arm = [p(R * 0.7, tall * 0.4), p(reach * 0.42, tall * 0.98), p(reach * 0.62, tall * 0.92), p(reach * 0.86, tall * 0.2)];
+    sweep(skin, near ? arm : [arm[0], arm[1], arm[3]], (t) => reach * (0.05 - 0.018 * t), lod.seg === 1 ? 5 : 3, { wraps: 1, perMeter: 8 });
+    if (lod.seg > 0.4) {
+      for (const s of [-1, 0, 1]) strip(jaws, [p(reach * 0.8, tall * 0.24), add(p(reach, 0.012), [-d[2], 0, d[0]], s * reach * 0.13)], (t) => reach * 0.14 * (1 - 0.85 * t), WHOLE, [0, 1, 0]);
+    }
+  }
+  return gather([], [
+    { name: 'Skin', look: generated('Gen_Scale.png', [1, 1, 1, 1], { rough: 0.48 }), opaque: true, mesh: skin },
+    { name: 'Eye', look: { color: 'Gen_Eye.png', tint: [1, 1, 1, 1], rough: 0.14 }, opaque: true, mesh: eye },
+    { name: 'Jaws', look: generated('Gen_Stem.png', [0.46, 0.14, 0.1, 1], { rough: 0.48 }), opaque: true, mesh: jaws },
+  ], gameAt(...at), 1);
+}
+
+// A flower lying on the floor, its picture dished a little.
+export function fallen({ across, tall, picture }) {
+  const mesh = newMesh();
+  const R = across / 2;
+  for (const [x, y, z] of [[0, tall, 0], [-R, 0.004, R], [R, 0.004, R], [R, 0.004, -R], [-R, 0.004, -R]]) {
+    mesh.position.push(x, y, z);
+    mesh.normal.push(...unit([x * 0.6, R, z * 0.6]));
+    mesh.uv.push(0.5 + x / across, 0.5 + z / across);
+  }
+  mesh.index.push(0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1);
+  return [{ name: 'Flower', look: { color: picture, tint: [1, 1, 1, 1], cutoff: 0.4, rough: GLOSS.satin }, mesh }];
+}
+
+// Their pictures.
+
+// A fern leaf, its bare stalk at the bottom: toothed leaflets either side of the rib, longest low down,
+// each lobed, paler at its tips.
+const FERN_FOOT = 0.13;
+const FERN_LEAFLETS = (() => {
+  const random = seeded(409);
+  const pairs = 21;
+  return [0, 1].map(() => Array.from({ length: pairs }, (_, i) => ({ t: (i + 0.15 + 0.12 * random()) / pairs, tilt: 0.24 + 0.4 * (i / pairs) + 0.08 * (random() - 0.5), k: 0.92 + 0.1 * random(), shade: 0.82 + 0.34 * random() })));
+})();
+// Where a point of the frond lies: on its rib, or on a leaflet `l`, `along` it and `off` its middle.
+function fernAt(u, v) {
+  const up = 1 - v;
+  const t0 = (up - FERN_FOOT) / (1 - FERN_FOOT);
+  const x = u - 0.5;
+  const out = Math.abs(x);
+  const rib = 0.011 * (1 - 0.75 * Math.max(0, t0));
+  if (out < rib && up < 0.985) return { t0, rib: x / rib };
+  if (t0 <= -0.03) return null;
+  for (const l of FERN_LEAFLETS[x < 0 ? 0 : 1]) {
+    // Each leaflet runs out and up, bowed a little toward the tip.
+    const long = (0.485 * Math.min(1, 0.55 + 3.2 * l.t) * (1 - l.t) ** 0.82 + 0.012) * l.k;
+    const along = out / long;
+    if (along > 1) continue;
+    const middle = l.t + Math.tan(l.tilt) * out * 0.75 + 0.05 * out * along;
+    const off = (t0 - middle) * (1 - FERN_FOOT) * 1.5;
+    const tooth = 0.62 + 0.38 * Math.abs(Math.sin(along * Math.PI * long * 23 + (off > 0 ? 0.6 : 0)));
+    const half = (0.037 * (1 - l.t * 0.42)) * (1 - along ** 1.8) ** 0.75 * tooth;
+    if (Math.abs(off) <= half) return { t0, l, along, off, half, tooth };
+  }
+  return null;
+}
+PICTURES['Gen_Fern.png'] = () => {
+  const noise = noiseOf(401);
+  return png((u, v) => {
+    const p = fernAt(u, v);
+    if (!p) return [0.32, 0.45, 0.16, 0];
+    if (!p.l) {
+      const g = 0.75 + 0.4 * (1 - Math.abs(p.rib));
+      return p.t0 < 0 ? [0.3 * g, 0.27 * g, 0.12 * g, 1] : [0.36 * g, 0.4 * g, 0.16 * g, 1];
+    }
+    const k = p.l.shade * (Math.abs(p.off) < 0.0028 ? 1.3 : 1) * (0.72 + 0.28 * p.tooth) * (p.off > 0 ? 1.08 : 0.9) * (0.84 + 0.32 * noise(u * 2, v * 3));
+    const c = mixed([0.2, 0.33, 0.12], [0.45, 0.55, 0.2], Math.min(1, p.along * 0.5 + (Math.abs(p.off) / p.half) * 0.36));
+    return [c[0] * k, c[1] * k, c[2] * k, 1];
+  }, 0.35, 512, 768);
+};
+const facet = (x, y) => unit([x, y, 1]).map((c) => c * 0.5 + 0.5).concat(1);
+// The rib round, each leaflet rolled down from its middle.
+PICTURES['Gen_Fern_Normal.png'] = () => png((u, v) => {
+  const p = fernAt(u, v);
+  if (!p) return facet(0, 0);
+  if (!p.l) return facet(p.rib * 0.8, 0);
+  const roll = (p.off / p.half) * 0.55;
+  return facet(roll * Math.sin(p.l.tilt) * (u < 0.5 ? 1 : -1), roll * Math.cos(p.l.tilt));
+}, 0, 256, 384);
+// A broad leaf's relief: its middle rib sunk, side veins slanting from it, the blade puffed between.
+PICTURES['Gen_Blade_Normal.png'] = () => {
+  const rise = (u, v) => {
+    const off = Math.abs(u - 0.5);
+    return 0.0042 * Math.cos(((1 - v) * 2.2 - off * 2.6) * TAU * 7) - 0.03 * Math.exp(-((off / 0.02) ** 2)) - 0.25 * off * off;
+  };
+  const e = 1 / 512;
+  return png((u, v) => facet(-(rise(u + e, v) - rise(u - e, v)) * 128, (rise(u, v + e) - rise(u, v - e)) * 128), 0, 256, 256);
+};
+
+// A broad leaf, foot at the bottom: glossy, a pale midrib and veins sweeping up from it.
+PICTURES['Gen_Canna.png'] = () => {
+  const noise = noiseOf(419);
+  return png((u, v) => {
+    const up = 1 - v;
+    const off = u - 0.5;
+    const half = 0.47 * Math.sin(Math.PI * Math.min(1, 0.012 + 0.988 * up ** 0.85)) ** 0.7 * (up > 0.72 ? 1 - ((up - 0.72) / 0.28) ** 2 * 0.35 : 1);
+    const d = Math.abs(off) / Math.max(half, 1e-4);
+    if (d > 1) return [0.05, 0.24, 0.12, 0];
+    const vein = 0.5 + 0.5 * Math.cos((up * 2.2 - Math.abs(off) * 2.6) * TAU * 7);
+    const gloss = Math.exp(-(((d - 0.45) / 0.3) ** 2)) * (off < 0 ? 0.55 : 0.32);
+    const g = (0.72 + 0.16 * vein + gloss) * (0.82 + 0.36 * noise(u * 1.5, v * 3)) * (d > 0.94 ? 0.7 : 1);
+    if (Math.abs(off) < 0.018 * (1.2 - up)) return [0.2 * g, 0.52 * g, 0.26 * g, 1];
+    return [0.07 * g, 0.42 * g, 0.18 * g, 1];
+  }, 0.25);
+};
+
+// A long leaf barred light and dark green, its rim gold.
+PICTURES['Gen_Banded.png'] = () => {
+  const noise = noiseOf(421);
+  return png((u, v) => {
+    const up = 1 - v;
+    const off = Math.abs(u - 0.5);
+    const half = 0.48 * Math.sin(Math.PI * Math.min(1, 0.05 + 0.95 * up)) ** 0.75;
+    if (off > half) return [0.4, 0.4, 0.16, 0];
+    const rim = half - off;
+    if (rim < 0.022) return [0.62, 0.55, 0.24, 1];
+    if (off < 0.012) return [0.46, 0.56, 0.24, 1];
+    const wave = Math.sin((up * 5.2 - off * 1.5 + 0.35 * noise(u * 1.5, v * 2)) * TAU);
+    const band = Math.max(0, Math.min(1, 0.5 + 1.5 * wave));
+    const g = (0.84 + 0.1 * Math.cos(off * 190)) * (0.8 + 0.4 * noise(u * 2, v * 4));
+    const c = mixed([0.05, 0.16, 0.06], [0.3, 0.44, 0.13], band);
+    return [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.35, 256, 512);
+};
+
+// A lily pad from above, its notch at the bottom: veins forking out from the notch's head to the rim.
+const PAD = 512;
+const padVeins = (() => {
+  const random = seeded(431);
+  const lines = [];
+  for (let i = 0; i < 17; i++) {
+    const a = Math.PI / 2 + 0.34 + (i / 16) * (TAU - 0.68);
+    const bow = (random() - 0.5) * 0.24;
+    lines.push({ a, from: 0.03, to: 0.95, bow, w: 0.016 });
+    for (const s of [-1, 1]) {
+      const at = 0.42 + 0.2 * random();
+      lines.push({ a: a + s * 0.02, from: at, to: 0.97, bow: bow + s * 0.36, w: 0.009, at });
+    }
+  }
+  return lines;
+})();
+// How near the point is to a vein, 0 to 1, and how far out it lies.
+function padAt(u, v) {
+  const [x, y] = [((u - 0.5) * 2) / PAD_SHARE, ((v - 0.5) * 2) / PAD_SHARE];
+  const r = Math.hypot(x, y);
+  const a = Math.atan2(y, x);
+  let vein = 0;
+  for (const l of padVeins) {
+    if (r < l.from || r > l.to) continue;
+    const t = l.at ? (r - l.at) / (1 - l.at) : r;
+    let d = a - (l.a + l.bow * t * t * (l.at ? 0.55 : 1));
+    d -= Math.round(d / TAU) * TAU;
+    vein = Math.max(vein, 1 - Math.abs(d * r) / (l.w * (1.25 - 0.75 * r)));
+  }
+  return { r, a, x, y, vein: Math.max(0, vein) };
+}
+const padEdge = (a) => 0.962 + 0.012 * Math.sin(a * 9 + 1) + 0.008 * Math.sin(a * 23);
+PICTURES['Gen_LilyPad.png'] = () => {
+  const noise = noiseOf(433);
+  return png((u, v) => {
+    const p = padAt(u, v);
+    // The notch opens from just south of the middle to the rim.
+    const notch = p.y > 0.04 && Math.abs(p.x + 0.02 * Math.sin(p.y * 5)) < 0.3 * (p.y - 0.04) ** 1.15 + 0.004;
+    if (p.r > padEdge(p.a) || notch) return [0.16, 0.34, 0.12, 0];
+    const patch = noise(u * 1.5, v * 1.5);
+    const c = mixed([0.5, 0.55, 0.3], [0.16, 0.56, 0.16], Math.min(1, p.r * 1.1 + (patch - 0.5) * 0.9));
+    // Dark along a vein, pale where the leaf rises beside it.
+    const pale = mixed(c, [0.76, 0.8, 0.52], Math.max(0, padAt(u + 0.012, v + 0.012).vein ** 0.6 - p.vein) * 0.75);
+    const lit = mixed(pale, [0.07, 0.17, 0.05], p.vein ** 0.6 * 0.95);
+    const rim = p.r > padEdge(p.a) - 0.045 ? 0.45 : 1;
+    const g = rim * (0.68 + 0.6 * noise(u * 4, v * 4));
+    return [lit[0] * g, lit[1] * g, lit[2] * g, 1];
+  }, 0.3, PAD, PAD);
+};
+// Ground ivy: small three-lobed leaves lying over each other, dark between them, repeating.
+const IVY = (() => {
+  const random = seeded(541);
+  return Array.from({ length: 420 }, (_, i) => ({ x: random(), y: random(), a: random() * TAU, size: 0.036 + 0.02 * random(), shade: (0.45 + 0.6 * (i / 420)) * (0.8 + 0.4 * random()), warm: random(), tip: [random() - 0.5, random() - 0.5] }));
+})();
+// The topmost leaf at a point, `a` round it and `r` out of its `reach`.
+function ivyAt(u, v) {
+  for (let i = IVY.length - 1; i >= 0; i--) {
+    const l = IVY[i];
+    const [dx, dy] = [u - l.x, v - l.y].map((d) => d - Math.round(d));
+    const r = Math.hypot(dx, dy);
+    if (r > l.size) continue;
+    const a = Math.atan2(dy, dx) - l.a;
+    const reach = l.size * (0.56 + 0.3 * Math.cos(3 * a) + 0.14 * Math.cos(a));
+    if (r <= reach) return { l, a, r, reach, dx, dy };
+  }
+  return null;
+}
+PICTURES['Gen_Ivy.png'] = () => png((u, v) => {
+  const p = ivyAt(u, v);
+  if (!p) return [0.035, 0.08, 0.05, 1];
+  const g = p.l.shade * (Math.abs(Math.sin(1.5 * p.a)) * p.r < 0.0022 ? 1.35 : 0.8 + 0.35 * (p.r / p.reach));
+  const c = mixed([0.13, 0.42, 0.24], [0.26, 0.52, 0.2], p.l.warm);
+  return [c[0] * g, c[1] * g, c[2] * g, 1];
+}, 0.3, 512, 512);
+// Each leaf tipped its own way and rounded down to its rim.
+PICTURES['Gen_Ivy_Normal.png'] = () => png((u, v) => {
+  const p = ivyAt(u, v);
+  return p ? facet(p.l.tip[0] * 0.7 + (p.dx / p.l.size) * 0.5, -p.l.tip[1] * 0.7 - (p.dy / p.l.size) * 0.5) : facet(0, 0);
+}, 0, 256, 256);
+PICTURES['Gen_LilyPad_Normal.png'] = () => {
+  // Veins sunk, the leaf puffed between them and rippled, so the sun breaks up on it.
+  const noise = noiseOf(557);
+  const rise = (u, v) => 0.9 * noise(u * 2, v * 2) + 0.5 * noise(u * 5, v * 5) - padAt(u, v).vein ** 0.6;
+  const e = 1.5 / 256;
+  return png((u, v) => {
+    const n = unit([-(rise(u + e, v) - rise(u - e, v)) * 0.9, (rise(u, v + e) - rise(u, v - e)) * 0.9, 1]);
+    return [n[0] * 0.5 + 0.5, n[1] * 0.5 + 0.5, n[2] * 0.5 + 0.5, 1];
+  }, 0, 256, 256);
+};
+
+// A smooth pointed petal, finely veined foot to tip, `rim` at its edge.
+function silk(foot, body, rim, seed, slim = 1) {
+  const noise = noiseOf(seed);
+  return () => png((u, v) => {
+    const up = 1 - v;
+    const half = 0.48 * slim * Math.sin(Math.PI * Math.min(1, 0.16 + 0.84 * up ** 1.05)) ** 0.85;
+    const d = Math.abs(u - 0.5) / Math.max(half, 1e-4);
+    if (d > 1) return [...rim, 0];
+    const vein = 0.93 + 0.07 * Math.cos(((u - 0.5) / (0.35 + 0.65 * half * 2)) * TAU * 11 + noise(u, v) * 2);
+    const c = mixed(mixed(foot, body, Math.min(1, up * 1.9) ** 0.8), rim, Math.max(0, (d - 0.72) / 0.28) ** 2 * 0.8);
+    const g = vein * (0.92 + 0.16 * noise(u * 2, v * 2)) * (d < 0.05 ? 0.9 : 1);
+    return [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.12, 256, 256);
+}
+PICTURES['Gen_Petal_Ivory.png'] = silk([0.78, 0.76, 0.5], [0.95, 0.94, 0.88], [0.86, 0.85, 0.78], 439);
+PICTURES['Gen_Petal_Lilac.png'] = silk([0.52, 0.4, 0.72], [0.8, 0.7, 0.92], [0.72, 0.36, 0.62], 443);
+PICTURES['Gen_Petal_Sun.png'] = silk([0.66, 0.2, 0.02], [0.96, 0.52, 0.03], [0.88, 0.36, 0.02], 449, 0.9);
+PICTURES['Gen_Petal_Frost.png'] = silk([0.04, 0.24, 0.72], [0.36, 0.8, 0.96], [0.9, 1, 1], 457);
+PICTURES['Gen_Petal_Fuchsia.png'] = freckled([0.5, 0.03, 0.2], [0.94, 0.12, 0.42], [0.72, 0.06, 0.36], [0.98, 0.84, 0.3], 461);
+
+// Stamens side by side, gold below and `purple` at their tips where the look's tint leaves them so.
+PICTURES['Gen_Stamens.png'] = () => {
+  const noise = noiseOf(463);
+  return png((u, v) => {
+    const k = Math.floor(u * 14);
+    const s = Math.abs((u * 14) % 1 - 0.5) * 2;
+    const g = (1.1 - 0.75 * s ** 2) * (0.8 + 0.4 * noise(k / 14, 0.3)) * (v > 0.85 ? 0.7 : 1);
+    return [g, g * (0.86 + 0.1 * v), g * (0.62 + 0.3 * (1 - v)), 1];
+  }, 0.3, 128, 128);
+};
+PICTURES['Gen_Stamens_Royal.png'] = () => {
+  const noise = noiseOf(467);
+  return png((u, v) => {
+    const k = Math.floor(u * 14);
+    const s = Math.abs((u * 14) % 1 - 0.5) * 2;
+    const c = mixed([0.42, 0.16, 0.72], [0.98, 0.62, 0.06], Math.max(0, Math.min(1, (v - 0.28 - 0.2 * noise(k / 14, 0.1)) * 6)));
+    const g = 1.12 - 0.7 * s ** 2;
+    return [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.3, 128, 128);
+};
+
+// A sunflower's face: florets on a spiral, green and gold at its middle, dark round it.
+PICTURES['Gen_SunDisc.png'] = () => {
+  const seeds = Array.from({ length: 420 }, (_, i) => {
+    const r = 0.49 * Math.sqrt((i + 0.5) / 420);
+    return [0.5 + r * Math.cos(i * 2.39996), 0.5 + r * Math.sin(i * 2.39996), r];
+  });
+  return png((u, v) => {
+    let near = 1;
+    for (const [x, y] of seeds) near = Math.min(near, Math.hypot(u - x, v - y));
+    const r = Math.hypot(u - 0.5, v - 0.5) * 2;
+    const dot = Math.max(0, 1 - near / 0.0165);
+    const c = r < 0.42 ? mixed([0.78, 0.68, 0.2], [0.86, 0.46, 0.07], r / 0.42) : mixed([0.56, 0.26, 0.04], [0.98, 0.56, 0.08], Math.max(0, (r - 0.55) / 0.45));
+    const g = 0.55 + 0.75 * dot ** 0.7;
+    return [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.25, 256, 256);
+};
+// The frost flower's: the same spiral in blues.
+PICTURES['Gen_FrostDisc.png'] = () => {
+  const seeds = Array.from({ length: 160 }, (_, i) => {
+    const r = 0.49 * Math.sqrt((i + 0.5) / 160);
+    return [0.5 + r * Math.cos(i * 2.39996), 0.5 + r * Math.sin(i * 2.39996)];
+  });
+  return png((u, v) => {
+    let near = 1;
+    for (const [x, y] of seeds) near = Math.min(near, Math.hypot(u - x, v - y));
+    const g = Math.max(0, 1 - near / 0.028) ** 0.7;
+    const c = mixed([0.12, 0.2, 0.62], [0.82, 0.94, 1], g);
+    return [c[0], c[1], c[2], 1];
+  }, 0.2, 128, 128);
+};
+// A frosted feather of a leaf: barbs of pale ice off a white rib.
+PICTURES['Gen_Frostleaf.png'] = () => {
+  const noise = noiseOf(479);
+  return png((u, v) => {
+    const up = 1 - v;
+    const off = Math.abs(u - 0.5);
+    const barb = (up - off * 0.9) * 15;
+    const saw = 0.72 + 0.28 * Math.abs(((barb % 1) + 1) % 1 - 0.35);
+    const half = 0.47 * Math.sin(Math.PI * Math.min(1, 0.1 + 0.9 * up ** 0.9)) ** 0.7 * saw;
+    if (off > half) return [0.4, 0.72, 0.95, 0];
+    if (off < 0.02 * (1.1 - up)) return [0.92, 0.98, 1, 1];
+    const line = 0.5 + 0.5 * Math.cos(barb * TAU);
+    const c = mixed([0.1, 0.45, 0.9], [0.78, 1, 1], line * 0.75 + 0.35 * noise(u * 3, v * 3));
+    return [c[0], c[1], c[2], 1];
+  }, 0.2, 256, 256);
+};
+
+PICTURES['Gen_Buttercup.png'] = bloom([0.86, 0.72, 0.02], [1, 1, 0.16], [0.78, 0.66, 0.06], 487);
+// Buttercup greens: a branching leafy stem on the left half, one notched leaf on the right.
+PICTURES['Gen_Posy.png'] = () => {
+  const noise = noiseOf(491);
+  const random = seeded(499);
+  const twigs = [[0.25, 1, 0.25, 0.02], [0.25, 0.62, 0.09, 0.2], [0.25, 0.48, 0.41, 0.1], [0.25, 0.76, 0.42, 0.42]];
+  const blades = Array.from({ length: 9 }, (_, i) => ({ x: 0.25, y: 0.97 - 0.075 * i - 0.02 * random(), a: (i % 2 ? 1 : -1) * (0.7 + 0.35 * random()), long: 0.3 - 0.016 * i, w: 0.036, shade: 0.8 + 0.35 * random() }));
+  return png((u, v) => {
+    if (u >= 0.5) {
+      const [x, up] = [(u - 0.75) * 4, 1 - v];
+      const half = 0.94 * Math.sin(Math.PI * Math.min(1, 0.05 + 0.95 * up)) ** 0.8 * (0.8 + 0.2 * Math.abs(Math.sin(up * 22)));
+      const d = Math.abs(x) / Math.max(half, 1e-4);
+      if (d > 1) return [0.18, 0.42, 0.08, 0];
+      const g = (d < 0.07 ? 1.35 : 1) * (0.86 + 0.14 * Math.cos((up * 3 - Math.abs(x) * 0.6) * TAU * 3)) * (0.8 + 0.4 * noise(u * 2, v * 2));
+      return [0.2 * g, 0.44 * g, 0.09 * g, 1];
+    }
+    for (const b of blades) {
+      const [dx, dy] = [(u - b.x) * 1, (b.y - v) * 1.6];
+      const t = (dx * Math.sin(b.a) + dy * Math.cos(b.a)) / b.long;
+      const off = (dx * Math.cos(b.a) - dy * Math.sin(b.a)) / b.w;
+      if (t > 0 && t < 1 && Math.abs(off) < Math.sin(Math.PI * t ** 0.75) ** 0.8) {
+        const k = b.shade * (Math.abs(off) < 0.14 ? 1.35 : 1) * (off > 0 ? 1.08 : 0.88);
+        return [0.2 * k, 0.43 * k, 0.09 * k, 1];
+      }
+    }
+    for (const [x0, y0, x1, y1] of twigs) {
+      const t = (y0 - v) / (y0 - y1);
+      if (t < 0 || t > 1) continue;
+      const cx = mix(x0, x1, Math.sin(t * Math.PI * 0.5));
+      if (Math.abs(u - cx) < 0.013 - 0.004 * t) return [0.26, 0.45, 0.12, 1];
+    }
+    return [0.2, 0.42, 0.09, 0];
+  }, 0.3, 256, 512);
+};
+
+// Fine crooked stems side by side, in two halves a strip draws one of: `thin` ones each forking and
+// some bent over, over a tangle at the foot.
+function thicket({ seed, foot, body, tip, stems = 13, tangle = 26, thin = 0.0065, heads }) {
+  const [W, H] = [256, 512];
+  const random = seeded(seed);
+  const cell = new Float32Array(W * H * 2).fill(-1);
+  const draw = (pts, w, shade, z) => {
+    for (let k = 0; k + 1 < pts.length; k++) {
+      const [a, b] = [pts[k], pts[k + 1]];
+      const n = Math.ceil(Math.hypot((b[0] - a[0]) * W, (b[1] - a[1]) * H) * 2);
+      for (let j = 0; j <= n; j++) {
+        const [x, y] = [mix(a[0], b[0], j / n) * W, mix(a[1], b[1], j / n) * H];
+        const r = w * W * (1 - 0.6 * ((k + j / n) / (pts.length - 1)));
+        for (let q = Math.floor(x - r); q <= Math.ceil(x + r); q++) {
+          const d = (q + 0.5 - x) / Math.max(r, 0.5);
+          const [px, py] = [q, Math.floor(y)];
+          if (Math.abs(d) > 1 || px < 0 || px >= W || py < 0 || py >= H) continue;
+          const i = (py * W + px) * 2;
+          if (z < cell[i + 1]) continue;
+          cell[i] = shade * (1.12 - 0.5 * Math.abs(d + 0.35));
+          cell[i + 1] = z;
+        }
+      }
+    }
+  };
+  for (const h of [0, 0.5]) {
+    const keep = (x) => Math.max(h + 0.012, Math.min(h + 0.488, x));
+    for (let i = 0; i < stems + tangle; i++) {
+      const low = i >= stems;
+      const top = low ? 0.06 + 0.36 * random() ** 1.4 : 0.6 + 0.38 * random() ** 0.8;
+      let x = h + 0.06 + 0.38 * random();
+      const lean = (random() - 0.5) * (low ? 0.5 : 0.2);
+      const pts = [];
+      const n = low ? 4 : 7;
+      const over = !low && random() < 0.3;
+      for (let k = 0; k <= n; k++) {
+        const t = k / n;
+        const drop = over && t > 0.75 ? (t - 0.75) * 1.1 : 0;
+        pts.push([keep(x + lean * t + (over && t > 0.75 ? Math.sign(lean) * (t - 0.75) * 0.4 : 0) + (random() - 0.5) * 0.022), 1 - top * t + drop * top]);
+      }
+      const shade = 0.6 + 0.6 * random();
+      draw(pts, thin * (low ? 0.8 : 1), shade * (low ? 0.75 : 1), i % 7);
+      const forks = low ? 1 : 3;
+      for (let f = 0; f < forks; f++) {
+        const from = pts[1 + Math.floor(random() * (n - 2))];
+        const way = random() < 0.5 ? -1 : 1;
+        const long = low ? 0.08 : 0.07 + 0.1 * random();
+        draw([from, [keep(from[0] + way * long * 0.55), from[1] - long * 0.5], [keep(from[0] + way * long * 0.8), from[1] - long * 1.15]], thin * 0.7, shade * 0.9, i % 7);
+      }
+      if (heads && !low && random() < heads) draw([[pts[n][0], pts[n][1] + 0.05], pts[n]], thin * 2.1, shade * 1.25, 8);
+    }
+  }
+  return () => png((u, v) => {
+    const i = (Math.floor(v * H) * W + Math.floor(u * W)) * 2;
+    const up = 1 - v;
+    const c = up < 0.3 ? mixed(foot, body, up / 0.3) : mixed(body, tip, (up - 0.3) / 0.7);
+    const g = Math.max(0, cell[i]);
+    return cell[i + 1] < 0 ? [c[0] * 0.8, c[1] * 0.8, c[2] * 0.8, 0] : [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.25, W, H);
+}
+PICTURES['Gen_Red_Reeds.png'] = thicket({ seed: 503, foot: [0.24, 0.05, 0.05], body: [0.62, 0.13, 0.13], tip: [0.84, 0.3, 0.27], stems: 9, tangle: 44, thin: 0.009, heads: 0.35 });
+PICTURES['Gen_Brown_Reeds.png'] = thicket({ seed: 509, foot: [0.22, 0.13, 0.08], body: [0.42, 0.26, 0.16], tip: [0.62, 0.42, 0.29], stems: 4, tangle: 12, thin: 0.011 });
+PICTURES['Gen_Brush.png'] = thicket({ seed: 521, foot: [0.16, 0.09, 0.06], body: [0.36, 0.21, 0.15], tip: [0.5, 0.32, 0.24], stems: 34, tangle: 60, thin: 0.0085 });
+PICTURES['Gen_Marsh_Grass.png'] = bladeStrips([0.12, 0.24, 0.06], [0.3, 0.56, 0.16], [0.5, 0.66, 0.26], { seed: 523, per: 9, bent: 0.3, wide: 0.034 });
+
+// A climbing fern's leaf: toothed leaflets in pairs off a red-brown stem.
+PICTURES['Gen_Climber.png'] = () => {
+  const noise = noiseOf(541);
+  const random = seeded(547);
+  const all = [];
+  for (let i = 0; i < 9; i++) {
+    for (const s of [-1, 1]) all.push({ x: 0.5, y: 0.95 - 0.093 * i - 0.02 * random(), a: s * (1.12 - 0.05 * i + 0.16 * (random() - 0.5)), long: (0.47 - 0.026 * i) * (0.92 + 0.12 * random()), w: 0.074, shade: 0.78 + 0.4 * random() });
+  }
+  all.push({ x: 0.5, y: 0.2, a: 0, long: 0.27, w: 0.08, shade: 1.1 });
+  return png((u, v) => {
+    for (let i = all.length - 1; i >= 0; i--) {
+      const l = all[i];
+      const [dx, dy] = [u - l.x, (l.y - v) * 1.6];
+      const t = (dx * Math.sin(l.a) + dy * Math.cos(l.a)) / l.long;
+      if (t < 0.02 || t > 1) continue;
+      const off = (dx * Math.cos(l.a) - dy * Math.sin(l.a)) / l.w;
+      const tooth = 0.6 + 0.4 * Math.abs((((t * 6 + 0.1) % 1) + 1) % 1);
+      if (Math.abs(off) > Math.sin(Math.PI * t ** 0.62) ** 0.7 * tooth) continue;
+      const rib = Math.abs(off) < 0.07;
+      const g = l.shade * (off > 0 ? 1.1 : 0.82) * (0.86 + 0.14 * Math.cos((t * 6 - Math.abs(off)) * TAU)) * (0.84 + 0.32 * noise(u * 2, v * 2));
+      return rib ? [0.3 * g, 0.64 * g, 0.44 * g, 1] : [0.07 * g, 0.46 * g, 0.29 * g, 1];
+    }
+    if (Math.abs(u - 0.5) < 0.012 && v > 0.12) return [0.34, 0.22, 0.13, 1];
+    return [0.06, 0.38, 0.24, 0];
+  }, 0.3, 320, 512);
+};
+
+// A broad snaking green stem set with small three-petalled yellow flowers from foot to tip.
+PICTURES['Gen_Vinestalk.png'] = () => {
+  const noise = noiseOf(557);
+  const random = seeded(563);
+  const line = (up) => 0.5 + 0.022 * Math.sin(up * 9);
+  const flowers = Array.from({ length: 13 }, (_, i) => {
+    const up = 0.045 + 0.074 * i;
+    const s = i % 2 ? 1 : -1;
+    const girth = 0.085 * Math.sin(Math.PI * Math.min(1, 0.08 + up * 0.94)) ** 0.6;
+    return { x: line(up) + s * (girth + 0.055 + 0.03 * random()), y: 1 - up, r: 0.068 + 0.022 * random(), turn: random() * TAU, up, s };
+  });
+  return png((u, v) => {
+    const up = 1 - v;
+    for (const f of flowers) {
+      const [dx, dy] = [u - f.x, (v - f.y) * 2];
+      const r = Math.hypot(dx, dy) / f.r;
+      if (r > 1) continue;
+      const a = Math.atan2(dy, dx) + f.turn;
+      const lobe = Math.abs(Math.cos(a * 1.5));
+      if (r > 0.3 + 0.7 * lobe ** 0.5) continue;
+      if (r < 0.2) return [0.72, 0.42, 0.04, 1];
+      const g = (0.72 + 0.34 * r) * (0.9 + 0.1 * Math.cos(a * 18)) * (lobe < 0.2 ? 0.75 : 1);
+      return [1 * g, 0.95 * g, 0.1 * g, 1];
+    }
+    for (const f of flowers) {
+      const t = (u - line(f.up)) / (f.x - line(f.up));
+      if (t > 0 && t < 1 && Math.abs(v - mix(f.y + 0.02, f.y, t)) < 0.004) return [0.24, 0.42, 0.1, 1];
+    }
+    const half = 0.085 * Math.sin(Math.PI * Math.min(1, 0.08 + up * 0.94)) ** 0.6;
+    const off = (u - line(up)) / half;
+    if (Math.abs(off) > 1 || up > 0.985) return [0.3, 0.46, 0.1, 0];
+    const g = (1.05 - 0.45 * Math.abs(off - 0.2)) * (0.9 + 0.1 * Math.cos(off * 14)) * (0.82 + 0.36 * noise(u * 2, v * 5));
+    return [0.36 * g, 0.58 * g, 0.17 * g, 1];
+  }, 0.25, 256, 512);
+};
+
+// One gore of the parasol, hub at the top: a mauve skin with branching veins, dark toward the ribs.
+PICTURES['Gen_Parasol.png'] = () => {
+  const noise = noiseOf(569);
+  return png((u, v) => {
+    const s = Math.min(u, 1 - u) * 2;
+    const vein = Math.abs(((v * 1.6 - s * 0.55 + 0.06 * noise(u, v)) * 6) % 1 - 0.5) < 0.035 + 0.02 * (1 - s) ? 1 : 0;
+    const fine = Math.abs(noise(u * 3, v * 2) - 0.5) < 0.012 ? 1 : 0;
+    const c = mixed([0.24, 0.08, 0.14], [0.52, 0.27, 0.36], Math.min(1, 0.15 + s * 1.1));
+    const g = (0.72 + 0.5 * noise(u * 2, v * 3)) * (0.75 + 0.3 * v);
+    const w = vein ? 0.45 : fine ? 0.3 : 0;
+    return [mix(c[0], 0.74, w) * g, mix(c[1], 0.5, w) * g, mix(c[2], 0.56, w) * g, 1];
+  }, 0.35, 256, 512);
+};
+// The parasol tree's bark: blue-black, knotted fibres. And its pods' rind: green, set with pale violet warts.
+PICTURES['Gen_Wart_Bark.png'] = () => {
+  const noise = noiseOf(571);
+  return png((u, v) => {
+    const fibre = 0.5 + 0.5 * Math.cos(u * TAU * 9 + noise(u, v) * 9);
+    const knot = Math.max(0, 1 - Math.abs(noise(u * 2, v * 2) - 0.5) / 0.05);
+    const g = 0.35 + 0.5 * fibre + 0.35 * knot;
+    return [0.2 * g, 0.22 * g, 0.36 * g, 1];
+  }, 0.5, 256, 256);
+};
+PICTURES['Gen_Warty.png'] = () => {
+  const noise = noiseOf(577);
+  const random = seeded(587);
+  const warts = Array.from({ length: 26 }, () => ({ x: random(), y: random(), r: 0.03 + 0.045 * random() }));
+  return png((u, v) => {
+    for (const w of warts) {
+      const dx = u - w.x - Math.round(u - w.x);
+      const dy = v - w.y - Math.round(v - w.y);
+      const d = Math.hypot(dx, dy) / w.r;
+      if (d < 1) {
+        const lit = 0.55 + 0.6 * Math.max(0, 1 - Math.hypot(dx + w.r * 0.35, dy + w.r * 0.35) / w.r);
+        return [0.56 * lit, 0.52 * lit, 0.78 * lit, 1];
+      }
+      if (d < 1.25) return [0.05, 0.1, 0.05, 1];
+    }
+    const g = 0.45 + 1.0 * noise(u * 3, v * 3);
+    return [0.2 * g, 0.36 * g, 0.19 * g, 1];
+  }, 0.5, 256, 256);
+};
+// The watcher's scaly hide, and its eye from above: brown lids round a green iris slit down its middle.
+PICTURES['Gen_Scale.png'] = () => {
+  const noise = noiseOf(593);
+  return png((u, v) => {
+    const row = Math.floor(v * 12);
+    const x = ((u * 10 + (row % 2) * 0.5) % 1) - 0.5;
+    const y = (v * 12) % 1;
+    const scale = Math.max(0, 1 - Math.hypot(x * 1.5, y - 0.4) * 1.25);
+    const g = (0.35 + 0.95 * scale) * (0.75 + 0.5 * noise(u * 2, v * 2));
+    return [0.2 * g, 0.42 * g, 0.13 * g, 1];
+  }, 0.35, 256, 256);
+};
+PICTURES['Gen_Eye.png'] = () => {
+  const noise = noiseOf(599);
+  return png((u, v) => {
+    const [x, y] = [(u - 0.5) * 2, (v - 0.5) * 2];
+    const lid = Math.abs(y) / Math.max(0.42 * (1 - x * x) ** 0.8, 1e-4);
+    const r = Math.hypot(x, y);
+    if (Math.abs(x) > 0.9 || lid > 1.5) {
+      const g = 0.6 + 0.7 * noise(u * 4, v * 4);
+      return [0.2 * g, 0.4 * g, 0.13 * g, 1];
+    }
+    if (lid > 0.98) return [0.52, 0.3, 0.14, 1];
+    if (r < 0.34) {
+      if (Math.abs(x) < 0.055 * (1 - (r / 0.34) ** 2)) return [0.01, 0.02, 0.01, 1];
+      const g = 0.7 + 0.45 * Math.cos(Math.atan2(y, x) * 26);
+      return [0.34 * g + r * 0.3, 0.72 * g, 0.12 * g, 1];
+    }
+    return [0.09, 0.12, 0.05, 1];
+  }, 0.2, 256, 256);
+};
+
+// A flower fallen on the floor, from above: three pointed petals gold to red at their feet, and three
+// small curled ones between them about a green heart.
+PICTURES['Gen_Fallen.png'] = () => {
+  const noise = noiseOf(601);
+  return png((u, v) => {
+    const [x, y] = [(u - 0.5) * 2, (v - 0.5) * 2];
+    const r = Math.hypot(x, y);
+    const a = Math.atan2(y, x) + Math.PI / 2;
+    const near = (turn) => {
+      let d = a - turn;
+      d -= Math.round(d / (TAU / 3)) * (TAU / 3);
+      return [r * Math.cos(d), r * Math.sin(d)];
+    };
+    if (r < 0.1) return [0.62, 0.66, 0.14, 1];
+    const [t2, o2] = near(TAU / 6);
+    if (t2 > 0 && t2 < 0.44) {
+      const half = 0.12 * Math.sin(Math.PI * Math.min(1, 0.2 + (t2 / 0.44) * 0.8)) ** 0.6;
+      if (Math.abs(o2) < half) {
+        const g = 0.75 + 0.35 * (1 - Math.abs(o2) / half);
+        return t2 > 0.33 ? [0.72 * g, 0.2 * g, 0.12 * g, 1] : [1 * g, 0.84 * g, 0.24 * g, 1];
+      }
+    }
+    const [t, o] = near(0);
+    const k = t / 0.97;
+    if (k < 0 || k > 1) return [0.9, 0.6, 0.1, 0];
+    const half = 0.27 * Math.sin(Math.PI * Math.min(1, 0.14 + 0.86 * k ** 0.85)) ** 0.9;
+    const d = Math.abs(o) / Math.max(half, 1e-4);
+    if (d > 1) return [0.9, 0.6, 0.1, 0];
+    const c = k < 0.4 ? mixed([0.9, 0.2, 0.08], [1, 0.74, 0.08], k / 0.4) : mixed([1, 0.8, 0.1], [1, 0.97, 0.8], ((k - 0.4) / 0.6) ** 1.6);
+    const g = (0.88 + 0.12 * Math.cos(d * 13)) * (d > 0.9 ? 0.78 : 1) * (0.86 + 0.28 * noise(u * 2, v * 2)) * (d < 0.05 ? 0.82 : 1);
+    return [c[0] * g, c[1] * g, c[2] * g, 1];
+  }, 0.2, 256, 256);
+};

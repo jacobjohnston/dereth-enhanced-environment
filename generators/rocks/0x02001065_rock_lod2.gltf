@@ -1,0 +1,129 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "boulders.py"
+ },
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "scene": 0,
+ "nodes": [
+  {
+   "mesh": 0
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Rock",
+   "pbrMetallicRoughness": {
+    "metallicFactor": 0.0,
+    "roughnessFactor": 0.9,
+    "baseColorTexture": {
+     "index": 0
+    }
+   },
+   "normalTexture": {
+    "index": 1
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  }
+ ],
+ "images": [
+  {
+   "uri": "../materials/0x050025F6_stone_albedo.png"
+  },
+  {
+   "uri": "../materials/0x050025F6_stone_normal.png"
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "0x02001065_rock_lod2.bin",
+   "byteLength": 2592
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 720
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 720,
+   "byteLength": 720
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1440,
+   "byteLength": 480
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1920,
+   "byteLength": 672
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC3",
+   "min": [
+    -1.9977954626083374,
+    -0.7025789022445679,
+    -1.8910012245178223
+   ],
+   "max": [
+    2.1145265102386475,
+    3.170032501220703,
+    2.3740997314453125
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 60,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5125,
+   "count": 168,
+   "type": "SCALAR"
+  }
+ ]
+}
