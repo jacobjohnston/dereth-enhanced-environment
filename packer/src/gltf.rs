@@ -61,6 +61,8 @@ pub struct Material {
     /// The height picture its relief is drawn from, height in red (`extras.height`, a texture
     /// reference as glTF's own).
     pub height_image: Option<String>,
+    /// The pictures of the room seen through it, and their normals (`extras.vista`).
+    pub vista_images: [Option<String>; 2],
     /// The alpha a pixel is cut below, for a cut-out material.
     pub alpha_cutoff: Option<f32>,
     /// Whether both faces are drawn.
@@ -80,6 +82,7 @@ impl Default for Material {
             occlusion_image: None,
             emissive_image: None,
             height_image: None,
+            vista_images: [None, None],
             occlusion_strength: 1.0,
             alpha_cutoff: None,
             double_sided: false,
@@ -357,6 +360,7 @@ fn material(doc: &Value, at: &str, i: Option<usize>) -> Result<Material, Refusal
     let pbr_v = pbr.unwrap_or(&empty);
     let normal = m.get("normalTexture");
     let occlusion = m.get("occlusionTexture");
+    let vista = m.get("extras").and_then(|e| e.get("vista"));
     Ok(Material {
         base_color: floats::<4>(pbr_v, "baseColorFactor").unwrap_or([1.0; 4]),
         base_color_image: picture(doc, at, pbr_v.get("baseColorTexture"))?,
@@ -369,6 +373,10 @@ fn material(doc: &Value, at: &str, i: Option<usize>) -> Result<Material, Refusal
         occlusion_strength: occlusion.map_or(1.0, |o| num(o, "strength", 1.0)),
         emissive_image: picture(doc, at, m.get("emissiveTexture"))?,
         height_image: picture(doc, at, m.get("extras").and_then(|e| e.get("height")))?,
+        vista_images: [
+            picture(doc, at, vista.and_then(|v| v.get("picture")))?,
+            picture(doc, at, vista.and_then(|v| v.get("normal")))?,
+        ],
         alpha_cutoff: match m.get("alphaMode").and_then(Value::as_str) {
             Some("MASK") => Some(num(m, "alphaCutoff", 0.5)),
             _ => None,

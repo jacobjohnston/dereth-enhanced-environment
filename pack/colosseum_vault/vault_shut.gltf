@@ -1,0 +1,1132 @@
+{
+ "asset": {
+  "version": "2.0",
+  "generator": "colosseum_vault.py, quantised by quantise.py"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "name": "vault",
+   "mesh": 0,
+   "translation": [
+    0.0,
+    1.5,
+    0.08250001072883606
+   ],
+   "scale": [
+    1.5,
+    1.5,
+    1.5
+   ]
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    },
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 15,
+     "material": 3
+    },
+    {
+     "attributes": {
+      "POSITION": 16,
+      "NORMAL": 17,
+      "TEXCOORD_0": 18
+     },
+     "indices": 19,
+     "material": 4
+    },
+    {
+     "attributes": {
+      "POSITION": 20,
+      "NORMAL": 21,
+      "TEXCOORD_0": 22
+     },
+     "indices": 23,
+     "material": 5
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "door_low",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 2
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "extras": {
+    "height": {
+     "index": 3
+    }
+   }
+  },
+  {
+   "name": "door_top",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 4
+    },
+    "metallicRoughnessTexture": {
+     "index": 5
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 6
+   },
+   "occlusionTexture": {
+    "index": 5
+   },
+   "extras": {
+    "height": {
+     "index": 7
+    }
+   }
+  },
+  {
+   "name": "side_low",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 8
+    },
+    "metallicRoughnessTexture": {
+     "index": 9
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 10
+   },
+   "occlusionTexture": {
+    "index": 9
+   },
+   "extras": {
+    "height": {
+     "index": 11
+    }
+   }
+  },
+  {
+   "name": "side_top",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 12
+    },
+    "metallicRoughnessTexture": {
+     "index": 13
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 14
+   },
+   "occlusionTexture": {
+    "index": 13
+   },
+   "extras": {
+    "height": {
+     "index": 15
+    }
+   }
+  },
+  {
+   "name": "carved",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 16
+    },
+    "metallicRoughnessTexture": {
+     "index": 17
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 1.0
+   },
+   "normalTexture": {
+    "index": 18
+   },
+   "occlusionTexture": {
+    "index": 17
+   },
+   "extras": {
+    "height": {
+     "index": 19
+    }
+   }
+  },
+  {
+   "name": "hall",
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 20
+    },
+    "metallicFactor": 0.0,
+    "roughnessFactor": 1.0
+   },
+   "emissiveFactor": [
+    1,
+    1,
+    1
+   ],
+   "extras": {
+    "vista": {
+     "pane": [
+      -0.55,
+      0.25,
+      1.1,
+      2.5
+     ],
+     "tiles": [
+      {
+       "rect": [
+        0,
+        0,
+        0.5,
+        1
+       ],
+       "size": [
+        1.335,
+        3.115
+       ]
+      },
+      {
+       "rect": [
+        0.5,
+        0,
+        0.5,
+        0.5
+       ],
+       "size": [
+        1.2,
+        1.2
+       ]
+      },
+      {
+       "rect": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+       ],
+       "size": [
+        1.04,
+        0.76
+       ]
+      }
+     ],
+     "room": {
+      "width": 3.2,
+      "depth": 5.9,
+      "floor": 0.25,
+      "eaves": 2.5,
+      "ceiling": 3.3,
+      "ridge": 0.8,
+      "walls": 0,
+      "ground": 1,
+      "ground_tint": [
+       0.62,
+       0.52,
+       0.42
+      ]
+     },
+     "solids": [
+      {
+       "at": [
+        -1.16,
+        0.25,
+        1.0
+       ],
+       "size": [
+        0.38,
+        3.1,
+        0.38
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        -1.16,
+        0.25,
+        1.0
+       ],
+       "size": [
+        0.52,
+        0.22,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        -1.16,
+        2.37,
+        1.0
+       ],
+       "size": [
+        0.52,
+        0.2,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        -1.16,
+        0.25,
+        2.75
+       ],
+       "size": [
+        0.38,
+        3.1,
+        0.38
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        -1.16,
+        0.25,
+        2.75
+       ],
+       "size": [
+        0.52,
+        0.22,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        -1.16,
+        2.37,
+        2.75
+       ],
+       "size": [
+        0.52,
+        0.2,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        1.16,
+        0.25,
+        1.0
+       ],
+       "size": [
+        0.38,
+        3.1,
+        0.38
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        1.16,
+        0.25,
+        1.0
+       ],
+       "size": [
+        0.52,
+        0.22,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        1.16,
+        2.37,
+        1.0
+       ],
+       "size": [
+        0.52,
+        0.2,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        1.16,
+        0.25,
+        2.75
+       ],
+       "size": [
+        0.38,
+        3.1,
+        0.38
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        1.16,
+        0.25,
+        2.75
+       ],
+       "size": [
+        0.52,
+        0.22,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        1.16,
+        2.37,
+        2.75
+       ],
+       "size": [
+        0.52,
+        0.2,
+        0.52
+       ],
+       "tile": 0
+      },
+      {
+       "at": [
+        0,
+        0.25,
+        4.2
+       ],
+       "size": [
+        2.3,
+        0.12,
+        1.9
+       ],
+       "tile": 1,
+       "tint": [
+        0.62,
+        0.52,
+        0.42
+       ]
+      },
+      {
+       "at": [
+        0,
+        0.37,
+        4.2
+       ],
+       "size": [
+        1.76,
+        0.12,
+        1.36
+       ],
+       "tile": 1,
+       "tint": [
+        0.62,
+        0.52,
+        0.42
+       ]
+      },
+      {
+       "at": [
+        0,
+        0.49,
+        4.2
+       ],
+       "size": [
+        1.04,
+        0.76,
+        0.66
+       ],
+       "tile": 2,
+       "tint": [
+        1.15,
+        1.1,
+        1.0
+       ]
+      },
+      {
+       "at": [
+        0,
+        1.25,
+        4.2
+       ],
+       "size": [
+        1.2,
+        0.11,
+        0.82
+       ],
+       "tile": 1,
+       "tint": [
+        1.15,
+        1.1,
+        1.0
+       ]
+      },
+      {
+       "at": [
+        0,
+        1.36,
+        4.2
+       ],
+       "size": [
+        0.48,
+        1.06,
+        0.48
+       ],
+       "taper": 0,
+       "turn": 45,
+       "crystal": true,
+       "tint": [
+        0.27,
+        0.007,
+        0.007
+       ]
+      }
+     ],
+     "lights": [
+      {
+       "at": [
+        0,
+        1.78,
+        4.2
+       ],
+       "colour": [
+        0.9,
+        0.099,
+        0.063
+       ],
+       "soft": 0.35,
+       "beat": 0.1,
+       "air": 0.0025,
+       "shadows": true
+      },
+      {
+       "at": [
+        0,
+        3.25,
+        3.3
+       ],
+       "colour": [
+        4.8,
+        4.13,
+        3.17
+       ],
+       "soft": 0.6,
+       "air": 0.00015,
+       "shadows": true,
+       "shaft": true
+      },
+      {
+       "at": [
+        0,
+        1.6,
+        -0.6
+       ],
+       "colour": [
+        1.0,
+        0.95,
+        0.86
+       ],
+       "soft": 1.2
+      }
+     ],
+     "ambient": [
+      0.075,
+      0.06,
+      0.053
+     ],
+     "brightness": 1.36,
+     "picture": {
+      "index": 21
+     },
+     "normal": {
+      "index": 22
+     }
+    }
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  },
+  {
+   "source": 6
+  },
+  {
+   "source": 7
+  },
+  {
+   "source": 8
+  },
+  {
+   "source": 9
+  },
+  {
+   "source": 10
+  },
+  {
+   "source": 11
+  },
+  {
+   "source": 12
+  },
+  {
+   "source": 13
+  },
+  {
+   "source": 14
+  },
+  {
+   "source": 15
+  },
+  {
+   "source": 16
+  },
+  {
+   "source": 17
+  },
+  {
+   "source": 18
+  },
+  {
+   "source": 19
+  },
+  {
+   "source": 20
+  },
+  {
+   "source": 21
+  },
+  {
+   "source": 22
+  }
+ ],
+ "images": [
+  {
+   "uri": "door_low_albedo.png"
+  },
+  {
+   "uri": "door_low_arm.png"
+  },
+  {
+   "uri": "door_low_normal.png"
+  },
+  {
+   "uri": "door_low_height.png"
+  },
+  {
+   "uri": "door_top_albedo.png"
+  },
+  {
+   "uri": "door_top_arm.png"
+  },
+  {
+   "uri": "door_top_normal.png"
+  },
+  {
+   "uri": "door_top_height.png"
+  },
+  {
+   "uri": "side_low_albedo.png"
+  },
+  {
+   "uri": "side_low_arm.png"
+  },
+  {
+   "uri": "side_low_normal.png"
+  },
+  {
+   "uri": "side_low_height.png"
+  },
+  {
+   "uri": "side_top_albedo.png"
+  },
+  {
+   "uri": "side_top_arm.png"
+  },
+  {
+   "uri": "side_top_normal.png"
+  },
+  {
+   "uri": "side_top_height.png"
+  },
+  {
+   "uri": "carved_albedo.png"
+  },
+  {
+   "uri": "carved_arm.png"
+  },
+  {
+   "uri": "carved_normal.png"
+  },
+  {
+   "uri": "carved_height.png"
+  },
+  {
+   "uri": "hall_view.png"
+  },
+  {
+   "uri": "hall_albedo.png"
+  },
+  {
+   "uri": "hall_normal.png"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5122,
+   "count": 45,
+   "type": "VEC3",
+   "min": [
+    -17410,
+    -32767,
+    8246
+   ],
+   "max": [
+    17410,
+    -5133,
+    12397
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5120,
+   "count": 45,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5123,
+   "count": 45,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 105,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5122,
+   "count": 73,
+   "type": "VEC3",
+   "min": [
+    -17410,
+    -5133,
+    8246
+   ],
+   "max": [
+    17410,
+    32701,
+    12397
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5120,
+   "count": 73,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5123,
+   "count": 73,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 147,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5122,
+   "count": 82,
+   "type": "VEC3",
+   "min": [
+    -17476,
+    -32767,
+    -12725
+   ],
+   "max": [
+    17476,
+    6226,
+    9120
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5120,
+   "count": 82,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5123,
+   "count": 82,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 222,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5122,
+   "count": 64,
+   "type": "VEC3",
+   "min": [
+    -17476,
+    6226,
+    -12725
+   ],
+   "max": [
+    17476,
+    32767,
+    9120
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5120,
+   "count": 64,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5123,
+   "count": 64,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5123,
+   "count": 108,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5122,
+   "count": 278,
+   "type": "VEC3",
+   "min": [
+    -17803,
+    -26978,
+    -12725
+   ],
+   "max": [
+    17803,
+    25606,
+    12725
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5120,
+   "count": 278,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 18,
+   "componentType": 5123,
+   "count": 278,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 19,
+   "componentType": 5123,
+   "count": 750,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 20,
+   "componentType": 5122,
+   "count": 6,
+   "type": "VEC3",
+   "min": [
+    -12015,
+    -27306,
+    2567
+   ],
+   "max": [
+    12015,
+    27306,
+    2567
+   ],
+   "normalized": true
+  },
+  {
+   "bufferView": 21,
+   "componentType": 5120,
+   "count": 6,
+   "type": "VEC3",
+   "normalized": true
+  },
+  {
+   "bufferView": 22,
+   "componentType": 5123,
+   "count": 6,
+   "type": "VEC2",
+   "normalized": true
+  },
+  {
+   "bufferView": 23,
+   "componentType": 5123,
+   "count": 12,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 360,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 360,
+   "byteLength": 180,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 540,
+   "byteLength": 180,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 720,
+   "byteLength": 210,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 932,
+   "byteLength": 584,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1516,
+   "byteLength": 292,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1808,
+   "byteLength": 292,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2100,
+   "byteLength": 294,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 2396,
+   "byteLength": 656,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3052,
+   "byteLength": 328,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3380,
+   "byteLength": 328,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 3708,
+   "byteLength": 444,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4152,
+   "byteLength": 512,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4664,
+   "byteLength": 256,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 4920,
+   "byteLength": 256,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 5176,
+   "byteLength": 216,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 5392,
+   "byteLength": 2224,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 7616,
+   "byteLength": 1112,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 8728,
+   "byteLength": 1112,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 9840,
+   "byteLength": 1500,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11340,
+   "byteLength": 48,
+   "target": 34962,
+   "byteStride": 8
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11388,
+   "byteLength": 24,
+   "target": 34962,
+   "byteStride": 4
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11412,
+   "byteLength": 24,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 11436,
+   "byteLength": 24,
+   "target": 34963
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "vault_shut.bin",
+   "byteLength": 11460
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_mesh_quantization"
+ ]
+}

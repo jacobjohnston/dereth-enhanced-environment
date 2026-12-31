@@ -27,6 +27,8 @@ pub struct PackMaterial {
     pub emissive_image: Option<u32>,
     /// The height picture its relief is drawn from (`extras.height`).
     pub height_image: Option<u32>,
+    /// The pictures of the room seen through it (`extras.vista`).
+    pub vista_images: [Option<u32>; 2],
     /// The alpha a pixel is cut below, for a cut-out material.
     pub alpha_cutoff: Option<f32>,
     /// Whether both faces are drawn.
@@ -463,6 +465,10 @@ pub fn open(
                         occlusion_image: picture(&m.occlusion_image, false, None, views, RED)?,
                         emissive_image: picture(&m.emissive_image, false, None, views, ALL)?,
                         height_image: picture(&m.height_image, false, None, views, RED)?,
+                        vista_images: [
+                            picture(&m.vista_images[0], true, None, views, ALL)?,
+                            picture(&m.vista_images[1], false, None, views, RED_GREEN)?,
+                        ],
                         alpha_cutoff: m.alpha_cutoff,
                         double_sided: m.double_sided,
                     })
@@ -513,6 +519,8 @@ pub fn open(
                     (&m.occlusion_image, false, None, RED),
                     (&m.emissive_image, false, None, ALL),
                     (&m.height_image, false, None, RED),
+                    (&m.vista_images[0], true, None, ALL),
+                    (&m.vista_images[1], false, None, RED_GREEN),
                 ] {
                     queue_picture(
                         &mut reader,
@@ -556,6 +564,8 @@ pub fn open(
                     m.occlusion_image,
                     m.emissive_image,
                     m.height_image,
+                    m.vista_images[0],
+                    m.vista_images[1],
                 ]
             })
             .flatten()
