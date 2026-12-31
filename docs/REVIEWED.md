@@ -54,6 +54,8 @@ shapes.mjs and cactus.py. Review page "Pack Trees Review", with a separate keep 
 | Swamp cattails and dry tufts | 12-19 | 2 | From a report in the End of Retail swamp at 0x0EB9: the cattail clump 3D3 (about 18,000, most in standing water) and the dry reed tuft 3F7 (about 6,700), retail's flat cards until now, made anew in shapes.mjs (`cattails`, `dryTuft`) with newly painted blade and cattail pictures. Cattails: blade strips fanning out from three clumps along retail's length from under the water, and hotdog heads with the stalk running on as a spike (the developer: the first heads "look like cones"), 364 triangles (retail 73), wind 1.5. Tuft: bent straw strips, 32 triangles (retail 8), wind 1. No trunk on either. Both sway outdoors only, as all pack models. The developer: both pass | 83fc92fd, bb270f07 (swamp-plants) |
 | Tree triangles, second pass | 12-27 | 57 | The developer asked for about 35% off every tree. `thin_trees.py`: at each level the leaf cards that show least from all round go, every height of the crown losing about its share and the tip less, the cards kept grow by up to 1.16 until the crown covers what it did, and branches and fronds are redrawn from fewer sides and rows. 35% fewer at all four levels of every tree, the giant holiday tree included (84,525 to 54,941 near). The shadow shapes are as they were. Passed by the developer on a before and after page ("Merge and build"), not yet judged moving in the game | (tree-triangles-2) |
 | Bare branch ends | 12-28 | 66 | The developer, on the second pass: branches ended in cuts, and a cypress in the swamp at 0x3F31 looked "particularly bad". Three faults, two of them older than that pass. A round tree's branches ended in open cuts: each is now drawn in to a point, with a short tip where others grow from near its end. Large leaf cards cut through limbs, which then seemed sawn off: each is moved to the limb's side, and where a limb goes in behind the leaves, seen from under the tree, the cards that show least hang from it as sprigs. The second pass had left out most of the cards near the trunk: the loss is now even from the trunk out, and a card that hides wood counts for more. The cypress 12FC's branches, which ran flat above their own leaves, lean down into them. All in `thin_trees.py`, run again from 0.7.0's models, at the second pass's triangles. The dead trees keep their snapped ends. Judged against 0.7.0. Passed by the developer on sheets beside 0.7.0 ("Merge it"), not yet judged moving in the game. On the oak 2D7 the largest limb and two thin ones still end a little bluntly | (branch-ends) |
+| Meadow flowers | 12-30 | 5 | From a report in Zaikhal (0x8090): the pink umbels 7A2, the tall bush in violet 7A3 and in gold 7A4, and the orange and yellow flowers 7A5 and 7A6, about 618,000 in End of Retail and retail's flat cards until now. Made anew in shapes.mjs (`umbels`, `bower`, `freckle`) with newly painted holly, spray, umbel and petal pictures, at retail's size and colours, swaying, in four levels (umbels 240 to 14 triangles, bush 440 to 94, flowers 76 to 16; retail 126, 88, 16). 7A2 to 7A4 are `[[variant.model]]` entries on End of Retail's records alone, since 2005 draws other plants under those ids; 7A5 and 7A6 are the same flowers in 2005. gen_pack.mjs `--only` for shaped rows needs no EZ-Tree: an alias folder with an empty `Tree` class and `{}` presets bundles it. Passed 12-30 | (meadow-flowers) |
+| Remaining plants | 12-30 | 31 | Every End of Retail plant that still drew retail's model, about 560,000 placed, made anew in shapes.mjs at retail's size and colours, at most 5 times its triangles near and mostly under it from the second or third level: ferns 1063, 1064, 1067 and End of Retail's own 253, 254, B74, B78 (`bracken`), the rock with ferns 1065 (its rock from boulders.py), the ivy bank 1C37 (`fernBank`), lily pad 3D1 and water lily 3D2, purple lily 1964, yellow flowers 3F8 and their stalk 3F9, red reeds 32CD, brown cattails 32C9, brush 10CA, marsh grass 3888 and 3889, broad leaves 9E and 1DF, banded palm 7BF, climbing fern A6F, parasol tree 1135, sunflower C85, frost flower E8F, fuchsia flower C6E, bouquets C72 and C73, fallen flower DF0, watching plant 4B0. 253, 254, B74, B78 and 1065 draw on End of Retail's records alone. The vase of frost flowers E94 keeps its model: its flower picture 0x050020A5 already has a material. Leaves have a sheen by kind for this batch and the meadow flowers (`GLOSS`: wax on lily pads and holly, satin petals, dull ferns and reeds), none smoother than 0.42, below which Pyreal mirrors rooms in it; leaf relief in Gen_Blade, Fern, Ivy, Bower and LilyPad_Normal. Passed 12-30 | (meadow-flowers) |
 
 ### Per tree
 
@@ -376,7 +378,8 @@ collision stays.
 
 - Round 1 "Also in the pack" extras, offered and left empty: 43 boulders.py rock models, the six ground cover kinds, the hay pile and two ember beds. Boulder ids (43): 0x0100063D 0x01000A7B-0A7D 0x01000AB8 0x01000E0D 0x01001080 0x01001085 0x01001621 0x01001CCB 0x010036AD-36AE 0x01003A6B-3A6D 0x01004628 0x020003CB 0x020003E0 0x020003E2-03E3 0x020005C9-05D0 0x0200068C 0x020006C8 0x020006CC 0x020006CF 0x0200087C 0x020014A1-14A3 0x020014B5 0x020015D8-15D9 0x02001A22 0x02001A44-1A45 0x02001A9A
 - Cacti 0x02000247, 0x0200032C, 0x0200032B (cactus.py): passed in round 1, never changed after.
-- King's Crown water lily 0x020003D2 and round 4 prop plants (0x02000254, 0x010032CD, 0x020010CA, 0x0200009E, 0x01000DF0, 0x020004B0, 0x02001135, 0x020003F9) were sent "to the plants review" by the prop review; they are retail models with no pack model and were not reviewed there.
+- King's Crown water lily 0x020003D2 and round 4 prop plants (0x02000254, 0x010032CD, 0x020010CA, 0x0200009E, 0x01000DF0, 0x020004B0, 0x02001135, 0x020003F9) were sent "to the plants review" by the prop review and made anew on 2026-12-30 ("Remaining plants" above).
+- End of Retail plants left on retail's models on purpose: the pool with a little tree 0x02000227 and 0x01000A22 (its water is a material), and the drooping flowers, sea ferns, sea stars, anemones and gnarled stump (the developer's earlier decision). 2005's rock with ferns 0x02001065 is another, blue-grey rock and keeps retail's.
 - Jungle tree atlas 0x05002601 and fern 0x050025F5: cut-out maps only (ground round 25, good).
 
 ### Branches (all inside archive/combined-before-squash-2026-11-21, content in 0.5)
@@ -1288,6 +1291,24 @@ height. Judged in studio renders and at 0x00AF0110 and 0x596B0108, retail beside
 Their rows left `tables/recipes.tsv`. The two vaults still look alike: telling them apart by weenie
 (`[[variant.skin]]` with `weenies`) was offered and not asked for.
 
+### The vaults built anew (2026-12-29)
+
+The vault's square glyph plate covered the middle of three knot medallions, and all three draw one picture that some 4,600
+walls and statics share, so the developer asked for a texture of its own over the whole model. Setup 0x020016A2 is now a
+body of its own for weenies 34608, 35405, 35467, 37588, 41958 and 52794, and a `[[variant.local]]` for the six placed in
+dungeon 0x5862, painted from code and noise with no picture of the game's. Judged in the studio and in dungeon 0x01F5,
+retail beside the pack and the new vault, and on a clip walked past the open door; not yet seen in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Colosseum, Gauntlet, Sealed, Forge and Sealed Treasury Vaults 0x020016A2 | passed after five rounds: the plate's signs in the original's shapes, cracks kept apart from the signs, deeper grout in a dirty white, more weathering, and the painted passage behind the door made a hall with real parallax | `colosseum_vault.py` | 448 (90, 450) | 78a8dd75 |
+
+- The hall is a pane with glTF `extras.vista`, drawn by Pyreal since its "Added rooms seen through a pane to art packs";
+  an older Pyreal draws the material's own picture, a flat view of the same hall. The packer packs its pictures since
+  3a647caa: an older one leaves them out, and the vault then stays the game's.
+- A server's vault dressed in other pictures (DreamWeave's Skeleton Vault, weenie 1008900) is not named, so it keeps its
+  own look, and the materials of 0x05002753 and the vault's other pictures stay for everything else that draws them.
+
 ### Henge stones (2026-12-18)
 
 The standing stones of the stone rings (Holtburg's at 0xA9B30007), setups 0x02000374 and 0x02000375, one gfxobj
@@ -1902,6 +1923,60 @@ frozen-gear-knight, judged on renders in the cave (retail beside the pack and th
   other gfxobj, setup or clothing table in End of Retail names either surface.
 - The inner shards no longer show through the outer ice. The knight's own metal 0x05002ED3 (shared with Ordas Myr) is unchanged.
 - Offered and not taken: a new ice model with cracks, frost and bubbles.
+
+### Wooden dungeon stairs (2026-12-29)
+
+Asked for by the developer ("I want to upgrade stairs using similar wood and texture techniques we've done before") from a
+report at 0x01F5022C. The flight is a placed graphics object with no setup, 0x010000D1, standing over a room's ramp: 1,233
+in 141 landblocks at end of retail, 492 in 50 in 2005 and 412 in 39 in 1999, one shape in all three, so one `[[model]]`
+draws them all. The ramp is the room's own and still carries the player. Prop round 2 had listed it as stone stairs, and
+its picture 0x05002682 keeps its material. The painted wood is brighter and warmer than the 2005 and 1999 picture's
+(0x05000D19). Judged in renders at the report spot and in dungeon 0x01E9, retail beside the pack and the new stairs, and
+looked at in the 2005 and 1999 files; not yet seen in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Wooden dungeon stairs 0x010000D1 | passed first time: timber treads with rounded, worn noses over set-back risers, riveted iron ends, retail's tread heights; the noses reach 3 to 4 cm forward, and the gaps at the flight's foot and head are closed | `wooden_stairs.py` | 240 (48, 240) | 382baf89 |
+
+Other wooden stairs seen and not made yet: the spiral round a stone pillar 0x010000EE (902 uses), the stone-sided stairs
+with a turn 0x02000621 and 0x02000622 (177), and the broad stone-sided stairs 0x02000623 (63).
+
+### Police Box (2026-12-29)
+
+The early game's rare wandering police box, setup 0x020009ED, found only in the February 2005 files. The developer chose
+thedocinabox's TARDIS on Sketchfab (CC BY 4.0, credited in the README) and asked for lighter weathering, richer blue
+paint, bright lit windows and a gleaming blue lamp, from two reference photos. It has no fingerprint, so it also draws in
+end of retail's and 1999's worlds, where Pyreal's branch review/police-box brings it five times a day. Passed on videos
+from the engine viewer; not yet seen in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Police Box 0x020009ED | passed after the windows and the lamp were made brighter: blue painted wood with light wear, near-white lit windows, a cyan lamp that lights the ground | `police_box.py` | 562 (132, 660) | e87502eb |
+
+### Wells (2026-12-30)
+
+Asked for by the developer ("let's rework the wells per our upgrade rules") from a report at Zaikhal, 0x8090000B. Both
+wells were made as one family: the open one, 0x02000118, and the roofed one, 0x02000180. The outline is round on purpose
+("I was hoping for ours to end up more rounded"), where the game's has six sides; the height, the hue and the rim players
+stand on are the game's. The developer allowed 500 triangles for the open well and 750 for the roofed one. One pair of
+models draws in end of retail, 2005 and 1999. Prop rounds had marked the roofed well's stone picture 0x05000BCE for its
+relief; that picture is shared and keeps its material.
+
+The water took the most rounds. Pyreal's own still water mirrored the grass outside, as if it grew through the well. A
+black base ("descends into the depths") started too high and then looked "artificial and fake", so the shaft's stones now
+run lit into the water, whose opaque mirror hides what is below. It shows what really stands round it, about as strongly
+as the first version did ("I like the old, more mirror-like reflectivity better, I just didn't want them reflecting
+grass"). Judged in renders at the report spot, at four more placed wells, in two dungeons, at night, and in the 2005 and
+1999 files; not yet seen in the running game.
+
+| Prop | Verdict | Made by | Triangles (retail, limit) | Commit |
+|---|---|---|---|---|
+| Open well 0x02000118 | passed at the sixth version: round curb of coursed field stone, eight worn capstones, mirroring water | `wells.py` | 490 (44, 500) | e600925f |
+| Roofed well 0x02000180 | passed with it: the same curb, two oak posts in iron shoes, braces, three broad boards a side | `wells.py` | 716 (98, 750) | e600925f |
+
+Known: in dungeon 0x5361 a thin bright line can show at the water's far edge, and the reflected rim is faintly speckled
+close up; both look like Pyreal's lamp shadows and mirror rather than the model. The Pool of Blood / Well of Tears,
+0x020010E2, is a pool and was left alone.
 
 ### Looked at and left alone
 
