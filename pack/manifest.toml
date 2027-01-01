@@ -366,6 +366,7 @@ file = "trees/0x020004BB_lod3.gltf"
 
 [[model]]
 id = "0x020010C8"
+far = false
 fingerprint = "model 887d006ef19d92c8"
 draws_on = "any"
 foliage = false
@@ -391,6 +392,7 @@ file = "trees/0x020010C8_lod3.gltf"
 
 [[model]]
 id = "0x020010CE"
+far = false
 fingerprint = "model 862f75d198641887"
 draws_on = "any"
 foliage = false
@@ -416,6 +418,7 @@ file = "trees/0x020010CE_lod3.gltf"
 
 [[model]]
 id = "0x020010C9"
+far = false
 fingerprint = "model d255477ae772e10b"
 draws_on = "any"
 foliage = false
@@ -441,6 +444,7 @@ file = "trees/0x020010C9_lod3.gltf"
 
 [[model]]
 id = "0x020010CF"
+far = false
 fingerprint = "model a06ef06e7c3f5648"
 draws_on = "any"
 foliage = false
@@ -466,6 +470,7 @@ file = "trees/0x020010CF_lod3.gltf"
 
 [[model]]
 id = "0x020010C6"
+far = false
 fingerprint = "model 670bc36a78a0bb57"
 draws_on = "any"
 foliage = false
@@ -491,6 +496,7 @@ file = "trees/0x020010C6_lod3.gltf"
 
 [[model]]
 id = "0x020010CC"
+far = false
 fingerprint = "model 670bc36a78a0bb57"
 draws_on = "any"
 foliage = false
@@ -516,6 +522,7 @@ file = "trees/0x020010CC_lod3.gltf"
 
 [[model]]
 id = "0x020010C4"
+far = false
 fingerprint = "model 670bc36a78a0bb57"
 draws_on = "any"
 foliage = false
@@ -541,6 +548,7 @@ file = "trees/0x020010C4_lod3.gltf"
 
 [[model]]
 id = "0x020010D0"
+far = false
 fingerprint = "model 4a857f1d11657a41"
 draws_on = "any"
 foliage = false
@@ -566,6 +574,7 @@ file = "trees/0x020010D0_lod3.gltf"
 
 [[model]]
 id = "0x020010CB"
+far = false
 fingerprint = "model 34c8ccaf0276b24b"
 draws_on = "any"
 foliage = false
@@ -613,6 +622,7 @@ license = "CC0-1.0"
 
 [[model]]
 id = "0x0100069A"
+far = false
 fingerprint = "model fd2c8d570693aefe"
 draws_on = "any"
 foliage = false
@@ -804,6 +814,7 @@ file = "trees/0x0200165F_lod3.gltf"
 
 [[model]]
 id = "0x02000BCA"
+far = false
 fingerprint = "model 9d1f22f643c3122f"
 draws_on = "any"
 foliage = false
@@ -970,6 +981,7 @@ file = "tn_furniture/0x020000EA.gltf"
 
 [[model]]
 id = "0x020003BF"
+far = false
 fingerprint = "model f057a2ff0bc28597"
 foliage = false
 wind = 0
@@ -983,6 +995,7 @@ file = "spires/0x020003BF.gltf"
 
 [[model]]
 id = "0x020003C0"
+far = false
 fingerprint = "model 3e22ab8bdd29c32d"
 foliage = false
 wind = 0
@@ -1910,6 +1923,7 @@ file = "aerfalle_misc/0x010012C6.gltf"
 
 [[model]]
 id = "0x02000186"
+far = false
 fingerprint = "model 5a5de5d72baad1a4"
 draws_on = "any"
 author = "Generated with Gemini; modelled by aerfalle_gemini.py"
@@ -1921,6 +1935,7 @@ file = "aerfalle_gemini/banner.gltf"
 
 [[model]]
 id = "0x0100061D"
+far = false
 fingerprint = "model 5a5de5d72baad1a4"
 draws_on = "any"
 author = "Generated with Gemini; modelled by aerfalle_gemini.py"
@@ -3927,6 +3942,7 @@ file = "skeletons/0x01003B65_lod1.gltf"
 
 [[model]]
 id = "0x02000305"
+far = false
 fingerprint = "model bf3f0608685f9675"
 author = "danielmclogan (Skeleton animated, sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3); cut and fitted by skeletons.py"
 tool = "skeletons.py"
@@ -3945,6 +3961,7 @@ file = "skeletons/0x02000305_lod2.gltf"
 
 [[model]]
 id = "0x0200035D"
+far = false
 fingerprint = "model bf3f0608685f9675"
 author = "danielmclogan (Skeleton animated, sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3); cut and fitted by skeletons.py"
 tool = "skeletons.py"
@@ -3999,6 +4016,7 @@ file = "skeletons/0x02001743_lod2.gltf"
 
 [[model]]
 id = "0x01000AC2"
+far = false
 fingerprint = "model bf3f0608685f9675"
 author = "danielmclogan (Skeleton animated, sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3); cut and fitted by skeletons.py"
 tool = "skeletons.py"
@@ -4035,6 +4053,7 @@ file = "skeletons/0x01000AC0_lod2.gltf"
 
 [[model]]
 id = "0x01000ABA"
+far = false
 fingerprint = "model ff589d8f252ad825"
 author = "danielmclogan (Skeleton animated, sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3); cut and fitted by skeletons.py"
 tool = "skeletons.py"
@@ -4382,6 +4401,7 @@ file = "trees/0x0200035F_lod2.gltf"
 
 [[model]]
 id = "0x02001292"
+far = false
 fingerprint = "model f3186dacfe2a9f3f"
 draws_on = "any"
 foliage = false
@@ -4432,6 +4452,7 @@ file = "trees/0x020003D3_lod3.gltf"
 
 [[model]]
 id = "0x020003F7"
+far = false
 fingerprint = "model e4cefc8f8fbb84eb"
 draws_on = "any"
 foliage = false
@@ -4457,6 +4478,7 @@ file = "trees/0x020003F7_lod3.gltf"
 
 [[model]]
 id = "0x020007A5"
+far = false
 fingerprint = "model abd86903b406dd9b"
 draws_on = "any"
 foliage = false
@@ -4482,6 +4504,7 @@ file = "trees/0x020007A5_lod3.gltf"
 
 [[model]]
 id = "0x020007A6"
+far = false
 fingerprint = "model abd86903b406dd9b"
 draws_on = "any"
 foliage = false
@@ -4507,6 +4530,7 @@ file = "trees/0x020007A6_lod3.gltf"
 
 [[model]]
 id = "0x02001063"
+far = false
 fingerprint = "model 91a8b843535694a1"
 draws_on = "any"
 foliage = false
@@ -4532,6 +4556,7 @@ file = "trees/0x02001063_lod3.gltf"
 
 [[model]]
 id = "0x02001064"
+far = false
 fingerprint = "model 22bbd93e81c760a3"
 draws_on = "any"
 foliage = false
@@ -4607,6 +4632,7 @@ file = "trees/0x02001C37_lod3.gltf"
 
 [[model]]
 id = "0x020003D1"
+far = false
 fingerprint = "model a386842a0326af9a"
 draws_on = "any"
 foliage = false
@@ -4632,6 +4658,7 @@ file = "trees/0x020003D1_lod3.gltf"
 
 [[model]]
 id = "0x020003D2"
+far = false
 fingerprint = "model 79c35342b50c6bfc"
 draws_on = "any"
 foliage = false
@@ -4657,6 +4684,7 @@ file = "trees/0x020003D2_lod3.gltf"
 
 [[model]]
 id = "0x02001964"
+far = false
 fingerprint = "model 6cbe9dac904e7c04"
 draws_on = "any"
 foliage = false
@@ -4682,6 +4710,7 @@ file = "trees/0x02001964_lod3.gltf"
 
 [[model]]
 id = "0x020003F8"
+far = false
 fingerprint = "model eac24fee22468890"
 draws_on = "any"
 foliage = false
@@ -4707,6 +4736,7 @@ file = "trees/0x020003F8_lod3.gltf"
 
 [[model]]
 id = "0x010032CD"
+far = false
 fingerprint = "model 670bc36a78a0bb57"
 draws_on = "any"
 foliage = false
@@ -4832,6 +4862,7 @@ file = "trees/0x01003889_lod3.gltf"
 
 [[model]]
 id = "0x0200009E"
+far = false
 fingerprint = "model 3c008b25217b2469"
 draws_on = "any"
 foliage = false
@@ -4908,6 +4939,7 @@ file = "trees/0x020007BF_lod3.gltf"
 
 [[model]]
 id = "0x01000A6F"
+far = false
 fingerprint = "model 9445d5ef6e7fe886"
 draws_on = "any"
 foliage = false
@@ -4933,6 +4965,7 @@ file = "trees/0x01000A6F_lod3.gltf"
 
 [[model]]
 id = "0x020003F9"
+far = false
 fingerprint = "model a0f740a9db26a76d"
 draws_on = "any"
 foliage = false
@@ -5009,6 +5042,7 @@ file = "trees/0x02000C85_lod3.gltf"
 
 [[model]]
 id = "0x02000E8F"
+far = false
 fingerprint = "model 5e667c39f0c2bb26"
 draws_on = "any"
 foliage = false
@@ -5059,6 +5093,7 @@ file = "trees/0x02000C6E_lod3.gltf"
 
 [[model]]
 id = "0x02000C72"
+far = false
 fingerprint = "model 3d6beb9307f75da1"
 draws_on = "any"
 foliage = false
@@ -5084,6 +5119,7 @@ file = "trees/0x02000C72_lod3.gltf"
 
 [[model]]
 id = "0x02000C73"
+far = false
 fingerprint = "model a0bf9ff6779e29d3"
 draws_on = "any"
 foliage = false
@@ -5109,6 +5145,7 @@ file = "trees/0x02000C73_lod3.gltf"
 
 [[model]]
 id = "0x020004B0"
+far = false
 fingerprint = "model 495fe3435f2b5cfb"
 draws_on = "any"
 foliage = false
@@ -5180,6 +5217,7 @@ file = "trees/0x02001065_lod2.gltf"
 
 [[model]]
 id = "0x02001294"
+far = false
 fingerprint = "model 8baf56779e6a9011"
 draws_on = "any"
 foliage = false
@@ -5205,6 +5243,7 @@ file = "trees/0x02001294_lod3.gltf"
 
 [[model]]
 id = "0x02001293"
+far = false
 fingerprint = "model cc1182480f502611"
 draws_on = "any"
 foliage = false
@@ -7261,6 +7300,7 @@ file = "trees/0x020004C2_lod3.gltf"
 
 [[model]]
 id = "0x02000CA5"
+far = false
 fingerprint = "model e16f6feae46fc632"
 draws_on = "any"
 foliage = false
@@ -7286,6 +7326,7 @@ file = "trees/0x02000CA5_lod3.gltf"
 
 [[model]]
 id = "0x02000A59"
+far = false
 fingerprint = "model 56e72953d91234dd"
 draws_on = "any"
 foliage = false
@@ -7311,6 +7352,7 @@ file = "trees/0x02000A59_lod3.gltf"
 
 [[model]]
 id = "0x020004B2"
+far = false
 fingerprint = "model 775874dec1326eb8"
 draws_on = "any"
 foliage = false
@@ -7337,6 +7379,7 @@ file = "trees/0x020004B2_lod3.gltf"
 
 [[model]]
 id = "0x02000253"
+far = false
 fingerprint = "model c5e9b7d19a00ff75"
 draws_on = "matching"
 foliage = false
@@ -7362,6 +7405,7 @@ file = "trees/0x02000253_lod3.gltf"
 
 [[model]]
 id = "0x01000B74"
+far = false
 fingerprint = "model c5e9b7d19a00ff75"
 draws_on = "matching"
 foliage = false
@@ -7387,6 +7431,7 @@ file = "trees/0x01000B74_lod3.gltf"
 
 [[model]]
 id = "0x02000254"
+far = false
 fingerprint = "model a05e3bde68443666"
 draws_on = "matching"
 foliage = false
@@ -7437,6 +7482,7 @@ file = "trees/0x01000B78_lod3.gltf"
 
 [[model]]
 id = "0x020007A2"
+far = false
 fingerprint = "model 6d77c9ed6699fd54"
 draws_on = "matching"
 foliage = false
@@ -7462,6 +7508,7 @@ file = "trees/0x020007A2_lod3.gltf"
 
 [[model]]
 id = "0x020007A3"
+far = false
 fingerprint = "model c326076369732ff4"
 draws_on = "matching"
 foliage = false
@@ -7487,6 +7534,7 @@ file = "trees/0x020007A3_lod3.gltf"
 
 [[model]]
 id = "0x020007A4"
+far = false
 fingerprint = "model c326076369732ff4"
 draws_on = "matching"
 foliage = false
@@ -7944,6 +7992,7 @@ file = "trees/0x01000E0D_lod2.gltf"
 
 [[model]]
 id = "0x020005C9"
+far = false
 fingerprint = "model ab0249a42aa8ca82"
 foliage = false
 wind = 0
@@ -7964,6 +8013,7 @@ file = "trees/0x020005C9_lod2.gltf"
 
 [[model]]
 id = "0x020005CE"
+far = false
 fingerprint = "model ab0249a42aa8ca82"
 foliage = false
 wind = 0
@@ -7984,6 +8034,7 @@ file = "trees/0x020005CE_lod2.gltf"
 
 [[model]]
 id = "0x020003E0"
+far = false
 fingerprint = "model ec2408a4c9c1577d"
 foliage = false
 wind = 0
@@ -8004,6 +8055,7 @@ file = "trees/0x020003E0_lod2.gltf"
 
 [[model]]
 id = "0x020003E3"
+far = false
 fingerprint = "model 8d4aa1830cf278d5"
 foliage = false
 wind = 0
@@ -8024,6 +8076,7 @@ file = "trees/0x020003E3_lod2.gltf"
 
 [[model]]
 id = "0x020005D0"
+far = false
 fingerprint = "model 470d5bad7af499cb"
 foliage = false
 wind = 0
@@ -8084,6 +8137,7 @@ file = "trees/0x020014A1_lod2.gltf"
 
 [[model]]
 id = "0x020003CB"
+far = false
 fingerprint = "model 0c49c916720ccbb9"
 foliage = false
 wind = 0
@@ -8104,6 +8158,7 @@ file = "trees/0x020003CB_lod2.gltf"
 
 [[model]]
 id = "0x020014B5"
+far = false
 fingerprint = "model 5e7cc4974d074680"
 foliage = false
 wind = 0
@@ -85418,6 +85473,7 @@ license = "CC0-1.0"
 
 [[variant.model]]
 id = "0x020007A2"
+far = false
 fingerprint = "model 92cec79f0a945a2f"
 draws_on = "matching"
 foliage = false
@@ -85443,6 +85499,7 @@ file = "trees/0x020007A2_eor_lod3.gltf"
 
 [[variant.model]]
 id = "0x020007A3"
+far = false
 fingerprint = "model 99be357a6377090e"
 draws_on = "matching"
 foliage = false
@@ -85468,6 +85525,7 @@ file = "trees/0x020007A3_eor_lod3.gltf"
 
 [[variant.model]]
 id = "0x020007A4"
+far = false
 fingerprint = "model 1b57e1f49d9d37be"
 draws_on = "matching"
 foliage = false
@@ -85493,6 +85551,7 @@ file = "trees/0x020007A4_eor_lod3.gltf"
 
 [[variant.model]]
 id = "0x02000253"
+far = false
 fingerprint = "model a78d06001f8e7a3e"
 draws_on = "matching"
 foliage = false
@@ -85518,6 +85577,7 @@ file = "trees/0x02000253_eor_lod3.gltf"
 
 [[variant.model]]
 id = "0x01000B74"
+far = false
 fingerprint = "model a78d06001f8e7a3e"
 draws_on = "matching"
 foliage = false
@@ -85543,6 +85603,7 @@ file = "trees/0x01000B74_eor_lod3.gltf"
 
 [[variant.model]]
 id = "0x02000254"
+far = false
 fingerprint = "model 2f3808171ebb449d"
 draws_on = "matching"
 foliage = false

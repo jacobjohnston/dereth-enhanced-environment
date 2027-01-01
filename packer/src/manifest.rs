@@ -366,6 +366,9 @@ pub struct ManifestModel {
     pub foliage: bool,
     /// How much the wind moves it: 0 not at all, 1 as much as growth of its height moves.
     pub wind: f32,
+    /// Whether it has a picture drawn on far land (`far`): false for low growth, drawn near the
+    /// player alone. True unless named.
+    pub far: bool,
     /// The fingerprint of the retail object it was made for, where it names one.
     pub fingerprint: Option<Fingerprint>,
     /// Which records it is drawn on.
@@ -1526,6 +1529,7 @@ fn model_known_as(
         lods,
         foliage,
         wind,
+        far: flag(t, "far", true)?,
         fingerprint: fingerprints_of(t.get("fingerprint"), 1)?.remove(0),
         draws_on: draws_on(t)?,
         alike: false,

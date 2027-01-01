@@ -131,8 +131,8 @@ pub fn cards_of(models: &[PackModel]) -> Vec<CardOf> {
         .collect()
 }
 
-/// A card for each of `models` with no pictures of its own, but those `skip` names, drawn from
-/// their pictures in `images`: each card's pictures by its model, colour first.
+/// A card for each `far` one of `models` with no pictures of its own, but those `skip` names,
+/// drawn from their pictures in `images`: each card's pictures by its model, colour first.
 pub fn add_cards(
     models: &[PackModel],
     images: &[Image],
@@ -171,7 +171,7 @@ pub fn add_cards(
 /// shape the client draws last, which the card takes over from. An open-ended last level after
 /// one ending at least [`CARD_LEAST`] out is never drawn alone, so the level before it.
 fn source(m: &PackModel) -> Option<&PackLod> {
-    if m.lods.iter().any(|l| l.views.is_some()) {
+    if !m.far || m.lods.iter().any(|l| l.views.is_some()) {
         return None;
     }
     let shapes: Vec<&PackLod> = m

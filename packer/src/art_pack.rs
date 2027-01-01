@@ -64,6 +64,8 @@ pub struct PackModel {
     pub id: DataId,
     /// Cut-out growth.
     pub foliage: bool,
+    /// Whether it is given a card for far land (`far`); false for low growth.
+    pub far: bool,
     /// Its levels of detail, nearest first.
     pub lods: Vec<PackLod>,
 }
@@ -502,6 +504,7 @@ pub fn open(
         models.push(PackModel {
             id: entry.id,
             foliage: entry.foliage,
+            far: entry.far,
             lods: built,
         });
     }

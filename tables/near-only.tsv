@@ -1,0 +1,58 @@
+# Models with no far picture: low growth, small stones and cloth, under 3 m high at their usual size
+# in every world. Pyreal draws them near the player alone. 0x02000254 is taller in the older worlds
+# and left out of far land there too, as the developer asked. Object, then what it is.
+0x0100061D	hanging banner
+0x0100069A	small hay pile
+0x01000A6F	teal plant
+0x01000ABA	loose skull
+0x01000AC2	loose skull
+0x01000B74	spiky plant
+0x010032CD	red reeds
+0x0200009E	broad-leaved plant
+0x02000186	hanging banner
+0x02000253	spiky plant
+0x02000254	fern, tall spiky plants before
+0x02000305	loose skull
+0x0200035D	loose skull
+0x020003BF	black rock columns
+0x020003C0	black rock columns
+0x020003CB	flat rock
+0x020003D1	lily pads
+0x020003D2	lily pads
+0x020003E0	pebble
+0x020003E3	pebble
+0x020003F7	dry reed tuft
+0x020003F8	yellow flowers
+0x020003F9	yellow flowering vine
+0x020004B0	tiny plant
+0x020004B2	cycad
+0x020005C9	boulder
+0x020005CE	boulder
+0x020005D0	boulder
+0x020007A2	pink flowers
+0x020007A3	purple flower bush, foxglove before
+0x020007A4	gold flower bush, foxglove before
+0x020007A5	orange flowers
+0x020007A6	yellow flowers
+0x02000A59	tiny shrub
+0x02000BCA	big wreath
+0x02000C72	bouquet
+0x02000C73	bouquet
+0x02000CA5	green and purple pod
+0x02000E8F	glowing blue flower
+0x02001063	small fern
+0x02001064	large fern
+0x020010C4	dry brush
+0x020010C6	dry brush
+0x020010C8	pod plant
+0x020010C9	wing plant
+0x020010CB	brown leafy plant
+0x020010CC	red brush
+0x020010CE	pod plant, short
+0x020010CF	wing plant, short
+0x020010D0	dry brush, three
+0x02001292	bright green shoots
+0x02001293	purple flower mound
+0x02001294	gold flower mound
+0x020014B5	boulder, mossy
+0x02001964	floating lotus
